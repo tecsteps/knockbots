@@ -1,15 +1,12 @@
-node_modules
-dist
-dist-single
 .DS_Store
-/shots/
-*.log
-ref/
-
-# Secrets — never commit
+.playwright-mcp/
+fight.o
 .env
 .env.*
 !.env.example
-.vercel
-shots/.capture-lock
-scratchpad/
+.dev.vars*
+.wrangler/
+node_modules/
+dist/
+*.log
+knockbots-fights*.json

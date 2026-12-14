@@ -1,119 +1,120 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <title>KNOCKBOTS</title>
-    <style>
-      :root { color-scheme: dark; }
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 100%; height: 100%; overflow: hidden; background: #05070c; }
-      body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-      #app { position: fixed; inset: 0; }
-      canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-      #ui { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
-      #boot {
-        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
-        background: radial-gradient(120% 90% at 50% 40%, #0d1422 0%, #05070c 70%);
-        transition: opacity .5s ease; color: #cfe6ff;
-      }
-      #boot.hidden { opacity: 0; pointer-events: none; }
-      #boot .wrap { text-align: center; }
-      #boot h1 {
-        font-size: clamp(38px, 9vw, 104px); letter-spacing: .14em; font-weight: 900;
-        background: linear-gradient(180deg, #eaf4ff 0%, #6fa8ff 55%, #1d4b8f 100%);
-        -webkit-background-clip: text; background-clip: text; color: transparent;
-        text-shadow: 0 0 60px rgba(90,150,255,.35);
-      }
-      #boot p { margin-top: 14px; font-size: 13px; letter-spacing: .28em; color: #5f7c9e; text-transform: uppercase; }
-      #bar { margin: 26px auto 0; width: min(340px, 60vw); height: 2px; background: #16233a; overflow: hidden; }
-      #bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #2f6fd0, #7fd4ff); transition: width .25s ease; }
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Knockbots</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav><button id="pauseBtn" onclick="pause()" aria-label="Pause">Ⅱ</button><button id="full" onclick="fullscreen()" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button></nav>
+<div id="sky"></div><div id="depth"><canvas id="horizon"></canvas><canvas id="activity" width="1440" height="480"></canvas><canvas id="midground"></canvas></div><canvas id="screen3d"></canvas>
+<section id="menu">
+<header><strong>KNOCK<span>BOTS</span></strong><b>FIGHTER SELECT</b><div><button id="exportLog" title="Export last 20 fights stored locally" onclick="fightLog.download()">↓ LOG</button> <button onclick="audioToggle()" id="audioBtn">♪ ON</button></div></header>
+<div id="versus">VS</div>
+<div class="side" id="one" onclick="selectSide(0)"><small>1P</small><span></span><i></i></div>
+<div class="side" id="two" onclick="selectSide(1)"><small>CPU</small><span></span><i></i></div>
+<div id="picker" role="group" aria-label="Choose whose fighter to change">
+<button onclick="selectSide(0)" aria-controls="grid">1P · Player</button>
+<button onclick="selectSide(1)" aria-controls="grid">CPU · Opponent</button>
+</div>
+<footer><div id="grid"></div>
+<div class="options"><button onclick="cycleStage(1)"><small>ARENA　 Q / E</small><span id="place"></span>　›</button>
+<button onclick="difficulty()"><small>CPU　 D</small><span id="level"></span>　›</button>
+<button class="fight" onclick="start()">FIGHT　↵</button></div>
+<div class="tips">← →　SELECT　　 TAB　PLAYER / OPPONENT　　 ENTER　FIGHT</div>
+<div class="mobileTips">Choose Player or Opponent, then tap a fighter</div><div class="legalLinks"><a href="#imprint">Imprint / Impressum</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></div></footer></section>
+<section id="hud" hidden>
+<div class="meters"><div><b id="name1"></b><div class="bar"><div id="hp1"></div></div><i id="move1"></i></div><strong id="timer"></strong><div><b id="name2"></b><div class="bar"><div id="hp2"></div></div><i id="move2"></i></div></div>
+<div id="call"></div><div id="chain"></div>
+<div id="touch">
+<div class="pad"><button data-key="4">▲</button><button data-key="1">◀</button><button data-key="2">▶</button><button data-key="8">▼</button></div>
+<div class="moves"><button data-key="256" data-need="signature">Special</button><button data-key="64" data-need="both">Throw</button><button data-key="128">Guard</button><button data-key="16" data-need="hands">Jab</button><button data-key="32">Kick</button></div>
+</div><div class="keys">A D　MOVE　 W　JUMP　 S　DUCK　 <span data-need="hands">J　JAB</span>　 K　KICK　 <span data-need="both">L　THROW</span>　 <span data-need="signature">I　SPECIAL</span>　 SPACE　GUARD　 P　FREEZE　 ESC　MENU</div>
+</section>
+<section hidden id="dialog"><strong id="message"></strong>
+<div id="guide">
+  <dl>
+    <dt>Move</dt><dd>A D / ← →</dd>
+    <dt>Jump</dt><dd>W / ↑</dd>
+    <dt>Duck</dt><dd>S / ↓</dd>
+    <dt data-need="hands">Jab</dt><dd>J</dd>
+    <dt>Kick</dt><dd>K</dd>
+    <dt data-need="both">Throw</dt><dd>L</dd>
+    <dt>Guard</dt><dd>Space</dd><dt data-need="legs">Roundhouse</dt><dd id="roundKeys"></dd><dt>Freeze</dt><dd>P</dd>
+  </dl>
+  <dl>
+    <dt>Low block</dt><dd>S + Space</dd>
+    <dt data-need="hands">Low jab</dt><dd>S + J</dd>
+    <dt>Sweep</dt><dd>S + K</dd>
+    <dt data-need="hands">Uppercut</dt><dd id="upperKeys"></dd>
+    <dt data-need="hands">Air jab</dt><dd>W + J</dd><dt>Dive kick</dt><dd>W + K</dd>
+    <dt data-need="hands">Slip cross</dt><dd id="crossKeys"></dd><dt>Sound</dt><dd>M</dd>
+    <dt>Fullscreen</dt><dd>F</dd>
+  </dl>
+  <div class="signature" data-need="signature"><kbd>I</kbd> <span id="signatureTip"></span></div>
+  <div class="notes">Back guards high · Close throws switch sides<br>Perfect guard resets pressure · Back + K spins<br>Broken arms disable throws · Leg damage slows you</div>
+</div><button class="fight" id="again" onclick="resume()"></button><button onclick="back()">FIGHTER SELECT　⌫</button></section>
+<dialog id="legal" aria-labelledby="legalTitle">
+<form method="dialog"><button autofocus aria-label="Close">×</button></form>
+<h1 id="legalTitle">Knockbots</h1>
+<div class="legalLinks"><a href="#imprint">Imprint / Impressum</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></div>
+<article id="imprint">
+<h2>Imprint / Impressum</h2>
+<h3>Service provider / Diensteanbieter (§ 5 DDG)</h3>
+<address>Tecsteps GmbH<br>Breitscheidstr. 42<br>16321 Bernau bei Berlin<br>Germany / Deutschland</address>
+<h3>Represented by / Vertreten durch</h3>
+<p>Fabian Wesner, Managing Director / Geschäftsführer</p>
+<h3>Contact / Kontakt</h3>
+<p><a href="mailto:fabian.wesner@tecsteps.com">fabian.wesner@tecsteps.com</a> · <a href="https://kurviq.com/contact" target="_blank" rel="noopener noreferrer">Contact form / Kontaktformular</a></p>
+<h3>Commercial register / Handelsregister</h3>
+<p>Amtsgericht Frankfurt (Oder), HRB 18540 FF</p>
+<h3>VAT ID / Umsatzsteuer-ID (§ 27a UStG)</h3>
+<p>DE341723281</p>
+<h3>Consumer disputes / Verbraucherstreitbeilegung</h3>
+<p>We are neither obliged nor willing to participate in proceedings before a consumer arbitration board.</p>
+<p lang="de">Wir sind zur Teilnahme an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit.</p>
+</article>
+<article id="privacy">
+<h2>Privacy / Datenschutz</h2>
+<p>14 December 2026 · <a href="#imprint">Tecsteps GmbH</a> operates Knockbots and is the data controller. Contact <a href="mailto:fabian.wesner@tecsteps.com">fabian.wesner@tecsteps.com</a> for privacy requests.</p>
+<h3>Playing and exporting fights</h3>
+<p>The game runs in your browser without accounts, ads or game analytics. The web demo keeps up to 20 fights in memory until you reload or close the page. These records include game controls, fighters, difficulty, arena, random seed, timings, attacks, damage and results. The game never uploads them. ↓ Log saves a JSON file on your device. You choose whether to share it.</p>
+<p>The standalone file opened from disk also keeps the last 20 matches in browser storage when available. Clear browser storage to remove them. Delete downloaded copies separately.</p>
+<h3>Hosting and contact</h3>
+<p>When you visit knockbots.com, Cloudflare processes technical data including your IP address, request time, URL and browser information to deliver and secure the site. Our legal basis is our legitimate interest in reliable, secure hosting under Art. 6(1)(f) GDPR. Processing may occur outside the EEA. See Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a> for retention and international transfer safeguards.</p>
+<p>If you contact us, we use your address and message to respond under Art. 6(1)(f) GDPR. We keep correspondence only as long as needed for your request and applicable retention obligations. External links open other sites with their own privacy notices.</p>
+<h3>Your rights</h3>
+<p>You can request access, correction, erasure, restriction or portability where applicable, object to processing based on legitimate interests and complain to a data protection authority.</p>
+<div lang="de"><h3>Datenschutz</h3>
+<p>Verantwortlich ist die <a href="#imprint">Tecsteps GmbH</a>. Das Spiel läuft ohne Konto, Werbung oder Spielanalyse. Die Webdemo hält bis zu 20 Kämpfe mit Steuerbefehlen, Kämpfern, Schwierigkeit, Arena, Zufallswert, Zeitpunkten, Angriffen, Schäden und Ergebnissen bis zum Neuladen oder Schließen im Arbeitsspeicher. Es findet kein Upload statt. ↓ Log speichert eine JSON-Datei auf Ihrem Gerät. Die lokale Offline-Datei speichert zusätzlich bis zu 20 Kämpfe im Browserspeicher. Sie können diesen leeren und Downloads separat löschen.</p>
+<p>Cloudflare verarbeitet beim Seitenaufruf IP-Adresse, Zeitpunkt, URL und Browserdaten zur sicheren Auslieferung. Anfragen beantworten wir anhand Ihrer Nachricht und Kontaktadresse. Rechtsgrundlage sind unsere berechtigten Interessen an sicherem Betrieb und Kommunikation nach Art. 6 Abs. 1 lit. f DSGVO. Wir löschen Korrespondenz nach Bearbeitung und Ablauf gesetzlicher Aufbewahrungsfristen. Informationen zur Speicherdauer und zu Garantien bei Übermittlungen außerhalb des EWR finden Sie bei <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+<p>Sie haben im gesetzlichen Rahmen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch gegen die Verarbeitung aufgrund berechtigter Interessen und Beschwerde bei einer Datenschutzaufsichtsbehörde.</p></div>
+</article>
+<article id="terms">
+<h2>Terms / Nutzungsbedingungen</h2>
+<p>Knockbots is a free browser game demo. Features and availability may change. The game contains bright flashes and rapid camera movement. Stop playing if you feel unwell. Mandatory statutory rights remain unaffected.</p>
+<p lang="de">Knockbots ist eine kostenlose Browser-Spiel­demo. Funktionen und Verfügbarkeit können sich ändern. Das Spiel enthält Lichtblitze und schnelle Kamerabewegungen. Beenden Sie das Spiel bei Unwohlsein. Zwingende gesetzliche Rechte bleiben unberührt.</p>
+<h3>MIT License · <a href="https://github.com/tecsteps/knockbots">Source code / Quellcode</a></h3>
+<pre>MIT License
 
-      /* Control legend. Which one shows is decided at runtime from the device,
-         because telling a gamepad player about WASD is worse than saying nothing. */
-      #controls {
-        margin: 40px auto 0; max-width: min(680px, 88vw);
-        border-top: 1px solid #16233a; padding-top: 22px;
-        font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      }
-      #controls h2 {
-        font-size: 9px; letter-spacing: .3em; color: #4f6a8c;
-        text-transform: uppercase; font-weight: 400; margin-bottom: 16px;
-      }
-      #controls .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px 26px; }
-      #controls .row { display: grid; grid-template-columns: 118px 1fr; align-items: center; gap: 12px; }
-      #controls .keys { display: flex; gap: 4px; justify-content: flex-end; }
+Copyright (c) 2026 Tecsteps GmbH
 
-      /* Positional key map. The caps sit where they physically sit, with a
-         half-key stagger per row, so the shape can be matched against the
-         keyboard without reading the letters. */
-      #controls .keymap { display: flex; gap: clamp(28px, 6vw, 72px); justify-content: center; align-items: flex-start; flex-wrap: wrap; }
-      #controls .kc { display: flex; flex-direction: column; gap: 9px; }
-      #controls .kc-h { font-size: 8.5px; letter-spacing: .28em; color: #4f6a8c; text-transform: uppercase; }
-      #controls .kc-pad { display: flex; flex-direction: column; gap: 4px; }
-      #controls .kc-row { display: flex; gap: 4px; }
-      #controls .kc-list { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
-      #controls .kc-li { font-size: 10px; letter-spacing: .1em; color: #6f8bab; text-transform: uppercase; display: flex; gap: 7px; }
-      #controls .kc-li b { color: #9dc4ee; font-weight: 600; min-width: 1.1em; }
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-      #controls kbd {
-        display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px;
-        background: linear-gradient(180deg, #1b2942, #101a2b);
-        border: 1px solid #26364f; border-bottom-width: 2px; border-radius: 5px;
-        font: 600 12px/1 ui-monospace, monospace; color: #cfe6ff;
-      }
-      #controls kbd[data-tag]::after {
-        content: attr(data-tag); position: absolute; margin: -19px 0 0 19px;
-        font-size: 7.5px; color: #d08a4a; letter-spacing: .08em;
-      }
-      #controls kbd { position: relative; }
-      #controls .lbl { font-size: 10.5px; letter-spacing: .1em; color: #6f8bab; text-transform: uppercase; text-align: left; }
-      #controls .note { margin-top: 16px; font-size: 10.5px; letter-spacing: .06em; color: #d08a4a; line-height: 1.7; }
-      @media (max-width: 620px) { #controls .grid { grid-template-columns: 1fr; } #controls .row { grid-template-columns: 108px 1fr; } }
-    </style>
-  </head>
-  <body>
-    <div id="app"></div>
-    <div id="ui"></div>
-    <div id="boot">
-      <div class="wrap">
-        <h1>KNOCKBOTS</h1>
-        <p id="boot-status">Initialising</p>
-        <div id="bar"><i></i></div>
-        <div id="controls" hidden>
-          <h2 id="controls-title">Controls</h2>
-          <div class="grid" id="controls-grid"></div>
-          <div class="note" id="controls-note" hidden></div>
-        </div>
-      </div>
-    </div>
-    <script type="module" src="/src/main.js"></script>
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-    <!--
-      Cloudflare Web Analytics.
-
-      The account had Web Analytics switched ON for knockbots.com already
-      (enabled: true, auto_install: true) and it was doing nothing: the served page
-      carried exactly one script tag, and the live response was byte-identical to
-      the local dist (5261 = 5261), so nothing was being injected. Automatic
-      install works by rewriting HTML as it passes through the proxy, and a Pages
-      custom domain serves the response directly, so there was no rewrite step. The
-      dashboard said on; the page said otherwise. Same shape as the setEffect defect
-      in RenderPipeline -- a flag set is not an effect had -- so this is the beacon
-      placed explicitly, where it can be verified in the served bytes.
-
-      The site token is not a secret. It is designed to sit in public page source
-      and identifies the site, not the account; it grants no API access.
-
-      `defer` matters: this is the one external request the page makes, and it must
-      never sit in front of the game booting. If Cloudflare is slow or blocked, the
-      game is unaffected and the only casualty is a missing datapoint.
-
-      Cookieless and no cross-site tracking -- no consent banner, and nothing about
-      an individual player is collected.
-    -->
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon='{"token": "21298906eb06411f85965c6c20914d60"}'></script>
-  </body>
-</html>
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre>
+</article>
+</dialog>
+<output id="stats" hidden></output>
+<script src="binary.js"></script><script src="render.js"></script><script src="detail.js"></script><script src="robots.js"></script><script src="parallax.js"></script><script src="arena.js"></script><script src="audio.js"></script><script src="fights.js"></script><script src="game.js"></script><script src="benchmark.js"></script>
+</body></html>
