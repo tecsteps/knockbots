@@ -107,17 +107,19 @@ function burst(x, y, kind, age) {
   aura(x, y, 0.76, color, 1.91, (1 - u) ** 3 * 1.72)
   aura(x, y, 0.79, white, 0.49, (1 - u) ** 3 * 2)
 }
+// Full travel against a stationary target, including the attacker's movement.
+const signatureRange = [2.78, 5.65, 1.78, 4.65, 3.07, 2.43, 5.1, 2.77, 1.88, 2.73]
 const styles = [
-  ['Circuit Breaker', 'Boxer', 'Rush punch'],
-  ['Crimson Arc', 'Samurai', 'Wide crescent strike'],
-  ['Ascension', 'Aerial', 'Rising launcher'],
-  ['Aftershock', 'Wrestler', 'Ground quake • low'],
-  ['Sidewinder', 'Assassin', 'Sliding sweep • low'],
-  ['Rebound', 'Kickboxer', 'Somersault kick'],
-  ['Cold Snap', 'Sentinel', 'Freezing stun'],
-  ['Gravity Well', 'Mystic', 'Pull opponent close'],
-  ['Boiler Punch', 'Slugger', 'Heavy piston strike'],
-  ['Rift Claw', 'Berserker', 'Leaping launch'],
+  ['Circuit Breaker', 'Boxer', 'Rush punch', 'Jabs recharge rush'],
+  ['Crimson Arc', 'Samurai', 'Ranged crescent', 'Perfect guard recharges'],
+  ['Ascension', 'Aerial', 'Rising launch', 'Steer in midair'],
+  ['Aftershock', 'Wrestler', 'Low shockwave', 'Resists knockback'],
+  ['Sidewinder', 'Assassin', 'Low slide', 'Slides under highs'],
+  ['Rebound', 'Kickboxer', 'Somersault', 'Tap jump twice'],
+  ['Cold Snap', 'Sentinel', 'Ice lance + slow', 'Slows movement'],
+  ['Gravity Well', 'Mystic', 'Gravity pull', 'Delays enemy recharge'],
+  ['Boiler Punch', 'Slugger', 'Piston strike', 'Crushes guard'],
+  ['Rift Claw', 'Berserker', 'Lunging launch', 'Heals at low HP'],
 ]
 function sparkLine(m, a, b, color, width = 0.02) {
   const dx = b[0] - a[0],
@@ -152,36 +154,169 @@ function arc(m, x, y, r, start, end, color, width = 0.041, z = 0.6) {
     )
   }
 }
-function superFx(root, id, f, d, light, t) {
-  const u = f / d,
-    envelope = sin(u * PI),
-    reach = [1.51, 2.38, 1.35, 2.84, 1.39, 1.72, 2.12, 2.77, 1.88, 1.46][id]
-  const r = reach * smooth(u * 2.7),
-    v = id == 3 || id == 4 ? 0.27 : 1.26
+function superFx(root, id, f, d, light, t, connected) {
+  const u = min(1, f / d),
+    envelope = sin(u * PI)
+  const front = game.wavefront(id, f)
+  if (front) {
+    if (connected) return
+    const release = [0, 14, 0, 22, 0, 0, 13][id]
+    const power = smooth(f / release) * smooth((d - f) / 12)
+    const x = f < release ? 0.39 + 0.96 * smooth(f / release) : front
+    const color = id === 1 ? 0xff244d : id === 3 ? 0xff8319 : 0x54dfff
+    const h = id === 3 ? 0.21 : 1.24
+    const tip = tr(root, x, h, 0.28)
+    aura(tip[12], tip[13], tip[14], color, 1.76, power * 1.35)
+    if (id === 1) {
+      // A traveling crescent with a hot leading edge.
+      for (let j = 0; j < 3; j++)
+        arc(
+          root,
+          x - 0.93 - j * 0.095,
+          h,
+          0.93,
+          -1.23 * power,
+          1.23 * power,
+          [white, 0xff2648, 0xff9d36][j],
+          power * [0.049, 0.106, 0.022][j],
+          0.37,
+        )
+      for (let j = 0; j < 9; j++) {
+        const a = j * 0.29 - 1.16
+        const dx = x - 0.93 + 0.93 * cos(a)
+        const y = h + 0.93 * sin(a) * power
+        sparkLine(
+          root,
+          [dx, y, 0.33],
+          [dx - (0.24 + 0.19 * sin(j + f * 0.42)) * power, y + 0.03, 0.33],
+          color,
+          0.017 * power,
+        )
+      }
+    } else if (id === 3) {
+      // The ground fractures behind the shock front.
+      for (let j = 0; j < 10; j++) {
+        const dx = x - j * 0.17
+        if (dx < 0) break
+        const rise = power * (1 - j / 10)
+        draw(
+          blade,
+          root,
+          j % 2 ? 0x723423 : color,
+          0.29,
+          rise * (0.63 + 0.26 * sin(j * 9)),
+          0.34,
+          dx,
+          0.17 * rise,
+          0.28,
+          -0.48,
+        )
+        draw(box, root, 0xffcc54, 0.09, 0.09, 0.09, dx, 0.83 * rise, 0.42, f * 0.24 + j, 0, 0, 1.35)
+      }
+    } else {
+      // A rotating cluster of ice shards, with a crystalline wake.
+      for (let j = 0; j < 7; j++) {
+        const a = (j * PI) / 3 + f * 0.27
+        const r = j === 6 ? 0 : 0.26 * power
+        draw(
+          blade,
+          root,
+          j === 6 ? 0xcefaff : j % 2 ? 0x239fff : 0x76ebff,
+          0.2 * power,
+          (j === 6 ? 0.95 : 0.64) * power,
+          0.17 * power,
+          x - (j === 6 ? 0.32 : 0.64),
+          h + r * sin(a),
+          0.25 + r * cos(a),
+          -PI / 2,
+          0,
+          0,
+          0,
+        )
+        draw(
+          blade,
+          root,
+          white,
+          0.04 * power,
+          0.5 * power,
+          0.035 * power,
+          x - (j === 6 ? 0.32 : 0.64),
+          h + r * sin(a) + 0.045,
+          0.32 + r * cos(a),
+          -PI / 2,
+          0,
+          0,
+          1.26,
+        )
+        sparkLine(
+          root,
+          [x - 0.53, h + r * sin(a), 0.2],
+          [x - 0.53 - power * (0.52 + 0.25 * sin(j * 4)), h + r * sin(a - 0.73), 0.2],
+          color,
+          0.018 * power,
+        )
+      }
+    }
+    return
+  }
+  const r = [1.51, 0, 1.35, 0, 1.39, 1.72, 0, 2.77, 1.88, 1.46][id] * smooth(u * 2.7)
+  const v = id === 4 ? 0.27 : 1.26
   const tip = tr(root, r, v, 0.51)
   aura(tip[12], tip[13], tip[14], light, 1.29, envelope)
-  if (id == 1 || id == 5 || id == 9) {
-    for (let i = 0; i < (id == 9 ? 3 : 1); i++)
+  if (id === 4) {
+    for (let i = 0; i < 3; i++) {
+      const plane = tr(root, 0, 0.12 + i * 0.07, 0, 0, 0, PI / 2)
+      arc(plane, 0.57, 0, 0.83 + i * 0.09, u * 9 + i, u * 9 + i + 3.1, light, 0.04 * envelope, 0)
+    }
+  } else if (id === 8) {
+    for (let j = 0; j < 4; j++) {
+      const size = envelope * (0.55 + j * 0.25)
+      draw(
+        ring,
+        root,
+        j % 2 ? 0xffbe55 : 0xff6935,
+        size,
+        0.046,
+        size,
+        r - j * 0.19,
+        1.24,
+        0,
+        PI / 2,
+        0,
+        0,
+        1.36,
+      )
+      smoke(root, 0.24 - j * 0.17, 1.42, 0.34, t, j, envelope * 0.41, 0xeccf9d)
+    }
+  } else if (id === 5 || id === 9) {
+    for (let i = 0; i < (id === 9 ? 3 : 2); i++)
       arc(
         root,
-        id == 1 ? 1.25 : 0.48,
+        0.48,
         1 + i * 0.141,
-        1.07,
+        1.07 - i * 0.065,
         1.85 - u * 4.1,
         0.42 - u * 4.1,
-        light,
+        id === 5 && i === 1 ? 0xff3288 : light,
         0.088 * envelope,
       )
-  } else if (id == 3 || id == 6) {
-    for (let i = 0; i < 12; i++) {
-      let x = (i * reach) / 12,
-        h = sin(PI * smooth((u - i * 0.021) * 1.32)) * (id == 3 ? 0.6 : 1.43)
-      if (h > 0.02)
-        draw(blade, root, id == 3 ? 0xff8024 : 0x99ecff, 0.29, h, 0.35, x, h * 0.5, 0.34, -0.32, 0, 0, 1.19)
-    }
   } else if (id == 7) {
-    for (let j = 0; j < 3; j++)
-      arc(root, r * (1 - u), v, 0.39 + j * 0.077, t * 6 + j, t * 6 + j + 4, light, 0.025 * envelope)
+    const center = 0.55 + 1.7 * smooth(u * 3) * smooth((1 - u) * 1.6)
+    draw(orb, root, 0x0b0721, 0.62 * envelope, 0.62 * envelope, 0.62 * envelope, center, v, 0.3)
+    for (let j = 0; j < 3; j++) {
+      const orbit = tr(root, center, v, 0.32, t * 3 + j, 0, 0.4 + j * 0.34)
+      arc(
+        orbit,
+        0,
+        0,
+        (0.39 + j * 0.12) * envelope,
+        t * 6 + j,
+        t * 6 + j + 5.4,
+        j === 1 ? 0xffbe40 : light,
+        0.037 * envelope,
+        0,
+      )
+    }
   } else if (id == 2) {
     for (let i = 0; i < 5; i++)
       draw(
@@ -215,7 +350,7 @@ function damaged(m, arm, hp, t, s) {
   if (hp > 65) return
   const critical = hp <= 35
   if (s === 1 || critical) {
-    const mount = tr(arm, 0.021, 0.167, s * 0.263)
+    const mount = tr(arm, 0.021, 0.107, s * 0.183)
     for (let j = 0; j < 4; j++) {
       const x = j * 0.046 - 0.114
       sparkLine(mount, [x, 0.098, 0.005], [x + 0.059, 0.021, 0.012], black, 0.021)
@@ -242,7 +377,7 @@ function damaged(m, arm, hp, t, s) {
           1.35,
         )
       }
-    if (critical) {
+    if (critical && pulse > 0.38) {
       for (let j = 0; j < 8; j++) {
         const pt = (i) => [0.09 * sin(t * 34 + i * 2), -0.08 * i, 0.061 + 0.07 * cos(i * 4)]
         sparkLine(mount, pt(j), pt(j + 1), 0x6afaff, 0.015)
@@ -261,11 +396,14 @@ function scenery(stage, t) {
         const h = 2.953 + 1.23 * sin(j * 4 + s)
         draw(plate, tower, dark, 1.14, h + 4, 1.42, 0, h / 2 - 2, 0)
         draw(box, tower, 0x333756, 0.73, 0.291, 0.69, 0, h, 0)
+        const neon = j % 2 ? 0x30aaff : 0xff2c94
+        const scan = (t * 3.6 + j * 5 + s * 2 + 16) % 16
         for (let i = 0; i < 12; i++) {
+          const lit = max(0, 1 - Math.abs(scan - i - 2) / 2)
           draw(
             box,
             tower,
-            i % 4 ? 0x395284 : 0x856bad,
+            lit > 0 ? neon : i % 4 ? 0x395284 : 0x856bad,
             0.867,
             0.053,
             0.025,
@@ -275,10 +413,11 @@ function scenery(stage, t) {
             0,
             0,
             0,
-            sin(t * 1.6 + i * 7 + j) > 0.9 ? 1.38 : 0,
+            lit > 0 ? 1 + lit * 0.49 : 0,
           )
         }
-        const neon = j % 2 ? 0x30aaff : 0xff2c94
+        const lift = tr(tower, -0.533 * s, h - 3.25 + 3.2 * (0.5 + 0.5 * sin(t * 1.33 + j + s)), 0.775)
+        aura(lift[12], lift[13], lift[14], neon, 0.94, 1.49)
         draw(box, tower, neon, 0.046, 3.3, 0.043, -0.533 * s, h - 1.65, 0.731, 0, 0, 0, 1.11)
         draw(tube, tower, dark, 0.026, 1.2, 0.026, 0, h + 0.5, 0)
         if (sin(t * 4 + j) > 0.1) aura(tower[12], h + 1.11, tower[14], 0xff2648, 0.51, 1.72)
@@ -339,43 +478,82 @@ function scenery(stage, t) {
   }
 }
 
-// Traffic travels in world space so the camera can sweep past it during introductions.
-function flyBy(t, i, orbital) {
-  const direction = i % 2 ? -1 : 1
-  const depth = 7 + (i % 4) * 2.8
-  const speed = (orbital ? 2.9 : 4.3) - (i % 4) * 0.49
-  const x = direction * (((t * speed + i * 13.42 + 15) % 38) - 19)
-  const y = 1.57 + ((i * 1.13) % 3.13) + 0.22 * sin(t * 0.83 + i) + x * 0.019 * direction
-  const m = tr(identity, x, y, -depth, direction * 0.046 * cos(t + i), direction < 0 ? PI - 0.22 : -0.22)
-  const color = orbital ? 0xb9cdee : [0x38559c, 0xaf426e, 0x596a92, 0xb38a5b][i % 4]
-  const engine = orbital ? 0x68bbff : i % 2 ? 0xff4076 : 0x39e9ff
-  draw(helm, m, color, 1.34, 0.235, 0.52)
-  draw(helm, m, 0x111c3b, 0.753, 0.226, 0.389, -0.079, 0.106, 0)
-  draw(box, m, color, 0.458, 0.038, 0.314, -0.125, 0.213, 0)
-  draw(box, m, 0x14162c, 1.07, 0.089, 0.42, 0, -0.099, 0)
-  if (orbital) draw(blade, m, steel, 0.8, 1.88, 0.085, -0.18, 0.018, 0, 0, 0, PI / 2)
+// The furthest tower ends near z = -8.8. Leave clearance for banking and exhaust.
+function flyBy(t, i) {
+  const dir = i % 2 ? -1 : 1
+  const lane = i % 4
+  const distance = ((t * (5.1 - lane * 0.53) + i * 17.42 + 19) % 46) - 23
+  const bend = distance * 0.14 + i
+  const x = dir * distance
+  const z = -12.4 - lane * 2.15 + 1.28 * sin(bend)
+  const y = 1.75 + ((i * 1.13) % 3.13) + 0.24 * sin(bend + i) + distance * 0.018
+  const m = tr(
+    identity,
+    x,
+    y,
+    z,
+    dir * 0.052 * cos(bend + i),
+    (dir < 0 ? PI : 0) - 0.18 * cos(bend) - 0.26,
+    0.24 * sin(bend) + 0.12,
+  )
+  const color = [0x367bce, 0xc03167, 0x8798ba, 0xe08430][lane]
+  const engine = dir < 0 ? 0xff4076 : 0x39e9ff
+  // Low wedge nose, glass canopy, split fenders and outboard lift pods.
+  draw(plate, m, color, 1.46, 0.23, 0.67)
+  draw(plate, m, 0x111931, 1.34, 0.13, 0.58, -0.02, -0.117)
+  draw(helm, m, 0x15294d, 0.97, 0.36, 0.59, -0.075, 0.135, 0, -0.11)
+  draw(plate, m, color, 0.49, 0.063, 0.46, -0.17, 0.294)
+  draw(plate, m, 0x16213b, 0.11, 0.1, 0.47, 0.701, -0.025)
+  draw(box, m, color, 0.16, 0.048, 0.87, -0.69, 0.236)
   for (const s of [-1, 1]) {
-    draw(box, m, 0xd1fcff, 0.188, 0.052, 0.086, 0.557, 0.02, s * 0.156, 0, 0, 0, 1.3)
-    draw(box, m, 0xff2648, 0.105, 0.067, 0.111, -0.584, 0.04, s * 0.183, 0, 0, 0, 1.35)
-    draw(box, m, 0x88baff, 0.527, 0.024, 0.021, -0.08, 0.117, s * 0.192, 0, 0, 0, 1.12)
+    draw(box, m, black, 0.055, 0.19, 0.05, -0.65, 0.15, s * 0.22, 0.37)
+    draw(box, m, color, 0.051, 0.25, 0.048, 0.135, 0.194, s * 0.26, 0.63)
+    draw(plate, m, color, 1.16, 0.15, 0.17, -0.09, 0.017, s * 0.326, -0.055)
+    draw(box, m, 0xd1fcff, 0.18, 0.064, 0.17, 0.65, 0.038, s * 0.255, 0, 0, 0, 1.56)
+    draw(box, m, 0xff2648, 0.09, 0.065, 0.19, -0.719, 0.023, s * 0.23, 0, 0, 0, 1.42)
     for (const j of [-1, 1]) {
-      draw(tube, m, black, 0.19, 0.076, 0.19, j * 0.397, -0.1, s * 0.197)
-      draw(tube, m, engine, 0.134, 0.037, 0.134, j * 0.397, -0.149, s * 0.197, 0, 0, 0, 1.45)
+      draw(tube, m, 0x101833, 0.305, 0.138, 0.305, j * 0.465, -0.098, s * 0.316)
+      draw(tube, m, engine, 0.261, 0.045, 0.261, j * 0.465, -0.17, s * 0.316, 0, 0, 0, 1.45)
     }
     const length = 0.68 + 0.12 * sin(9 * t + i)
-    draw(horn, m, engine, 0.047, length, 0.046, -0.42 - length * 0.5, -0.15, s * 0.194, PI / 2, 0, 0, 1.3)
+    draw(horn, m, engine, 0.054, length, 0.054, -0.48 - length * 0.5, -0.17, s * 0.316, PI / 2, 0, 0, 1.3)
+    const jet = tr(m, -0.49, -0.17, s * 0.316)
+    aura(jet[12], jet[13], jet[14], engine, 0.65, 1.24)
   }
-  aura(x - 0.53 * direction, y - 0.1, -depth + 0.31, engine, 0.73, 1.24)
-  aura(x + 0.59 * direction, y + 0.018, -depth + 0.27, 0xd1fcff, 0.43, 1.09)
+}
+
+function orbitalMotion(t) {
+  for (let i = 0; i < 2; i++) {
+    const phase = ((t * 0.035 + i * 0.5 + 0.43) % 1) * PI
+    const m = tr(
+      identity,
+      -21 * cos(phase),
+      1.45 + 2.18 * sin(phase) - i,
+      -15 + 3 * sin(phase),
+      0.48 * cos(phase) - 0.23,
+      t * 0.19 + i,
+      0.31 * sin(t * 0.7),
+    )
+    draw(tube, m, 0xdee4ff, 0.5, 0.79, 0.5)
+    draw(tube, m, 0xc38c39, 0.52, 0.32, 0.52)
+    draw(helm, m, steel, 0.77, 0.26, 0.77, 0, 0.49)
+    draw(box, m, steel, 2.8, 0.075, 0.09)
+    for (const s of [-1, 1]) {
+      const panel = tr(m, s * 0.99, 0, 0, 0, 0, t * 0.37)
+      draw(box, panel, 0x96a6cf, 1.17, 0.57, 0.049)
+      for (let k = -2; k <= 2; k++) draw(box, panel, 0x173b87, 0.195, 0.51, 0.062, k * 0.22)
+    }
+    if (sin(t * 4 + i) > 0.76) aura(m[12], m[13] - 0.44, m[14], 0xff415d, 0.58, 1.6)
+  }
+  for (let i = 0; i < 34; i++)
+    aura(12 * sin(i * 38), 2.65 + 1.51 * cos(i * 24), -14, 0xd9fbff, 0.156, 0.86 + 0.79 * sin(t * 2 + i))
 }
 
 function backgroundMotion(stage, t) {
-  if (stage === 0 || stage === 3) {
-    for (let i = 0; i < (stage === 0 ? 9 : 3); i++) flyBy(t, i, stage === 3)
-    if (stage === 3)
-      for (let i = 0; i < 34; i++) {
-        aura(12 * sin(i * 38), 2.65 + 1.51 * cos(i * 24), -14, 0xd9fbff, 0.156, 0.86 + 0.79 * sin(t * 2 + i))
-      }
+  if (stage === 0) {
+    for (let i = 0; i < 9; i++) flyBy(t, i)
+  } else if (stage === 3) {
+    orbitalMotion(t)
   } else if (stage === 2) {
     for (const s of [-1, 1]) {
       const wheel = tr(identity, s * 4.3, 1.66, -7.2, s * t * 0.36)
@@ -482,8 +660,10 @@ const spills = []
 function spill(bot, index, oldWear, finishing) {
   const [x, y, face, , , , , , , , , id] = bot
   const wear = g.subarray(55 + 3 * index, 58 + 3 * index)
-  const broken = wear.findIndex((v, i) => v >= (i === 2 ? 26 : 28) && oldWear[i] < (i === 2 ? 26 : 28))
-  const height = y + (broken === 2 ? 0.49 : broken >= 0 ? 1.39 : g[5] - y)
+  const parts = g.subarray(69+3*index,72+3*index)
+  const lost = parts.findIndex((v,i)=>v>=32 && priorWear[6+3*index+i]<32)
+  const broken = lost>=0 ? lost+3 : wear.findIndex((v, i) => v >= (i === 2 ? 26 : 28) && oldWear[i] < (i === 2 ? 26 : 28))
+  const height = y + (broken === 3 ? 1.72 : broken === 2 || broken>=4 ? 0.49 : broken >= 0 ? 1.39 : g[5] - y)
   const color = roster[id][1]
   const count = finishing ? 52 : broken >= 0 ? 35 : 18
   for (let i = 0; i < count; i++) {
@@ -493,6 +673,8 @@ function spill(bot, index, oldWear, finishing) {
     const life = (vy + Math.sqrt(vy * vy + 18 * height)) / 9
     spills.push({
       chunk,
+      id,
+      module: i===0 && broken!==3 && broken!==2 && (broken>=0 || finishing) ? (broken>=4 ? 'leg' : 'arm') : null,
       color: i % 3 ? color : steel,
       at: time,
       x,
@@ -515,13 +697,38 @@ function wreckage() {
     const landed = t > d.life,
       dt = min(t, d.life),
       bounce = t - d.life
-    const x = d.x + d.vx * dt,
-      z = d.z + dt * d.vz,
+    const slide = d.chunk && landed ? 0.17 * (1 - Math.exp(-bounce * 4)) : 0
+    const x = d.x + d.vx * (dt + slide),
+      z = d.z + (dt + slide) * d.vz,
       r = d.r * (1 - smooth(t - 4))
     const y = d.y + dt * d.vy - 4.5 * dt * dt
     if (d.chunk) {
-      const h = landed ? max(0, bounce * (1.9 - bounce * 6)) : y
-      const part = tr(identity, x, h + r * 0.41, z, landed ? 0 : dt * d.vx * 5, dt * 7)
+      if (landed && d.module && !d.clattered) {
+        d.clattered = true
+        if (sound && mix && mode === 'fight') mix.cue('debris', Math.tanh((x - focusX) * 0.4), d.id)
+      }
+      const rebound =
+        bounce < 0.32 ? bounce * (0.32 - bounce) * 6 : max(0, (bounce - 0.32) * (0.48 - bounce) * 6)
+      const h = landed ? rebound : y
+      const roll = dt * d.vx * 5
+      const tilt = landed
+        ? (roll - PI * Math.round(roll / PI)) * Math.exp(-bounce * 9) * cos(bounce * 28)
+        : roll
+      const part = tr(identity, x, h + r * 0.46, z, tilt, dt * 7 + slide * 5)
+      if (d.module) {
+        draw(box, part, roster[d.id][1], r * 0.72, r * 0.78, r * 0.84, r * 0.64, 0, 0)
+        draw(tube, part, steel, r * 0.54, r * 0.52, r * 0.54, -r * 0.78, 0, 0, PI / 2)
+        draw(tube, part, black, r * 0.36, r * 0.58, r * 0.36, -r * 0.81, 0, 0, PI / 2)
+        if (d.module === 'leg') {
+          draw(armor,part,roster[d.id][1],r*1.52,r*.83,r*.9,r*1.44,0,0)
+          draw(armor,part,roster[d.id][2],r*.95,r*1.54,r,r*2.35,r*.23,0)
+          draw(box,part,black,r*.29,r*1.62,r*1.07,r*2.77,r*.23,0)
+        }
+        if (d.module === 'arm')
+          for (let j = 0; j < 4; j++)
+            draw(armor, part, black, r * 0.35, r * 0.44, r * 0.18, r * 1.07, 0, (j - 1.5) * r * 0.21)
+        draw(box, part, roster[d.id][3], r * 0.63, r * 0.073, r * 1.01, 0, 0, 0, 0, 0, 0, 1.23)
+      }
       draw(armor, part, d.color, r * 1.35, r * 0.83, r)
       draw(tube, part, black, r * 0.64, r * 0.91, r * 0.64)
       draw(tube, part, steel, r * 0.36, r * 0.93, r * 0.36)
@@ -650,5 +857,67 @@ function victoryBurst(m, id, f, light, paint, alt) {
         if (i % 4 === 0) smoke(m, x, 0.1, z, f / 60, i, size, 0xdfb790)
         break
     }
+  }
+}
+
+// Broken harnesses swing with the shoulder. Oil falls vertically from the
+// moving connector rather than rotating around the joint.
+function tornWires(arm, s, t) {
+  for (let j = -1; j <= 1; j++) {
+    let a = [j * 0.06, 0, s * 0.19]
+    for (let i = 1; i <= 5; i++) {
+      const q = i * 0.2
+      const b = [
+        j * 0.06 + q * (sin(t * 6 + j + q * 2) * 0.054 + j * 0.045),
+        -q * (0.24 + j * 0.057),
+        s * (0.19 + q * 0.047),
+      ]
+      sparkLine(arm, a, b, i === 5 ? 0xff8626 : j === 0 ? 0x632122 : 0x161624, i === 5 ? 0.012 : 0.022)
+      a = b
+    }
+    const tip = tr(arm, ...a)
+    if (j === 0) {
+      const phase = (t * 1.72 + (s + 1) * 0.19) % 1
+      const y = tip[13] - phase * phase * 1.62
+      if (y > 0.035) {
+        draw(orb, identity, 0x0b081a, 0.033, 0.048 + 0.064 * phase, 0.033, tip[12], y, tip[14])
+        draw(orb, identity, 0x98a2ca, 0.011, 0.015, 0.013, tip[12], y + 0.012, tip[14] + 0.015)
+      }
+    }
+    if (sin(18 * t + j * 4) + sin(43 * t + s) > 1.21) {
+      aura(tip[12], tip[13], tip[14] + 0.03, 0x46caff, 0.54, 1.58)
+      sparkLine(arm, a, [a[0] + 0.06, a[1] + 0.09, a[2]], 0x93faff, 0.014)
+    }
+  }
+}
+
+function knockoutFX(bot, frame) {
+  const u = smooth(frame / 32)
+  const [, paint, , core] = roster[bot[11]]
+  const origin = tr(identity, bot[0] - 0.53 * bot[2] * u, g[6] === 7 ? 0.41 : bot[1] + 1.23 - 0.45 * u, 0.19)
+  aura(origin[12], origin[13], 0.05, core, 3.8, 1.28 * (1 - u))
+  for (let i = 0; i < 13; i++) {
+    const angle = i * 2.4
+    const radius = (0.25 + 1.58 * u) * (0.73 + 0.24 * sin(i * 8))
+    const dx = cos(angle) * radius,
+      dy = sin(angle) * radius
+    const tip = [dx, dy, 0.31]
+    if (frame > 5 && frame < 27) {
+      const elbow = [dx * 0.58 + 0.08 * sin(frame * 1.46 + i), dy * 0.52 + 0.058 * cos(i + frame), 0.26]
+      sparkLine(origin, [dx * 0.27, dy * 0.27, 0.17], elbow, core, 0.011)
+      sparkLine(origin, elbow, tip, i % 3 ? core : white, 0.008)
+    }
+    draw(
+      horn,
+      origin,
+      i % 3 ? paint : steel,
+      0.082 * (1 - u),
+      0.23 * (1 - u),
+      0.062,
+      dx,
+      dy - u * u * 0.62,
+      i * 0.039,
+      angle + u * 7,
+    )
   }
 }

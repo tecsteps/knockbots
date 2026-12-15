@@ -17,9 +17,9 @@ for (let id = 0; id < 10; id++) {
     c[0] = d / 2
     for (let i = 0; i < 60 && !g[3]; i++) game.step(i == 0 ? a : 0, i >= counter ? b : 0)
     tests++
-    return [g[6], g[46], 100 - c[3], g[1]]
+    return [g[6], g[46], 150 - c[3], g[1]]
   }
-  assert.equal(hit(64, 128)[2], [20, 20, 20, 25, 20, 20, 20, 22, 20, 20][id])
+  assert.equal(hit(64, 128)[2], [20, 20, 20, 24, 20, 20, 20, 22, 20, 20][id])
   assert.equal(hit(64, 136)[0], 7)
   assert.equal(hit(64, 0, 1.56)[0], 7)
   assert.equal(hit(64, 0, 1.78)[0], 0)
@@ -74,7 +74,7 @@ for (const style of [
       for (let n = 0; n < 100; n++) {
         game.reset(id, (id + 1 + (n % 9)) % 10, level, 1200 + n)
         let k = 0
-        for (let i = 0; i < 5000 && !g[2]; i++) {
+        for (let i = 0; i < 7500 && !g[2]; i++) {
           const d = Math.abs(p[0] - c[0]),
             f = p[2] == 1 ? 2 : 1,
             back = 3 ^ f,

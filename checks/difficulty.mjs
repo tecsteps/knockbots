@@ -13,15 +13,19 @@ for (const [style, moves] of Object.entries({
     for (let n = 0; n < 500; n++) {
       game.reset(n % 10, (n + 1 + n % 9) % 10, level, n + 777)
       let input = 0, index = n
-      for (let t = 0; t < 5000 && !g[2]; t++) {
+      for (let t = 0; t < 7500 && !g[2]; t++) {
         if (t % 15 === 0)
           input = Math.abs(g[8]-g[27]) > 1.46 ? (g[10]>0 ? 2 : 1) : moves[index++ % moves.length]
         game.step(input, -1)
       }
       wins += g[2] === 1
-      perfect += g[11] === 100
-      shutout += g[30] === 100
-      damage += 100 - g[30]
+      perfect += g[11] === 150
+      shutout += g[30] === 150
+      damage += 150 - g[30]
+    }
+    if (level === 2 && style === 'mixed') {
+      assert.ok(wins >= 100 && wins <= 240, 'Hard should reward varied attacks')
+      assert.ok(shutout < 25, 'Too many Hard fights without a single hit')
     }
     if (style === 'basics') {
       if (level === 0) assert.ok(wins >= 300 && wins < 450)

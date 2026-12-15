@@ -104,8 +104,21 @@ void main(){
   lit+=rim*.15*sin(3.*P.x+P.z*.7)*sin(3.*P.x+P.z*.7);
  }
 
+ // Local-space scars remain fixed on articulated armor when it moves.
+ if(C.a>.01 && C.a<1.){
+   vec2 uv=Q.xy+Q.z*vec2(.74,-.45);
+   float dent=length((uv-vec2(.17,.13))*vec2(1.,1.62));
+   float dip=1.-smoothstep(.025,.17,dent);
+   float cut=abs(fract(dot(uv,vec2(2.2,-4.8))+.05*grain)-.5);
+   float lines=(1.-smoothstep(.015,.048,cut))*smoothstep(.11,.34,uv.x+uv.y);
+   float chips=smoothstep(.33,.51,seam)*smoothstep(.53,1.,grain);
+   float scar=clamp((chips*1.46+lines+dip*.57)*C.a*1.6,0.,1.);
+   lit=mix(lit,vec3(.25,.31,.39)+spec*.56+grain*.14,scar);
+   lit*=1.-C.a*(.46*dip+.18*lines);
+   lit+=C.a*vec3(.31,.38,.45)*(1.-smoothstep(.003,.017,abs(dent-.115)))*max(0.,-uv.y+.2);
+ }
  vec3 toLight=blast.xyz-P;
- lit+=vec3(1.,.58,.23)*blast.w*(.27+.73*max(0.,dot(n,normalize(toLight))))/(.32+dot(toLight,toLight)*3.);
+ lit+=mix(vec3(1.,.58,.23),rim,step(blast.z,0.))*blast.w*(.27+.73*max(0.,dot(n,normalize(toLight))))/(.32+dot(toLight,toLight)*3.);
  float ao=smoothstep(.04,.31,P.y);
  if(P.y>.013)lit*=.67+.33*ao;
  if(C.a>=1.)lit=col*C.a;
@@ -317,7 +330,7 @@ function smoke(m, x, y, z, t, s, power = 1, color = 0xc4d2e7) {
 function aura(x, y, z, color, size, energy = 1) {
   draw(flare, identity, color, size, size, 1, x, y, z, 0, 0, 0, 3 + energy)
 }
-let flash = 0,
+let scuff = 0, flash = 0,
   emit = false
 function draw(shape, m, color, w, h, d, x = 0, y = 0, z = 0, rz = 0, ry = 0, rx = 0, glow = 0) {
   const batch = batches[shape],
@@ -336,7 +349,7 @@ function draw(shape, m, color, w, h, d, x = 0, y = 0, z = 0, rz = 0, ry = 0, rx 
   data[j++] = (color >> 16) / 255 + flash
   data[j++] = ((color >> 8) & 255) / 255 + flash
   data[j++] = (color & 255) / 255 + flash
-  data[j] = glow
+  data[j] = emit && glow===0 ? scuff : glow
 }
 function flush() {
   for (let b of batches)
@@ -408,7 +421,7 @@ const renderBudget = new RenderBudget()
 function begin(x, y, scale, tilt, rim, yaw = 0, thumbnail = 0) {
   gl.uniform1f(orbit, yaw)
   gl.uniform4f(impact, 0, 0, 0, 0)
-  const ratio = min(devicePixelRatio, 1600 / innerWidth, 1000 / innerHeight) * renderBudget.scale
+  const ratio = min(devicePixelRatio, 1920 / innerWidth, 1200 / innerHeight) * renderBudget.scale
   let w = thumbnail || Math.round(innerWidth * ratio),
     h = thumbnail || Math.round(innerHeight * ratio)
   if (screen3d.width != w || screen3d.height != h) {

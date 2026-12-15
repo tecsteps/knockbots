@@ -341,7 +341,7 @@ body.selecting #pauseBtn,
   display: none;
 }
 body:not(.selecting) nav {
-  top: 15vh;
+  top: max(19vh,82px);
 }
 #dialog {
   z-index: 6;
@@ -835,3 +835,90 @@ footer .legalLinks { position:absolute; inset:auto 0 0; line-height:3.3vh }
   footer .legalLinks { bottom:env(safe-area-inset-bottom) }
   .mobileTips { display:none }
 }
+
+#hud.cinematic .meters,
+#hud.cinematic::before,
+#hud.cinematic .keys,
+#hud.cinematic #touch,
+body:has(#hud.cinematic:not([hidden])) nav {
+  opacity: 0;
+  pointer-events: none;
+}
+#hud.cinematic #call {
+  top: 16%;
+  font-size: min(13vh, 20vw);
+}
+.meters i {white-space: pre-line; background: #070d23aa; padding: 2px 5px;}
+#specialButton.charging {opacity: 0.67;}
+@media (orientation: portrait) {
+  .meters i {font-size: 2.45vw;}
+}
+
+#lobby { width:min(94vw,640px); max-height:90dvh; padding:clamp(16px,3vw,30px); border:1px solid #576396; border-top:5px solid #80ffff; background:linear-gradient(135deg,#1d2341,#080a1b 65%); color:white; font:16px/1.4 Arial,sans-serif; text-transform:none; user-select:text; overscroll-behavior:contain }
+#lobby::backdrop { background:#040516cc }
+#lobby h2,#lobby h3 { font:900 italic 30px Arial; text-transform:uppercase; margin:0 0 12px }
+#lobby h3 { font-size:18px; margin-top:22px; color:#80ffff }
+#lobby button { padding:11px 14px; min-height:42px; background:#323c62; font:900 italic 14px Arial }
+#lobby .gold { background:#ffdf24; color:#0a0c1a }
+#lobby #netClose { float:right; font-size:24px; padding:4px 14px }
+#lobby label,#lobby summary,#identity { font-weight:bold; color:#87ffff }
+#lobby summary { cursor:pointer }
+#lobby input,#lobby select { width:100%; display:block; font-size:16px; background:#090e22; color:white; padding:11px; border:1px solid #55608b; margin:6px 0 10px }
+#lobby p,#lobby details { font-size:14px; color:#ccd4ed; margin:10px 0 }
+#lobby #netStatus { color:#ffe24e; font-weight:bold }
+#lobby .netRow { display:flex; gap:10px; align-items:center; margin:10px 0; justify-content:space-between }
+#lobby label,#lobby .netRow button:not(#forget) { flex:1; min-width:0 }
+#lobby table { width:100%; text-align:right; font-size:14px; border-collapse:collapse }
+#lobby td,#lobby th { border-bottom:1px solid #343953; padding:6px 2px }
+#lobby td:nth-child(2),#lobby th:nth-child(2) { text-align:left; overflow-wrap:anywhere; max-width:32vw }
+#lobby td:last-child { color:#ffe24e }
+#recoverForm { border-top:1px solid #445075; margin-top:22px; padding-top:18px }
+#inviteBox,#acceptRoom { margin-bottom:18px }
+@media(max-width:700px){#exportLog{display:none} #lobby h2{font-size:23px} #lobby button{padding:9px;font-size:13px}}
+#hud.online .meters > div { min-width:0 }
+#hud.online .meters b { display:block; font-size:min(3vw,4vh); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+
+#menu .options {
+  display:grid;
+  grid-template-columns:1.15fr .85fr 1.15fr 1.15fr;
+  margin-top:3vh;
+}
+#menu .options button {
+  min-width:0;
+  white-space:nowrap;
+  font-size:min(2.1vw,3.35vh);
+  height:10vh;
+  padding:0 1.35vw;
+  text-align:left;
+}
+#menu .options small {font-size:min(1.13vw,1.65vh); margin-bottom:.45vh}
+#menu .fight, #menu #onlineBtn {color:#080d22;grid-column:auto}
+#menu .fight small, #onlineBtn small {color:#111731}
+#onlineBtn {background:#80ffff;box-shadow:0 .55vh #009bbd}
+#challenge {
+  position:absolute;
+  z-index:2;
+  left:50%;
+  top:3vh;
+  transform:translateX(-50%) skew(-8deg);
+  padding:0 0 0 1.3em;
+  white-space:nowrap;
+  font:900 italic min(1.5vw,2.4vh) Arial,sans-serif;
+  color:#fff;
+  background:#101834f5;
+  border:2px solid #80ffff;
+  box-shadow:0 0 1.8em #00eaff35;
+}
+#challenge b {display:inline-block; padding:.7em 1em; margin-left:1em; background:#80ffff; color:#080d22}
+#waitingCount::before {content:''; display:inline-block; width:.6em; height:.6em; margin-right:.6em; background:#80ffff; border-radius:50%;box-shadow:0 0 .65em #30ffff}
+@media (orientation:portrait){
+  #menu .options {grid-template-columns:1fr 1fr}
+  #menu .options button {font-size:4.6vw;height:8vh;padding:0 2vw}
+  #menu .options small {font-size:2.55vw}
+  #challenge {top:16.5vh;font-size:min(3.55vw,2.15vh)}
+}
+@media (orientation:landscape) and (max-width:950px){
+  #challenge {top:12vh;font-size: min(2vw,3vh)}
+}
+#netRooms { max-height:26dvh; overflow-y:auto; overflow-wrap:anywhere; }
+#lobby #netRooms button {flex:none; background:#80ffff; color:#080d22; min-width:76px}

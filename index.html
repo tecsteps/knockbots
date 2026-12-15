@@ -1,11 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Knockbots</title><link rel="stylesheet" href="style.css"></head>
+<title>Knockbots</title>
+<link rel="icon" type="image/png" sizes="64x64" href="art/favicon.png">
+<link rel="stylesheet" href="style.css"></head>
 <body>
 <nav><button id="pauseBtn" onclick="pause()" aria-label="Pause">Ⅱ</button><button id="full" onclick="fullscreen()" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button></nav>
 <div id="sky"></div><div id="depth"><canvas id="horizon"></canvas><canvas id="activity" width="1440" height="480"></canvas><canvas id="midground"></canvas></div><canvas id="screen3d"></canvas>
 <section id="menu">
-<header><strong>KNOCK<span>BOTS</span></strong><b>FIGHTER SELECT</b><div><button id="exportLog" title="Export last 20 fights stored locally" onclick="fightLog.download()">↓ LOG</button> <button onclick="audioToggle()" id="audioBtn">♪ ON</button></div></header>
+<header><strong>KNOCK<span>BOTS</span></strong><div><button id="exportLog" title="Export last 20 fights stored locally" onclick="fightLog.download()">↓ LOG</button> <button onclick="audioToggle()" id="audioBtn">♪ ON</button></div></header>
+<button id="challenge" hidden aria-live="polite"><span id="waitingCount"></span> <b>View fights ›</b></button>
 <div id="versus">VS</div>
 <div class="side" id="one" onclick="selectSide(0)"><small>1P</small><span></span><i></i></div>
 <div class="side" id="two" onclick="selectSide(1)"><small>CPU</small><span></span><i></i></div>
@@ -16,40 +19,67 @@
 <footer><div id="grid"></div>
 <div class="options"><button onclick="cycleStage(1)"><small>ARENA　 Q / E</small><span id="place"></span>　›</button>
 <button onclick="difficulty()"><small>CPU　 D</small><span id="level"></span>　›</button>
-<button class="fight" onclick="start()">FIGHT　↵</button></div>
-<div class="tips">← →　SELECT　　 TAB　PLAYER / OPPONENT　　 ENTER　FIGHT</div>
-<div class="mobileTips">Choose Player or Opponent, then tap a fighter</div><div class="legalLinks"><a href="#imprint">Imprint / Impressum</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></div></footer></section>
+<button class="fight" onclick="start()"><small>VS CPU　↵</small>Single player</button>
+<button id="onlineBtn"><small id="multiHint">Ranked / Private</small>Multiplayer</button></div>
+<div class="legalLinks"><a href="#imprint">Imprint / Impressum</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></div></footer></section>
 <section id="hud" hidden>
 <div class="meters"><div><b id="name1"></b><div class="bar"><div id="hp1"></div></div><i id="move1"></i></div><strong id="timer"></strong><div><b id="name2"></b><div class="bar"><div id="hp2"></div></div><i id="move2"></i></div></div>
 <div id="call"></div><div id="chain"></div>
 <div id="touch">
-<div class="pad"><button data-key="4">▲</button><button data-key="1">◀</button><button data-key="2">▶</button><button data-key="8">▼</button></div>
-<div class="moves"><button data-key="256" data-need="signature">Special</button><button data-key="64" data-need="both">Throw</button><button data-key="128">Guard</button><button data-key="16" data-need="hands">Jab</button><button data-key="32">Kick</button></div>
-</div><div class="keys">A D　MOVE　 W　JUMP　 S　DUCK　 <span data-need="hands">J　JAB</span>　 K　KICK　 <span data-need="both">L　THROW</span>　 <span data-need="signature">I　SPECIAL</span>　 SPACE　GUARD　 P　FREEZE　 ESC　MENU</div>
+<div class="pad"><button data-key="4" data-need="feet">▲</button><button data-key="1">◀</button><button data-key="2">▶</button><button data-key="8">▼</button></div>
+<div class="moves"><button id="specialButton" data-key="256" data-need="signature">Special</button><button data-key="64" data-need="both">Throw</button><button data-key="128">Guard</button><button data-key="16" id="jabButton">Jab</button><button data-key="32" data-need="feet">Kick</button></div>
+</div><div class="keys">A D　MOVE　 <span data-need="feet">W　JUMP</span>　 S　DUCK　 <span data-need="hands">J　JAB</span>　 <span data-need="feet">K　KICK</span>　 <span data-need="both">L　THROW</span>　 <span data-need="signature">I　SIGNATURE</span>　 SPACE　GUARD　 <span id="pauseHint">P　FREEZE　 ESC　MENU</span></div>
 </section>
 <section hidden id="dialog"><strong id="message"></strong>
 <div id="guide">
   <dl>
     <dt>Move</dt><dd>A D / ← →</dd>
-    <dt>Jump</dt><dd>W / ↑</dd>
+    <dt data-need="feet">Jump</dt><dd>W / ↑</dd>
     <dt>Duck</dt><dd>S / ↓</dd>
     <dt data-need="hands">Jab</dt><dd>J</dd>
-    <dt>Kick</dt><dd>K</dd>
+    <dt data-need="feet">Kick</dt><dd>K</dd>
     <dt data-need="both">Throw</dt><dd>L</dd>
-    <dt>Guard</dt><dd>Space</dd><dt data-need="legs">Roundhouse</dt><dd id="roundKeys"></dd><dt>Freeze</dt><dd>P</dd>
+    <dt>Guard</dt><dd>Space</dd><dt data-need="legs">Roundhouse</dt><dd id="roundKeys"></dd><dt data-need="hands">Backfist</dt><dd>Space + J</dd><dt>Freeze</dt><dd>P</dd>
   </dl>
   <dl>
     <dt>Low block</dt><dd>S + Space</dd>
     <dt data-need="hands">Low jab</dt><dd>S + J</dd>
-    <dt>Sweep</dt><dd>S + K</dd>
+    <dt data-need="sweep">Sweep</dt><dd>S + K</dd>
     <dt data-need="hands">Uppercut</dt><dd id="upperKeys"></dd>
-    <dt data-need="hands">Air jab</dt><dd>W + J</dd><dt>Dive kick</dt><dd>W + K</dd>
-    <dt data-need="hands">Slip cross</dt><dd id="crossKeys"></dd><dt>Sound</dt><dd>M</dd>
+    <dt data-need="airHands">Air jab</dt><dd>W + J</dd><dt data-need="feet">Dive kick</dt><dd>W + K</dd>
+    <dt data-need="head">Headbutt</dt><dd id="headKeys"></dd><dt>Sound</dt><dd>M</dd>
     <dt>Fullscreen</dt><dd>F</dd>
   </dl>
   <div class="signature" data-need="signature"><kbd>I</kbd> <span id="signatureTip"></span></div>
-  <div class="notes">Back guards high · Close throws switch sides<br>Perfect guard resets pressure · Back + K spins<br>Broken arms disable throws · Leg damage slows you</div>
+  <div class="notes">Back guards high · Close throws switch sides<br>Hold Guard or Back to stop a third jab<br>Broken arms disable throws · Leg damage slows you</div>
 </div><button class="fight" id="again" onclick="resume()"></button><button onclick="back()">FIGHTER SELECT　⌫</button></section>
+<dialog id="lobby" aria-labelledby="netTitle">
+<button id="netClose" aria-label="Close online lobby">×</button>
+<h2 id="netTitle">Online arena</h2>
+<p id="netStatus" role="status"></p>
+<form id="profileForm" hidden>
+<label>Player name<input id="nickname" minlength="2" maxlength="16" required placeholder="Choose a nickname" autocomplete="off"></label>
+<p>Public fights show your name and rating. Save your private recovery code to play on another device.</p>
+<button class="gold">Create guest profile</button>
+</form>
+<form id="recoverForm" hidden>
+<label>Already played? <input id="recovery" required type="password" placeholder="Private recovery code" autocomplete="off"></label>
+<button>Recover profile</button>
+</form>
+<div id="netHome" hidden>
+<div class="netRow"><b id="identity"></b><button id="forget">Sign out</button></div>
+<details id="secret"><summary>Private recovery code</summary>Keep this secret. Anyone with this code can use your profile.<input readonly id="savedCode" aria-label="Private recovery code"></details>
+<div class="netRow"><label>Fighter<select id="netBot"></select></label><label>Host arena<select id="netStage"></select></label></div>
+<button id="acceptRoom" class="gold" hidden>Join friend's fight</button>
+<p>Leaving a ranked fight after the countdown counts as a loss.</p>
+<h3>Fight anyone · Ranked</h3><div id="netRooms"></div>
+<div class="netRow"><button id="privateRoom">Invite a friend · Unranked</button><button id="publicRoom" class="gold">Host ranked fight</button></div>
+<h3>Global Elo · Top 100</h3>
+<table><thead><tr><th>#</th><th>Player</th><th>Wins</th><th>Played</th><th>Elo</th></tr></thead><tbody id="netBoard"></tbody></table>
+</div>
+<div id="waitingRoom" hidden><div id="inviteBox"><label>Share this private link<input id="inviteURL" readonly></label><button id="copyRoom" class="gold">Copy invite link</button></div><button id="cancelRoom">Cancel room</button></div>
+<button id="reconnect" hidden>Reconnect</button>
+</dialog>
 <dialog id="legal" aria-labelledby="legalTitle">
 <form method="dialog"><button autofocus aria-label="Close">×</button></form>
 <h1 id="legalTitle">Knockbots</h1>
@@ -72,17 +102,19 @@
 </article>
 <article id="privacy">
 <h2>Privacy / Datenschutz</h2>
-<p>14 December 2026 · <a href="#imprint">Tecsteps GmbH</a> operates Knockbots and is the data controller. Contact <a href="mailto:fabian.wesner@tecsteps.com">fabian.wesner@tecsteps.com</a> for privacy requests.</p>
+<p>15 December 2026 · <a href="#imprint">Tecsteps GmbH</a> operates Knockbots and is the data controller. Contact <a href="mailto:fabian.wesner@tecsteps.com">fabian.wesner@tecsteps.com</a> for privacy requests.</p>
 <h3>Playing and exporting fights</h3>
-<p>The game runs in your browser without accounts, ads or game analytics. The web demo keeps up to 20 fights in memory until you reload or close the page. These records include game controls, fighters, difficulty, arena, random seed, timings, attacks, damage and results. The game never uploads them. ↓ Log saves a JSON file on your device. You choose whether to share it.</p>
+<p>Solo play runs in your browser without accounts, ads or game analytics. The web demo keeps up to 20 fights in memory until you reload or close the page. These records include game controls, fighters, difficulty, arena, random seed, timings, attacks, damage and results. The game never uploads them. ↓ Log saves a JSON file on your device. You choose whether to share it.</p>
 <p>The standalone file opened from disk also keeps the last 20 matches in browser storage when available. Clear browser storage to remove them. Delete downloaded copies separately.</p>
 <h3>Hosting and contact</h3>
+<p>Fighter select connects to the arena to show the number of open public fights. Optional online play sends controls and fighter choices to Cloudflare for match simulation. We store a guest name, a hash of the private recovery code and public match statistics for the life of the profile. Your browser saves the code until you forget the profile or clear site data. Opponents see your name. Public rooms show your name and rating, and the leaderboard publishes names, ratings, games and wins. Use a nickname. Contact us above to request deletion.</p>
 <p>When you visit knockbots.com, Cloudflare processes technical data including your IP address, request time, URL and browser information to deliver and secure the site. Our legal basis is our legitimate interest in reliable, secure hosting under Art. 6(1)(f) GDPR. Processing may occur outside the EEA. See Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a> for retention and international transfer safeguards.</p>
 <p>If you contact us, we use your address and message to respond under Art. 6(1)(f) GDPR. We keep correspondence only as long as needed for your request and applicable retention obligations. External links open other sites with their own privacy notices.</p>
 <h3>Your rights</h3>
 <p>You can request access, correction, erasure, restriction or portability where applicable, object to processing based on legitimate interests and complain to a data protection authority.</p>
 <div lang="de"><h3>Datenschutz</h3>
-<p>Verantwortlich ist die <a href="#imprint">Tecsteps GmbH</a>. Das Spiel läuft ohne Konto, Werbung oder Spielanalyse. Die Webdemo hält bis zu 20 Kämpfe mit Steuerbefehlen, Kämpfern, Schwierigkeit, Arena, Zufallswert, Zeitpunkten, Angriffen, Schäden und Ergebnissen bis zum Neuladen oder Schließen im Arbeitsspeicher. Es findet kein Upload statt. ↓ Log speichert eine JSON-Datei auf Ihrem Gerät. Die lokale Offline-Datei speichert zusätzlich bis zu 20 Kämpfe im Browserspeicher. Sie können diesen leeren und Downloads separat löschen.</p>
+<p>Verantwortlich ist die <a href="#imprint">Tecsteps GmbH</a>. Der Einzelspielermodus läuft ohne Konto, Werbung oder Spielanalyse. Die Webdemo hält bis zu 20 Kämpfe mit Steuerbefehlen, Kämpfern, Schwierigkeit, Arena, Zufallswert, Zeitpunkten, Angriffen, Schäden und Ergebnissen bis zum Neuladen oder Schließen im Arbeitsspeicher. Es findet kein Upload statt. ↓ Log speichert eine JSON-Datei auf Ihrem Gerät. Die lokale Offline-Datei speichert zusätzlich bis zu 20 Kämpfe im Browserspeicher. Sie können diesen leeren und Downloads separat löschen.</p>
+<p>Die Kämpferauswahl verbindet sich mit der Arena, um die Anzahl offener öffentlicher Kämpfe anzuzeigen. Beim optionalen Online-Spiel werden Eingaben und Kämpferwahl zur Simulation an Cloudflare übertragen. Wir speichern Gastnamen, den Hash des Wiederherstellungscodes und öffentliche Spielstatistiken für die Dauer des Profils. Der Browser speichert den Code bis zum Abmelden oder Löschen der Websitedaten. Gegner sehen Ihren Namen. Öffentliche Räume zeigen Namen und Wertung, die Rangliste zusätzlich Spiele und Siege. Bitte verwenden Sie ein Pseudonym. Löschanfragen richten Sie an die oben genannte Adresse.</p>
 <p>Cloudflare verarbeitet beim Seitenaufruf IP-Adresse, Zeitpunkt, URL und Browserdaten zur sicheren Auslieferung. Anfragen beantworten wir anhand Ihrer Nachricht und Kontaktadresse. Rechtsgrundlage sind unsere berechtigten Interessen an sicherem Betrieb und Kommunikation nach Art. 6 Abs. 1 lit. f DSGVO. Wir löschen Korrespondenz nach Bearbeitung und Ablauf gesetzlicher Aufbewahrungsfristen. Informationen zur Speicherdauer und zu Garantien bei Übermittlungen außerhalb des EWR finden Sie bei <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
 <p>Sie haben im gesetzlichen Rahmen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch gegen die Verarbeitung aufgrund berechtigter Interessen und Beschwerde bei einer Datenschutzaufsichtsbehörde.</p></div>
 </article>
@@ -116,5 +148,5 @@ SOFTWARE.
 </article>
 </dialog>
 <output id="stats" hidden></output>
-<script src="binary.js"></script><script src="render.js"></script><script src="detail.js"></script><script src="robots.js"></script><script src="parallax.js"></script><script src="arena.js"></script><script src="audio.js"></script><script src="fights.js"></script><script src="game.js"></script><script src="benchmark.js"></script>
+<script src="binary.js"></script><script src="render.js"></script><script src="detail.js"></script><script src="robots.js"></script><script src="parallax.js"></script><script src="arena.js"></script><script src="audio.js"></script><script src="fights.js"></script><script src="game.js"></script><script src="online.js"></script><script src="benchmark.js"></script>
 </body></html>

@@ -1,11 +1,12 @@
-const game = new WebAssembly.Instance(
-  new WebAssembly.Module(Uint8Array.from(atob(binary), (c) => c.charCodeAt(0))),
-).exports
-const g = new Float32Array(game.memory.buffer, game.state(), 63),
+const combatModule = new WebAssembly.Module(Uint8Array.from(atob(binary), (c) => c.charCodeAt(0)))
+const game = new WebAssembly.Instance(combatModule).exports
+const g = new Float32Array(game.memory.buffer, game.state(), 75),
   p = g.subarray(8, 27),
   cpu = g.subarray(27, 46)
 const picks = [0, 1],
   names = ['Training', 'Easy', 'Normal', 'Hard']
+let versus = null
+const localBot = () => (versus?.side ? cpu : p)
 let side = 0,
   stage = 0,
   diff = 1,
@@ -16,6 +17,8 @@ let side = 0,
   slamX = 0,
   age = 100,
   eventId = 0,
+  requestTime = 0,
+  shortMiss = 0,
   delay = 0,
   time = 0,
   worldTime = 0,
@@ -23,17 +26,23 @@ let side = 0,
   last = 0,
   zoom = 4,
   focusX = 0
+let orbitOffset = 0,
+  freezeKO = 0,
+  endBeat = 0
 let brokenPart = -1,
   finishStyle = 0
-const priorWear = new Float32Array(6)
+const priorWear = new Float32Array(12)
 let sound = true,
   ctx,
   mix
+function audioActive() {
+  return sound && !document.hidden && document.hasFocus() && mode !== 'freeze' && mode !== 'pause'
+}
 function cue(name, bot) {
-  if (sound && mix) mix.cue(name, bot ? Math.tanh((bot[0] - focusX) * 0.35) : 0, bot?.[11] || 0)
+  if (mix && audioActive()) mix.cue(name, bot ? Math.tanh((bot[0] - focusX) * 0.35) : 0, bot?.[11] || 0, brokenPart)
 }
 function enable() {
-  if (sound && window.AudioContext) {
+  if (audioActive() && window.AudioContext) {
     ctx ??= new AudioContext()
     if (ctx.state != 'running') ctx.resume()
     mix ??= new ArcadeAudio(ctx)
@@ -50,7 +59,8 @@ function audioToggle() {
 document.addEventListener('pointerdown', enable, { once: true })
 function refresh() {
   ;[one, two].forEach((el, i) => {
-    el.querySelector('i').textContent = styles[picks[i]].slice(0, 2).reverse().join('  /  ')
+    const id = picks[i]
+    el.querySelector('i').textContent = styles[id][1] + ' / ' + styles[id][3]
     el.classList.toggle('active', side === i)
     picker.children[i].setAttribute('aria-pressed', String(side === i))
     el.querySelector('span').textContent = roster[picks[i]][0]
@@ -85,9 +95,11 @@ function difficulty() {
   diff = ((diff + 2) % names.length) - 1
   refresh()
 }
-function back() {
-  fightLog.save()
+function back(returning = false) {
+  if (versus) multiplayer.reset(returning)
+  else fightLog.save()
   mode = 'menu'
+  restoreAudio()
   menu.hidden = false
   hud.hidden = dialog.hidden = true
   document.body.className = 'selecting'
@@ -96,11 +108,13 @@ function back() {
 }
 const moveHints = document.querySelectorAll('[data-need]')
 let priorLocks = -1
-function updateLocks(left, right, legs, signature) {
-  const locks = { hands: left && right, both: left || right, legs, signature }
-  const mask = Number(left) + 2 * right + 4 * legs + 8 * signature
+function updateLocks(left, right, legs, signature, head, missing) {
+  const locks = { hands: left && right, both: left || right, legs, signature, head, sweep: missing > 0, feet: missing === 2, airHands: missing === 2 || (left && right) }
+  const mask = Number(left) + 2 * right + 4 * legs + 8 * signature + 16 * head + 32 * missing
   if (mask === priorLocks) return
   priorLocks = mask
+  jabButton.textContent = left && right ? (head ? 'Offline' : 'Headbutt') : 'Jab'
+  jabButton.disabled = head && left && right
   for (const el of moveHints) {
     const off = locks[el.dataset.need]
     el.classList.toggle('lost', off)
@@ -116,6 +130,7 @@ function start(recordFight = true) {
   if (recordFight) fightLog.begin(seed)
   mode = 'fight'
   menu.hidden = dialog.hidden = true
+  hud.classList.remove('cinematic')
   hud.hidden = false
   document.body.className = ''
   resetMotion()
@@ -125,7 +140,8 @@ function start(recordFight = true) {
   touchKeys = 0
   for (const btn of touch.querySelectorAll('button')) btn.classList.remove('pressed')
   delay = 112
-  eventId = keys = tap = focusX = 0
+  orbitOffset = freezeKO = endBeat = 0
+  shortMiss = requestTime = eventId = keys = tap = focusX = 0
   age = slamAge = 100
   zoom = 3.92
   name1.textContent = '1P　' + roster[picks[0]][0]
@@ -133,6 +149,7 @@ function start(recordFight = true) {
   cue('ready')
 }
 function freezeFrame() {
+  if (versus) return
   if (mode === 'freeze') {
     mode = 'fight'
     last = performance.now()
@@ -145,9 +162,11 @@ function freezeFrame() {
   }
 }
 function pause() {
+  if (versus) return multiplayer.leave()
   if (mode === 'freeze') freezeFrame()
   if (mode != 'fight' || g[2]) return
   mode = 'pause'
+  ctx?.suspend()
   touchKeys = keys = tap = 0
   touches.clear()
   dialog.hidden = false
@@ -155,14 +174,19 @@ function pause() {
   upperKeys.textContent = p[2] === 1 ? 'S + D + J' : 'S + A + J'
   const away = p[2] === 1 ? '←' : '→'
   roundKeys.textContent = away + ' + K'
-  crossKeys.textContent = away + ' + J'
+  headKeys.textContent = away + ' + J'
   signatureTip.textContent = styles[p[11]][0] + ' / ' + styles[p[11]][2]
   message.textContent = 'Paused'
   again.textContent = 'Resume　↵'
 }
 function resume() {
+  if (versus) {
+    back(true)
+    return multiplayer.open()
+  }
   if (mode == 'pause') {
     mode = 'fight'
+    restoreAudio()
     dialog.hidden = true
   } else start()
 }
@@ -200,7 +224,7 @@ legalDialog.addEventListener('close', () => {
 window.addEventListener('hashchange', legalPage)
 legalPage()
 onkeydown = (e) => {
-  if (legalDialog.open) return
+  if (legalDialog.open || lobby.open) return
   if (mode === 'menu' && e.code === 'F1') {
     e.preventDefault()
     location.hash = 'imprint'
@@ -236,13 +260,48 @@ onkeydown = (e) => {
   else if (k == 'Enter' || (k == 'Escape' && mode == 'pause')) resume()
 }
 onkeyup = (e) => (keys &= ~codes[e.code])
-onblur = () => {
-  if (mode === 'fight') pause()
+function silenceBackground() {
+  if (versus) {
+    touches.clear()
+    keys = tap = touchKeys = 0
+    multiplayer.input(0)
+    ctx?.suspend()
+    return
+  }
+  if (mode === 'fight' && !g[2]) pause()
+  else ctx?.suspend()
 }
+function restoreAudio() {
+  // Queue resume even if a rapid tab switch left suspend() in flight.
+  if (ctx && audioActive()) ctx.resume()
+}
+window.addEventListener('blur', silenceBackground)
+window.addEventListener('focus', restoreAudio)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) silenceBackground()
+  else restoreAudio()
+})
 function tick() {
   if (mode == 'pause' || mode == 'end') return
+  // Keep the 60 Hz simulation deterministic. Slow only the post-result timeline.
+  if (g[2] && mode === 'fight') {
+    if (freezeKO > 0) {
+      freezeKO--
+      return
+    }
+    if (p[5] < 22 && g[0]) {
+      endBeat += 0.42
+      if (endBeat < 1) return
+      endBeat--
+    }
+  }
   time += 1 / 60
   if (mode == 'menu') return
+  if (versus && !g[2]) {
+    multiplayer.input(document.hidden ? 0 : keys | touchKeys | tap)
+    tap = 0
+    if (delay <= 1 && !versus.frames.length) return
+  }
   if (--delay === 0) cue('fight')
   if (delay > 5) tap = 0
   if (delay > 0) return
@@ -253,27 +312,46 @@ function tick() {
     py = p[1],
     cy = cpu[1]
   priorWear.set(g.subarray(55, 61))
-  const input = keys | touchKeys | tap
-  game.step(input, -1)
-  fightLog.record(input)
+  priorWear.set(g.subarray(69,75),6)
+  const input = versus ? versus.frames[versus.side] || 0 : keys | touchKeys | tap
+  if ((versus ? input : tap) & 256) requestTime = 36
+  else if (requestTime) requestTime--
+  if (versus) multiplayer.step()
+  else game.step(input, -1)
+  if (shortMiss > 0) shortMiss--
+  const local = localBot()
+  if (local[4] === 16) {
+    requestTime = 0
+    if ((versus?.side ? prevC : prev) !== 16)
+      shortMiss = Math.abs(p[0] - cpu[0]) > signatureRange[local[11]] + 0.02 ? 88 : 0
+    if (local[15]) shortMiss = 0
+  } else if (local[4] === 11 || local[4] === 12) shortMiss = 0
+  if (!versus) fightLog.record(input)
   tap = 0
   for (const bot of [p, cpu]) {
     if (bot[4] != (bot === p ? prev : prevC) || ((bot[4] === 5 || bot[4] === 8) && !bot[5] && !g[1])) {
-      if ((bot[4] >= 5 && bot[4] <= 10) || bot[4] == 15 || bot[4] >= 26) cue('swing', bot)
+      const rolledKick = bot[4] === 27 && bot[5] > 0
+      if (!rolledKick && ((bot[4] >= 5 && bot[4] <= 10) || bot[4] == 15 || (bot[4] >= 26 && bot[4] <= 29)))
+        cue(bot[4] === 29 ? 'backfist' : 'swing', bot)
       if (bot[4] == 2 && !(bot === p ? py : cy)) cue('jump', bot)
     }
-    if (!bot[1] && (bot === p ? py : cy) > 0 && (bot === p ? prev : prevC) === 12) {
+    if (!bot[1] && (bot === p ? py : cy) > 0 && [12, 30].includes(bot === p ? prev : prevC)) {
       slamAge = 0
       slamX = bot[0]
-      cue('slam', bot)
-    }
-    if (!bot[1] && (bot === p ? py : cy) > 0) cue((bot === p ? prev : prevC) === 12 ? 'drop' : 'land', bot)
+      cue('floor', bot)
+    } else if (!bot[1] && (bot === p ? py : cy) > 0) cue('land', bot)
+    if (!g[2] && bot[3] <= 52.5 && (-delay + bot[11] * 37) % 103 === 0) cue('short', bot)
   }
   if (p[4] === 16 && prev !== 16) cue('special', p)
   if (cpu[4] === 16 && prevC !== 16) cue('special', cpu)
   if (g[2] && p[5] === 0) {
+    hud.classList.add('cinematic')
     finishStyle = 1 - finishStyle
-    cue('ko')
+    freezeKO = g[0] ? 7 : 0
+    cue('ko', g[2] === 1 ? cpu : p)
+  }
+  if (g[2] && p[5] === 25) {
+    cue(['', 'win', 'loss', 'draw'][versus?.side && g[2] < 3 ? 3 - g[2] : g[2]], g[2] === 2 ? cpu : p)
   }
   if (eventId != g[3]) {
     eventId = g[3]
@@ -282,7 +360,7 @@ function tick() {
       g[6] === 1
         ? -1
         : spill(victim ? cpu : p, victim, priorWear.subarray(3 * victim), !(victim ? cpu : p)[3])
-    if (brokenPart >= 0) cue('drop', victim ? cpu : p)
+    if (brokenPart >= 0) cue('break', victim ? cpu : p)
     age = 0
     cue(
       g[46] === 1
@@ -291,13 +369,20 @@ function tick() {
           ? 'block'
           : g[6] == 7
             ? 'throw'
-            : g[6] == 5 || g[6] === 26
-              ? 'jab'
-              : 'slam',
+            : g[6] === 9
+              ? 'sweep'
+              : g[6] === 28
+                ? 'headbutt'
+                : g[6] === 15
+                  ? 'launcher'
+                  : [5, 8, 26].includes(g[6])
+                    ? 'jab'
+                    : 'slam',
       g[7] ? cpu : p,
     )
   }
   if (g[2] && p[5] > 146) {
+    if (versus) return multiplayer.end()
     mode = 'end'
     guide.hidden = true
     dialog.hidden = false
@@ -311,13 +396,15 @@ function frame(now) {
     requestAnimationFrame(frame)
     return
   }
-  if (sound && mix)
-    mix.schedule(mode == 'menu' ? 5 : mode == 'fight' && !g[2] ? stage : -1, min(p[3], cpu[3]) < 31)
+  if (mix && audioActive())
+    mix.schedule(mode == 'menu' ? 5 : mode == 'fight' && !g[2] ? stage : -1, min(p[3], cpu[3]) < 46)
   const elapsed = now - last
   last = now
   worldTime += min(100, elapsed) / 1000
   if (mode === 'fight' && !document.hidden) renderBudget.sample(elapsed)
   acc += min(100, elapsed) * 0.06
+  if (versus && mode === 'fight' && !g[2] && versus.frames.length > 6)
+    acc = max(acc, min(12, versus.frames.length / 2 - 1))
   while (acc >= 1) {
     tick()
     acc--
@@ -339,46 +426,93 @@ function frame(now) {
       )
     }
   } else {
+    const wide = ratio >= 1.15
+    const dt = mode === 'pause' ? 0 : min(0.05, elapsed * 0.001)
+    const winner = g[2] == 2 ? cpu : p
+    const closing = g[2] && g[2] !== 3
+    const finish = closing ? smooth((p[5] - 25) / 68) : 0
+    const reveal = finish * smooth((p[5] - 66) / 73)
+    const intro = smooth((delay - 22) / 31)
+    const sweep = smooth((103 - delay) / 32)
+    const spotlight = p[0] * (1 - sweep) + cpu[0] * sweep
+    const tossed = p[4] === 12 ? p : cpu[4] === 12 ? cpu : null
+    const tossing = !!tossed
+    const special = p[4] === 16 ? p : cpu[4] === 16 ? cpu : null
+    const height = max(p[1], cpu[1])
+    const distance = Math.abs(p[0] - cpu[0])
+    const targetAngle = tossed
+      ? g[52] * 0.31 * sin(PI * smooth(tossed[5] / 36))
+      : special
+        ? special[2] * 0.225 * sin(PI * smooth(special[5] / special[6]))
+        : 0
+    orbitOffset += (targetAngle - orbitOffset) * (1 - Math.exp(-dt * 13))
+    const direction = g[7] ? cpu[2] : p[2]
+    const weight = g[6] === 1 ? 0.35 : [5, 8, 26].includes(g[6]) ? 0.56 : 1
+    const force = closing && g[0] ? 1 - smooth(p[5] / 32) : 0
     const shake =
       slamAge < 14
-        ? 0.073 * (1 - slamAge / 14) * cos(slamAge * 2.7)
-        : age < 7
-          ? 0.029 * (1 - age / 7) * sin(age * 4)
+        ? 0.064 * (1 - slamAge / 14) * cos(slamAge * 2.7)
+        : age < 10
+          ? 0.039 * weight * (1 - age / 10) * sin(age * 2.1)
           : 0
-    const intro = smooth(delay / 112),
-      finish = g[2] && g[2] != 3 ? smooth((p[5] - 17) / 76) : 0
-    const winner = g[2] == 2 ? cpu : p
     const yaw =
-      intro * 0.94 +
-      finish * winner[2] * (0.52 + (finishStyle ? 0.22 : -0.13) * sin(p[5] * 0.026)) +
+      intro * (0.84 - 1.42 * sweep + 0.15 * sin(delay * 0.091)) +
+      finish * winner[2] * (0.29 + 0.48 * sin(p[5] * 0.023 + (finishStyle ? 0.28 : -0.24))) +
+      orbitOffset +
       0.024 * sin(time * 0.8)
-    const wide = ratio >= 1.15
-    const reveal = finish * smooth((p[5] - 66) / 73)
+    focusX += ((p[0] + cpu[0]) * 0.5 - focusX) * (1 - Math.exp(-dt * 12))
     const center =
-      focusX * (1 - intro - finish) + intro * p[0] + finish * winner[0] + (wide ? reveal * ratio * 0.65 : 0)
+      focusX * (1 - intro - finish) +
+      intro * spotlight +
+      finish * winner[0] +
+      (wide ? reveal * ratio * 0.65 : 0) +
+      force * ((g[6] === 7 ? slamX : g[4]) - focusX) * 0.18
     const move = intro + finish
-    const dt = min(0.05, elapsed * 0.001)
-    focusX += ((p[0] + cpu[0]) / 2 - focusX) * (1 - Math.exp(-dt * 12))
-    const tossing = p[4] === 12 || cpu[4] === 12
-    const height = max(p[1], cpu[1])
-    const airZoom = tossing ? 2.25 + 0.76 * smooth(1 - height) : 3.92 - height * 1.04
-    zoom +=
-      (min(3.95, (14 * ratio) / (Math.abs(p[0] - cpu[0]) + 2.26), airZoom) - zoom) * (1 - Math.exp(-dt * 13))
+    const airZoom = tossing
+      ? 2.12 + 1.8 * (1 - smooth((tossed[5] - 1) / 9) + smooth((tossed[5] - 18) / 14))
+      : 3.92 - height * 1.04
+    const framing = min(3.95, (14 * ratio) / (distance + 2.26), airZoom)
+    zoom += (framing - zoom) * (1 - Math.exp(-dt * (tossing ? 18 : 13)))
     const scale =
-      zoom +
-      intro * (min(5.5, ratio * 5.3) - zoom) +
+      zoom * (1 + force * 0.085 + Math.abs(orbitOffset) * 0.085) +
+      intro * (min(5.3 + 0.38 * cos(delay * 0.091), ratio * 5.3) - zoom) +
       finish * (min(wide ? (winner[11] === 2 ? 4.13 : 4.54) : 3.26, ratio * 5.15) - zoom)
-    const lift = 1.23 - (ratio < 1 ? 1.95 / scale : 0) + height * 0.44
-    const cameraY = lift * (1 - finish) + (wide ? 1.26 : 1.19 - 2.95 / scale) * finish + 0.131 * intro + shake
-    // Keep the eye above the deck when portrait framing raises the action.
-    begin(center + shake, cameraY, scale, max((0.49 - cameraY) / 7, 0.15 - 0.27 * move), rim, yaw)
-    scrollLayers(center, yaw, move, max(p[1], cpu[1]), worldTime)
-    gl.uniform4f(impact, g[4], g[5], 0.47, max(0, 1 - age / 11) * 1.17)
+    const lift = 1.23 - (ratio < 1 ? 1.95 / scale : 0) + height * (tossing ? 0.5 : 0.44)
+    const cameraY =
+      lift * (1 - finish) +
+      (wide ? 1.26 : 1.19 - 2.95 / scale) * finish +
+      0.131 * intro +
+      shake * (slamAge < 14 ? 1 : 0.4)
+    begin(
+      center + shake * direction,
+      cameraY,
+      scale,
+      max((0.49 - cameraY) / 7, 0.15 - 0.27 * move - 0.06 * force),
+      rim,
+      yaw,
+    )
+    scrollLayers(center, yaw, move, height, worldTime)
+    const source =
+      slamAge < 9
+        ? [slamX, 0.16, 0.51, 1.52 * (1 - slamAge / 9)]
+        : age < 11
+          ? [g[4], g[5], 0.47, (1 - age / 11) * (0.8 + force * 0.95) * weight]
+          : special
+            ? [
+                special[0] + special[2] * 0.47,
+                special[1] + 1.26,
+                0.49,
+                0.5 * sin((PI * special[5]) / special[6]),
+              ]
+            : [center, 1.9, -0.85, 0.18 + 0.07 * sin(worldTime * 2) + finish * 0.76]
+    gl.uniform4f(impact, ...source)
     arena(stage, worldTime, p, cpu)
     wreckage()
-    const stepTime = mode == 'pause' ? 0 : dt
-    pose(p, cpu, time, stepTime, 0, acc)
-    pose(cpu, p, time, stepTime, 1, acc)
+    const stepTime = freezeKO ? 0 : dt * (force ? 0.42 + 0.58 * (1 - force) : 1)
+    const fraction = freezeKO ? 0 : force && p[5] < 22 ? endBeat : acc
+    const [aPose,bPose] = versus ? multiplayer.predict() : [p,cpu]
+    pose(aPose, bPose, time, stepTime, 0, fraction)
+    pose(bPose, aPose, time, stepTime, 1, fraction)
     if (slamAge < 22) {
       burst(slamX, 0.12, 7, slamAge)
       const u = slamAge / 22
@@ -400,36 +534,55 @@ function frame(now) {
         )
     }
     burst(g[4], g[5], g[6], age)
-    hp1.style.transform = 'scaleX(' + p[3] / 100 + ')'
-    hp2.style.transform = 'scaleX(' + cpu[3] / 100 + ')'
+    if (force) knockoutFX(g[2] === 1 ? cpu : p, p[5] + fraction)
+    hp1.style.transform = 'scaleX(' + p[3] / 150 + ')'
+    hp2.style.transform = 'scaleX(' + cpu[3] / 150 + ')'
     for (const bot of [p, cpu]) {
       const label = bot === p ? move1 : move2
       const j = bot === p ? 55 : 58
       const left = g[j] >= 28,
         right = g[j + 1] >= 28,
         legs = g[j + 2] >= 26
-      const lock = [4, 5].includes(bot[11]) ? legs : left && right
-      if (bot === p) updateLocks(left, right, legs, lock)
+      const base = bot === p ? 69 : 72
+      const head = g[base] >= 32
+      const missing = Number(g[base+1]>=32) + Number(g[base+2]>=32)
+      const lock = head || ([4, 5].includes(bot[11]) ? legs : left && right)
+      if (bot === localBot()) updateLocks(left, right, legs, lock, head, missing)
       const fault = [
+        g[bot === p ? 65 : 66] > 0 ? 'CHILLED' : '',
         left && right ? 'NO ARMS' : left ? 'L ARM LOST' : right ? 'R ARM LOST' : '',
-        legs ? 'LEGS DAMAGED' : '',
+        head ? 'HEAD LOST' : '',
+        missing === 2 ? 'NO KICK / JUMP' : missing ? 'ONE LEG · WEAK KICK' : legs ? 'ROUNDHOUSE OFF' : '',
       ]
         .filter(Boolean)
         .join(' + ')
-      label.textContent = fault
-        ? '⚠ ' + fault + (lock ? ' · SPECIAL OFF' : bot[18] ? ' · ' + Math.ceil(bot[18] / 60) + 's' : ' · ◆')
-        : (bot[3] <= 35 ? '⚠ CRITICAL  ·  ' : bot[3] <= 65 ? '⚠ SERVOS  ·  ' : '') +
-          styles[bot[11]][0] +
-          (bot[18] ? '  ' + Math.ceil(bot[18] / 60) + 's' : '  ◆')
-      if (g[bot === p ? 61 : 62] >= 32) label.textContent = '⚠ GUARD LOW'
-      label.style.color =
-        fault || g[bot === p ? 61 : 62] >= 32
-          ? '#ffa36e'
-          : bot[4] == 16
-            ? '#ffcd19'
-            : bot[18]
-              ? '#d2d3e2'
-              : '#85ffff'
+      const [name, , effect] = styles[bot[11]]
+      const active = bot[4] === 16
+      const waiting = bot === localBot() && requestTime > 0
+      const seconds = Math.ceil(bot[18] / 60)
+      const warning =
+        g[bot === p ? 61 : 62] >= 32
+          ? 'GUARD LOW'
+          : fault || (bot[3] <= 52.5 ? 'CRITICAL' : bot[3] <= 97.5 ? 'SERVOS' : '')
+      const outOfReach = bot === localBot() && distance > signatureRange[bot[11]] + 0.02
+      const status = active
+        ? name + ' · ' + effect
+        : lock
+          ? 'SIGNATURE OFF'
+          : seconds
+            ? (bot === localBot() && shortMiss ? 'TOO FAR' : name) + ' · ' + seconds + 's'
+            : waiting && bot[1]
+              ? 'LAND FIRST'
+              : waiting && bot[6]
+                ? 'RECOVERING'
+                : (bot === localBot() ? effect : name) + (outOfReach ? ' · GET CLOSER' : ' · READY')
+      label.textContent = (bot === localBot() ? '[I] ' : '') + status + (warning ? '\n⚠ ' + warning : '')
+      label.style.color = active ? '#ffdd26' : waiting || lock ? '#ff9367' : seconds ? '#d2d3e2' : '#85ffff'
+      if (bot === localBot()) {
+        const text = lock ? 'Offline' : seconds ? seconds + 's' : 'Special'
+        if (specialButton.textContent !== text) specialButton.textContent = text
+        specialButton.classList.toggle('charging', !!seconds)
+      }
     }
     timer.textContent = String(Math.ceil(g[0] / 60)).padStart(2, '0')
     call.textContent = g[2]
@@ -442,19 +595,20 @@ function frame(now) {
         ? ''
         : delay > 14
           ? 'READY'
-          : delay > -18
+          : !g[3] && delay > -18
             ? 'FIGHT'
             : ''
     const result =
-      (brokenPart >= 0 ? ['LEFT ARM OFF', 'RIGHT ARM OFF', 'LEG BREAK'][brokenPart] : '') ||
-      ['', 'PERFECT GUARD', 'PUNISH +3', 'ANTI-AIR', 'GUARD BREAK'][g[46]] ||
-      (g[6] === 1 ? 'BLOCK' : g[6] === 7 ? 'THROW' : '')
-    const byPlayer = g[6] === 1 || brokenPart >= 0 || g[46] === 4 ? g[7] === 1 : !g[7]
+      (brokenPart >= 0 ? ['LEFT ARM OFF', 'RIGHT ARM OFF', 'LEG ARMOR', 'HEAD OFF', 'LEAD LEG OFF', 'REAR LEG OFF'][brokenPart] : '') ||
+      ['', 'PERFECT GUARD', 'PUNISH +5', 'ANTI-AIR', 'GUARD BREAK', 'COUNTER +2', 'CLASH'][g[46]] ||
+      (g[6] === 9 ? 'KNOCKED DOWN' : g[6] === 1 ? 'BLOCK' : g[6] === 7 ? 'THROW' : '')
+    const byPlayer = g[6] === 9 || g[6] === 1 || brokenPart >= 0 || g[46] === 4 ? g[7] === 1 : !g[7]
     chain.style.left = tossing && ratio > 1 ? (byPlayer ? '24%' : '76%') : '50%'
     chain.style.color = byPlayer ? '#ffdc23' : '#ff6991'
-    chain.textContent =
-      age < 29 && result
-        ? (byPlayer ? '1P  ' : 'CPU  ') + result
+    chain.textContent = versus?.hold ? 'RECONNECTING…' : g[2]
+      ? ''
+      : age < 29 && result
+        ? (g[46] === 6 ? '' : byPlayer ? '1P  ' : versus ? '2P  ' : 'CPU  ') + result
         : max(p[9], cpu[9]) > 1 && age < 35
           ? max(p[9], cpu[9]) + ' HITS'
           : ''
@@ -522,6 +676,8 @@ function pointer(e) {
   else {
     const target = document.elementFromPoint(e.clientX, e.clientY)
     let bits = target?.disabled ? 0 : Number(target?.dataset.key) || 0
+    const j = versus?.side ? 58 : 55
+    if (target === jabButton && g[j] >= 28 && g[j + 1] >= 28) bits |= localBot()[2] === 1 ? 1 : 2
     if (target?.closest('.pad')) {
       const r = touch.firstElementChild.getBoundingClientRect()
       const dx = (e.clientX - r.left) / r.width - 0.5,

@@ -81,3 +81,47 @@ Two low-effort Luna agents each wrote a controller. A separate Fast setting was 
 The close jab regression covers 80 combinations of fighter, distance and direction, plus an out-of-range check. Both test.mjs and balance.mjs passed. A separate scripted player changing inputs every 15 frames won 97.4% on Easy and 41.4% on Normal over 500 matches each. Those rates describe this script only. Normal still counters repeated attacks.
 
 Chrome stored a finished match across reload, exported JSON and reproduced the final 0–44 HP from its seed and input history. The export control fit at 390 × 844 and 1440 × 900.
+
+## Fight presentation and sound · 971843fd738d
+
+- On the M1 Max, a fresh Chrome page with audio enabled measured 119.97–120.03 fps at 1440 × 900 in five arenas. P95 frame intervals were 9.1–9.2 ms, with 0 of 1,500 intervals above 20 ms. An earlier run after switching mobile viewport sizes included a Sunset Shrine dip to 71.58 fps with 42 intervals above 20 ms, triggering dynamic resolution. The dip did not recur on reload.
+- Emulated 390 × 844 and 844 × 390 layouts completed side-switch throws without WebGL errors. Physical phones were not tested.
+- The WebAssembly suite, 30,000 strategy matches and 6,000 difficulty matches passed. A reviewer tested 600 throws before the final timing correction. Regression checks now cover both sides, the last tick of protection, the first vulnerable tick and ordinary strike damage during protection.
+- Sampled recordings covered Volt versus Ronin, Echo versus Onyx and Anubis versus Brass. Visual review scored 9/10 for choreography and damage. Captures used sampled frames and cannot establish live frame pacing. A separate final training capture verified the defeated robot stayed on the floor on a throw knockout.
+- Audio review covered the actual compressed Web Audio output. The reviewer listened in mono and measured the stereo mix. After removing doubled Ironworks notes, the revised training capture scored 9.1/10 with −14.8 LUFS, −1.9 dBTP and no clipped samples. The scheduler check covered more than 32 bars of each of the six scores, validating sound names and note parameters.
+
+## Signature and roster balance
+
+The two-controller league uses four input policies with randomized decision intervals. It swaps robot assignments for each pair of input policies and starting distance. Draws count half. Each of 45 pairings ran 2,048 times per validation seed. No match timed out. The largest observed advantage was Titan against Viper at roughly 61%. These results measure the tested policies only.
+
+| Robot | Wins %, seed 81271 | Wins %, seed 46827 |
+| --- | ---: | ---: |
+| Volt | 48.42 | 49.53 |
+| Ronin | 51.98 | 52.19 |
+| Halo | 49.68 | 49.82 |
+| Titan | 52.01 | 51.76 |
+| Viper | 50.79 | 49.84 |
+| Echo | 49.15 | 48.58 |
+| Frost | 50.38 | 50.36 |
+| Anubis | 48.43 | 49.11 |
+| Brass | 50.59 | 50.46 |
+| Onyx | 48.57 | 48.36 |
+
+Run `node checks/league.mjs 1024 81271 fight.wasm --verify` and repeat with 46827. The separate `checks/signatures.mjs` tests cover high guards, ducks, headbutts, jump clearance, projectile travel, range and fighter abilities.
+
+## 90-second combat update · 8a79de1b43e9
+
+Two-controller simulations used the same four policies, side swaps, initial spacing and seed 46827 on each build. Run `node checks/league.mjs 1024 46827 checks/b375cfb468db.wasm` and `node checks/league.mjs 1024 46827 fight.wasm --verify`. Time measures simulation steps including hit pauses at 60 Hz. The intro and result screen are excluded.
+
+| Build | Fights | Mean seconds | Untouched winners | Timeouts |
+| --- | ---: | ---: | ---: | ---: |
+| b375cfb468db | 92,160 | 12.119 | 1,456 | 0 |
+| 8a79de1b43e9 | 92,160 | 18.285 | 415 | 0 |
+
+Mean duration rose 50.9%. Overall wins ranged from Viper at 47.14% to Ronin at 52.70%. The widest matchup was Titan against Viper at about 63% to 37%. These are scripted bouts. Human fight duration and success rates will vary.
+
+- Gameplay review scored tactical depth 9.1/10, control 9.3/10 and roster balance 9/10. All 120 pressure escapes and 29 confirmed signature follow-ups passed. On Easy, Normal and Hard, a mixed strategy won 89.6%, 85% and 28.4% respectively. The basic strategy won 64.2%, 30.4% and 0.4%. Hard still strongly penalizes predictable play.
+- Visual QA rated visuals 9.1/10 and readability 9/10 on 07d1969ddb73. Damage clarity improved from 8.7 to 9.1 after the HUD and thruster fixes in 0ee38daa25da. Review used injected damage at 1920×1200, 980×600, 390×844 and 844×390. A fallen helmet can end up under landscape touch buttons.
+- On 07d1969ddb73 the M1 Max performance review scored 9/10. The five-stage damage stress test ran at 110–120 fps with p95 up to 9.2 ms and two intervals over 20 ms out of 1,762. The new benchmark measures five seconds per stage after warmup. These older measurements used the original benchmark and a separate stress run.
+- Impact clarity scored 9/10 on an eight-second Chromium mix. Stereo sample peak was −1.018 dBFS with no clipped samples. The listening review used a mono downmix of one arena. A KO can mask the shortest component break.
+- Run `node checks/damage.mjs`, `node checks/prediction.mjs` and `node checks/online.mjs` to check the rules, local input preview, reconciliation and reconnect. These use WASM, simulated sockets and local SQLite. Live Cloudflare deployment and real WAN latency testing remain unverified.

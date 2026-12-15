@@ -26,11 +26,13 @@ const fightLog = (() => {
       const actor = i ? cpu : p
       const action = actor[4]
       const prev = pending[i]
+      // A late Back input upgrades the same kick during startup.
+      if (prev?.action === 6 && action === 27 && actor[5] <= 3) prev.action = action
       if (prev && prev.action !== action && !(eventId !== g[3] && g[7] === i)) {
-        prev.result = action === 11 || action === 12 ? 'interrupted' : 'miss'
+        prev.result = action === 11 || action === 12 || action === 30 ? 'interrupted' : 'miss'
         pending[i] = null
       }
-      if (!pending[i] && (action >= 5 && action <= 10 || action === 15 || action === 16 || action >= 26)
+      if (!pending[i] && (action >= 5 && action <= 10 || action === 15 || action === 16 || (action >= 26 && action <= 29))
           && (actor[5] === 0 || (action === 10 || action === 26) && actor[5] <= 8)) {
         const attack = {t, side:i, action, range: +Math.abs(p[0]-cpu[0]).toFixed(3)}
         current.attacks.push(attack)

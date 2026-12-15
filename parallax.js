@@ -125,6 +125,47 @@ function scrollLayers(center, yaw, move, jump, t) {
   }
 }
 
+// Cache layered, wind-sheared cloud banks. Only their positions change per frame.
+const cloudBanks = new Map()
+function driftClouds(c, t, sunset) {
+  for (let lane = 0; lane < 2; lane++) {
+    const key = Number(sunset) * 2 + lane
+    if (!cloudBanks.has(key)) {
+      const strip = document.createElement('canvas')
+      strip.width = 960
+      strip.height = 124
+      const brush = strip.getContext('2d')
+      const noise = (n) => {
+        const value = 43758.5453 * sin(n * 12.9898 + key * 78.233)
+        return value - Math.floor(value)
+      }
+      for (let j = 0; j < 5; j++) {
+        const base = 60 + 35 * noise(j + 22)
+        for (let k = 0; k < 72; k++) {
+          const u = noise(j * 72 + k)
+          const r = (3 + 14 * noise(k + 28)) * sin(PI * u)
+          const x = 25 + j * 184 + 156 * u
+          const y = base - r * noise(k + j) - 11 * u - 11 * sin(PI * u) ** 2
+          const grad = brush.createLinearGradient(x, y - r, x, y + r)
+          grad.addColorStop(0, sunset ? '#ffdf95' : '#bf89fa')
+          grad.addColorStop(0.27, sunset ? '#ef9372' : '#735adc')
+          grad.addColorStop(1, sunset ? '#9a567a' : '#26266a')
+          brush.fillStyle = grad
+          brush.beginPath()
+          brush.ellipse(x, y, 4 + r * 1.37, 1 + r * 0.76, -0.1, 0, PI * 2)
+          brush.fill()
+        }
+      }
+      cloudBanks.set(key, strip)
+    }
+    const bank = cloudBanks.get(key)
+    const offset = (t * (lane ? 14 : 6)) % bank.width
+    c.globalAlpha = lane ? 0.21 : 0.27
+    for (let x = offset - bank.width; x < 1440; x += bank.width) c.drawImage(bank, x, lane ? 59 : -12)
+    c.globalAlpha = 1
+  }
+}
+
 // These props live on the horizon plane, behind the closer skyline.
 function animateSkyline(id, t) {
   const c = activity.getContext('2d')
@@ -152,6 +193,7 @@ function animateSkyline(id, t) {
     c.lineTo(x + 1, y)
     c.fill()
   }
+  if (id === 0 || id === 1) driftClouds(c, t, id === 1)
   if (id === 0) {
     for (const { x, y, w } of rooftops) {
       for (let j = 0; j < 4; j++) {
@@ -204,6 +246,26 @@ function animateSkyline(id, t) {
       }
     }
   } else if (id === 1) {
+    // Distant festival firework with a rising ember and falling gold stars.
+    const cycle = t / 5.7
+    const u = (cycle % 1) * 2.4
+    const x0 = 720 + 275 * sin(Math.floor(cycle) * 13 + 1)
+    if (u < 0.35) halo(x0, 255 - 145 * (u / 0.35), 7, '#fff0baff')
+    else if (u < 1.35) {
+      const a = u - 0.35
+      const r = 65 * (1 - (1 - a) ** 3)
+      c.globalAlpha = (1 - a) ** 2
+      halo(x0, 110, 75, '#ffbe5688')
+      for (let j = 0; j < 48; j++) {
+        const angle = j * 2.4
+        const reach = r * (0.65 + 0.35 * sin(j * 17))
+        const x = x0 + reach * cos(angle)
+        const y = 110 + reach * sin(angle) + 52 * a * a
+        halo(x, y, 5, '#ffc05bee')
+        rect(x, y, 2, 2, '#fffecd')
+      }
+      c.globalAlpha = 1
+    }
     for (let i = 0; i < 28; i++) {
       const u = (t * (0.045 + 0.004 * (i % 5)) + i * 0.376) % 1
       const x = (i * 173 + 55 * u + 8 * sin(i + t)) % 1440,
@@ -219,6 +281,12 @@ function animateSkyline(id, t) {
     for (const { x, y } of rooftops) {
       const u = (t * 0.42 + x * 0.231) % 1
       const heat = sin(PI * u) ** 4
+      if (x % 3 === 0) {
+        const flow = 0.5 + 0.5 * sin(t * 1.7 + x)
+        rect(x + 3, y, 8, 118, '#ff450d96')
+        rect(x + 5, y, 2 + flow * 3, 118, '#ffb537de')
+        halo(x + 7, y + ((t * 124 + x) % 106), 23, '#ff9035db')
+      }
       halo(x + 7, y - 27, 10 + heat * 54, '#ff4c11bb')
       for (let i = 0; i < 5; i++) {
         const h = heat * (17 + 22 * sin(t * 12 + x + i) ** 2)
@@ -244,6 +312,11 @@ function animateSkyline(id, t) {
       rect(x, 274, 8, 2, sin(t * 6 - i * 0.39) > 0.45 ? '#9bfcff' : '#4357a5')
     }
   } else {
+    for (let k = 0; k < 32; k++) {
+      const x = 720 + 469 * sin(k * 73 + t * 0.053)
+      const y = 203 + 79 * cos(k * 29 + t * 0.42)
+      halo(x, y, 5 + 3 * sin(k + t * 2), '#c1ff69ce')
+    }
     for (let j = 0; j < 7; j++) {
       const x = 180 + j * 183
       beam(x, 0, -94 + 21 * sin(t * 0.51 + j), 294, 49, '#b1fff257')

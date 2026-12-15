@@ -21,18 +21,20 @@ async function benchmark() {
     let contacts = 0
     const frames = []
     const sizes = new Set()
-    for (let n = 0; n < 321; n++) {
+    while (frames.length < 22 || frames.at(-1) - frames[20] < 5000) {
       if (mode === 'freeze' || mode === 'pause' || mode === 'menu' || document.hidden) {
         restoreSelection()
         return
       }
-      // At low frame rates a knockout can arrive before 300 measured frames.
+      // At low frame rates a knockout can arrive during the sample.
       if (g[2]) {
         contacts += g[3]
         start(false)
         delay = 0
       }
-      keys = (p[2] == 1 ? 2 : 1) | (n === 40 ? 256 : n % 23 === 0 ? 32 : n % 19 === 0 ? 16 : 0)
+      // Keep attack inputs long enough for a simulation tick on 120 Hz displays.
+      const n = Math.floor(((frames.at(-1) || 0) - (frames[0] || 0)) * .06)
+      keys = (p[2] == 1 ? 2 : 1) | (n >= 40 && n < 43 ? 256 : n % 23 < 3 ? 32 : n % 19 < 3 ? 16 : 0)
       frames.push(await new Promise(requestAnimationFrame))
       sizes.add(screen3d.width + '×' + screen3d.height)
     }
@@ -43,8 +45,8 @@ async function benchmark() {
     results.push(
       [
         stages[i][0],
-        (300000 / (frames[320] - frames[20])).toFixed(2) + ' fps',
-        times[284].toFixed(2) + ' ms p95',
+        (times.length * 1000 / (frames.at(-1) - frames[20])).toFixed(2) + ' fps',
+        times[Math.ceil(times.length * .95)-1].toFixed(2) + ' ms p95',
         times.filter((t) => t > 20).length + ' over 20 ms',
         contacts + g[3] + ' contacts',
         [...sizes].join(' / '),
