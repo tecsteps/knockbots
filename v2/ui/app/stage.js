@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { Bodies } from './bodies.js'
 import { clear } from './clear.js'
+import { Loose } from './loose.js'
 
 const V = () => new THREE.Vector3(), a = V(), b = V(), d = V(), up = V(), q = new THREE.Quaternion(), pq = new THREE.Quaternion()
 export const ease = x => 1 - (1 - x) ** 4
@@ -133,6 +134,10 @@ export class Stage {
     const p = V().set(0, 0, 0).project(c); return { px: 0, py: eye, pz: dist, tx: 0, ty: look, tz: 0, fov: c.fov, ox: (p.x * .5 + .5) * this.w - x, oy: (.5 - p.y * .5) * this.h - y }
   }
   go(view, time = .9) { if (!this.view || !time) { this.view = { ...view }; this.t = 1; this.to = view } else { this.from = { ...this.view }; this.to = view; this.t = 0; this.time = time } }
+  // what hangs and dangles on everybody in the picture (loose.js). Whoever was not in the last one begins at rest
+  swing(dt, not) { this.n = (this.n || 0) + 1; this.swung = []; for (const l of [...this.bots, ...this.guests]) { const b = l.bot; if (b === not || b.still || this.swung.includes(b.loose)) continue; const s = b.loose ??= new Loose(b); if (s.seen !== this.n - 1) s.live = false; s.seen = this.n; s.step(dt, this.calm?.()); this.swung.push(s) } }
+  // the last picture once more, for whoever wants to keep it (sweep.js)
+  again() { for (const l of [...this.bots, ...this.guests]) l.bot.root.updateMatrixWorld(true); this.swing(0); this.r.render(this.scene, this.cam); for (const l of this.swung) l.undo() }
   frame(dt) {
     if (!this.to || !this.w) return
     if (this.t < 1) { this.t = Math.min(1, this.t + dt / this.time); const k = ease(this.t); for (const n in this.to) this.view[n] = mix(this.from[n] ?? this.to[n], this.to[n], k) } else Object.assign(this.view, this.to)
@@ -144,6 +149,6 @@ export class Stage {
     for (const l of [...this.bots, ...this.guests]) { if (alive && l.bot === alive.bot) continue; const r = l.bot.root; r.position.set(l.x || 0, l.y || 0, l.z || 0); r.scale.setScalar(l.s || 1); l.bot.setFace(l.face || 1); r.rotation.y = l.bot.still ? 0 : l.yaw || 0; l.bot.settle(dt); r.updateMatrixWorld(true); l.bot.aim()
       l.bot.dots.forEach((m, i) => { const f = l.bot.bones[i ? 'foot_R' : 'foot_L']; if (!f || l.bot.lost.has(i ? 'leg_R' : 'leg_L')) return; f.getWorldPosition(a); m.visible = true; m.position.set(a.x + .06 * (l.face || 1), .006, a.z); m.material.opacity = .75 * Math.max(0, 1 - Math.max(0, a.y - .13) * 2.4) }) }
     if (alive) alive.draw(c, this.scene)
-    this.r.render(this.scene, c); if (alive?.boom) alive.explode()
+    this.swing(dt, alive?.bot); this.r.render(this.scene, c); for (const l of this.swung) l.undo(); if (alive?.boom) alive.explode()
   }
 }

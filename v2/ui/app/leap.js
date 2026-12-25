@@ -58,9 +58,9 @@ export class Leap {
     const P = T.fk(q.map(qnorm), h), Q = q.map(qnorm); T.foot.forEach((F, i) => { const f = foot[i], R = qmul(f.r, qinv(T.R0[F.ft])); T.limb(P, Q, F, sub(f.p, rot(R, F.rel))); T.put(P, Q, F.ft, f.r) })
     B.forEach((b, i) => b.quaternion.set(...Q[i])); B[I.hips].position.set(...h)
   }
-  still() { for (const a of this.ant) if (a.q) { a.o.quaternion.fromArray(a.q); a.q = null } }
+  still() { for (const a of this.ant) { a.o.swung = false; if (a.q) { a.o.quaternion.fromArray(a.q); a.q = null } } }
   // the antennas are whips: they stay behind when the shoulders move and ring after a stop. dt in seconds; the robot's matrices are up to date
-  sway(o, dt, V) { const f = o.face; for (const a of this.ant) { const m = a.o.parent.matrixWorld.elements, l = a.o.position, h = .5, x = l.x, y = l.y + h, z = l.z, p = [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]]
+  sway(o, dt, V) { const f = o.face; for (const a of this.ant) { a.o.swung = true; const m = a.o.parent.matrixWorld.elements, l = a.o.position, h = .5, x = l.x, y = l.y + h, z = l.z, p = [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]]
       if (!a.p || a.f !== f || !dt) { if (!a.p || a.f !== f) a.v = null; a.p = p; a.f = f } else { const v = mul(sub(p, a.p), 1 / dt), d = a.v ? sub(v, a.v) : [0, 0, 0], ax = c => { const e = [m[c], m[c + 1], m[c + 2]], n = Math.hypot(...e) || 1; return (d[0] * e[0] + d[1] * e[1] + d[2] * e[2]) / n }; a.p = p; a.v = v; const sx = ax(0), sz = ax(8); a.a.v += clamp(-sz * 1.5, -5, 5); a.b.v += clamp(sx * 1.5, -5, 5) }
       if (dt) { a.a.step(0, dt); a.b.step(0, dt) } const s = v => .42 * Math.tanh(v / .42), k = a.o.quaternion.toArray(); a.q = k; a.o.quaternion.set(...qnorm(qmul(k, qexp([s(a.a.x), 0, s(a.b.x)])))) } }
 }

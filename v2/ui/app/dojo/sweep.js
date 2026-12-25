@@ -14,7 +14,7 @@ export class Sweep {
     const F = document.createElement('b'); F.className = 'past'; F.style.background = bg; $('#field').append(F); this.old = [F, layer(type.cloneNode(true), type), U]; if (from === 'fade') this.old.push(this.shot())
     const l = this.lamps(), a = l.map(c => c.clone()); change(); this.tone = l.map((c, i) => [c, a[i], c.clone()]); this.parts = [...document.querySelectorAll(PARTS.split(',').map(s => '#ui ' + s).join())].map(e => { const r = e.getBoundingClientRect(); return { e, r } }); this.type = type; this.put(0) }
   shot() { // reduced motion: the last picture of the two robots stays for a moment and fades
-    const c = this.stage.canvas, n = document.createElement('canvas'); n.width = c.width; n.height = c.height; n.className = 'past'; n.style.cssText = 'width:100%;height:100%'; this.stage.r.render(this.stage.scene, this.stage.cam); n.getContext('2d').drawImage(c, 0, 0); c.after(n); return n }
+    const c = this.stage.canvas, n = document.createElement('canvas'); n.width = c.width; n.height = c.height; n.className = 'past'; n.style.cssText = 'width:100%;height:100%'; this.stage.again(); n.getContext('2d').drawImage(c, 0, 0); c.after(n); return n }
   // k: how much of the picture is the new one, 0 to 1. It never goes back
   put(k) {
     k = this.at = Math.max(this.at, clamp(k)); for (const [c, a, b] of this.tone) c.copy(a).lerp(b, smooth(k)); if (k >= 1) return this.end(); const f = this.from, [F, T, U, C] = this.old
