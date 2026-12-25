@@ -1,0 +1,148 @@
+// The Moves page as a playable training room: the list on the left answers to what the fighter does, the pressed keys show live, the move's name is the giant type.
+import { band } from './band.js'
+import { Room } from './room.js'
+import { listFor, GROUPS, move } from './list.js'
+import { FIGHTERS } from '../data.js'
+import { FWD, BWD } from './master.js'
+import { ID as COILED, COIL } from './course.js'
+import { fit, stack } from '../type.js'
+import { ACTIONS, BIT, bitOf as bitOfKey, nameOf, text } from '../keymap.js'
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+const ORDER = [128, 4, 8, 1, 2, 16, 32, 64, 256]
+const NAME = { pad: { 1: '←', 2: '→', 4: '↑', 8: '↓', 16: 'X', 32: 'A', 64: 'B', 128: 'RB', 256: 'Y' }, touch: { 1: 'Left', 2: 'Right', 4: 'Jump', 8: 'Down', 16: 'Jab', 32: 'Kick', 64: 'Throw', 128: 'Guard', 256: 'Special' } }
+const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = '/dojo/dojo.css'; document.head.append(link)
+
+export function training(app) { // app: what the page lends us, see main.js
+  let who = 'volt', LIST = listFor(who), waits = '', cueWas = '', sel = LIST.find(m => m.id === 'jab'), face = 1, dev = 'keys', chord = [], held = 0, shoutT = 0, sayT = 0, urlT = 0, urlWant = null, lay = null, rows = {}, glow = [], onText = '', seenAt = 0, this_all = false, before = '', rushing = false, missed = false
+  const key = b => dev === 'keys' ? nameOf(b) : NAME[dev][b]
+  const touchy = () => matchMedia('(pointer: coarse)').matches
+  const room = new Room({ get stage() { return app.stage() }, get fight() { return app.fight() }, get type() { return app.type() }, calm: app.calm, T: app.T, size: app.size, bus: app.bus, layout: () => lay, touchy,
+    onMove(id, o = {}) { if (o.soft) return light(id, true); pick(id, o) }, onKeys, onDefend, onStep, onCourse, onMaster, onWho, onWait, load: app.load, body: app.body, onLand, onMiss, onCount(n) { const e = rows[sel.id], c = e && $('em', e); if (!c) return; c.textContent = '×' + n; e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit') }, onDemo(id) { $('.room')?.classList.toggle('demo', !!id); held = 0; if (id) { sayT = 0; wipe(); pick(id, { quick: false, demo: true }) } } })
+  const keycaps = m => m.show ? m.show.map(([k, n]) => `<kbd data-b="${BIT[k]}"></kbd>${n ? `<s>${+n ? '×' + n : n}</s>` : ''}`).join('<i>then</i>') : m.keys.split(/([+,])/).map(k => k === '+' ? '<u>+</u>' : k === ',' ? '<i>then</i>' : `<kbd data-b="${BIT[k]}"></kbd>`).join('')
+  const word_ = b => dev === 'keys' ? nameOf(b) : NAME[dev][b], label = b => word_(bitOf(b))
+  const caps = () => { for (const k of $$('.mv kbd, .steps kbd')) k.textContent = label(+k.dataset.b) } // forward and back trade places with the side he stands on
+  const bitOf = b => face < 0 && b < 3 ? 3 - b : b
+  addEventListener('kb-keys', () => { if (room.live) caps() })
+  const change = id => { flush(); app.go(`/settings/controls${id ? '/' + id : ''}?from=${location.pathname}`) }
+
+  const rowsOf = id => GROUPS.map(g => `<h2>${g}</h2><ul>${listFor(id).filter(m => m.group === g).map(m => `<li><a class="mv" data-move="${m.id}" href="/practice/${id}/${m.id}"><svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="m3 11 5 5L17 5"/></svg><b>${m.name}</b><em></em>${m.lesson ? '<i class="les">Lesson</i>' : `<span class="k">${keycaps(m)}</span><span class="tch">${m.touch === m.name ? '' : m.touch}</span>`}<span class="sr dn"></span></a></li>`).join('')}</ul>`).join('')
+  // the ten, in a row: a click, a finger, a digit, the triggers of a gamepad
+  const open = () => new URLSearchParams(location.search).get('robots') === 'open', fold = o => { const q = new URLSearchParams(location.search); o ? q.set('robots', 'open') : q.delete('robots'); return `${location.pathname}${q.size ? '?' + q : ''}` } // the row is folded away: this page is for training. Open has an address of its own
+  const crew = id => `<nav class="crew" id="crew" aria-label="Robots">${FIGHTERS.map((f, i) => `<a data-who="${f.id}" href="/practice/${f.id}/${id}" aria-label="${f.name}" title="${f.name}" style="--c:${f.alt?.paint === f.paint ? f.paint : f.ground || f.paint};--k:${f.ink}"><img alt="" src="/assets/faces/${f.id}.webp"><b>${f.name}</b></a>`).join('')}</nav>`
+  function html(r) { who = r.p1.id; LIST = listFor(who); return `<h1 class="sr">Practice with ${r.p1.name}</h1><a class="back" href="/" data-nav><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3 5 10l7 7"/></svg>Home</a><a class="back whos" href="?robots=open" data-nav aria-controls="crew"><b></b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></a><a class="back chg" href="/settings/controls" data-nav>Change keys</a>
+    <div class="room"><nav class="mvs" aria-label="Strikes and defence">${rowsOf(who)}</nav>${crew('jab')}<div class="cue" aria-hidden="true" hidden></div>
+    <section class="say"><p></p><small></small></section><div class="chord" aria-hidden="true"></div><div class="steps" aria-hidden="true">${[...Array(COIL).fill(16), 256, 256].map((b, i) => `${i === COIL || i === COIL + 1 ? '<i></i>' : ''}<kbd data-b="${b}"></kbd>`).join('')}</div><p class="sr" aria-live="polite" id="said"></p></div>
+    <div class="touch"><div class="dpad"><button data-key="4" aria-label="Jump"><svg viewBox="0 0 20 20"><path d="m4 13 6-7 6 7"/></svg></button><button data-key="1" aria-label="Left"><svg viewBox="0 0 20 20"><path d="m13 4-7 6 7 6"/></svg></button><button data-key="2" aria-label="Right"><svg viewBox="0 0 20 20"><path d="m7 4 7 6-7 6"/></svg></button><button data-key="8" aria-label="Duck"><svg viewBox="0 0 20 20"><path d="m4 7 6 7 6-7"/></svg></button></div>
+    <div class="acts"><button data-key="256">Special</button><button data-key="64">Throw</button><button data-key="128">Guard</button><button data-key="16">Jab</button><button data-key="32">Kick</button></div></div>` }
+
+  const stacked = () => { const [W, H] = app.size(); return H >= 480 && (W < H * .8 || W < 700) } // list under the picture; dojo.css follows this through the class
+  // ---------- picture layout: numbers for the camera and the type
+  function measure() {
+    const [W, H] = app.size(), m = app.M(), list = $('.mvs'), say = $('.say'), tall = stacked(), short = !tall && app.short(), touch = touchy(); document.body.classList.toggle('stack', tall); if (tall) { const top = list.getBoundingClientRect().top; for (const e of [say, $('.chord')]) e.style.bottom = H - top + (W < 400 ? 4 : 10) + 'px' } else say.style.bottom = $('.chord').style.bottom = ''
+    const L = list.getBoundingClientRect(), st = $('.steps'), above = st.offsetWidth && (tall || touch); let S = say.getBoundingClientRect(); st.style.bottom = above ? H - S.top + 6 + 'px' : ''; st.style.left = above ? S.left + 'px' : ''; if (above) S = st.getBoundingClientRect() // the steps of the full coil: at the place of the keys, or in a line of their own above the text
+    const x = tall ? m : Math.round(L.right) + m, w = W - m - x, top = tall ? Math.round($('.back').getBoundingClientRect().bottom) + 4 : short ? 12 : 26, bottom = Math.round(tall ? S.top - (W > 600 ? 26 : W < 400 ? 10 : 18) : S.top - (short ? 14 : 40)), acts = touch && short ? $('.acts').getBoundingClientRect() : null
+    const h = bottom - top; lay = { x, w: acts ? Math.min(w, acts.left - x - 4) : w, tw: w, top, bottom, h, gap: tall || short ? 8 : 20, ppm: (h + (tall ? 0 : short ? 6 : 10)) / (tall ? 2.1 : 2.72), wall: h * (tall ? .52 : .64) }
+    if (tall) { const e = Math.min(lay.ppm, W / 2.75); Object.assign(lay, { x: 0, w: W, tx: m, slim: W < 600, wall: h - e * 1.22, low: true }) } // upright: the figures use the whole width, the word stands right behind their shoulders
+  }
+  // short words run out of width: give them more of the wall instead of wide gaps between the letters
+  const short3 = (w, l) => { let h = l.wall; while (h < (l.low ? l.wall : l.h * .84) && stack(w, l.tw, h, l.gap).some((c, i) => fit(w[i], l.tw, c).ls > c * .02)) h += 12; return h }
+  // upright and low: two storeys would need gaps as wide as the letters, so the name takes one line there
+  const inOne = l => l.low && sel.words.length > 1 && stack(sel.words, l.tw, l.wall, l.gap).some((c, i) => fit(sel.words[i], l.tw, c).ls > c * .05)
+  function word(time, shout) { // one line as tall as the wall, or two storeys
+    const l = lay, w = shout ? [shout.toUpperCase()] : inOne(l) ? [/ |-/.test(sel.name) ? sel.words.join('\u00a0') : sel.words.join('')] : sel.words, full = w.length > 1 ? short3(w, l) : 0, caps_ = w.length > 1 ? stack(w, l.tw, full, l.gap) : [fit(w[0], l.tw, l.wall).cap]; let y = l.top; const all = caps_.reduce((a, b) => a + b, 0) + (w.length - 1) * l.gap; y += Math.max(0, (l.wall - all) * (l.low ? .8 : .35))
+    app.type().set(w.map((text, i) => { const o = { id: 'move', text, x: l.tx ?? l.x, y, w: l.tw, cap: caps_[i], ink: app.ink() }; y += caps_[i] + l.gap; return o }), time); room.word = shout ? '' : sel.id }
+
+  // ---------- the list
+  function light(id, soft) { // the row answers in the same frame
+    for (const k in rows) { const on = k === id; rows[k].classList.toggle('on', on && !soft); rows[k].classList.toggle('soft', on && !!soft); if (on && !soft) rows[k].setAttribute('aria-current', 'true'); else if (!soft) rows[k].removeAttribute('aria-current'); if (!on && k !== sel.id && k !== before) rows[k].classList.remove('hit') }
+    before = sel.id; if (soft) rows[sel.id]?.classList.add('on'); const e = rows[id], box = $('.mvs'); if (!e || box.scrollHeight <= box.clientHeight + 2) return; const y = e.offsetTop - box.offsetTop * (e.offsetParent === box ? 0 : 1), a = y - (box.clientHeight - e.offsetHeight) / 2; if (Math.abs(a - box.scrollTop) > 4) box.scrollTo({ top: a, behavior: app.calm() || performance.now() - seenAt < 400 ? 'auto' : 'smooth' }); seenAt = performance.now() }
+  function pick(id, o = {}) {
+    const m = move(id, who), same = m === sel && (room.word === m.id || shoutT > 0); if (m !== sel) { shoutT = sayT = 0; missed = false } sel = m; room.lesson?.choose(m.id); lessonOn(m.id === COILED); room.master?.choose(m.id); crewTo(m.id); light(m.id); const e = rows[m.id]
+    if (!o.quiet) { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); if (o.demo && !e.classList.contains('done')) { e.classList.add('shown'); $('.dn', e).textContent = ', shown' } { const n = Math.max((o.chain || 0) + 1, o.demo ? 0 : room.toy?.combo || 0); $('em', e).textContent = n > 1 ? '×' + n : '' } $('#said').textContent = m.name }
+    if (!same) word(o.quick ? app.T(.17) : app.T(.32)); else if (!o.quiet) { room.letters?.bind(); if (!app.calm()) room.letters?.stamp(.8) }
+    if (sayT <= 0) tip(tipOf()); urlWant = '/practice/' + who + '/' + m.id + location.search; document.title = title() + ' | Knockbots' }
+  function onLand(id) { // it has touched him: now it counts
+    const e = rows[id]; if (!e) return; if (missed) { missed = false; sayT = 0; tip(tipOf()) } if (!e.classList.contains('done')) room.emit('ticked', { strength: .4 }); e.classList.add('done'); e.classList.remove('shown'); $('.dn', e).textContent = ', done'; if (!this_all && LIST.every(x => room.done.has(x.id))) { this_all = true; room.allDone() } }
+  function onMiss(id, why) { if (sel.id === COILED && id === 'signature') return; /* the course has its own words for that */ missed = true; tip(why); sayT = 2; $('#said').textContent = why }
+  function onDefend(id, r) { // what became of the small one's swing
+    const e = rows[id]; if (!e) return; const D = key(8), G = key(128); if (r.ok && r.own) { if (!e.classList.contains('done')) room.emit('ticked', { strength: .4 }); e.classList.add('done'); e.classList.remove('shown', 'hit'); void e.offsetWidth; e.classList.add('hit'); $('.dn', e).textContent = ', done'; if (!this_all && LIST.every(x => room.done.has(x.id))) { this_all = true; room.allDone() } }
+    if (r.ok && r.perfect) { if (sel.id === id) { room.word = ''; shoutT = 1; word(app.T(.17), 'Perfect') } $('#said').textContent = 'Perfect' } else if (!r.ok && !r.stopped && sel.id === id) { room.word = ''; shoutT = .75; word(app.T(.12), 'Hit') } if (!r.own) return; const wait = id === 'duck' ? 'Duck at the last moment for a perfect dodge.' : 'Guard at the last moment for a perfect one.'
+    tip(r.perfect ? id === 'duck' ? 'Perfect dodge.' : 'Perfect guard.' : r.ok ? (id === 'duck' ? 'Dodged. ' : 'Blocked. ') + wait : r.stopped ? `Blocked. To duck, hold ${D} alone.` : id === 'low-block' ? r.high ? `Low hits go under a high guard. Hold ${D} and ${G}.` : `Hold ${D} and ${G} before his boot lands.` : id === 'duck' ? `Hold ${D} before his mitt gets there.` : `Hold ${G} before his mitt lands.`); if (!r.perfect) $('#said').textContent = onText; sayT = Infinity } // it stays until the next result or another move: a text that changes while he swings is read by nobody
+  // ---------- the full coil (course.js): five keys, the text of each step, and AGAIN in letters as tall as the wall while the second press counts
+  function lessonOn(v) { const e = $('.room'), was = e?.classList.contains('course'); room.course?.choose(v ? COILED : sel.id); if (!e || v === was) return; e.classList.toggle('course', v); caps(); steps(); measure() }
+  function steps() { const c = room.course, at = c?.at, n = c?.n || 0, won = at === 'finale' || at === 'done', gone = at === 'again' || won ? COIL + (won ? 2 : 1) : c?.act === 16 && c.armed ? COIL + 1 : n; $$('.steps kbd').forEach((k, i) => { k.classList.toggle('on', i < gone); k.classList.toggle('now', i === gone); k.classList.toggle('down', !!(held & +k.dataset.b) && i === gone) }) }
+  const tipOf = () => { const M = room.master; if (M?.on && M.phase !== 'done') return M.text(names()); const c = room.course, n = c?.n || 0, S = key(256); return sel.id !== COILED ? sel.tip : n >= COIL ? `Coil full. Rush him: press ${S}.` : n ? n === 1 ? 'One lamp is lit. Two more jabs.' : 'Two lamps are lit. One more jab.' : sel.tip }
+  function onStep(id) { const e = rows[id]; if (!e) return; const c = rows[sel.id]; c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit') }
+  function onCourse(at, r) {
+    steps(); const S = key(256), e = rows[COILED]; if (at === 'done' && e) { if (r.own) { if (!e.classList.contains('done')) room.emit('ticked', { strength: .4 }); e.classList.add('done'); e.classList.remove('shown'); $('.dn', e).textContent = ', done'; if (!this_all && LIST.every(x => room.done.has(x.id))) { this_all = true; room.allDone() } } else if (!e.classList.contains('done')) { e.classList.add('shown'); $('.dn', e).textContent = ', shown' } }
+    if (!r.on || sel.id !== COILED) return; const hold = (t, s) => { tip(t); sayT = s }, say = t => { $('#said').textContent = t }
+    if (at === 'jab') { sayT = 0; tip(tipOf()); if (r.n) say(tipOf()) } else if (at === 'full') { sayT = 0; tip(tipOf()); say(tipOf()) }
+    else if (at === 'again') { hold(`Now! Press ${S} again.`, 3); say(`Press ${S} again`); room.word = ''; shoutT = 1; word(app.T(.12), 'Again') }
+    else if (at === 'finale') { hold('And up he goes.', 3); if (shoutT > 0) shoutT = .02 } else if (at === 'done') { hold(r.own ? 'Full coil. He feels very light today.' : 'Full coil. Your turn.', 4.5); say('Full coil, done') }
+    else if (at === 'early') { hold(`That was a rush without the coil. First jab ${COIL - r.n === 1 ? 'once more' : COIL - r.n === 2 ? 'twice more' : 'three times'}.`, 3.5); say(onText) }
+    else if (at === 'missed') { hold('Past him, and the coil is empty. Jab three times again.', 3.5); say(onText) } else if (at === 'late') { hold(`Good rush. Press ${S} again while he shakes.`, 4); say(onText) } }
+  // ---------- the lessons of the nine (master.js)
+  const names = () => ({ S: key(256), J: key(16), K: key(32), T: key(64), G: key(128), U: key(4), F: key(bitOf(2)), B: key(bitOf(1)) })
+  function onMaster(at, r) {
+    const e = rows[sel.id], hold = (t, s) => { tip(t); sayT = s }, say = t => { $('#said').textContent = t }, shout = (t, s) => { room.word = ''; shoutT = s; word(app.T(.12), t) }; if (!e) return; step_()
+    if (at === 'step') { sayT = 0; tip(tipOf()); say(tipOf()) } else if (at === 'good') { hold(r.say, 3); say(r.say); shout(r.word, 1.5); e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit') }
+    else if (at === 'miss') { hold(r.why, 3.2); say(r.why) } else if (at === 'show') { sayT = 0; tip(tipOf()); say('Watch') } else if (at === 'turn') { hold('Your turn. ' + tipOf(), 5); say(onText) }
+    else if (at === 'done') { hold('You have got it. ' + r.say, 5); say('Lesson done'); shout('Bravo', 2); if (!e.classList.contains('done')) room.emit('ticked', { strength: .4 }); e.classList.add('done'); e.classList.remove('shown'); $('.dn', e).textContent = ', done'; room.lessonDone(); if (!this_all && LIST.every(x => room.done.has(x.id))) { this_all = true; room.allDone() } } }
+  function step_() { const M = room.master, on = !!M?.on; $('.room')?.classList.toggle('lesson', on); rule() }
+  function cue() { // the key of this moment, big. It is pressed in while his finger is on it
+    const c = room.live && !room.swap ? room.master?.cue : null, e = $('.cue'); if (!e) return; const bits = c ? ORDER.concat(FWD, BWD).filter(b => c.k & b).map(b => b === FWD ? bitOf(2) : b === BWD ? bitOf(1) : b) : [], t = c ? `${c.word}|${bits}|${!!c.now}|${dev}|${bits.map(b => +!!(held & b))}` : ''; if (t === cueWas) return; cueWas = t; { const m = c ? bits.reduce((a, b) => a | b, 0) : 0; for (const b of $$('.touch button')) { const on = !!(m & +b.dataset.key); b.classList.toggle('want', on); b.classList.toggle('want-now', on && !!c.now) } } /* fingers: the button itself says it */ e.hidden = !c; if (!c) return
+    e.classList.toggle('now', !!c.now); e.classList.toggle('waits', c.word === 'Wait'); e.innerHTML = `<b>${text(c.word)}</b>${bits.map(b => `<kbd class="${held & b ? 'on' : ''}">${text(key(b))}</kbd>`).join('')}` }
+  // ---------- another robot
+  const foldTo = () => { const o = open(), a = $('.whos'); if (!a) return; $('.room').classList.toggle('picking', o); a.setAttribute('aria-expanded', o); a.href = fold(!o); const n = FIGHTERS.find(f => f.id === (waits || who)).name; $('b', a).textContent = n; a.setAttribute('aria-label', `${n}. ${o ? 'Close the list of robots' : 'Change robot'}`); a.title = o ? 'Close' : 'Change robot'; a.classList.toggle('wait', !!waits) }
+  const crewTo = id => { foldTo(); for (const a of $$('.crew a')) { a.setAttribute('href', `/practice/${a.dataset.who}/${move(id, a.dataset.who).id}`); const on = a.dataset.who === who; a.classList.toggle('on', on); a.classList.toggle('wait', a.dataset.who === waits); if (on) { a.setAttribute('aria-current', 'true'); const n = a.parentNode; if (n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + 46 } else a.removeAttribute('aria-current') } }
+  function become(id) { // list, names and links of the other one
+    const f = document.activeElement?.closest?.('.crew'); who = id; LIST = listFor(id); this_all = false; const top = $('.mvs').scrollTop; $('.mvs').innerHTML = rowsOf(id); $('.mvs').scrollTop = top; $('h1').textContent = 'Practice with ' + FIGHTERS.find(x => x.id === id).name; rows = Object.fromEntries($$('.mv').map(e => [e.dataset.move, e])); before = ''; caps(); for (const x of (room.live && room.id === id ? room.done : room.ticks_?.[id]) || []) if (rows[x]) { rows[x].classList.add('done'); $('.dn', rows[x]).textContent = ', done' } if (!f) return }
+  function onWait(id) { waits = id || ''; crewTo(sel.id) }
+  function onWho(id, leaves) { if (leaves) { waits = ''; app.dress(id); room.word = ''; word(app.T(.3)); crewTo(sel.id) } else { const m = sel; for (const x of room.done) rows[x]?.classList.add('done'); room.lesson.choose(m.id); room.course.choose(m.id); room.master.choose(m.id); lessonOn(m.id === COILED); step_(); tip(tipOf()) } }
+  async function begin(r, m) { // the room opens with whoever is in the address. Not there yet: page and name stand, he comes as soon as he is loaded
+    const id = who; if (!app.has(id)) { onWait(id); try { await room.prepare(id) } catch (e) { console.error(e); waits = ''; return tip('This robot did not arrive. Check your connection and choose another one.') } if (who !== id || !$('.mvs') || room.live) return; waits = '' }
+    else if (id !== 'volt') { await room.prepare(id); if (who !== id || !$('.mvs') || room.live) return }
+    room.start(r.q, id); pick(sel.id, { quiet: true }); room.fresh = true; for (const x of room.done) rows[x]?.classList.add('done'); caps(); rule(); measure() }
+  const title = () => `Practice with ${FIGHTERS.find(f => f.id === who).name}: ${sel.name}`
+  const tip = t => { if (t !== onText) { onText = t; $('.say p').textContent = t } }
+  function rule() { const e = document.activeElement, inList = e?.classList.contains('mv') && e.matches(':focus-visible'), t = inList ? 'Enter shows this move. The fight keys stay with your fighter.' : room.master?.on && room.master.phase !== 'done' ? room.master.phase === 'solo' || room.master.solo ? 'Last step' : `Step ${room.master.i + 1} of ${room.master.all + 1}${room.demo ? '. Watch' : ''}` : dev === 'pad' ? 'LB and LT show a move, RT brings another robot' : '', s = $('.say small'); if (s && s.textContent !== t) s.textContent = t }
+
+  // ---------- pressed keys, live. The last chord stays until a new one starts
+  function onKeys(mask, fresh) {
+    const rel = b => bitOf(b); if (fresh) { if (!held) chord = []; if (fresh >= 16 && fresh !== 128) chord = ORDER.filter(b => mask & b && (b < 16 || b === 128 || b === fresh)); for (const b of ORDER) if (fresh & b && !chord.includes(b)) chord.push(b); chord = chord.filter(b => mask & b || fresh & b) } held = mask
+    const box = $('.chord'); if (!box) return; const h = chord.map(b => `<kbd class="${mask & b ? 'on' : ''}">${text(word_(b))}</kbd>`).join(''); if (box.innerHTML !== h) box.innerHTML = h
+    for (const k of $$('.mv kbd')) k.classList.toggle('down', !!(mask & rel(+k.dataset.b))); if (sel.id === COILED) steps() }
+  const wipe = () => { chord = []; onKeys(0, 0) } // another move was chosen: the keys of the last one say nothing about it
+  const setDev = d => { if (d !== dev) { dev = d; caps(); chord = []; rule() } }
+
+  // ---------- touch
+  const fingers = new Map()
+  function finger(e) { e.preventDefault(); const t = $('.touch'); setDev('touch'); if (e.type === 'pointerdown') t.setPointerCapture(e.pointerId); else if (!fingers.has(e.pointerId)) return
+    if (e.type === 'pointerup' || e.type === 'pointercancel') fingers.delete(e.pointerId); else { const o = document.elementFromPoint(e.clientX, e.clientY); let k = +o?.closest('[data-key]')?.dataset.key || 0; const d = $('.dpad').getBoundingClientRect(), x = (e.clientX - d.left) / d.width - .5, y = (e.clientY - d.top) / d.height - .5; if (Math.abs(x) < .62 && Math.abs(y) < .62) k = (x < -.13 ? 1 : x > .13 ? 2 : 0) | (y < -.13 ? 4 : y > .13 ? 8 : 0); fingers.set(e.pointerId, k) }
+    const k = [...fingers.values()].reduce((a, b) => a | b, 0); room.touches(k); for (const b of t.querySelectorAll('button')) b.classList.toggle('on', !!(k & b.dataset.key)) }
+
+  return {
+    title, html, get who() { return FIGHTERS.find(f => f.id === (room.live ? room.swap?.K.id || room.id : who)) }, room, band,
+    enter() {
+      rows = Object.fromEntries($$('.mv').map(e => [e.dataset.move, e])); for (const id of room.done) rows[id]?.classList.add('done'); chord = []; held = 0; onText = ''; shoutT = sayT = 0; room.word = ''; face = 1; if (dev === 'keys' && touchy()) dev = 'touch' // the words of the buttons from the start
+      const box = $('.mvs'); box.addEventListener('click', e => { const a = e.target.closest('.mv'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); const k = dev === 'keys' && e.target.closest('kbd'); if (k) return change(ACTIONS.find(x => x.bit === bitOf(+k.dataset.b)).id); if (!room.live) return; room.show(a.dataset.move); if (!e.detail) a.focus(); else a.blur() })
+      $('.crew').addEventListener('mousedown', e => e.preventDefault()); $('.crew').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); call(a.dataset.who); if (e.detail) a.blur() })
+      $('.chg').addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); change() })
+      box.addEventListener('mousedown', e => e.preventDefault()); box.addEventListener('focusin', rule); box.addEventListener('focusout', () => setTimeout(rule)); const t = $('.touch'); for (const n of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) t.addEventListener(n, finger); fingers.clear() },
+    show(r, fresh) {
+      if (!fresh && r.p1.id !== who) { flush(); become(r.p1.id) } const id = location.pathname.split('/')[3], m = move(id, who); app.dress(room.live ? room.swap?.K.id || room.id : who); app.remember(who); foldTo(); measure()
+      if (fresh) { document.activeElement?.blur?.(); sel = m; waits = ''; band.start(); pick(m.id, { quiet: true }); caps(); rule(); begin(r, m) }
+      else if (m !== sel) { wipe(); pick(m.id, { quiet: true }) } else word(0)
+      if (!fresh) { if (room.live) room.change(who); else if (room.wanted !== who) begin(r, m) }
+      if (!fresh) room.fresh = true },
+    leave() { flush(); document.body.classList.remove('stack'); room.stop(); band.stop(); app.type().set([], app.T(.2)) },
+    tick(dt) { cue(); if (!room.live) return; const T = app.type(); room.tick(dt); if (T.still && this.busy) room.letters.bind(); this.busy = !T.still; if (shoutT > 0 && (shoutT -= dt) <= 0) word(app.T(.32)); if (sayT > 0 && (sayT -= dt) <= 0) { missed = false; tip(tipOf()) }; const f = room.now?.[0].face || 1; if (f !== face) { face = f; caps(); onKeys(held, 0) } { const v = room.course?.act === 16 && room.course.armed; if (v !== rushing) { rushing = v; if (sel.id === COILED) steps() } } if (urlWant && (urlT -= dt) <= 0) flush() },
+    key(e) { const k = bitOfKey(e.code), n = !k && /^Digit(\d)$/.exec(e.code); if (n) { if (!e.repeat) call(FIGHTERS[(+n[1] + 9) % 10].id); return true } if (e.code === 'KeyP' && !e.repeat) { room.frozen = !room.frozen; return true } if (!k) return e.code === 'Enter' && document.activeElement === document.body; e.preventDefault(); if (e.repeat) return true; room.frozen = false; setDev('keys'); if (open()) { flush(); app.go(fold(false), true) } if (document.activeElement?.matches('.mv,.whos')) document.activeElement.blur(); room.press(k); return true },
+    up(e) { const k = bitOfKey(e.code); if (k && room.live) room.release(k) }, blur() { if (room.live) { room.clear(); fingers.clear() } },
+    pad(b, n) { // the same buttons as in a fight; the two left over walk through the list
+      const k = (n.l ? 1 : 0) | (n.r ? 2 : 0) | (n.u ? 4 : 0) | (n.d ? 8 : 0) | (b(2) ? 16 : 0) | (b(0) ? 32 : 0) | (b(1) ? 64 : 0) | (b(5) ? 128 : 0) | (b(3) ? 256 : 0), s = b(4) ? -1 : b(6) ? 1 : 0; if (k || s) setDev('pad'); room.pad(k); if (s && s !== this.was) room.show(LIST[(LIST.indexOf(sel) + s + LIST.length) % LIST.length].id); this.was = s; { const w = b(7) ? 1 : b(8) ? -1 : 0; if (w && w !== this.whoWas) { setDev('pad'); const i = FIGHTERS.findIndex(f => f.id === who); call(FIGHTERS[(i + w + 10) % 10].id) } this.whoWas = w } if (n.start && !this.st) app.go('/'); this.st = n.start },
+    esc: () => open() ? fold(false) : '/',
+  }
+  function call(id) { if (id === who) return; flush(); const u = `/practice/${id}/${move(sel.id, id).id}`, q = new URLSearchParams(location.search); q.delete('robots'); app.go(u + (q.size ? '?' + q : '')) } // an address of its own: Back brings the last robot in again
+  function flush() { if (!urlWant) return; if (urlWant !== location.pathname + location.search && location.pathname.startsWith('/practice/')) history.replaceState(null, '', urlWant); urlWant = null; urlT = .4 } // browsers allow only so many address changes a minute
+}

@@ -1,0 +1,21 @@
+// Frame sheets and stills of the living home screen.
+// node tool/home.mjs '[{"url":"/?seed=1&move=flex","vp":[1920,1080],"sheet":"out.png","from":0,"to":4,"n":16,"crop":[x,y,w,h],"do":[[1.2,"poke","chest",dx,dy],[2,"mouse",.5,.4]]}]'
+// Time is stepped by hand (1/60 s), so a sheet always shows the same frames.
+import { createRequire } from 'module'; import fs from 'fs'; import { serve } from './serve.mjs'
+const pw = (await import('../../tools/playwright.mjs')).default
+const jobs = JSON.parse(process.argv[2].startsWith('[') ? process.argv[2] : fs.readFileSync(process.argv[2], 'utf8')), { s, url } = await serve(0); setTimeout(() => { console.log('TIMEOUT'); process.exit(2) }, +(process.env.T || 170) * 1000).unref()
+const b = await pw.chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--use-angle=metal', '--hide-scrollbars'] }); let p, ctx, was = ''; const t0 = Date.now()
+for (const j of jobs) {
+  const vp = j.vp || [1280, 720], key = vp + (j.touch || '') + (j.calm || ''); if (key !== was) { await ctx?.close(); ctx = await b.newContext({ viewport: { width: vp[0], height: vp[1] }, deviceScaleFactor: j.dpr || 1, hasTouch: !!j.touch, reducedMotion: j.calm ? 'reduce' : 'no-preference' }); p = await ctx.newPage(); was = key
+    const said = new Set(); p.on('console', m => { const t = m.text().slice(0, 900); if (/error|warn/.test(m.type()) && !said.has(t)) { said.add(t); console.log(t) } }); p.on('pageerror', e => console.log('ERR', e.stack.slice(0, 700))) }
+  await p.goto(url + (j.url || '/?seed=1')); await p.waitForFunction('window.kb && kb.ready', null, { timeout: 90000 }); await p.evaluate(() => { kb.hold = true; kb.log = []; kb.listeners.add((n, d) => kb.log.push([+kb.home.time.toFixed(2), n, d.name || d.side || d.what || d.part || '', d.strength == null ? '' : +d.strength.toFixed(2)])); for (let i = 0; i < 70; i++) kb.tick(1 / 60) })
+  await p.waitForTimeout(700)
+  const acts = [...(j.do || [])].sort((a, b) => a[0] - b[0]), cols = j.cols || 4, n = j.n || 12, W = j.w || 480, crop = j.crop || [0, 0, vp[0], vp[1]], shots = [], from = j.from ?? 0, to = j.to ?? 3
+  if (j.start) await p.evaluate(j.start)
+  let t = 0; const run = async u => { while (t < u - 1e-6) { const next = Math.min(u, acts.length ? Math.max(acts[0][0], t) : u); await p.evaluate(k => { for (let i = 0; i < k; i++) kb.home.tick(1 / 60) }, Math.round((next - t) * 60)); t = next; while (acts.length && acts[0][0] <= t + 1e-6) { const [, a, ...v] = acts.shift(); await p.evaluate(([a, v]) => { const h = kb.home; if (a === 'mouse') { const m = h.mouse; m.x = v[0] * h.l.W; m.y = v[1] * h.l.H; m.in = true; m.moved = h.time } else if (a === 'away') h.gone(); else if (a === 'poke') h.pokePart(v[0], v[1] || 0, v[2] || 0); else if (a === 'eval') (0, eval)(v[0]) }, [a, v]) } } }
+  for (let i = 0; i < n; i++) { const u = from + (to - from) * i / Math.max(1, n - 1); await run(u); await p.evaluate(() => kb.stage.frame(0)); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); shots.push([u, await p.screenshot({ type: j.out ? 'png' : 'jpeg', ...(j.out ? {} : { quality: 88 }), clip: { x: crop[0], y: crop[1], width: crop[2], height: crop[3] } })]) }
+  if (j.out) fs.writeFileSync(j.out, shots.at(-1)[1]); else {
+    const H = Math.round(W * crop[3] / crop[2]), q = await ctx.newPage(); await q.setViewportSize({ width: W * cols, height: H * Math.ceil(n / cols) }); await q.setContent(`<style>*{margin:0}body{display:grid;grid-template-columns:repeat(${cols},${W}px);background:#333}div{position:relative;height:${H}px;outline:1px solid #fff}img{width:${W}px;height:${H}px}b{position:absolute;left:4px;top:2px;font:700 15px Helvetica;background:#fff;padding:1px 4px}</style>` + shots.map(([u, d]) => `<div><img src="data:image/jpeg;base64,${d.toString('base64')}"><b>${u.toFixed(2)}</b></div>`).join('')); await q.waitForTimeout(150); await q.screenshot({ path: j.sheet, type: /jpg$/.test(j.sheet) ? 'jpeg' : 'png' }); await q.close() }
+  if (j.eval) console.log(j.sheet || j.out, JSON.stringify(await p.evaluate(j.eval))); if (j.log) console.log('events', JSON.stringify(await p.evaluate(() => kb.log)))
+}
+console.log('done', Date.now() - t0, 'ms'); await b.close(); s.close(); process.exit(0)

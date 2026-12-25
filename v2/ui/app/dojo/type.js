@@ -1,0 +1,12 @@
+// The giant letters behind the training: each glyph hangs on springs and jolts when something hits it.
+import { clamp } from './num.js'
+export class Glyphs {
+  constructor(type, rand) { this.type = type; this.rand = rand; this.l = []; this.key = '' }
+  bind() { const g = this.type.glyphs('move'); if (g.length && this.l[0]?.e === g[0].e && this.l.length === g.length) { g.forEach((n, i) => Object.assign(this.l[i], n)); return } this.l = g.map(n => ({ ...n, X: 0, Y: 0, R: 0, Q: 0, vx: 0, vy: 0, vr: 0, vq: 0, tilt: 0, tt: 0 })) }
+  // a blow at a pixel; strength 0..1
+  jolt(px, py, k, calm) { if (!this.l.length || k < .06) return 0; if (calm) k *= .25; let best = 0, bd = 1e9; this.l.forEach((g, i) => { const d = Math.hypot(Math.max(g.x - px, px - g.x - g.w, 0), Math.max(g.y - py, py - g.y - g.cap, 0)); if (d < bd) { bd = d; best = i } }); const b = this.l[best], reach = b.cap * .7; if (bd > reach) return 0; k *= 1 - .6 * bd / reach
+    this.l.forEach((g, i) => { const d = Math.hypot(g.x + g.w / 2 - px, g.y + g.cap / 2 - py) / (b.cap * 1.5), f = k * (i === best ? 1 : Math.max(0, .42 - d * .16)); if (f < .02) return; const s = Math.sign(g.x + g.w / 2 - px) || 1, r = this.rand.in(.8, 1.2); g.vx += s * f * .55 * r; g.vy += (i === best ? -.5 : -.8) * f * r; g.vr += s * f * 110 * r; g.vq += f * (i === best ? 3.4 : 1.6); if (i === best && k > .72 && this.rand.chance(.5)) { g.tilt = s * this.rand.in(5, 10); g.tt = this.rand.in(1.1, 2.4) } }); return k }
+  stamp(k = 1) { for (const g of this.l) { g.vq += 1.5 * k; g.vy -= .12 * k; g.vr += this.rand.in(-16, 16) * k } }
+  tick(dt) { const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n; for (const g of this.l) { if (g.tt > 0 && (g.tt -= dt) <= 0) g.tilt = 0; for (let i = 0; i < n; i++) { const s = (a, v, w, z, to = 0) => { g[v] += (-w * w * (g[a] - to) - 2 * z * w * g[v]) * h; g[a] += g[v] * h }; s('X', 'vx', 17, .24); s('Y', 'vy', 16, .26); s('R', 'vr', g.tilt ? 11 : 18, .16, g.tilt); s('Q', 'vq', 33, .12) }
+      const m = Math.abs(g.X) + Math.abs(g.Y) + Math.abs(g.R) * .01 + Math.abs(g.Q); if (m < 3e-4 && !g.on) continue; g.on = m >= 3e-4; const q = clamp(g.Q, -.12, .12), c = g.cap; g.e.style.transformOrigin = `50% ${(g.top + (g.tilt ? .06 : .5) * c).toFixed(1)}px`; g.e.style.transform = g.on ? `translate(${(g.X * c).toFixed(2)}px,${(g.Y * c).toFixed(2)}px) rotate(${g.R.toFixed(3)}deg) scale(${(1 + q * .5).toFixed(4)},${(1 - q).toFixed(4)})` : '' } }
+}

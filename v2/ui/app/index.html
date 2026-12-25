@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Knockbots</title>
+<meta name="theme-color" content="#ffbb0e">
+<link rel="icon" href="/assets/icon.svg">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ring/ring.css">
+<link rel="stylesheet" href="/pick/pick.css">
+<link rel="stylesheet" href="/setfun/setfun.css">
+<script type="importmap">{"imports":{"three":"/lib/build/three.module.js","three/addons/":"/lib/examples/jsm/"}}</script>
+</head>
+<body data-view="boot">
+<div id="field" aria-hidden="true"><i class="half a"></i><i class="half b"></i></div>
+<div id="type" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="shroud" aria-hidden="true"></div>
+<main id="ui" tabindex="-1"></main>
+<div id="boot" role="status"><i class="third" aria-hidden="true"></i><p id="bootText">Loading</p></div>
+<div id="fps" hidden></div>
+<noscript><p class="plain">Knockbots needs JavaScript.</p></noscript>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

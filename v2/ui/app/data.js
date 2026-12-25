@@ -1,0 +1,81 @@
+// Fighters in engine order. Names, styles, signatures and traits are v1's texts; paint colours follow section 4 of the art bible.
+// story, line = where the robot comes from, and one line about it: the choice page (the same story: v2/docs/CHARACTERS.md, "Where from"; at most five short lines beside the robot at 1280 x 720)
+// move = his signature move in clear words: what happens, when to press, what it brings (pause list, loading card; rules: v2/engine/rules/CONTRACT.md)
+// lesson = the lesson of the own move in the practice room, /practice/<robot>/<lesson>
+// ready = has its new model everywhere, own = its own body and clips in the fights and on the pages that show it (bodies.js); the home screen and the practice room still belong to Volt
+// paint = the flat field, ink = type on the field, shade = shadow on the field, rel = proportions (art bible, section 4)
+export const FIGHTERS = [
+  { id: 'volt', name: 'Volt', style: 'Boxer', sig: 'Circuit Breaker', sigDoes: 'Rush punch, then an uppercut', story: 'Built to power an old theatre. One night the star didn’t show up, so he walked on stage. He never left.', line: 'Look, but don’t touch.', lesson: 'full-coil', move: 'Rush in with a punch. Three clean jabs charge it up. Then, if the punch lands, press again for an uppercut.', trait: 'Jabs recharge the rush', note: 'Each clean jab or low jab brings Circuit Breaker back sooner. Average armour.', paint: '#ffbb0e', ink: '#17130a', shade: '#a45a00', h: 1.96, ready: true },
+  { id: 'ronin', name: 'Ronin', style: 'Samurai', sig: 'Crimson Arc', sigDoes: 'Ranged crescent', story: 'He left home to learn patience. That was years ago, and he would like to be finished now.', line: 'Wants one fight without a mistake. Soon.', lesson: 'turned-blade', move: 'One long cut with the sword. Hold the button to wait, let go to strike. Early on, high and middle blows bounce off the blade.', trait: 'A perfect guard recharges it', note: 'A perfect guard brings Crimson Arc back sooner. Standard guard and arm protection.', paint: '#c2161f', ink: '#fff3e8', shade: '#4d0408', ground: '#3b4a7a', h: 1.98, own: true, alt: { paint: '#e8e2d4', ink: '#5a0a0c' } },
+  { id: 'halo', name: 'Halo', style: 'Aerial', sig: 'Ascension', sigDoes: 'Rising launch', story: 'Made to stand on a tower and be admired. She looked down, saw everything that was wrong, and came to remove it.', line: 'Never mention the bent feather.', lesson: 'high-dive', move: 'A strike that shoots up from the floor. If it lands, press Kick to dive back down, or a direction to choose where you land.', trait: 'Steers in the air', note: 'Steer a jump before attacking. Hard punches on the ground and in the air, fragile armour.', paint: '#e6ebee', ink: '#14202c', shade: '#8c9cab', h: 2.06, own: true, alt: { paint: '#2b3038', ink: '#ffffff' } },
+  { id: 'titan', name: 'Titan', style: 'Wrestler', sig: 'Aftershock', sigDoes: 'Fists close, shockwave far', story: 'A recovery truck that pulled broken machines out of ditches. Things kept falling on him, so they added armour.', line: 'Only wants to help. Sorry about your arm.', lesson: 'both-fists', move: 'Both fists come down: hard blow close up, a wave along the floor from afar. Press forward after the button to step in first.', trait: 'Resists knockback', note: 'Heavy throws, armoured legs and a strong guard. Slowest walk.', paint: '#64702f', ink: '#fbf8ea', shade: '#262c0e', ground: '#467a82', h: 1.94, own: true, alt: { paint: '#8a6a35', ink: '#fff6e0' } },
+  { id: 'viper', name: 'Viper', style: 'Assassin', sig: 'Sidewinder', sigDoes: 'Low slide', story: 'She ran a small repair shop. She was kind, she was careful, and no customer ever came back.', line: 'She will find the joint that hurts.', lesson: 'through-the-legs', move: 'Slide in low, under high blows. If it lands, press forward to slide right through and get up behind the other robot.', trait: 'Slides under high strikes', note: 'Fastest walk, weak guard and fragile limbs.', paint: '#0b7a5e', ink: '#f1ffe9', shade: '#010f0c', ground: '#04382c', h: 1.9, own: true, alt: { paint: '#c98a1e', ink: '#0d0f16' } },
+  { id: 'echo', name: 'Echo', style: 'Kickboxer', sig: 'Rebound', sigDoes: 'Somersault kick', story: 'She tested shoes in a factory, a million hops a year. When it closed it got quiet, so she hopped away.', line: 'Laughs before her own jokes. Play along!', lesson: 'over-the-top', move: 'A somersault kick. If it lands, hold forward to fly over the other robot. You land behind it, and it stays dizzy for longer.', trait: 'Tap jump twice to turn back', note: 'Jump twice to reverse direction. Reinforced legs, vulnerable arms.', paint: '#cf2478', ink: '#fff2f8', shade: '#5b0634', ground: '#4b0a2e', h: 1.92, own: true, alt: { paint: '#9bc31a', ink: '#141b02' } },
+  { id: 'frost', name: 'Frost', style: 'Sentinel', sig: 'Cold Snap', sigDoes: 'Ice lance and a patch of ice', story: 'Thirty years a freezer in a licence office. He has read every form. Now he inspects fights.', line: 'Would love a thank you. Will not say so.', lesson: 'thin-ice', move: 'A lance of cold that leaves ice on the floor. The ice slows the other robot. Press back after the button to lay it close to you.', trait: 'Slows movement', note: 'Reinforced guard, hard throws and kicks. Slow footwork.', paint: '#86bbe4', ink: '#0c1d2e', shade: '#3c72a2', h: 1.98, own: true, alt: { paint: '#8e2f2a', ink: '#ffece6' } },
+  { id: 'anubis', name: 'Anubis', style: 'Mystic', sig: 'Gravity Well', sigDoes: 'Gravity pull or push', story: 'He guarded a golden scale in a museum. Nobody came to be weighed, so he went out to find them.', line: 'Quiet, please. He is deciding.', lesson: 'pull-and-push', move: 'Pull the other robot towards you. Hold the button to draw it in slowly first. Press back after the button to push it away instead.', trait: 'Delays the enemy recharge', note: 'Hard throws and mobile footwork. Light limb protection.', paint: '#c9a24b', ink: '#16110a', shade: '#6d4d10', h: 2.04, own: true, alt: { paint: '#e4dfd2', ink: '#16110a' } },
+  { id: 'brass', name: 'Brass', style: 'Slugger', sig: 'Boiler Punch', sigDoes: 'Piston strike with steam', story: 'The oldest boiler in town. They stopped making his parts, so he stopped breaking.', line: 'Loud, warm, and scared of going cold.', lesson: 'full-steam', move: 'One very heavy punch. Every blow you give or take adds steam, and steam makes it harder. Press forward to walk while winding up.', trait: 'Crushes guard', note: 'Toughest armour and hard throws. Light blows, vulnerable legs.', paint: '#d3631a', ink: '#1a0d03', shade: '#732800', h: 1.94, own: true, alt: { paint: '#2f7d74', ink: '#ffffff' } },
+  { id: 'onyx', name: 'Onyx', style: 'Berserker', sig: 'Rift Claw', sigDoes: 'Claw, and a second claw', story: 'Forged as one of a pair, thrown away when a horn broke. It climbed back out of the scrapyard alone.', line: 'It goes for whatever you still have two of.', lesson: 'second-claw', move: 'Leap in with one claw. If it hits or is guarded, press again for the second claw. When you are badly hurt, that one heals you.', trait: 'Heals when badly hurt', note: 'Strong uppercut, fragile armour. Rift Claw restores health when Onyx is badly hurt.', paint: '#54565f', ink: '#ffffff', shade: '#1d1e24', h: 2.02, own: true, alt: { paint: '#d9d0bd', ink: '#1d1e24' } },
+]
+// at: where the picture shows the place, in percent: across while the door is closed, across while it is open, down in the flat strips of a phone
+// ready: can be fought in now. The others can be looked at, and say that they are coming.
+export const ARENAS = [
+  { id: 'neon_heights', at: [66, 60, 36], name: 'Neon Heights', place: 'Rooftop at night, after rain', ready: true, a: '#1c2440', b: '#e0348f' },
+  { id: 'sunset_shrine', at: [55, 60, 30], name: 'Sunset Shrine', place: 'Stone court at sunset', ready: true, pic: '/assets/plate_sunset_shrine.webp', a: '#e8761f', b: '#5b3a78' },
+  { id: 'ironworks', at: [60, 60, 48], name: 'Ironworks', place: 'Steel mill casting hall', ready: true, pic: '/assets/plate_ironworks.webp', a: '#2a2a2c', b: '#f2650f' },
+  { id: 'earthrise', at: [45, 48, 56], name: 'Earthrise', place: 'Landing deck on the Moon', ready: true, pic: '/assets/plate_earthrise.webp', a: '#0b0d12', b: '#3f86d8' },
+  { id: 'lost_circuit', at: [29, 34, 56], name: 'Lost Circuit', place: 'Flooded jungle ruin', ready: true, pic: '/assets/plate_lost_circuit.webp', a: '#2c5b43', b: '#33c4a4' },
+  { id: 'overdrive', at: [49, 66, 28], name: 'Overdrive', place: 'Techno hall full of machines', ready: true, lights: true, sound: 'ironworks', pic: '/assets/plate_overdrive.webp', a: '#2b1050', b: '#c6ff3d' },
+  { id: 'blackout', at: [95, 52, 62], name: 'Blackout', place: 'No light but your own lamps', ready: true, sound: 'earthrise', pic: '/assets/plate_blackout.webp', a: '#050507', b: '#23252c' },
+]
+export const LEVELS = [
+  { id: 'training', name: 'Training', does: 'The opponent stands still' }, { id: 'easy', name: 'Easy', does: 'Slow to react' },
+  { id: 'normal', name: 'Normal', does: 'A fair fight' }, { id: 'hard', name: 'Hard', does: 'Blocks and counters' },
+]
+// What a hard fight does to the robots. The first one is meant when an address says nothing (?parts=)
+export const MODES = [{ id: 'break', name: 'Break apart', rule: 'Robots break apart', does: 'Arms and legs can come off' }, { id: 'whole', name: 'Stay whole', rule: 'Robots stay whole', does: 'Robots keep all parts' }]
+// Move list: v1's guide. keys are for a fighter who faces right.
+export const MOVES = [
+  { id: 'jab', touch: 'Jab', name: 'Jab', keys: 'J', clip: 'jab_L', group: 'Strikes', tip: 'The fastest strike. Chain up to three.' },
+  { id: 'kick', touch: 'Kick', name: 'Kick', keys: 'K', clip: 'boot_R', group: 'Strikes', tip: 'Longer reach than a jab, slower to start.' },
+  { id: 'throw', touch: 'Throw', name: 'Throw', keys: 'L', clip: 'throw', group: 'Strikes', tip: 'Goes through a guard. Needs both arms, and you have to be close.' },
+  { id: 'signature', touch: 'Special', name: 'Circuit Breaker', keys: 'I', clip: 'sig_circuit_breaker', group: 'Strikes', tip: 'Rush in with a punch. Three clean jabs first: then press again after a hit for an uppercut.' },
+  { id: 'uppercut', touch: 'Down, forward + Jab', name: 'Uppercut', keys: 'S+D+J', clip: 'upper', group: 'Strikes', tip: 'Hits a jumping opponent.' },
+  { id: 'backfist', touch: 'Guard + Jab', name: 'Backfist', keys: 'Space+J', clip: 'backfist_R', group: 'Strikes', tip: 'A full spin. Leaves you open when it misses.' },
+  { id: 'roundhouse', touch: 'Away + Kick', name: 'Roundhouse', keys: 'A+K', clip: 'roundhouse', group: 'Strikes', tip: 'Steps forward and reaches furthest.' },
+  { id: 'headbutt', touch: 'Away + Jab', name: 'Headbutt', keys: 'A+J', clip: 'headbutt', group: 'Strikes', tip: 'Works even without arms.' },
+  { id: 'low-jab', touch: 'Down + Jab', name: 'Low jab', keys: 'S+J', clip: 'low_R', group: 'Low', tip: 'A quick punch while ducking.' },
+  { id: 'sweep', touch: 'Down + Kick', name: 'Sweep', keys: 'S+K', clip: 'sweep', group: 'Low', tip: 'Trips an opponent who guards high.' },
+  { id: 'guard', touch: 'Guard', name: 'Guard', keys: 'Space', clip: 'block', group: 'Defence', tip: 'Tap it just before a hit for a perfect guard. Walking back also guards.' },
+  { id: 'low-block', touch: 'Down + Guard', name: 'Low block', keys: 'S+Space', clip: 'block_low', group: 'Defence', tip: 'Stops sweeps.' },
+  { id: 'duck', touch: 'Down', name: 'Duck', keys: 'S', clip: 'duck', group: 'Defence', tip: 'High strikes pass over you.' },
+]
+export const by = (list, id, or = 0) => list.find(x => x.id === id) || list[or]
+FIGHTERS.forEach((f, n) => { f.n = n }) // the engine's number
+// How much room a robot takes on the result poster over his whole winning move: left, right and up from the middle of his feet, in metres; draw: standing. Measured by ui/tool/winbox.mjs
+export const WINBOX = { volt: [-.74, .68, 2.35], ronin: [-.65, .47, 2.16], halo: [-.66, .59, 2.03], titan: [-.61, .96, 1.84], viper: [-.59, .55, 1.86], echo: [-.57, .62, 2.4], frost: [-.69, .69, 2.02], anubis: [-.53, .43, 2.24], brass: [-.97, .88, 2], onyx: [-.77, 1.03, 1.95], draw: [-.78, 1.08, 2.32] }
+// One line per fighting style (ai/robots.js), shown when a fight begins
+export const STYLES = {
+  volt: 'In and out: two jabs, one step back, and a pose for you.', ronin: 'Waits for a long time. Then one blow.', halo: 'Keeps far away, flies in with a kick and leaves again.',
+  titan: 'Walks in behind his guard and grabs. Then he is sorry.', viper: 'Slow, slow, bite: goes for your legs and is gone.', echo: 'Never quiet. Kicks on three and jumps over you.',
+  frost: 'By the form: warning, kick, nod, uppercut. Always in this order.', anubis: 'Stands still and raises his palm. Pulls you in and throws.', brass: 'Only walks forwards. Jabs, headbutts, and a boiler that fills up.', onyx: 'Bursts of three from below, no guard. Answers every hit.' }
+// What to do about each tell (docs/CHARACTERS.md, section 12)
+// The signatures of version 2: what one sees of the opponent's, and the answer (ring/signs.js says when). Every answer is tried out against the rules: ui/tool/signcheck.mjs
+export const SIGNS = {
+  volt: [{ see: 'three lights beside Circuit Breaker', answer: 'Guard, then throw' }], ronin: [{ see: 'the sword stays half drawn', answer: 'Throw or sweep him now' }], halo: [{ see: 'she comes down after your guard', answer: 'Kick now' }],
+  titan: [{ at: 'far', see: 'both fists go up, far away', answer: 'Jump over the wave' }, { at: 'near', see: 'both fists go up, close to you', answer: 'Guard high' }],
+  viper: [{ see: 'she slides through and rises behind you', answer: 'Jab at once' }], echo: [{ see: 'she springs off your guard', answer: 'Kick now' }], frost: [{ see: 'ice on the floor slows your steps', answer: 'Jump over it or wait' }],
+  anubis: [{ see: 'the palm pulls you in', answer: 'Guard until it ends' }], brass: [{ see: 'five lights beside Boiler Punch', answer: 'Jump over it, then kick' }], onyx: [{ see: 'one claw is up, the other follows', answer: 'Guard both, then throw' }] }
+// The second step of the player's own signature, shown in the fight (ring/signs.js says when it counts). key: S the button of the signature, K kick, F forward, B back
+// how: the word before the key, does: what comes of it. start: chosen while the move begins, so the key also stands beside the name while the move is ready
+export const STEPS = {
+  volt: [{ key: 'S', how: 'Again', does: 'Uppercut' }], ronin: [{ key: 'S', how: 'Hold', does: 'The sword waits', start: true }], halo: [{ key: 'K', how: 'Then', does: 'Dive' }],
+  titan: [{ key: 'F', how: 'Hold', does: 'Step in', start: true }], viper: [{ key: 'F', how: 'Hold', does: 'Slide through' }], echo: [{ key: 'F', how: 'Hold', does: 'Over the head' }],
+  frost: [{ key: 'B', how: 'Hold', does: 'Ice close by', start: true }], anubis: [{ key: 'S', how: 'Hold', does: 'Draw in', start: true }, { key: 'B', how: 'or', does: 'Push away', start: true }],
+  brass: [{ key: 'F', how: 'Hold', does: 'Walk in', start: true }], onyx: [{ key: 'S', how: 'Again', does: 'Second claw' }] }
+export const ANSWERS = { coil: 'Guard, then throw', pose: 'Kick now', guard: 'Walk in and throw', thumb: 'Jump up, kick on the way down', encore: 'Uppercut when she is at the top', hand: 'Throw him now', slide: 'Jump up, kick on the way down', hood: 'Throw now', silence: 'Guard, then sweep', three: 'Duck, then uppercut',
+  warning: 'A kick comes: guard it', nod: 'Step back, then kick', interrupted: 'He goes on with the uppercut', palm: 'Guard, or jump in with a kick', hands: 'Jab, jab, jab', point: 'Step back, then kick', clank: 'Sweep now', answer: 'Step back, then roundhouse' }
+
+// The same robot twice: the second one wears its other paint (a robot may bring its own as `alt`), on its body, its plate and in the menus' colours
+// the flat field behind a robot: its paint, or its own ground where the body has the same colour as the paint and would lose its outline
+export const ground = f => f.alt?.paint === f.paint ? f.paint : f.ground || f.paint
+export const rival = (p1, p2) => p1.id === p2.id ? { ...p2, ...(p2.alt || { paint: '#3f7fe0', ink: '#ffffff' }), other: true } : p2

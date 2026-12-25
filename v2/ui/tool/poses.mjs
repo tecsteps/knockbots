@@ -1,0 +1,7 @@
+import { createRequire } from 'module'; import { serve } from './serve.mjs'
+const pw = (await import('../../tools/playwright.mjs')).default; const { s, url } = await serve(0)
+const b = await pw.chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--use-angle=metal'] }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); setTimeout(() => process.exit(2), 100000).unref()
+await p.goto(url + '/'); await p.waitForFunction('window.kb&&kb.ready'); await p.waitForTimeout(1200)
+const L = process.argv[2].split(' '), im = await p.evaluate(async L => { kb.hold = true; document.querySelector('#type').style.opacity = 0; const c = document.createElement('canvas'), n = L.length, cols = Math.min(6, n); c.width = cols * 320; c.height = Math.ceil(n / cols) * 380; const x = c.getContext('2d'); x.fillStyle = '#ffbb0e'; x.fillRect(0, 0, c.width, c.height); x.font = '20px Archivo'; const st = kb.stage, bot = st.bots[0].bot
+  L.forEach((q, i) => { const [cl, f, yaw] = q.split(':'); if (yaw) st.bots[0].yaw = +yaw; bot.pose(cl, +f, 0, 0, true); st.frame(0); const W = st.canvas.width, H = st.canvas.height; x.drawImage(st.canvas, W * .33, H * .02, W * .4, H * .8, (i % cols) * 320, (i / cols | 0) * 380 + 20, 320, 360); x.fillStyle = '#000'; x.fillText(q, (i % cols) * 320 + 6, (i / cols | 0) * 380 + 20) }); return c.toDataURL('image/png') }, L)
+;(await import('fs')).writeFileSync('shots/poses.png', Buffer.from(im.split(',')[1], 'base64')); await b.close(); s.close(); process.exit(0)

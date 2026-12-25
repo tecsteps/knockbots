@@ -1,0 +1,12 @@
+// What the other nine sound like while they work here: their own motors, swings and landings and all the sounds of their signature, out of the packs of the fights (audio/mix/dist).
+// Volt keeps the recordings made for this room (knocks.js, v_*). Nothing is copied: a new mix is heard here too.
+const FAM = { v_arm: ['joint', .4], v_heavy: ['drive_burst', .8], v_swing: ['air', .6], v_leg: ['air', .9], v_joint: ['joint', .3], v_jump: ['jump', .7], v_land: ['land', .7] } // the room's words for it and those of the fight
+const AT = { ronin: { turned: 'sig_turned', out: 'signature_wave' }, halo: { encore: 'sig_encore', out: 'signature_release' }, titan: { fists: 'sig_fists', wave: 'signature_wave', start: 'signature_charge' }, viper: { through: 'sig_choice', out: 'signature_release' }, echo: { over: 'sig_choice', out: 'signature_release' }, frost: { ice: 'sig_ice_grows', slip: 'sig_ice_creaks', out: 'signature_wave' }, anubis: { pull: 'sig_pull', push: 'sig_push' }, brass: { out: 'signature_release' }, onyx: { second: 'sig_second', out: 'sig_claw', heal: 'sig_heals' } }
+const takes = l => Array.isArray(l.clips) ? l.clips : Object.values(l.clips).flat()
+export class Own {
+  constructor(moves) { this.m = moves; this.id = moves.robot; this.heard = {} }
+  async load() { const c = this.m.content, r = this.slots = c.robots[this.id].slots, S = c.sounds, want = new Set(Object.values(r).filter(k => S[k] && /air|burst|effort|joint|jump|land|sig/.test(k)).flatMap(k => S[k].layers.flatMap(takes))); for (const p of new Set([...want].map(k => c.clips[k]?.pack).filter(Boolean))) await this.m.bank.some(p, want); this.ready = true; return this }
+  slot(s, k = .7, x = 0, wait = 0) { const m = this.m, id = this.slots?.[s]; if (!this.ready || !id || !m.voices || m.ctx.state !== 'running') return false; const go = () => { m.side.x = x; const n = m.voices.play(id, { name: s, side: 0, tick: 0, x, y: 1.2, params: { energy: k, mass: m.side.mass, strength: k, power: k }, tags: { ...m.tags, material: 'plate' } }, m.ctx.currentTime + .004, m.side, { time: 1 }); if (n) this.heard[s] = (this.heard[s] || 0) + 1 }; wait > .02 ? setTimeout(go, wait * 1000) : go(); return true }
+  fam(f, db, wait, x) { const s = FAM[f]; return s ? this.slot(s[0], Math.min(1, s[1] * 10 ** (db / 60)), x, wait) : true }
+  power(d, x) { const s = d.at === 'start' ? 'signature_charge' : AT[this.id]?.[d.at]; if (s) this.slot(s, d.strength ?? .7, x) }
+}

@@ -1,0 +1,462 @@
+{
+ "version": 1,
+ "name": "spar",
+ "height": 1.255,
+ "height_with_antenna": 1.394,
+ "axes": "glTF: +X front, +Y up, -Z its left. Every joint rests with identity rotation.",
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "hips",
+   "parent": "root",
+   "head": [
+    0.0,
+    0.36,
+    -0.0
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "head": [
+    0.0,
+    0.465,
+    -0.0
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "head": [
+    0.0,
+    0.505,
+    -0.0
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "chest",
+   "head": [
+    0.0,
+    0.842,
+    -0.0
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "head": [
+    0.0,
+    0.892,
+    -0.0
+   ]
+  },
+  {
+   "name": "antenna",
+   "parent": "head",
+   "head": [
+    -0.012,
+    1.243,
+    -0.0
+   ]
+  },
+  {
+   "name": "arm_L",
+   "parent": "chest",
+   "head": [
+    0.0,
+    0.69,
+    -0.258
+   ]
+  },
+  {
+   "name": "arm_R",
+   "parent": "chest",
+   "head": [
+    0.0,
+    0.69,
+    0.258
+   ]
+  },
+  {
+   "name": "fore_L",
+   "parent": "arm_L",
+   "head": [
+    0.0189,
+    0.5723,
+    -0.3215
+   ]
+  },
+  {
+   "name": "fore_R",
+   "parent": "arm_R",
+   "head": [
+    0.0189,
+    0.5723,
+    0.3215
+   ]
+  },
+  {
+   "name": "hand_L",
+   "parent": "fore_L",
+   "head": [
+    0.0364,
+    0.4633,
+    -0.3802
+   ]
+  },
+  {
+   "name": "hand_R",
+   "parent": "fore_R",
+   "head": [
+    0.0364,
+    0.4633,
+    0.3802
+   ]
+  },
+  {
+   "name": "thigh_L",
+   "parent": "hips",
+   "head": [
+    0.0,
+    0.3,
+    -0.112
+   ]
+  },
+  {
+   "name": "thigh_R",
+   "parent": "hips",
+   "head": [
+    0.0,
+    0.3,
+    0.112
+   ]
+  },
+  {
+   "name": "shin_L",
+   "parent": "thigh_L",
+   "head": [
+    0.0,
+    0.2,
+    -0.116
+   ]
+  },
+  {
+   "name": "shin_R",
+   "parent": "thigh_R",
+   "head": [
+    0.0,
+    0.2,
+    0.116
+   ]
+  },
+  {
+   "name": "foot_L",
+   "parent": "shin_L",
+   "head": [
+    0.0,
+    0.098,
+    -0.12
+   ]
+  },
+  {
+   "name": "foot_R",
+   "parent": "shin_R",
+   "head": [
+    0.0,
+    0.098,
+    0.12
+   ]
+  }
+ ],
+ "parts": {
+  "chest_plate": {
+   "mesh": "spar_chest_plate",
+   "bones": [
+    "chest"
+   ],
+   "with": [],
+   "wound": "spar_wound_chest_plate",
+   "centre": [
+    0.1422,
+    0.6398,
+    -0.0
+   ],
+   "half": [
+    0.1051,
+    0.1499,
+    0.2771
+   ]
+  },
+  "back_plate": {
+   "mesh": "spar_back_plate",
+   "bones": [
+    "chest"
+   ],
+   "with": [],
+   "wound": "spar_wound_back_plate",
+   "centre": [
+    -0.1435,
+    0.6398,
+    -0.0
+   ],
+   "half": [
+    0.1064,
+    0.1499,
+    0.2771
+   ]
+  },
+  "bolt": {
+   "mesh": "spar_bolt",
+   "bones": [
+    "chest"
+   ],
+   "with": [],
+   "wound": null,
+   "centre": [
+    0.0941,
+    0.7552,
+    0.1392
+   ],
+   "half": [
+    0.0245,
+    0.0311,
+    0.0264
+   ]
+  },
+  "spring": {
+   "mesh": "spar_spring",
+   "bones": [
+    "chest"
+   ],
+   "with": [],
+   "wound": null,
+   "centre": [
+    0.0699,
+    0.4677,
+    0.2777
+   ],
+   "half": [
+    0.0139,
+    0.0721,
+    0.0253
+   ]
+  },
+  "head": {
+   "mesh": "spar_head",
+   "bones": [
+    "head",
+    "antenna"
+   ],
+   "with": [
+    "spar_eye_L",
+    "spar_eye_R",
+    "spar_face",
+    "spar_antenna"
+   ],
+   "wound": "spar_wound_head",
+   "centre": [
+    -0.0129,
+    1.0513,
+    -0.0
+   ],
+   "half": [
+    0.2131,
+    0.2038,
+    0.2505
+   ]
+  },
+  "antenna": {
+   "mesh": "spar_antenna",
+   "bones": [
+    "antenna"
+   ],
+   "with": [],
+   "wound": "spar_wound_antenna",
+   "centre": [
+    -0.012,
+    1.3114,
+    -0.0
+   ],
+   "half": [
+    0.0376,
+    0.0831,
+    0.0376
+   ]
+  },
+  "arm_L": {
+   "mesh": "spar_arm_L",
+   "bones": [
+    "arm_L",
+    "fore_L",
+    "hand_L"
+   ],
+   "with": [],
+   "wound": "spar_wound_arm_L",
+   "centre": [
+    0.0262,
+    0.5109,
+    -0.3672
+   ],
+   "half": [
+    0.0701,
+    0.2298,
+    0.1559
+   ]
+  },
+  "arm_R": {
+   "mesh": "spar_arm_R",
+   "bones": [
+    "arm_R",
+    "fore_R",
+    "hand_R"
+   ],
+   "with": [],
+   "wound": "spar_wound_arm_R",
+   "centre": [
+    0.0262,
+    0.5109,
+    0.3672
+   ],
+   "half": [
+    0.0701,
+    0.2298,
+    0.1559
+   ]
+  },
+  "leg_L": {
+   "mesh": "spar_leg_L",
+   "bones": [
+    "thigh_L",
+    "shin_L",
+    "foot_L"
+   ],
+   "with": [],
+   "wound": "spar_wound_leg_L",
+   "centre": [
+    0.0218,
+    0.1664,
+    -0.1229
+   ],
+   "half": [
+    0.1151,
+    0.1659,
+    0.0762
+   ]
+  },
+  "leg_R": {
+   "mesh": "spar_leg_R",
+   "bones": [
+    "thigh_R",
+    "shin_R",
+    "foot_R"
+   ],
+   "with": [],
+   "wound": "spar_wound_leg_R",
+   "centre": [
+    0.0218,
+    0.1664,
+    0.1229
+   ],
+   "half": [
+    0.1151,
+    0.1659,
+    0.0762
+   ]
+  }
+ },
+ "dents": {
+  "dent_head": {
+   "c": [
+    0.15,
+    1.2,
+    0.1
+   ],
+   "r": 0.108,
+   "push": [
+    -0.62,
+    -0.58,
+    -0.38
+   ],
+   "depth": 0.05,
+   "creases": 5,
+   "meshes": [
+    "head"
+   ]
+  },
+  "dent_chest": {
+   "c": [
+    0.215,
+    0.69,
+    0.055
+   ],
+   "r": 0.125,
+   "push": [
+    -1,
+    -0.1,
+    -0.12
+   ],
+   "depth": 0.058,
+   "creases": 6,
+   "meshes": [
+    "chest_plate",
+    "bolt",
+    "body",
+    "wound_chest_plate"
+   ]
+  },
+  "dent_belly": {
+   "c": [
+    0.25,
+    0.545,
+    -0.02
+   ],
+   "r": 0.122,
+   "push": [
+    -1,
+    0.06,
+    0.08
+   ],
+   "depth": 0.064,
+   "creases": 5,
+   "meshes": [
+    "chest_plate",
+    "body",
+    "wound_chest_plate"
+   ]
+  }
+ },
+ "triangles": {
+  "body": 11236,
+  "wound_arm_L": 687,
+  "wound_arm_R": 687,
+  "wound_leg_L": 687,
+  "wound_leg_R": 687,
+  "wound_head": 843,
+  "chest_plate": 1409,
+  "back_plate": 1846,
+  "wound_chest_plate": 1250,
+  "wound_back_plate": 1250,
+  "bolt": 180,
+  "spring": 844,
+  "head": 8717,
+  "eye_L": 234,
+  "eye_R": 234,
+  "face": 120,
+  "antenna": 1290,
+  "wound_antenna": 454,
+  "arm_L": 3017,
+  "arm_R": 3017,
+  "leg_L": 3064,
+  "leg_R": 3064
+ },
+ "total_triangles": 44817
+}

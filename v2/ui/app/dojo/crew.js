@@ -1,0 +1,31 @@
+// The other nine say something in the practice room too: with the voices they have in a fight (audio/voice/crew), at the moments their sentences fit. Rare, as with Volt, by the same rules (voice/practice.js).
+// Lines made for this room are used as soon as they are there: in audio/voice/crew/lines.json with event "practice" + a topic of practice.js (practiceIn, practiceSignature, practiceDone ...). Then the borrowed ones step back.
+import { Coach } from '../voice/practice.js'
+import { speechBus, fit, BLOWS } from '../voice/bus.js'
+import { Subtitles } from '../voice/subtitles.js'
+const FITS = { // sentences of the fights that make sense to or about Dent, and when
+  ronin: { start_1: ['Hat', 'HatOff'], start_2: ['In', 'Hide'], hurt_1: ['Punch'], hurt_2: ['Same', 'Mend'], part_1: ['Arm', 'Leg'], won_1: ['Miss'], won_3: ['Bored', 'Ready'], won_2: ['Signature', 'Done'] },
+  halo: { start_1: ['In', 'Mend'], start_2: ['Leg', 'Wrong'], won_1: ['Arm', 'Heap'], won_2: ['Signature', 'Ready'], won_3: ['Hat'], won_4: ['Done', 'Combo'], hurt_2: ['Punch', 'Poke', 'Kick'], hurt_1: ['Letters'] },
+  titan: { start_1: ['In', 'Throw'], start_2: ['Throw'], vs_echo: ['In', 'Hide'], hurt_1: ['Punch', 'Kick'], part_1: ['Arm', 'Bit'], won_1: ['Combo'], won_3: ['Heap', 'Head'], won_4: ['Mend'], won_5: ['Signature'], won_6: ['Done', 'Salute'] },
+  viper: { start_1: ['In'], start_2: ['In', 'Mend'], hurt_1: ['Punch', 'Poke'], hurt_2: ['Kick'], won_1: ['Combo'], won_2: ['Signature', 'Done'], won_3: ['Hide'], won_4: ['Head', 'Heap'], won_5: ['Leg', 'Arm'], part_1: ['Bit'] },
+  echo: { start_1: ['Signature', 'Combo'], start_2: ['In', 'Bored'], hurt_1: ['Punch', 'Kick'], part_1: ['Head', 'Heap', 'Letters'], won_2: ['Throw', 'Signature'], won_3: ['Done', 'Mend'], won_5: ['Bored', 'Nap'], won_6: ['Miss'], won_4: ['Copy'] },
+  frost: { start_1: ['Parry', 'Hide'], start_2: ['In', 'Poke'], hurt_1: ['Punch', 'Kick'], part_1: ['Arm', 'Leg'], won_1: ['Heap'], won_2: ['Letters', 'Head'], won_3: ['Done', 'Salute', 'Ready'], won_4: ['Bored'] },
+  anubis: { start_1: ['In', 'Hide'], start_2: ['Parry', 'Miss'], hurt_1: ['Punch'], part_1: ['Arm', 'Head'], won_1: ['Heap', 'Done'], won_3: ['Signature', 'Combo'], lost_1: ['In', 'Throw'] },
+  brass: { start_1: ['Mend'], start_2: ['In', 'Hide'], hurt_1: ['Punch', 'Kick'], won_1: ['Signature'], won_2: ['Combo', 'Letters'], won_3: ['Done'], won_4: ['Nap', 'Bored'] },
+  onyx: { start_1: ['In'], hurt_1: ['Punch', 'Kick'], part_1: ['Arm', 'Head'], low_1: ['Bored', 'Nap'], won_1: ['Signature', 'Hide'], won_2: ['Heap'], won_3: ['Done'] } }
+const STRIKE = new Set([5, 6, 7, 8, 9, 10, 15, 16, 26, 27, 28, 29])
+export async function createCrew({ ctx, out, duck = () => {}, kb, prefs, base = '/voice/' }) {
+  const get = async f => { const r = await fetch(base + f); if (!r.ok) throw Error(`${f}: ${r.status}`); return r }, all = await (await get('crew.json')).json(), clip = new Map(all.clips.map(c => [c.id, c])), buffers = new Map(), sub = new Subtitles(); sub.el.style.setProperty('--volt-says', 'clamp(84px, 13vh, 130px)')
+  let who = '', coach = null, now = null, timer = 0; const t = () => ctx.currentTime, volume = () => kb.volume('voice'), B = speechBus(ctx, out, BLOWS); B.volume(volume())
+  const hush = (fade = .06) => { const i = now; if (!i) return; now = null; i.g.gain.cancelScheduledValues(t()); i.g.gain.setTargetAtTime(0, t(), fade / 3); try { i.src.stop(t() + fade) } catch {} duck(false); sub.clear() }
+  const say = l => { if (!(volume() > 0) || ctx.state !== 'running') return null; hush(); const c = clip.get(l.id), src = ctx.createBufferSource(), g = ctx.createGain(), at = Math.max(c.lead, l.cue.offset || 0); src.buffer = buffers.get(l.id); g.gain.value = fit(c); src.connect(g); g.connect(B.in); src.start(t() + at - c.lead); sub.on = !!prefs.subs; sub.el.dataset.who = who[0].toUpperCase() + who.slice(1); now = { id: l.id, src, g, c, start: t() + at - c.lead, end: t() + at + c.length }; duck(true); C.log.push({ id: l.id, at: performance.now() + at * 1000 }); return { at, length: c.length } }
+  const linesOf = id => { const own = all.lines.filter(l => l.who === id && l.cue.event.startsWith('practice') && clip.has(l.id)), has = new Set(own.map(l => l.cue.event)), F = FITS[id] || {}; return [...own, ...Object.entries(F).flatMap(([k, topics]) => clip.has(`${id}_${k}`) ? topics.map(x => ({ id: `${id}_${k}`, cue: { event: 'practice' + x, offset: .3 } })) : []).filter(l => !has.has(l.cue.event))] }
+  const tick = () => { if (!coach) return; if (document.hidden) return hush(); if (now) { sub.show({ id: now.id, clip: now.c, beat: Math.max(0, now.c.beats.filter(b => t() >= now.start + now.c.lead + b).length - 1) }, t()); if (t() > now.end + .1) { duck(false); if (t() > now.end + .8) { sub.clear(); now = null } } } coach.tick(t()) }
+  const hear = (n, d) => { if (!coach || d?.source !== 'dojo') return; coach.event(n, d, t()); if (n === 'lesson' && d.at === 'done') coach.offer('Done', t()); if (n === 'defend' && d.result === 'hit') coach.offer('Punch', t()); if (n === 'power' && d.move === 'frost' && d.at === 'slip') coach.offer('Signature', t()) }
+  addEventListener('kb-volume', () => { B.volume(volume()); if (now && !(volume() > 0)) hush() })
+  const C = { log: [], get lines() { return coach?.lines || [] }, get loaded() { return buffers.size }, get speaking() { return now && t() < now.end ? now.id : '' }, get coach() { return coach },
+    async start(id) { if (who === id) return; C.stop(); who = id; const lines = linesOf(id), me = coach = new Coach({ lines, say, hush: () => hush(), ready: l => buffers.has(l.id), busy: () => STRIKE.has(kb.room?.now?.[0]?.act) || !!kb.room?.swap }); me.reset(t()); me.next = t() + 1.2; kb.listeners.add(hear); timer = setInterval(tick, 50); let first = true
+      for (const k of [...new Set([...lines].sort((a, b) => (b.cue.event === 'practiceIn') - (a.cue.event === 'practiceIn')).map(l => l.id))]) { if (coach !== me) return; if (!buffers.has(k)) try { buffers.set(k, await ctx.decodeAudioData(await (await get('clips/' + clip.get(k).file)).arrayBuffer())) } catch {} if (first && coach === me) { first = false; me.offer('In', t()) } } },
+    stop() { who = ''; kb.listeners.delete(hear); clearInterval(timer); coach?.leave(); coach = null; hush() } }
+  return C
+}

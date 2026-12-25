@@ -1,0 +1,33 @@
+// The practice room without a browser: the real fight engine, Volt's real model and moves, and Dent. For dentcheck.mjs and strikecheck.mjs.
+// (needs three.js: THREE_DIR=/path/to/node_modules/three)
+import fs from 'node:fs'
+import path from 'node:path'
+import { register } from 'node:module'
+const HERE = import.meta.dirname, APP = (process.env.APP || path.join(HERE, '../app')) + '/' /* APP: another tree, to compare */, find = d => { for (;;) { const p = path.join(d, 'node_modules/three'); if (fs.existsSync(p)) return p; const u = path.dirname(d); if (u === d) return null; d = u } }
+const THREE_DIR = (process.env.THREE_DIR || find(HERE) || path.join(HERE, '../../../../spiderbench/node_modules/three')) + '/'; if (!fs.existsSync(THREE_DIR)) { console.log('three.js not found: set THREE_DIR'); process.exit(2) }
+register('data:text/javascript,' + encodeURIComponent(`import fs from 'node:fs'; const A=${JSON.stringify(APP)},T=${JSON.stringify(THREE_DIR)}
+export async function resolve(s,c,n){ if(s==='three')return{url:'file://'+T+'build/three.module.js',shortCircuit:true}; if(s.startsWith('three/addons/'))return{url:'file://'+T+'examples/jsm/'+s.slice(13),shortCircuit:true}; if(s.startsWith('/assets/')||/^\\/[a-z]+\\.js/.test(s))return{url:'file://'+A+s.slice(1),shortCircuit:true}; return n(s,c) }
+export async function load(u,c,n){ if(u.startsWith('file://'+A)&&u.endsWith('.js')){ let s=fs.readFileSync(u.slice(7),'utf8'); if(u.endsWith('/stage.js'))s+='\\nexport { Bot }'; return{format:'module',source:s,shortCircuit:true} } return n(u,c) }`))
+const seed_ = n => { let S0 = n * 31 + 7; Math.random = () => { S0 = (S0 * 1103515245 + 12345) % 2147483648; return S0 / 2147483648 } }
+const pen = new Proxy({}, { get: (t, k) => t[k] ?? (/Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : () => ({ width: 1, data: [] })), set: (t, k, v) => (t[k] = v, true) })
+globalThis.document = { createElement: () => ({ getContext: () => pen, style: {}, width: 1, height: 1 }), createElementNS: () => ({ style: {}, addEventListener() {} }), hidden: false }; globalThis.self = globalThis.window = globalThis; globalThis.addEventListener ??= () => {}; globalThis.createImageBitmap = async () => ({ width: 1, height: 1, close() {} }); Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => null, setItem() {} }, configurable: true })
+const net = fetch; globalThis.fetch = async (u, o) => typeof u === 'string' && u.startsWith('/') ? new Response(fs.readFileSync(u.startsWith('/gen/') ? path.join(APP, '../../engine/web', u) : APP + u.slice(1))) : /^blob:/.test(u.url || u) ? new Response(new Uint8Array(4)) : net(u, o)
+const THREE = await import('three'), { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js'), { Bot } = await import(APP + 'stage.js'), { Fight } = await import(APP + 'fight.js'), { Room } = await import(APP + 'dojo/room.js'), { verts } = await import(APP + 'dojo/shape.js')
+const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), glb = async u => L.parseAsync(await (await fetch(u)).arrayBuffer(), ''), volt = await glb('/assets/volt.glb'), moves = await glb('/assets/moves.glb'), bot = new Bot(volt.scene, moves.animations, 'volt_'); bot.paint = () => {}
+const O = () => ({ position: new THREE.Vector3(), target: { position: new THREE.Vector3() } }), scene = new THREE.Scene(); scene.add(bot.root); const stage = { scene, bot, get: () => bot, mood() {}, cast() {}, key: O(), ground: {}, wall: {}, shadeMat: new THREE.MeshBasicMaterial(), r: { compile() {} }, cam: null, t: 1, go() {}, T: THREE }, lay = { x: 380, w: 860, tw: 860, top: 40, bottom: 610, h: 570, gap: 20, ppm: 209, wall: 365 }
+export { THREE, verts, bot, scene }
+export async function practice(seed, on, ctx = {}) { // ctx: what the page would lend the room (onMove, onMiss ...)
+  seed_(seed); const fight = new Fight({ stage }); await fight.load(); const room = new Room({ stage, fight, type: { glyphs: () => [] }, calm: () => false, T: x => x, size: () => [1280, 720], layout: () => lay, touchy: () => false, bus(n, d) { on?.(n, d) }, onMove() {}, onKeys() {}, onUndo() {}, onCount() {}, onDemo() {}, has: () => true, body: () => bot, load: async () => bot, ...ctx }); room.start(new URLSearchParams('seed=' + seed)); while (!room.toy) await new Promise(r => setTimeout(r, 20)); return room }
+// how deep a point of the room lies inside of Dent, and in which part: belly and chest by their measured outline, the head as an egg, the limbs by their balls
+const inner = (b, p) => { const q = b.q, x = p[0] - b.p[0], y = p[1] - b.p[1], z = p[2] - b.p[2], u = 2 * (-q[1] * z + q[2] * y), v = 2 * (-q[2] * x + q[0] * z), w = 2 * (-q[0] * y + q[1] * x); return [x + q[3] * u - q[1] * w + q[2] * v, y + q[3] * v - q[2] * u + q[0] * w, z + q[3] * w - q[0] * v + q[1] * u] }
+export function inside(T, p) {
+  const S = T.W.shape; let d = 0, part = ''; const up = (v, n) => { if (v > d) { d = v; part = n } }
+  for (const b of [S.chest, S.pelvis]) { const [x, y0, z] = inner(b, p), y = y0 + b.c[1]; if ((b === S.chest) === y < S.cut || y > .84 || y < .24) continue; const e = .02, dy = (S.at(y + e, x, z) - S.at(y - e, x, z)) / .04; up((S.at(y, x, z) - Math.hypot(x, z)) / Math.sqrt(1 + dy * dy), b.name) }
+  if (T.has('head')) { const [x, y, z] = inner(S.head, p), o = S.orb, e = Math.hypot((x - o[3]) / o[0], (y - o[4]) / o[1], z / o[2]); up((1 - e) * Math.min(o[0], o[1], o[2]), 'head') }
+  for (const s of 'LR') for (const n of ['arm_', 'fore_', 'thigh_', 'shin_', 'foot_']) { const b = T.b[n + s]; if (T.held(b)) for (const c of b.balls) { const q = b.at(c); up(c[3] - Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), n + s) } }
+  return [d, part] }
+// points of the big one's metal, each in the space of the bone that carries it
+export function metal(b, each = 45) {
+  const by = {}, v = new THREE.Vector3(), M = new THREE.Matrix4(); b.root.updateMatrixWorld(true)
+  b.root.traverse(m => { if (!m.isSkinnedMesh || /wound|cap_|decal/.test(m.name)) return; const a = m.geometry.attributes, B = m.skeleton.bones; for (let i = 0; i < a.position.count; i += 3) { let k = 0; for (let j = 1; j < 4; j++) if (a.skinWeight.getComponent(i, j) > a.skinWeight.getComponent(i, k)) k = j; const n = a.skinIndex.getComponent(i, k); v.fromBufferAttribute(a.position, i).applyMatrix4(M.multiplyMatrices(m.skeleton.boneInverses[n], m.bindMatrix)); (by[B[n].name] ??= []).push([B[n], v.clone()]) } })
+  return Object.entries(by).filter(([n]) => !/antenna/.test(n)).flatMap(([n, l]) => { const s = Math.max(1, l.length / each); return Array.from({ length: Math.min(each, l.length) }, (_, i) => [n, ...l[i * s | 0]]) }) }
