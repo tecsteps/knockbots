@@ -1,0 +1,4 @@
+// node hash.mjs FILE.wasm FIGHTS    one number over every word of every tick of that many random fights; hash.cpp prints the same for the native program
+import { readFileSync } from 'node:fs'
+const w = new WebAssembly.Instance(new WebAssembly.Module(readFileSync(process.argv[2]))).exports, N = +process.argv[3], q = new Uint32Array(w.memory.buffer, w.state(), 87); let h = 2166136261
+for (let i = 0; i < N; i++) { let s = i * 77 + 5 >>> 0; const rnd = () => { s = Math.imul(s, 1664525) + 1013904223 >>> 0; return s >>> 8 }; w.reset(i % 10, (i / 10 | 0) % 10, i % 4 - 1, i); let a = 0, b = 0; for (let t = 0; t < 1500; t++) { if (rnd() % 5 === 0) a = rnd() % 512; if (rnd() % 5 === 0) b = rnd() % 512; w.step(a, i % 3 ? b : -1); for (let k = 0; k < q.length; k++) h = Math.imul(h ^ q[k], 16777619) } } console.log(h >>> 0)

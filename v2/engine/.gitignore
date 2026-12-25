@@ -1,0 +1,6 @@
+build/
+web/gen/
+src/gen/
+assets/arenas/
+assets/fighters/
+__pycache__/

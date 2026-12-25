@@ -1,0 +1,28 @@
+{
+ "fighters": {
+  "placeholder": "fighters/mannequin.kbm",
+  "volt": "fighters/volt.kbm",
+  "brass": "fighters/brass.kbm",
+  "viper": "fighters/viper.kbm",
+  "halo": "fighters/halo.kbm",
+  "titan": "fighters/titan.kbm",
+  "echo": "fighters/echo.kbm",
+  "ronin": "fighters/ronin.kbm",
+  "anubis": "fighters/anubis.kbm",
+  "frost": "fighters/frost.kbm",
+  "onyx": "fighters/onyx.kbm"
+ },
+ "arenas": {
+  "testbay": "arenas/testbay.kbe",
+  "neon_heights": "arenas/neon_heights.kbe",
+  "blackout": "arenas/blackout.kbe",
+  "sunset_shrine": "arenas/sunset_shrine.kbe",
+  "overdrive": "arenas/overdrive.kbe",
+  "ironworks": "arenas/ironworks.kbe",
+  "lost_circuit": "arenas/lost_circuit.kbe",
+  "earthrise": "arenas/earthrise.kbe"
+ },
+ "shows": {
+  "overdrive": "arenas/overdrive_music/track.json"
+ }
+}

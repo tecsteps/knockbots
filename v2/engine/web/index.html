@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Knockbots 2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Fight"></canvas>
+<div id="hud" hidden>
+  <div class="side"><b id="name0"></b><div class="bar"><i class="trail"></i><i class="hp"></i></div></div>
+  <b id="timer">90</b>
+  <div class="side right"><b id="name1"></b><div class="bar"><i class="trail"></i><i class="hp"></i></div></div>
+</div>
+<div id="call" aria-live="polite"></div>
+<div id="note"></div>
+<section id="panel" hidden><h1></h1><p></p><div></div></section>
+<div id="load"><b>Loading</b><i><span></span></i></div>
+<pre id="stats" hidden></pre>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

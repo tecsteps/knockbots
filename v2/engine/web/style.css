@@ -1,0 +1,40 @@
+:root { color-scheme: dark; font: 500 15px/1.4 system-ui, sans-serif; color: #eceff2 }
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #08090b }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none }
+#hud { position: fixed; inset: max(18px, env(safe-area-inset-top)) 24px auto; display: grid; grid-template-columns: 1fr 84px 1fr; gap: 16px; align-items: start; pointer-events: none }
+#hud[hidden], [hidden] { display: none !important }
+.side b { display: block; font-size: 17px; letter-spacing: .04em; margin-bottom: 5px; text-shadow: 0 1px 3px #000a }
+.right { text-align: right }
+.bar { position: relative; height: 14px; background: #0b0d10b8; box-shadow: 0 0 0 1px #ffffff2e }
+.bar i { position: absolute; inset: 0; transform-origin: right }
+.right .bar i { transform-origin: left }
+.bar .hp { background: linear-gradient(#f4c65a, #d98f1f) }
+.bar .trail { background: #f2ede2; transition: transform .33s linear .5s }
+#timer { text-align: center; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 6px #000a }
+#call { position: fixed; inset: 34% 0 auto; text-align: center; font-size: clamp(48px, 9vw, 120px); font-weight: 800; letter-spacing: .02em; text-shadow: 0 4px 30px #000c; pointer-events: none }
+#note { position: fixed; inset: 20% 0 auto; text-align: center; font-weight: 700; font-size: 20px; text-shadow: 0 1px 5px #000; pointer-events: none }
+#panel { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 40px)); height: max-content; padding: 26px; background: #12151af2; border-radius: 10px; box-shadow: 0 18px 60px #000a }
+#panel h1 { margin: 0 0 8px; font-size: 24px }
+#panel p { margin: 0 0 18px; color: #b9c0c8 }
+#panel div { display: flex; gap: 10px; flex-wrap: wrap }
+#panel button, #panel a { font: inherit; padding: 9px 16px; border-radius: 6px; border: 0; background: #eceff2; color: #0c0e11; cursor: pointer; text-decoration: none }
+#panel :focus-visible { outline: 2px solid #6db3ff; outline-offset: 2px }
+#load { position: fixed; inset: auto 24px 24px auto; width: 200px }
+#load i { display: block; height: 3px; margin-top: 6px; background: #ffffff24 }
+#load span { display: block; height: 100%; width: 0; background: #f4c65a }
+#stats { position: fixed; left: 12px; bottom: 12px; margin: 0; padding: 8px 10px; font: 12px/1.45 ui-monospace, monospace; background: #000a }
+/* The warning before an arena with flashing light, in the look of the menus ("Broadcast") */
+@font-face { font-family: Archivo; src: url(/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap }
+dialog.lights { max-width: 720px; width: calc(100% - 32px); max-height: calc(100% - 32px); overflow: auto; margin: auto; padding: clamp(22px, 5vw, 44px); border: 0; background: #f7f2e6; color: #17130a; font: 500 19px/1.45 Archivo, system-ui, sans-serif }
+dialog.lights::backdrop { background: #0d0e12 }
+dialog.lights h1 { margin: 0 0 14px; font-size: clamp(38px, 8vw, 68px); font-weight: 900; font-stretch: 75%; line-height: .95; letter-spacing: -.01em }
+dialog.lights p { margin: 0 0 26px; max-width: 34em }
+dialog.lights div { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+dialog.lights button { font: 800 24px/1 Archivo, system-ui, sans-serif; padding: 22px 16px; border: 3px solid #17130a; border-radius: 0; background: transparent; color: #17130a; cursor: pointer }
+dialog.lights .soft { background: #ffbb0e }
+dialog.lights button:hover { background: #17130a; color: #f7f2e6 }
+dialog.lights button:disabled { opacity: .4; cursor: not-allowed; background: transparent; color: #17130a }
+dialog.lights button:focus-visible { outline: 4px solid #17130a; outline-offset: 4px }
+dialog.lights .more { margin: 22px 0 0; font-size: 16px; color: #4a4334 }
+@media (max-width: 520px) { dialog.lights div { grid-template-columns: 1fr } }
