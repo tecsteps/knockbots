@@ -1,0 +1,110 @@
+# Knockbots 2: what belongs into the repository.
+#
+# Allow-list. Everything is ignored; only the kinds of files that people write by hand come back, plus a few small
+# named ones. Models, textures, recordings, renders, films and logs therefore stay out by themselves.
+# A new kind of source file needs a line in part 1. Check before every commit: v2/tools/audit.sh
+
+# 1. Sources ---------------------------------------------------------------------------------------------------------
+*
+!*/
+!.gitignore
+!*.md
+!*.txt
+!*.py
+!*.sh
+!*.js
+!*.mjs
+!*.html
+!*.css
+!*.json
+!*.c
+!*.cc
+!*.cpp
+!*.h
+!*.hh
+!*.hpp
+!*.inl
+!*.inc
+!*.wgsl
+# timing tables of the victory moves, read by art/anim/victory
+!art/anim/victory/*.table
+# licence texts of third parties
+!LICENSE
+!LICENSE.*
+!NOTICE
+
+# 2. Small binary files the sources need, by name --------------------------------------------------------------------
+!ui/app/fonts/*.woff2
+!engine/web/fonts/*.woff2
+!ui/app/assets/icon.svg
+# points of each robot's armour, so that animations can be solved without building the robots (80 KB each)
+!art/anim/rigs/*.npz
+# codes of the chosen reference take of Volt's voice (4 KB)
+!audio/voice/refs/valves.npz
+# source of engine/src/render/ltc.h (32 KB each)
+!engine/third_party/ltc/*.dds
+
+# 3. Whole folders that are never sources ----------------------------------------------------------------------------
+build/
+gen/
+dist/
+out/
+export/
+encoded/
+masters/
+runs/
+review/
+casting/
+takes/
+node_modules/
+__pycache__/
+.cache/
+.*/
+# cooked arenas and robots, big glTF arenas, copies that tools/assets.mjs or the voice packer put beside the page
+/assets/
+/ui/app/voice/
+/engine/assets/arenas/
+/engine/assets/fighters/
+# three.js r187, copied unchanged: it lies in a folder called build
+!/ui/app/lib/build/
+
+# 4. Left out on purpose ---------------------------------------------------------------------------------------------
+# films, not released yet
+/shorts/
+# internal notes and listening tests
+/audio/mix/AI_SOUND_RIGHTS_INTERNAL.md
+/docs/SOUND_REVIEW.md
+/docs/images/
+/audio/listen/
+/audio/ear/
+/audio/library/generated/
+/audio/moves/test/who.py
+/audio/design/music/references.json
+/audio/design/music/tools/listen.py
+/audio/design/machines/tools/listen.py
+/audio/voice/casting.json
+# results of mix.mjs and of the licence check
+/audio/mix/content/
+/audio/mix/licences.json
+/audio/mix/showcase/
+# catalogues of the recordings with everything measured about them, 0.6 to 3.8 MB each, written by the fetch scripts;
+# who recorded what is in audio/CREDITS.md
+/audio/library/library.json
+/audio/library/licences/archive-items.json
+/audio/library/licences/fsd50k-clips.json
+/audio/design/music/sources.json
+/audio/design/training/sources.json
+/audio/design/machines/sources.json
+# written once, already part of the sources, or only useful with files that are not here
+*.patch
+/art/robots/brass/rig/
+/art/arenas/neon/engine/
+/audio/design/music/runtime/
+/audio/design/music/tools/try_runtime.mjs
+/audio/design/music/tools/browsers.mjs
+/ui/tool/plates.sh
+/ui/tool/plates2.sh
+/ui/tool/sheets.sh
+/ui/tool/mann.mjs
+# parts of third-party packages that nothing here includes
+/engine/third_party/ozz-animation/src/animation/offline/gltf/
