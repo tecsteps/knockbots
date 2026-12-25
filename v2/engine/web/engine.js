@@ -3,15 +3,16 @@
 import createKB from '/gen/kb.js'
 
 export class Engine {
-  constructor(hooks) { this.hooks = hooks; this.worker = null; this.jobs = new Map(); this.next = 1 }
+  constructor(hooks) { this.hooks = hooks; this.worker = null; this.jobs = new Map(); this.first = new Map(); this.next = 1 }
 
-  transcode(url, kind, caps, cap) {
+  // how: options of the fetch, for files that may wait (web/late.js); keep: the rest of this file will be asked for later, by the same worker
+  transcode(url, kind, caps, cap, how) {
     if (!this.workers) {
       const n = Math.min(3, Math.max(1, (navigator.hardwareConcurrency || 4) >> 1))
       this.workers = Array.from({ length: n }, () => { const w = new Worker('/basis-worker.js'); w.onmessage = ({ data }) => { const j = this.jobs.get(data.id); this.jobs.delete(data.id); data.error ? j.no(Error(data.error)) : j.yes(data) }; return w })
     }
-    const id = this.next++
-    return new Promise((yes, no) => { this.jobs.set(id, { yes, no }); this.workers[id % this.workers.length].postMessage({ id, url: new URL(url, location.origin).href, kind, caps, cap }) })
+    const id = this.next++, who = this.first.get(url) ?? id % this.workers.length; how?.keep ? this.first.set(url, who) : this.first.delete(url)
+    return new Promise((yes, no) => { this.jobs.set(id, { yes, no }); this.workers[who].postMessage({ id, url: new URL(url, location.origin).href, kind, caps, cap, how }) })
   }
 
   async start(tier) {
@@ -34,7 +35,7 @@ export class Engine {
     return this
   }
   // The page leaves the fight: the graphics device goes first, then nothing holds the wasm memory any more.
-  stop() { this.dead = true; for (const w of this.workers || []) w.terminate(); this.workers = null; this.jobs.clear(); try { this.m?._kb_lose() } catch {} this.m = null }
+  stop() { this.dead = true; for (const w of this.workers || []) w.terminate(); this.workers = null; this.jobs.clear(); this.first.clear(); try { this.m?._kb_lose() } catch {} this.m = null }
   str(s, f) { const n = this.m.lengthBytesUTF8(s) + 1, p = this.m._malloc(n); this.m.stringToUTF8(s, p, n); try { return f(p) } finally { this.m._free(p) } }
   floats(a, f) { const p = this.m._malloc(a.length * 4); this.m.HEAPF32.set(a, p >> 2); try { return f(p) } finally { this.m._free(p) } }
   fighter(side, id, name, url) { this.str(name, (n) => this.str(url, (u) => this.m._kb_fighter(side, id, n, u))) }

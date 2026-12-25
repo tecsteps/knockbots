@@ -351,7 +351,9 @@ Wave fronts travel from 1.35 m to the reach during the active frames; use the en
 | Intro | `intro` | 70 |
 | Select screen | `select` | loop 180 |
 
-Contact partner clips: `throw_lift` has three body styles as in the engine's arc: **hoist** (volt, titan, brass: release at 15), **vault** (halo, echo, anubis: 13), **shoulder** (the rest: 13). The victim is always `thrown`; its path comes from the engine's x and y.
+Contact partner clips: `throw_lift` has three body styles as in the engine's arc: **hoist** (volt, titan, brass: release at 15), **vault** (halo, echo, anubis: 13), **shoulder** (the rest: 13). The victim is `thrown`; its path comes from the engine's x and y.
+
+Halo, Echo and Anubis throw in a way of their own (`art/anim/throws.py`, the rules stay the same): `throw_lift_halo` / `_echo` / `_anubis` in their own pack, and for the victim up to the slam `thrown_halo` / `_echo` / `_anubis` in the shared pack. From victim frame 24 on every victim plays its own `thrown` again. The director hangs the victim where hands, soles or the open palm are (`load` and `hold` in `director.cpp`), and lets go at 16, 14 and 17. If one of the two clips is missing, the body style above is used.
 
 **Side change in a throw.** Both fighters swap sides, and the engine flips `face` of both at victim frame 12. Because `face` mirrors the model, the flip is only invisible when the body is side-on at that moment. In `throw_lift` and `thrown` the hips therefore yaw from 0 to 90 degrees (chest to the camera) in frames 5 to 12, and from 90 back to 0 in frames 12 to 19. Key the pose at frame 12 so that it looks the same mirrored. `throw_lift` frame 0 is the hit frame; sample it with the victim's `frame`.
 

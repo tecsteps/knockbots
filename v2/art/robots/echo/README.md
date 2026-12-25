@@ -101,7 +101,7 @@ All seven steps were tried in a private copy of the engine; nothing in `v2/engin
 - **Fast tumble:** in `thrown` the left boot goes 58 mm into the right thigh around frame 17, in the air. `one_leg_*` and `no_legs` show more in the check, but there the leg is gone.
 - **Slip in falls:** `thrown`, `thrown_shoulder` and the `ko` clips are simulated, a sole can graze the floor while the body flies by.
 - The last frame of a defeat is still: the boot rests, only the ear stands. The kicks are over by then.
-- `throw_lift_vault`: the grip is up to 27 mm off in the throwing hand.
+- `throw_lift_echo` (art/anim/throws.py): in the deepest crouch a shin touches the load for a frame or two.
 - LOD2 is 418 triangles over its target. Up close it loses lettering, the cup on the shoulder and the ankle coil (`review/engine_lods.jpg`).
 - The contact sheets colour whole triangles, so the thigh panel looks torn there. The renders and engine pictures are right.
 - `hurt_add` and `limp_add` are measured, not looked at.

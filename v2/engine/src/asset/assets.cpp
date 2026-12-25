@@ -24,11 +24,11 @@ EM_JS(void, js_fetch, (int id, const char* u), {
   })().catch((e) => { console.error('asset ' + url + ': ' + e.message); _kb_bytes(id, 0, 0, 0); });
 });
 // Module.transcode is provided by the page (web/app.js) and answers from a worker.
-EM_JS(void, js_texture, (int id, const char* u, int kind, int caps, int cap, int device), {
+EM_JS(void, js_texture, (int id, const char* u, int kind, int caps, int cap, int more, int device), {
   const url = UTF8ToString(u);
-  Module['transcode'](url, kind, caps, cap).then((t) => {
+  Module['transcode'](url, kind, caps, cap, { 'keep': !!more }).then((t) => {
     const dev = WebGPU.getJsObject(device);
-    const tex = dev['createTexture']({ 'label': url.split('/').pop(), 'size': [t['w'], t['h'], t['layers']], 'format': t['format'], 'mipLevelCount': t['mips'].length, 'usage': 6 });
+    const tex = dev['createTexture']({ 'label': url.split('/').pop(), 'size': [t['w'], t['h'], t['layers']], 'format': t['format'], 'mipLevelCount': t['mips'].length, 'usage': 7 });     // also a source of copies: the small levels move into a late map
     t['mips'].forEach((m, l) => {
       const e = t['edge'];
       dev['queue']['writeTexture']({ 'texture': tex, 'mipLevel': l }, m['data'], { 'bytesPerRow': m['row'], 'rowsPerImage': m['rows'] }, [Math.ceil(m['w'] / e) * e, Math.ceil(m['h'] / e) * e, t['layers']]);
@@ -36,6 +36,10 @@ EM_JS(void, js_texture, (int id, const char* u, int kind, int caps, int cap, int
     _kb_texture(id, WebGPU.importJsTexture(tex), t['w'], t['h'], t['layers'], t['mips'].length, t['size'], t['full']);
   }).catch((e) => { console.error('texture ' + url + ': ' + (e.message || e)); _kb_texture(id, 0, 0, 0, 0, 0, 0, 0); });
 });
+
+// Late maps (web/late.js): hands the page the texture in use, and takes the finer one it has filled.
+EM_JS(void, js_late_base, (int tex, int device), { Module['late'] = { 'base': WebGPU.getJsObject(tex), 'device': WebGPU.getJsObject(device) } });
+EM_JS(WGPUTexture, js_late_take, (), { return WebGPU.importJsTexture(Module['late']['next']) });
 
 namespace kb {
 using namespace fmt;
@@ -85,7 +89,7 @@ bool parse(Model& m, const uint8_t* d, size_t n) {
 void init(int first, int full) { capFirst = first; capFull = full; }
 static void request(const TexturePtr& t, int cap) {
   int id = nextId++; total++; reqs[id] = {nullptr, t, t->dim};
-  js_texture(id, t->url.c_str(), int(t->kind), (gpu.bc ? 1 : 0) | (gpu.astc ? 2 : 0), t->dim == wgpu::TextureViewDimension::e2D ? cap : 0, int(uintptr_t(gpu.device.Get())));
+  js_texture(id, t->url.c_str(), int(t->kind), (gpu.bc ? 1 : 0) | (gpu.astc ? 2 : 0), t->dim == wgpu::TextureViewDimension::e2D ? cap : 0, cap != capFull, int(uintptr_t(gpu.device.Get())));
 }
 // The size the worker would deliver at the final cap: whole mips only (2040 -> 1020 at 1024).
 static int finalSize(const TextureRes& t) { int s = int(t.full); while (capFull && s > capFull) s >>= 1; return s; }
@@ -104,6 +108,13 @@ void bytes(const std::string& url, std::function<void(const uint8_t*, size_t)> d
 TexturePtr texture(const std::string& url, TexKind kind, wgpu::TextureViewDimension dim) {
   if (auto t = texs[url].lock()) return t;
   auto t = std::make_shared<TextureRes>(); texs[url] = t; t->url = url; t->kind = kind; t->dim = dim; request(t, capFirst); return t;
+}
+bool offered() { for (auto& [u, w] : texs) if (auto t = w.lock(); t && t->next) return true; return false; }
+void exchange() {
+  for (auto& [u, w] : texs) if (auto t = w.lock(); t && t->next) {
+    t->tex.Destroy();                    // the last picture with it is on its way already; WebGPU keeps it that long
+    t->tex = std::move(t->next); t->next = nullptr; t->sharp = true; t->w *= 2; t->h *= 2; t->mips++; t->full = std::max(t->w, t->h); t->version++; t->view = view(t->tex, t->dim);
+  }
 }
 TexturePtr solid(uint8_t r, uint8_t g, uint8_t b, uint8_t a) {
   auto t = std::make_shared<TextureRes>(); uint8_t c[4] = {r, g, b, a};
@@ -138,11 +149,21 @@ EnvPtr environment(const std::string& url) {
 }  // namespace assets
 }  // namespace kb
 
+// The map as it is in use, for web/late.js: 1 when it can take a finer level. Then kb_late_offer with the finished texture.
+extern "C" EMSCRIPTEN_KEEPALIVE int kb_late_base(const char* url) {
+  using namespace kb::assets; auto i = texs.find(url); auto t = i == texs.end() ? nullptr : i->second.lock(); if (!t || !t->ready || t->next || t->sharp || t->refining || t->w < t->full || kb::gpu.lost) return 0;
+  js_late_base(int(uintptr_t(t->tex.Get())), int(uintptr_t(kb::gpu.device.Get()))); return 1;
+}
+extern "C" EMSCRIPTEN_KEEPALIVE int kb_late_offer(const char* url, uint32_t w, uint32_t bytes) {
+  using namespace kb::assets; auto i = texs.find(url); auto t = i == texs.end() ? nullptr : i->second.lock(); if (!t || !t->ready || t->next || t->w * 2 != w) return 0;
+  t->next = wgpu::Texture::Acquire(js_late_take()); t->bytes += bytes; kb::assets::wire += bytes; return 1;
+}
+extern "C" EMSCRIPTEN_KEEPALIVE int kb_map_width(const char* url) { using namespace kb::assets; auto i = texs.find(url); auto t = i == texs.end() ? nullptr : i->second.lock(); return t && t->ready ? int(t->w) : 0; }      // of the map in use, for the tests
 extern "C" EMSCRIPTEN_KEEPALIVE void kb_bytes(int id, const uint8_t* d, size_t n, size_t wire) {
   using namespace kb::assets; auto i = reqs.find(id); if (i == reqs.end()) return; auto f = std::move(i->second.bytes); reqs.erase(i); kb::assets::wire += wire; f(d, n);
 }
 extern "C" EMSCRIPTEN_KEEPALIVE void kb_texture(int id, WGPUTexture t, uint32_t w, uint32_t h, uint32_t layers, uint32_t mips, uint32_t bytes, uint32_t full) {
   using namespace kb::assets; auto i = reqs.find(id); if (i == reqs.end()) return; auto r = i->second; reqs.erase(i);
   if (!t) { r.tex->failed = !r.tex->ready; return; }   // a failed refinement keeps the small version
-  r.tex->tex = wgpu::Texture::Acquire(t); r.tex->w = w; r.tex->h = h; r.tex->layers = layers; r.tex->mips = mips; r.tex->bytes = bytes; r.tex->full = full; r.tex->refining = false; r.tex->version++; kb::assets::wire += bytes; r.tex->view = kb::view(r.tex->tex, r.dim); r.tex->ready = true;
+  r.tex->tex = wgpu::Texture::Acquire(t); r.tex->w = w; r.tex->h = h; r.tex->layers = layers; r.tex->mips = mips; r.tex->bytes = bytes; r.tex->full = full; r.tex->refining = r.tex->sharp = false; r.tex->version++; kb::assets::wire += bytes; r.tex->view = kb::view(r.tex->tex, r.dim); r.tex->ready = true;
 }

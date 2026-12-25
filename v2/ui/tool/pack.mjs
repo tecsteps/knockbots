@@ -1,5 +1,5 @@
 // node tool/pack.mjs <folder> [cooked assets]   a runnable copy of the whole game: ui, ai, engine page, assets, Knockbots 1. Writes assets/manifest.json with sizes.
-import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url'
+import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { gzipSync } from 'zlib'; import { fileURLToPath } from 'url'
 const v2 = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), repo = path.join(v2, '..'), to = process.argv[2], from = process.argv[3] || process.env.KB_ASSETS || path.join(v2, 'engine/assets'); if (!to) throw Error('where to?')
 const cp = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.cpSync(a, b, { recursive: true, force: true, filter: f => !/\.DS_Store|\/shots(\/|$)/.test(f) }) }
 for (const d of ['ui/app', 'ai', 'engine/web']) { fs.rmSync(path.join(to, 'v2', d), { recursive: true, force: true }); cp(path.join(v2, d), path.join(to, 'v2', d)) }
@@ -20,8 +20,11 @@ for (const f of fs.readdirSync(repo)) if (/^([a-z]+\.js|index\.html|style\.css|f
 for (const f of fs.readdirSync(path.join(repo, 'art'))) if (/\.(png|svg)$/.test(f) && !/concept/.test(f)) cp(path.join(repo, 'art', f), path.join(to, 'art', f))
 // assets: every arena and fighter that is not a stand-in of the tests
 const out = path.join(to, 'v2/engine/assets'), m = { fighters: {}, arenas: {}, files: {} }, skip = /^(testbay|mannequin)/, list = (dir, n) => fs.readdirSync(path.join(from, dir)).filter(f => (f.startsWith(n + '.') || f.startsWith(n + '_')) && !f.endsWith('_music')).map(f => `${dir}/${f}`)
-cp(path.join(from, 'detail.ktx2'), path.join(out, 'detail.ktx2')); cp(path.join(from, 'fighters/clips'), path.join(out, 'fighters/clips'))
-for (const [kind, ext] of [['fighters', '.kbm'], ['arenas', '.kbe']]) for (const f of fs.readdirSync(path.join(from, kind))) { if (!f.endsWith(ext) || skip.test(f)) continue; const n = f.slice(0, -4); m[kind][n] = `${kind}/${f}`; m.files[n] = list(kind, n).map(x => { cp(path.join(from, x), path.join(out, x)); return [x, fs.statSync(path.join(from, x)).size] }) }
+const LATE = JSON.parse(fs.readFileSync(path.join(from, 'manifest.json'))).late || {}, late = new Set(Object.values(LATE).flat().map(x => x[1])) // full-size maps of the robots: after the start, so not in the list of what a fight needs
+// models, light and clips are stored compressed, 10 to 60 % smaller: no server does that for them, and the engine unpacks them (assets.cpp, js_fetch)
+const put = x => { const a = path.join(from, x), b = path.join(out, x); if (!/\.(kbm|kbe|kba|bin|txt)$/.test(x)) return cp(a, b); fs.mkdirSync(path.dirname(b), { recursive: true }); fs.writeFileSync(b, gzipSync(fs.readFileSync(a), { level: 9 })) }
+cp(path.join(from, 'detail.ktx2'), path.join(out, 'detail.ktx2')); for (const f of fs.readdirSync(path.join(from, 'fighters/clips'))) if (!f.startsWith('.')) put('fighters/clips/' + f)
+for (const [kind, ext] of [['fighters', '.kbm'], ['arenas', '.kbe']]) for (const f of fs.readdirSync(path.join(from, kind))) { if (!f.endsWith(ext) || skip.test(f)) continue; const n = f.slice(0, -4); m[kind][n] = `${kind}/${f}`; m.files[n] = list(kind, n).map(x => { put(x); return [x, fs.statSync(path.join(out, x)).size] }).filter(([x]) => !late.has(x)); if (LATE[n]) (m.late ??= {})[n] = LATE[n] }
 // music of an arena with a light show: arenas/<arena>_music, its track.json names the parts
 m.shows = {}; for (const f of fs.readdirSync(path.join(from, 'arenas'))) if (f.endsWith('_music')) { cp(path.join(from, 'arenas', f), path.join(out, 'arenas', f)); m.shows[f.slice(0, -6)] = `arenas/${f}/track.json` }
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(m, null, 1)); console.log(Object.keys(m.fighters).join(' '), '|', Object.keys(m.arenas).join(' '), '|', Object.entries(m.files).map(([n, l]) => `${n} ${l.length} files ${(l.reduce((a, x) => a + x[1], 0) / 1e6).toFixed(1)} MB`).join(', '))

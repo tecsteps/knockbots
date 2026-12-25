@@ -20,7 +20,7 @@ function find(p) {
   if (/^\/voice\/([a-z]+\.js|(script|crew|credits)\.json|clips\/[\w.-]+)$/.test(p) && !isFile(path.join(app, p))) return path.join(v2, 'audio/voice', p.endsWith('.js') ? 'runtime' : p.endsWith('.json') ? 'clips' : '', p.slice(7))
   if (p.startsWith('/ai/')) return path.join(v2, p)
   if (p.startsWith('/assets/')) { const own = path.join(app, p); return isFile(own) ? own : path.join(cooked, p.slice(8)) }
-  if (/^\/(gen\/.*|engine\.js|show\.js|basis-worker\.js)$/.test(p)) return path.join(web, p)
+  if (/^\/(gen\/.*|(engine|show|late)\.js|basis-worker\.js)$/.test(p)) return path.join(web, p)
   return path.join(app, p)
 }
 export const serve = (port = 0) => new Promise(ok => { const s = http.createServer((q, r) => {

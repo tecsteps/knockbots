@@ -2160,3 +2160,4 @@ CLIPS['no_legs_b'] = lambda: _propped('no_legs_b', -1)
 
 
 import sigs                                            # noqa: E402  the other signatures and throw styles register themselves
+import throws                                          # noqa: E402  throws of single robots

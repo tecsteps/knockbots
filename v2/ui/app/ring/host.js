@@ -22,8 +22,12 @@ export class Host {
   want(cast) {
     const key = [cast.p1.id, cast.p2.id, cast.arena, this.tier()].join(); if (key === this.key && this.state !== 'failed') return this.promise
     const was = this.key; this.key = key; this.state = 'loading'; if (!was) this.shown = 0; const turn = ++this.turn; this.cast = cast
-    this.promise = this.make(cast, turn, +key.split(',')[3]).then(() => { if (turn === this.turn) { this.state = 'ready'; this.shown = 1 } }, e => { if (turn === this.turn) { this.state = 'failed'; this.why = e; this.drop() } throw e }); this.promise.catch(() => {}); return this.promise
+    this.promise = this.make(cast, turn, +key.split(',')[3]).then(() => { if (turn === this.turn) { this.state = 'ready'; this.shown = 1; this.sharpen(false) } }, e => { if (turn === this.turn) { this.state = 'failed'; this.why = e; this.drop() } throw e }); this.promise.catch(() => {}); return this.promise
   }
+  // The full-size maps of the robots come behind everything else (engine/web/late.js). all: from the net too; else only what the browser kept from an earlier fight of this visit, then even the first picture has it.
+  async sharpen(all) {
+    const E = this.E, call = this.call = {}; this.all = all; if (!E || !this.manifest?.late) return; const { allowed, Late } = await import('/late.js').catch(() => ({})); if (!Late || call !== this.call || E !== this.E || !allowed(this.tierNow)) return // two imports may end in any order: only the last call counts
+    this.late ??= new Late(this.manifest.late); this.late.start(E, [this.cast.p1, this.cast.p2].map(f => this.body(f).name), { cached: !all, busy: () => this.state !== 'ready' || !!this.busy?.() || E.info().scale < .7 }) }
   ready(cast) { return this.state === 'ready' && this.key === [cast.p1.id, cast.p2.id, cast.arena, this.tier()].join() }
   async make(cast, turn, tier) {
     if (!this.supported) throw Object.assign(Error('no WebGPU'), { gpu: true })
@@ -65,11 +69,11 @@ export class Host {
     if (E !== this.E) return; console.warn('graphics device lost: ' + message); const clock = [E.m._kb_clock(0), E.m._kb_clock(1)], turn = ++this.turn; this.state = 'loading'; this.on('lost')
     for (const w of E.workers || []) w.terminate(); this.E = null; this.gone = null
     this.promise = (async () => { await this.start(this.tierNow); if (turn !== this.turn || !this.E) return; this.fill(this.cast); await this.playable(turn) })()
-    try { await this.promise; if (turn === this.turn && this.E) { this.state = 'ready'; this.on('back', clock) } } catch (e) { if (turn === this.turn) { this.state = 'failed'; this.drop(); this.on('failed', e) } }
+    try { await this.promise; if (turn === this.turn && this.E) { this.state = 'ready'; this.on('back', clock); this.sharpen(this.all) } } catch (e) { if (turn === this.turn) { this.state = 'failed'; this.drop(); this.on('failed', e) } }
   }
   // Another quality was chosen while a fight waits: the engine starts again with it, the match goes on where it was (as after a lost device)
   retier() { const E = this.E; if (this.state !== 'ready' || !E?.m || this.tier() === this.tierNow) return; const clock = [E.m._kb_clock(0), E.m._kb_clock(1)], turn = ++this.turn, tier = this.tier(); this.key = [this.cast.p1.id, this.cast.p2.id, this.cast.arena, tier].join(); this.state = 'loading'; this.on('lost', 'tier'); this.drop()
     this.promise = (async () => { await this.start(tier); if (turn !== this.turn || !this.E) return; this.fill(this.cast); await this.playable(turn); if (turn === this.turn) { this.state = 'ready'; this.on('back', clock) } })(); this.promise.catch(e => { if (turn === this.turn) { this.state = 'failed'; this.why = e; this.drop(); this.on('failed', e) } }) }
   drop() { this.gone = null; this.E?.stop(); this.E = null; if (this.starting) return; const c = document.getElementById('view'); if (c) { c.width = c.height = 1; c.remove() } }
-  release() { if (this.state === 'off') return; this.track?.close(); this.track = null; this.turn++; this.key = ''; this.shown = 0; this.state = 'off'; this.drop() }
+  release() { if (this.state === 'off') return; this.late?.stop(); this.track?.close(); this.track = null; this.turn++; this.key = ''; this.shown = 0; this.state = 'off'; this.drop() }
 }

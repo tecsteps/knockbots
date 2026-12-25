@@ -262,7 +262,7 @@ def _once(name, c, s, free=None, last=None):
         lock = np.zeros(N)
         old = wr.copy()
         V = None
-        if name.startswith('throw_lift') and last is None:                                            # frames 1 to 11: he holds an arm of the opponent, the one place that stays in front of him
+        if name.startswith('throw_lift') and name != 'throw_lift_anubis' and last is None:                                            # frames 1 to 11: he holds an arm of the opponent, the one place that stays in front of him
             V = other(name, N)
             wr, hold_side = _hold(q, sh, wr, el, A, t, V)
             held = (np.arange(N) > 0) & (np.arange(N) < 12)

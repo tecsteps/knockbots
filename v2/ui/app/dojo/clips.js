@@ -8,7 +8,9 @@ const URL_ = id => `/assets/fighters/clips/${id}.kba`, packs = new Map(), HIP = 
 export const SIGNATURE = { volt: 'sig_circuit_breaker', ronin: 'sig_crimson_arc', halo: 'sig_ascension', titan: 'sig_aftershock', viper: 'sig_sidewinder', echo: 'sig_rebound', frost: 'sig_cold_snap', anubis: 'sig_gravity_well', brass: 'sig_boiler_punch', onyx: 'sig_rift_claw' }
 const WANT = /^(idle|walk_[fb]|duck(_in)?|block(_in|_low|_hit|_low_hit|_perfect)?|jab_.*|boot_R|roundhouse|sweep|upper|headbutt|backfist_R|low_[LR]|jump(_[fb])?|land(_[fb]|_hard)?|dive_R|airjab_[LR]|hit_(high|mid|low|heavy|launch)|throw(_lift.*)?|win_[ab]|intro|select|tripped|sig_.*)$/
 
-export function fetchPack(id) { let p = packs.get(id); if (!p) { p = fetch(URL_(id)).then(async r => { if (!r.ok) throw Error(`clips of ${id}: ${r.status}`); await MeshoptDecoder.ready; return read(await r.arrayBuffer()) }); p.catch(() => packs.delete(id)); packs.set(id, p) } return p }
+export function fetchPack(id) { let p = packs.get(id); if (!p) { p = fetch(URL_(id)).then(async r => { if (!r.ok) throw Error(`clips of ${id}: ${r.status}`); await MeshoptDecoder.ready; return read(await plain(await r.arrayBuffer())) }); p.catch(() => packs.delete(id)); packs.set(id, p) } return p }
+// a published copy stores the packs compressed (ui/tool/pack.mjs)
+const plain = b => { const [x, y] = new Uint8Array(b, 0, 2); return x === 0x1f && y === 0x8b ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b }
 function read(buf) {
   const D = new DataView(buf), u = o => D.getUint32(o, true), text = (o, n) => { let s = ''; for (let i = 0; i < n; i++) { const c = D.getUint8(o + i); if (!c) break; s += String.fromCharCode(c) } return s }
   if (u(0) !== 0x3141424b || u(4) !== 2) throw Error('not a clip pack of this version'); const [joints, tracks, clips, spans, events, keys, , rotBytes, hipBytes] = Array.from({ length: 9 }, (_, i) => u(8 + i * 4)); let at = 48

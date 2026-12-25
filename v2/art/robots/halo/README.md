@@ -85,7 +85,7 @@ Clips: 81, of which 79 were posed and looked at with her mesh. Floor penetration
 ## Open
 
 - **`ko_floor_over`:** a foot slips up to 68 mm in one frame while she goes down. `ko`, `ko_floor` and `ko_air` have grippy soles now (`own.py`, `mu`): 42, 9 and 29 mm, in the first step backwards and in the restarts.
-- **Falls and throws:** a blade touches the body for 2 to 11 frames (`ko`, `ko_trip`, `ko_air`, `thrown`, `throw_lift_vault`). The ring goes up to 39 mm, a blade up to 9 mm below the floor.
+- **Falls and throws:** a blade touches the body for 2 to 11 frames (`ko`, `ko_trip`, `ko_air`, `thrown`, `throw_lift_halo`). The ring goes up to 39 mm, a blade up to 9 mm below the floor.
 - **Joint overlaps**, small and at the joint, 1,211 frames sampled over all clips: kneecap tip in the greave in 139 (left) and 80 (right), pelvis against thigh 84 and 65. A forearm enters a thigh in 16 (`hit_mid` and four others). In Ascension frame 3 and `upper` frame 3 a hand grazes the other arm for one frame, in `walk_b` the toes touch for one. `no_legs` does not count, the legs are gone there.
 - Marks on the feather read `NO STEP` only close up.
 - **Glow of the stumps** is clear in Blender, weaker in the engine.

@@ -17,14 +17,15 @@ import solver as S
 sys.path.insert(0, os.path.join(HERE, '../kit'))
 import moves
 
-STYLE = {'_shoulder': ('ronin', 'viper', 'frost', 'onyx'), '_vault': ('halo', 'echo', 'anubis')}      # fight.cpp: hoist for volt, titan, brass
+STYLE = {'_shoulder': ('ronin', 'viper', 'frost', 'onyx'), '_vault': ()}      # hoist for volt, titan, brass; halo, echo and anubis throw in a way of their own (throws.py)
 C = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]])                # glTF to stage axes
 
 
 def names(body):
     """A victim can be thrown in any style, so every set has all thrown_* clips; the thrower needs his own."""
-    own = lambda n: sigs.OWNER.get(n) == body if n.startswith('sig_') else body == 'volt' or not n.startswith('throw_lift') or \
-        n.removeprefix('throw_lift') == next((k for k, v in STYLE.items() if body in v), '')
+    own = lambda n: sigs.OWNER.get(n) == body if n.startswith('sig_') else body == 'volt' if n in ('thrown_halo', 'thrown_echo', 'thrown_anubis') else n == 'throw_lift_' + body if n in ('throw_lift_halo', 'throw_lift_echo', 'throw_lift_anubis') else \
+        body == 'volt' or not n.startswith('throw_lift') or \
+        n.removeprefix('throw_lift') == next((k for k, v in STYLE.items() if body in v), None if body in ('halo', 'echo', 'anubis') else '')
     return [n for n in clips.CLIPS if own(n)]
 
 

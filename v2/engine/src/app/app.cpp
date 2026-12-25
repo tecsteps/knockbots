@@ -150,6 +150,9 @@ struct App {
     for (int f = 0; f < 2; f++) { int a = s.find(f ? "foot_R" : "foot_L"), b = s.find(f ? "toe_R" : "toe_L"); if (a < 0 || b < 0) { moves.foot[i][f][0] = 9; continue; } vec3 A(P.world[size_t(a)][3]), B(P.world[size_t(b)][3]); const auto& p = match.now.parts[i];
       moves.foot[i][f][0] = (f ? p.rear : p.lead) >= 32 ? 9 : std::min(A.y - s.joints[size_t(a)].bind[3].y, B.y - s.joints[size_t(b)].bind[3].y); moves.foot[i][f][1] = B.x; moves.foot[i][f][2] = B.z; }
   }
+  // Pixels a metre of the nearest robot or torn-off part fills (parts wear the maps of their robot). From about 350 on the finest level of his maps is seen (820 texels a metre, two levels are mixed), below nobody can tell when it arrives.
+  float closeUp(const Camera& c) const { float d = 1e9f; for (auto& f : in.fighters) d = std::min(d, glm::length(glm::max(glm::max(f.boundsMin - c.eye, c.eye - f.boundsMax), vec3(0)))); for (auto& b : in.loose) d = std::min(d, glm::length(vec3(b) - c.eye) - b.w); return float(renderer.stats().height) / (2 * std::tan(c.fovy * .5f) * std::max(d, .1f)); }
+  bool lateNow = false;
   void draw(float dt) {
     if (!loaded() || !renderer.ready()) return;
     if (!match.running) return;
@@ -172,7 +175,7 @@ struct App {
     for (auto& e : pending) if (e.type == FightEvent::Hit || e.type == FightEvent::Blocked || e.type == FightEvent::Ko) { vec3 at = e.pos; if (anim->touch(1 - e.side, at)) { float off = glm::length(at - e.pos); if (off > .10f && off < .8f) e.pos = at; } }
     if (fx) fx->update(f, pose, in); for (int i = 0; i < 2; i++) own::look(fighter[i], f.bot(i), f.time, in.fighters[i], pose[i].fire, pose[i].eyes, dials[i].lamp), in.fighters[i].tone.w = wornAt(fighter[i].name);
     in.calm = limiter && !paused ? std::max(dt, 1e-4f) : 0; in.show = nullptr; if (!lifeOff && show.active()) { auto in_ = [&](const char* n) { return fighter[0].name == n || fighter[1].name == n; }; show.guests(in_("viper") || in_("titan"), in_("titan") || in_("volt") || in_("brass") || in_("anubis")); show.update(in.life, f, paused ? 0 : dt, in); }
-    float aspect = std::max(.3f, aspectRatio()); Camera c = cam.update(match, aspect, pdt, acc); anim->camera(aspect, c); if (freeCam) { bool cut = c.cut; c = cam0; c.cut = cut; } in.camera = c; life.look(perspectiveRev(c.fovy, aspect, c.near) * glm::lookAtRH(c.eye, c.target, vec3(0, 1, 0)), c.eye); robotLights(f, in, manual ? (repeat ? 0 : 1 / 30.f) : paused ? 0 : dt);
+    float aspect = std::max(.3f, aspectRatio()); Camera c = cam.update(match, aspect, pdt, acc); anim->camera(aspect, c); if (freeCam) { bool cut = c.cut; c = cam0; c.cut = cut; } in.camera = c; if (assets::offered() && (c.cut || lateNow || closeUp(c) < 350)) { assets::exchange(); lateNow = false; } life.look(perspectiveRev(c.fovy, aspect, c.near) * glm::lookAtRH(c.eye, c.target, vec3(0, 1, 0)), c.eye); robotLights(f, in, manual ? (repeat ? 0 : 1 / 30.f) : paused ? 0 : dt);
     renderer.render(in); pending.clear(); frames++;
     if (!firstBytes) firstBytes = assets::downloaded(); assets::refine();
   }
@@ -225,6 +228,9 @@ API int kb_clock(int what) { auto& m = app->match; switch (what) { case 0: retur
 API void kb_audio(float* o) { auto& c = app->in.camera; auto& m = app->match; o[0] = c.eye.x; o[1] = c.eye.y; o[2] = c.eye.z; o[3] = c.target.x; o[4] = c.target.y; o[5] = c.target.z; o[6] = c.fovy; o[7] = m.frozen(); o[8] = m.freezeKO ? 0 : m.slowmo(); }
 // For the sound, once per picture, per side: 8 sums of joint turns in radians (App::listen), then for the left and the right foot: height of the sole over its rest, x, z
 API void kb_moves(float* o) { for (int i = 0; i < 2; i++) { for (float v : app->moves.turned[i]) *o++ = v; for (auto& f : app->moves.foot[i]) for (float v : f) *o++ = v; } }
+API void kb_late_now() { app->lateNow = true; }      // put the next offered maps in without waiting for a moment when nobody sees it
+API float kb_close_up() { return app->closeUp(app->in.camera); }
+API int kb_late_waiting() { return assets::offered(); }
 API int kb_words() { return rules::kWords; }      // the page refuses rules or a picture engine of another version
 API const float* kb_state() { return reinterpret_cast<const float*>(&app->match.now); }
 API void kb_predict(const float* s) { app->hasPredicted = s; if (s) memcpy(&app->predicted, s, sizeof(FightState)); }

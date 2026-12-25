@@ -59,3 +59,7 @@ old = json.load(open('assets/manifest.json')) if os.path.exists('assets/manifest
 with open('assets/manifest.json', 'w') as f:
     json.dump({**old, 'fighters': fighters, 'arenas': arenas}, f, indent=1)      # other keys (shows) stay
 print(len(fighters) - 1, 'fighters,', len(arenas), 'arenas')
+from sharp import ROBOTS      # noqa: E402  the ten robots: small maps for the start, full-size ones for later
+robots = [r for r in ROBOTS if r in fighters and (not names or r in names)]
+if robots:
+    subprocess.run([sys.executable, 'tools/sharp.py', *robots], check=True)

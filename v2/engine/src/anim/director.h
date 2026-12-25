@@ -67,6 +67,7 @@ class Director {
   struct Ref { const Binding* bind = nullptr; int clip = -1; bool mirror = false, standIn = false; };
   struct Side {
     Rig rig; ClipPack own; Binding shared, robot; Ref ref[Clips]; int id = 0; bool ok = false;
+    int way = -1, sort = -1; bool sorted = false; Ref usual, by[3];                    // his own throw (Halo, Echo, Anubis), and whose throw he hangs in
     bool live = false; int act = -1, face = 1, clip = -1; float frame = 0, clipT = 0; bool clipMirror = false;
     PoseData shown, before; float between = 1;          // the last two poses before IK, and the ticks from one to the other
     std::vector<vec3> off, vel; vec3 hipOff{0}, hipVel{0}; quat footOff[2]; float bt = 0, bT = 0;   // inertialisation
@@ -83,7 +84,7 @@ class Director {
   };
   Side f_[2]; ClipPack pack_; FightState old_{}; int oldFreezeKO_ = 0; bool any_ = false; float ticks_ = 0; float over_ = 0;
   int sigWas_ = 0; Carry carry_; float heft_ = 0;                        // the throw that is going on
-  void load(const View& v);
+  void load(const View& v); void hold(int i, const View& v, float f);
 public:
   bool plain = false;      // for the test of the arms: without the last two layers, arms and floor, all others as in the game
   static inline bool misses = true, clears = true;     // for the tests: off, a blow out of reach ends where the clip has it, a jumper does not draw up his boots

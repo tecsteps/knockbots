@@ -10,7 +10,7 @@ export class Mate {
   undo() { for (const [o, q] of this.kept) o.quaternion.copy(q); this.kept.clear() }
   play(n) { if (BITS[n] && this.on > .5 && !this.bit) { this.bit = { n, t: 0, k: 0 }; this.emit('fighterAct', { name: n, strength: .4, duration: BITS[n] }) } }
   spin(n, r) { const o = this.bot.bones[n]; if (!o) return; if (!this.kept.has(o)) this.kept.set(o, o.quaternion.clone()); const par = this.reach.at(o.parent)[1], q = this.reach.at(o)[1]; o.quaternion.set(...qnorm(qmul(qinv(par), qmul(r, q)))) }
-  hand(s, goal, w, n = 5) { const B = this.bot.bones, tip = B['hand_' + s], want = [0, 1, 2].map((_, i) => mix(this.reach.at(tip)[0][i], goal[i], w)); for (let it = 0; it < n; it++) for (const [b, k] of [['forearm_' + s, .8], ['upperarm_' + s, .7]]) { const p = this.reach.at(B[b])[0], e = this.reach.at(tip)[0]; this.spin(b, slerp(Q0, between(unit(sub(e, p)), unit(sub(want, p))), k)) } }
+  hand(s, goal, w, n = 5, [end, low, top] = ['hand_', 'forearm_', 'upperarm_']) { const B = this.bot.bones, tip = B[end + s], want = [0, 1, 2].map((_, i) => mix(this.reach.at(tip)[0][i], goal[i], w)); for (let it = 0; it < n; it++) for (const [b, k] of [[low + s, .8], [top + s, .7]]) { const p = this.reach.at(B[b])[0], e = this.reach.at(tip)[0]; this.spin(b, slerp(Q0, between(unit(sub(e, p)), unit(sub(want, p))), k)) } }
   // free: he stands and nothing is asked of him
   tick(dt, free) { // his look itself is gaze.js
     this.tilt = this.nod = 0;

@@ -16,7 +16,7 @@ struct Skeleton {
   int size() const { return int(joints.size()); }
 };
 
-struct TextureRes { wgpu::Texture tex; wgpu::TextureView view; bool ready = false, failed = false; uint32_t w = 0, h = 0, layers = 0, mips = 0, bytes = 0, full = 0, version = 0; bool refining = false; std::string url; fmt::TexKind kind = fmt::Data; wgpu::TextureViewDimension dim = wgpu::TextureViewDimension::e2D; };
+struct TextureRes { wgpu::Texture tex; wgpu::TextureView view; bool ready = false, failed = false; uint32_t w = 0, h = 0, layers = 0, mips = 0, bytes = 0, full = 0, version = 0; bool refining = false, sharp = false; wgpu::Texture next; std::string url; fmt::TexKind kind = fmt::Data; wgpu::TextureViewDimension dim = wgpu::TextureViewDimension::e2D; };
 using TexturePtr = std::shared_ptr<TextureRes>;
 
 struct Material {
@@ -65,6 +65,10 @@ void bytes(const std::string& url, std::function<void(const uint8_t*, size_t)> d
 int pending();                                // requests in flight
 int requested();
 size_t downloaded();                          // bytes
+// The full-size maps of the robots come after the fight has begun (web/late.js). The page fills a finer texture beside the one in use and offers it:
+// offer keeps it ready, exchange puts all offered ones in place of the small ones, between two pictures. The app says when nobody can see it.
+bool offered();
+void exchange();
 TexturePtr solid(uint8_t r, uint8_t g, uint8_t b, uint8_t a);
 }  // namespace assets
 }  // namespace kb

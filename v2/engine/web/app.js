@@ -5,6 +5,7 @@
 //   run: left | right (the side of the robot), left-wall | right-wall (its enemy stands at the edge). shot: tick as in rules/CONTRACT.md.
 //   Without shot the case plays in real time, again and again; loop=<ticks> says how long one round is. other=<robot>: another enemy.
 import { Engine } from '/engine.js'
+import { allowed, Late } from '/late.js'
 import { Lights, Track } from '/show.js'
 const $ = (id) => document.getElementById(id)
 const ROSTER = ['volt', 'ronin', 'halo', 'titan', 'viper', 'echo', 'frost', 'anubis', 'brass', 'onyx']
@@ -166,7 +167,8 @@ else try {
   if (manifest.shows?.[arena]) {
     lights = new Lights(q, lamps); if (!shot) { track = new Track('/assets/' + manifest.shows[arena]); await track.load(); if (lights.unanswered || view === 'lights') chosen = askLights(lights.unanswered) }
   }
-  await boot(); window.kb = engine; engine.sim = sim; engine.track = track
+  const late = new Late(manifest.late), names = [p1, p2]      // full-size maps: late=0 stays with the small ones. Pictures of one tick wait for them
+  await boot(); window.kb = engine; engine.late = late; engine.sim = sim; engine.track = track
   await playable()
   for (const [k, v] of q) if (k.startsWith('grade.')) engine.grade(k.slice(6), Number(v))
   addEventListener('resize', size)
@@ -179,10 +181,12 @@ else try {
     const settle = async () => { for (let i = 0, t = performance.now(); performance.now() - t < 60000; i++) { engine.m._kb_draw(1 / 60); await new Promise(requestAnimationFrame); if (engine.m._kb_loaded() && i > 1) break } engine.m._kb_draw(1 / 60); hud(); await new Promise(requestAnimationFrame) }
     let at = one ? -1 : 0                                             // of a case: tick 0 is the state after the first step
     engine.rematch = rematch; engine.goto = async (t) => { if (t < at) { rematch(); at = one ? -1 : 0 } else if (at > 0) engine.m._kb_life_step((t - at) / 60 / Number(q.get('speed') || .5)); go(at, t); at = t; await settle() }   // a sequence takes the city along, in real time
+    if (q.get('late') !== '0' && chooseTier() >= 2) { await late.start(engine, names, { now: true }); engine.m._kb_late_now() }
     await engine.goto(Number(q.get('shot')) || 0)
     ready()
   } else {
     await chosen; before = performance.now(); rematch(); running = true; ready(); requestAnimationFrame(loop)
+    if (q.get('late') !== '0' && allowed(chooseTier())) late.start(engine, names)
     if (q.get('stats') === '1') $('stats').hidden = false
   }
 } catch (e) { console.error(e); noWebGPU(e.message) }

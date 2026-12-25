@@ -16,6 +16,7 @@ export class Fx {
     const r = this.rand, n = Math.round(3 + 7 * k); for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1, v = r.in(.5, 1.5) * (.6 + k) * (s === Math.sign(dir) ? 1.35 : 1); this.add({ x: x + s * r.in(.05, .22), y: y + r.in(.02, .07), z: z + r.in(-.45, .1), vx: s * v, vy: r.in(.12, .55) * (.5 + k), s: r.in(.026, .06) * (.7 + .6 * k), life: r.in(.26, .52), c: CREAM, drag: 3.6 }) } }
   spark(p, n = 3, c = BLUE) { const r = this.rand; for (let i = 0; i < n; i++) { const a = r.in(0, 6.28), v = r.in(.8, 2.2); this.add({ x: p[0], y: p[1], z: p[2] + .2, vx: Math.cos(a) * v, vy: Math.sin(a) * v + .5, s: r.in(.012, .026), life: r.in(.16, .34), c, drag: 1, g: 5 }) } }
   smoke(p) { const r = this.rand; this.add({ x: p[0] + r.in(-.02, .02), y: p[1], z: p[2] - .05, vx: r.in(-.12, .12), vy: r.in(.35, .6), s: r.in(.03, .055), life: r.in(.6, 1), c: SOOT, drag: .6 }) }
+  rise(x, y, z) { const r = this.rand; this.add({ x: x + r.in(-.42, .42), y, z: z + r.in(-.3, .25), vx: 0, vy: r.in(.7, 1.5), s: r.in(.012, .03), life: r.in(.35, .65), c: CREAM, drag: .4 }) } // a grain that falls upwards
   add(p) { if (this.pale && p.c === CREAM) p.c = this.pale; if (this.puffs.length >= PUFFS) this.puffs.shift(); p.t = 0; this.puffs.push(p) }
   // points: () => list of [x, y, z] on the metal; n arcs at a time, for len seconds
   zap(points, len, n = 5, size = 1) { this.zaps.push({ points, len, t: 0, n, size, list: [] }) }

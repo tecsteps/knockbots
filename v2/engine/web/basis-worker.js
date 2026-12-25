@@ -15,9 +15,15 @@ function pick(kind, caps, srgb, source, w, h) {
 const SIX = 9                                          // basis_tex_format::cXUASTC_LDR_6x6
 // Mips are stored smallest first, so a size cap needs only the front of the file.
 // Returns { src, wire, skip }: a full-length buffer whose unread tail is zero.
-async function load(url, cap) {
+const kept = new Map()                                 // the front of files that come back for their largest level: only the tail is fetched then
+async function load(url, cap, how) {
+  const k = kept.get(url); kept.delete(url)
+  if (k && !cap) {
+    const q = await fetch(url, { headers: { Range: `bytes=${k.front.length}-${k.total - 1}` } }); if (q.status !== 206) return { src: await q.arrayBuffer().then((b) => new Uint8Array(b)), wire: k.total }
+    const src = new Uint8Array(k.total); src.set(k.front); src.set(new Uint8Array(await q.arrayBuffer()), k.front.length); return { src, wire: k.total - k.front.length }
+  }
   const all = async (r) => { if (!r.ok) throw Error(url + ' ' + r.status); const src = new Uint8Array(await r.arrayBuffer()); return { src, wire: src.length } }
-  if (!cap) return all(await fetch(url))
+  if (!cap) return all(await fetch(url, how))
   const r = await fetch(url, { headers: { Range: 'bytes=0-2047' } })
   if (r.status !== 206) return all(r)                       // a server without ranges sends everything
   const head = new Uint8Array(await r.arrayBuffer()), v = new DataView(head.buffer), total = Number(r.headers.get('content-range').split('/')[1])
@@ -30,13 +36,14 @@ async function load(url, cap) {
     if (q.status !== 206) return all(q)
     src.set(new Uint8Array(await q.arrayBuffer()), head.length)
   }
+  if (how?.keep && end < total) kept.set(url, { front: src.slice(0, end), total })
   return { src, wire: end }
 }
 const skipFor = (w, h, cap) => { let s = 0; while (cap && Math.max(w, h) >> s > cap && Math.min(w, h) >> s > 128) s++; return s }
-onmessage = async ({ data: { id, url, kind, caps, cap } }) => {
+onmessage = async ({ data: { id, url, kind, caps, cap, how } }) => {
   try {
     const m = await ready
-    const { src, wire } = await load(url, cap)
+    const { src, wire } = await load(url, cap, how)
     const p = m._malloc(src.length)
     m.HEAPU8.set(src, p)
     const at = m._open_ktx2(p, src.length)

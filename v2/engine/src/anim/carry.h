@@ -8,7 +8,7 @@ namespace kb::anim {
 struct Carry {
   static constexpr int kSlam = 24, kTop = 11;                             // frames of the victim: the slam; from here on it lies on the other one
   static constexpr int kDown = 30;                                        // a vault: the thrower is on his feet again
-  bool on = false; float leave = 16, y[kSlam + 1] = {}, down[kDown] = {}, dx[kSlam + 1] = {};
+  bool on = false; float leave = 16, y[kSlam + 1] = {}, down[kDown] = {}, dx[kSlam + 1] = {}, dz[kSlam + 1] = {};
   // A body seen from the side: its upper or lower outline over x, bone by bone, in the lane where the two can touch.
   static inline bool fits = true;      // for the test
   struct Outline {
@@ -46,6 +46,13 @@ struct Carry {
         for (auto& t : to) while (push < .5f && t.g->at(t.q * (x + vec3(push, 0, 0) - t.x) + t.t) < -.05f) push += .04f; } }      // one push for all points: it only grows
     return push;
   }
+  // How far b has to go along n, from where it is, until there is this much air between the two (negative: metal in metal). Points of a in the bodies of b, and of b (if any are named) in those of a.
+  static float apart(const Solve& a, const Shell& sa, uint32_t ma, vec3 pa, vec3 fa, const Solve& b, const Shell& sb, uint32_t mb, vec3 pb, vec3 fb, vec3 n, float air, float most) {
+    struct Way { const Shell::Grid* g; std::vector<vec3> p; vec3 up; }; std::vector<Way> ways; const Solve* s[2] = {&a, &b}; const Shell* sh[2] = {&sa, &sb}; const uint32_t m[2] = {ma, mb}; const vec3 at[2] = {pa, pb}, f[2] = {fa, fb};
+    for (int k = 0; k < 2; k++) { const Rig &r = *s[k]->rig, &o = *s[1 - k]->rig; std::vector<vec3> p; for (auto& q : sh[k]->low) { bool take = false; for (int x = 0; x < Roles && x < 32; x++) take = take || ((m[k] >> x & 1) && r.id[x] == q.bone); if (!take) continue; const size_t j = size_t(q.bone); p.push_back(at[k] + f[k] * (s[k]->X[j] + s[k]->R[j] * glm::conjugate(r.restR[j]) * (q.p - r.restT[j]))); }
+      if (p.empty()) continue; for (auto& g : sh[1 - k]->grids) { const size_t j = size_t(o.id[g.role]); const quat q = o.restR[j] * glm::conjugate(s[1 - k]->R[j]); ways.push_back({&g, {}, q * (f[1 - k] * n) * (k ? 1.f : -1.f)}); for (vec3 x : p) ways.back().p.push_back(q * (f[1 - k] * (x - at[1 - k]) - s[1 - k]->X[j]) + o.restT[j]); } }
+    float t = 0; for (; t < most; t += .02f) { float d = .25f; for (auto& W : ways) for (vec3 x : W.p) d = std::min(d, W.g->at(x + W.up * t)); if (d >= air) break; } return t;
+  }
   // Lifted in front of the chest and only then over the head: how far forward, frame by frame, evenly in and out again.
   void clear(const float* want, float dir) {
     float a[kTop + 1]; for (int f = 0; f <= kTop; f++) a[f] = want[f] * smooth(float(f) / 2); a[0] = a[kTop] = 0; for (int f = kTop - 1; f > 0; f--) a[f] = std::min(a[f], a[f + 1] + .18f); for (int f = 1; f < kTop; f++) a[f] = std::min(a[f], a[f - 1] + .15f);
@@ -62,6 +69,7 @@ struct Carry {
   // The clip changes its axes at the change of sides and stops there for two frames: the hips go over in one even way.
   void way(const float* hip) { float a[kSlam + 1], b[kSlam + 1]; std::copy(hip, hip + kSlam + 1, a); for (int n = 0; n < 6; n++) { std::copy(a, a + kSlam + 1, b); for (int f = 6; f < 20; f++) a[f] = .25f * b[f - 1] + .5f * b[f] + .25f * b[f + 1]; } for (int f = 0; f <= kSlam; f++) dx[f] = a[f] - hip[f]; }
   float along(float f) const { f = std::clamp(f, 0.f, float(kSlam)); int i = std::min(kSlam - 1, int(f)); return lerp(dx[i], dx[i + 1], f - float(i)); }
+  float aside(float f) const { f = std::clamp(f, 0.f, float(kSlam)); int i = std::min(kSlam - 1, int(f)); return lerp(dz[i], dz[i + 1], f - float(i)); }
   float sink(float f) const { if (f < 0 || f >= kDown - 1) return 0; int i = int(f); return lerp(down[i], down[i + 1], f - float(i)); }
   // at: height of rest per frame (-1 unknown), engine: the engine's arc, under: how far the trunk hangs below the root.
   void fit(const float at[kSlam + 1], const float engine[kSlam + 1], const float under[kSlam + 1], float release, bool legless) {

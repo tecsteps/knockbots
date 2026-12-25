@@ -151,6 +151,7 @@ def wish(n, c, s):
     elif n.startswith('hit_'): K = A((0, -.10), (3, .32), (9, -.45), (m * .75, -.05), (m, -.10))
     elif n in ('ko', 'ko_trip', 'ko_air', 'ko_floor', 'ko_floor_over'): K = A((0, .5), (m, .5)) if 'floor' in n else A((0, -.10 if n in ('ko', 'ko_trip') else -.5), (m * .14, -.9), (m * .30, -.1), (m * .42, .5), (m, .5))     # folds the wings first; as she falls they give way and lie as a fan on the floor beside her
     elif n in ('tripped',): K = A((0, -.10), (4, .4), (12, -.7), (m - 8, -.4), (m, -.10))
+    elif n == 'throw_lift_halo': K = A((0, -.10), (2.5, .85), (7, -.85), (11, .55), (15, .85), (18, .30), (22, 1), (29, 1), (34, .2), (m, -.10))      # up, one strong beat that lifts both, then spread; she sinks on them
     elif n.startswith('thrown'): K = A((0, -.10), (6, -.7), (16, .2), (26, -.6), (m, -.5))
     elif n.startswith('throw'): K = A((0, -.10), (7, -.7), (m - 6, -.3), (m, -.10))
     elif n == 'win_a': K = A((0, -.10), (30, -.35), (42, -.9), (58, .35), (74, .55), (100, 1), (m, 1))
