@@ -167,10 +167,16 @@ if (process.argv.includes('--check')) {
 const arenaHost = resume ? await waitForArena(await getArenaHost()) : await deployArena()
 const config = 'window.arenaHost = ' + JSON.stringify(arenaHost)
 assert(html.includes('window.arenaHost || location.host'), 'Rebuild with node package.mjs first')
+// Keep the standalone icon embedded, but give browsers a cacheable site icon.
+const favicon = readFileSync('art/favicon.ico')
+const iconPath = '/favicon.ico?v=' + createHash('sha256').update(favicon).digest('hex').slice(0, 12)
 const deployed = html.replace(marker, config + ';\n' + marker)
+  .replace(/<link rel="icon" [^>]+>/, '<link rel="icon" href="' + iconPath + '">')
+assert(deployed.includes(iconPath), 'Rebuild with node package.mjs to include the favicon')
 const dir = mkdtempSync(join(tmpdir(), 'knockbots-pages-'))
 try {
   writeFileSync(join(dir, 'index.html'), deployed)
+  writeFileSync(join(dir, 'favicon.ico'), favicon)
   execFileSync(
     'npx',
     [
@@ -200,7 +206,11 @@ for (let i = 0; i < 24; i++) {
       signal: AbortSignal.timeout(20000),
     })
     const body = await live.text()
-    if (live.ok && new URL(live.url).hostname === host && body.includes(marker) && body.includes(config)) {
+    if (live.ok && new URL(live.url).hostname === host && body.includes(marker) && body.includes(config) && body.includes(iconPath)) {
+      const icon = await fetch('https://' + host + iconPath, {
+        cache: 'no-store', signal: AbortSignal.timeout(8000),
+      })
+      if (!icon.ok || !favicon.equals(Buffer.from(await icon.arrayBuffer()))) continue
       console.log('Verified https://' + host + '/', marker)
       process.exit(0)
     }
