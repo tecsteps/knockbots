@@ -81,3 +81,5 @@
 .whos.wait b { animation: whowait .7s ease-in-out infinite alternate } @keyframes whowait { to { opacity: .45 } }
 .crew { transition: transform .28s var(--go), opacity .2s, visibility 0s .28s; transform: translateY(-16px); opacity: 0; visibility: hidden } .picking .crew { transform: none; opacity: 1; visibility: visible; transition: transform .28s var(--go), opacity .12s; z-index: 4; background: var(--ink) } .calm .crew { transition: none !important }
 @media (pointer: coarse) { .whos { left: auto; right: calc(100% - var(--m) - 340px) } .stack .whos { right: var(--m) } } @media (max-height: 479px) { .whos { left: calc(var(--m) + 78px); right: auto; min-height: 30px; margin-top: 7px; padding: 0 8px; font-size: 14px !important } .back.whos svg { width: 13px; height: 13px } }
+/* another robot: the old page, on the other side of the edge (sweep.js) */
+.past { position: fixed !important; inset: 0; overflow: hidden; pointer-events: none; color: var(--ink) } .past, .past * { animation: none !important; transition: none !important }

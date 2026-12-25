@@ -36,7 +36,7 @@ export class Bodies {
     return e }
   has(id) { return !!this.body.get(id)?.bots }
   async whole(f) { let e = this.fetch(f.id); if (e.gone) { this.body.delete(f.id); e = this.fetch(f.id) } await e.done; if (!e.bots) throw Error('no body for ' + f.id); e.used = performance.now(); return this.bot(e, false) } // the practice room: always the real one, also on phones
-  trim(keep = KEEP) { const l = [...this.body.values()].filter(e => e.bots && !e.bots.some(b => b?.root.visible)).sort((a, b) => a.used - b.used), n = [...this.body.values()].filter(e => e.bots).length; for (const e of l.slice(0, Math.max(0, n - keep))) { this.body.delete(e.id); this.free(e) } }
+  trim(keep = this.keep || KEEP) { const l = [...this.body.values()].filter(e => e.bots && !e.bots.some(b => b?.root.visible)).sort((a, b) => a.used - b.used), n = [...this.body.values()].filter(e => e.bots).length; for (const e of l.slice(0, Math.max(0, n - keep))) { this.body.delete(e.id); this.free(e) } }
   free(e) { for (const b of e.bots || []) if (b) { this.stage.scene.remove(b.root, ...b.dots); b.mixer.uncacheRoot(b.mixer.getRoot()); b.root.traverse(o => { if (o.isMesh) o.material.dispose(); if (o.isSkinnedMesh) o.skeleton.dispose() }); b.dots.forEach(d => (d.geometry.dispose(), d.material.dispose())) }
     e.gltf?.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose() } }); for (const t of e.tex || []) { t.dispose(); t.image?.close?.() } e.bots = null }
   clear() { for (const [id, e] of this.body) { this.body.delete(id); if (e.bots) this.free(e) } for (const [k, s] of this.pics) { this.pics.delete(k); this.stage.scene.remove(s.root); s.free() } }

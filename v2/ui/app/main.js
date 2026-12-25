@@ -65,11 +65,11 @@ addEventListener('popstate', () => { depth = history.state?.depth || 0; render()
 
 /* ---------- colour field ---------- */
 const field = { a: null, b: null }
-function paint(side, f, dir = 'up') { // the next fighter's paint is rolled over the old one
+function paint(side, f, dir = 'up', now) { // the next fighter's paint is rolled over the old one
   const el = $('#field .' + side); if (field[side] === f.id) return
   const e = document.createElement('b'); e.style.background = ground(f); el.append(e)
   const done = () => { while (el.children.length > 1 && el.firstChild !== e) el.firstChild.remove() }
-  if (field[side] && T(1)) e.animate({ clipPath: [dir === 'up' ? 'inset(100% 0 0 0)' : 'inset(0 100% 0 0)', 'inset(0)'] }, { duration: 420, easing: 'cubic-bezier(.2,.8,.1,1)' }).onfinish = done; else done()
+  if (field[side] && T(1) && !now) e.animate({ clipPath: [dir === 'up' ? 'inset(100% 0 0 0)' : 'inset(0 100% 0 0)', 'inset(0)'] }, { duration: 420, easing: 'cubic-bezier(.2,.8,.1,1)' }).onfinish = done; else done()
   field[side] = f.id
 }
 function dress(f, g, tone = ground) { for (const [k, v] of Object.entries({ paint: tone(f), ink: f.ink, paint2: tone(g || f), ink2: (g || f).ink })) // tone: in a fight every sign has the robot's own paint, as the score strip; behind a robot lies its ground
@@ -231,7 +231,7 @@ const views = {
 }
 views.select = choose({ go, same, fightUrl, versus, mark, back, T, calm, stage: () => stage, actors, act, size: () => [W, H], tall, short, prefs, keys: () => lastInput === 'keys', pointer: () => lastInput === 'mouse' ? pointer : null,
   remember: r => { Object.assign(last, { p1: r.p1.id, p2: r.p2.id, arena: r.arena.id, level: r.level.id, parts: r.parts.id }); store.set('solo', last) } })
-views.moves = training({ stage: () => stage, fight: () => fight, type: () => type, route: () => route, size: () => [W, H], calm, T, M, tall, short, go, ink: () => views.moves.who.ink, dress(id) { const f = by(FIGHTERS, id); paint('a', f); dress(f); setSeam(W, T(.7)) }, bus: (n, d) => tell(n, d), // the training room
+views.moves = training({ stage: () => stage, fight: () => fight, type: () => type, route: () => route, size: () => [W, H], calm, T, M, tall, short, go, ink: () => views.moves.who.ink, dress(id, now) { const f = by(FIGHTERS, id); paint('a', f, 'up', now); dress(f); setSeam(W, T(.7)) }, bus: (n, d) => tell(n, d), // the training room
   has: id => id === 'volt' ? stage.ready : !!stage.own?.has(id), body: id => id === 'volt' ? stage.get() : stage.own.bot(stage.own.body.get(id), false), load: async id => { if (id !== 'volt') return stage.own.whole(by(FIGHTERS, id)); await base(); return stage.get() }, remember(id) { last.p1 = id; store.set('solo', last) } })
 const star = () => { const f = by(FIGHTERS, last.p1); return f.ready ? f : FIGHTERS[0] } // menu pages show your fighter, once it has its new model
 const over = r => !!r.over && fight.keeps(r.from) // Settings above a fight that waits: it stays in the picture

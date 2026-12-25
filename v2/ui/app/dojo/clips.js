@@ -19,12 +19,12 @@ function read(buf) {
   return { T, C, rot: new Int16Array(rot_.buffer), hip: new Int16Array(hip.buffer) }
 }
 // Everything a body can do, as actions of its own mixer. The twist bones share the turn of the joint behind them, like in the engine (anim/rig.cpp, driven)
-export async function dress(bot, id) {
-  if (bot.dressed) return bot.dressed; const P = await fetchPack(id); if (bot.dressed) return bot.dressed; const info = bot.dressed = {}, B = bot.bones, hips = B.hips, n = P.T.length, rest = o => bot.rest.get(o)
+export async function dress(bot, id, pause) {
+  if (bot.dressed) return bot.dressed; const P = await fetchPack(id); if (bot.dressed) return bot.dressed; const info = {}, B = bot.bones, hips = B.hips, n = P.T.length, rest = o => bot.rest.get(o)
   let up = [0, 0, 0, 1], size = 1; for (let o = hips.parent; o && o !== bot.root; o = o.parent) { up = qmul(rest(o)?.q || o.quaternion.toArray(), up); size *= o.scale.x } const back = qinv(qnorm(up)), h0 = rest(hips).p
   const twist = [], cap = []; for (const k in B) { const m = /^(upperarm|forearm|thigh|shin)_twist_([LR])$/.exec(k); if (m && B[k].isBone) twist.push([k, P.T.indexOf({ upperarm: 'forearm', forearm: 'hand', thigh: 'shin', shin: 'foot' }[m[1]] + '_' + m[2])]); const c = /^kneecap_([LR])$/.exec(k); if (c && B[k].isBone) cap.push([k, P.T.indexOf('shin_' + c[1])]) }
   for (const name in P.C) {
-    if (!WANT.test(name)) continue; const c = P.C[name], N = c.last + 1, times = Float32Array.from({ length: N }, (_, i) => i / 60), tr = [], base = c.first * n, key = (t, f) => { const o = (base + t * N + f) * 4, R = P.rot; return qnorm([R[o], R[o + 1], R[o + 2], R[o + 3]]) }
+    if (!WANT.test(name)) continue; await pause?.(); const c = P.C[name], N = c.last + 1, times = Float32Array.from({ length: N }, (_, i) => i / 60), tr = [], base = c.first * n, key = (t, f) => { const o = (base + t * N + f) * 4, R = P.rot; return qnorm([R[o], R[o + 1], R[o + 2], R[o + 3]]) }
     const add = (bone, f) => { const o = B[bone], r = rest(o)?.q; if (!r) return; const v = new Float32Array(N * 4); let was = null; for (let i = 0; i < N; i++) { let q = qmul(r, f(i)); if (was && q[0] * was[0] + q[1] * was[1] + q[2] * was[2] + q[3] * was[3] < 0) q = q.map(x => -x); v.set(was = q, i * 4) } tr.push(new THREE.QuaternionKeyframeTrack(bone + '.quaternion', times, v)) }
     P.T.forEach((b, t) => { if (B[b]) add(b, i => key(t, i)) })
     for (const [b, t] of twist) if (t >= 0) add(b, i => { let [, y, , w] = key(t, i); if (w < 0) y = -y, w = -w; if (Math.hypot(y, w) < 1e-4) return [0, 0, 0, 1]; const a = Math.atan2(y, w) / 2; return [0, Math.sin(a), 0, Math.cos(a)] })
@@ -32,5 +32,5 @@ export async function dress(bot, id) {
     const v = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const o = (c.first + i) * 4, d = rot(back, [P.hip[o] * HIP / size, P.hip[o + 1] * HIP / size, P.hip[o + 2] * HIP / size]); v.set([h0[0] + d[0], h0[1] + d[1], h0[2] + d[2]], i * 3) } tr.push(new THREE.VectorKeyframeTrack('hips.position', times, v))
     const as = /^throw_lift_/.test(name) ? 'throw_lift' : name; bot.act[name]?.stop(); bot.act[as] = bot.mixer.clipAction(new THREE.AnimationClip(as, c.last / 60, tr)); info[as] = c
   }
-  if (bot.act.jab_hook_R && bot.cur) { bot.cur = bot.old = null } return info
+  if (bot.act.jab_hook_R && bot.cur) { bot.cur = bot.old = null } return bot.dressed = info
 }

@@ -1,4 +1,5 @@
 // Who works here: what the room has to know about each of the ten. Everything that can be measured on body, clips or rules is measured (kit), only taste stands in the table.
+import * as THREE from 'three'
 import { FIGHTERS } from '../data.js'
 import { RULES } from '../rules.js'
 import { Turn } from '../turn.js'
@@ -28,14 +29,23 @@ const SAME = [['jab_L', 5, 1.05], ['jab_R', 5, 1.05], ['jab_hook_L', 5, 1.05], [
 const EXTRA = { titan: ['sig_aftershock_fists', 0], onyx: ['sig_rift_second', 9], halo: ['sig_encore', 13] } // the second touch of a signature: 0 = on the frame of the first
 
 // Everything one body needs in this room. Measured once and kept with the body: it goes when the body goes (bodies.js, trim)
-export async function ready(id, bot, w, emit) { if (id !== 'volt') await dress(bot, id); return fit(id, bot, w, emit) }
-export function fit(id, bot, w, emit) {
+// All of it takes a tenth of a second, so it is done in slices of a few milliseconds and the picture keeps moving; bigger slices when somebody waits for him (rush)
+export function ready(id, bot, w, emit, stage, rush) { const J = bot.making ??= {}; J.rush ||= rush; return J.done ??= (async () => { let t = performance.now(); const rest = () => performance.now() - t < (J.rush ? 9 : 4) ? null : new Promise(ok => setTimeout(ok)).then(() => { t = performance.now() })
+  if (id !== 'volt') await dress(bot, id, rest); const G = fitting(id, bot, w, emit); let r; while (!(r = G.next()).done) await rest(); if (stage) await show(stage, bot, rest); return r.value })().catch(e => { bot.making = null; throw e }) }
+export function fit(...a) { const G = fitting(...a); let r; while (!(r = G.next()).done); return r.value }
+// Everything the graphics card needs for his first picture: programs, then the shape, mesh by mesh into a picture of four pixels
+async function show(stage, bot, rest) {
+  const { r, scene, cam } = stage, l = []; bot.root.traverse(o => { if (o.isMesh) l.push(o) }); for (const m of l) { if (m.isSkinnedMesh && !m.boundingSphere) { m.computeBoundingSphere(); await rest() } } try { await r.compileAsync(bot.root, cam, scene) } catch { return } await rest()
+  const eye = stage.eye7 ??= cam.clone(), to = stage.tiny ??= new THREE.WebGLRenderTarget(4, 4), flat = stage.flat ??= new THREE.MeshBasicMaterial(); eye.layers.set(7)
+  for (const m of l) { const was = [r.getRenderTarget(), scene.overrideMaterial, r.shadowMap.autoUpdate, bot.root.visible], up = []; if (!m.isSkinnedMesh) continue; for (let o = m; o; o = o.parent) if (!o.visible) { o.visible = true; up.push(o) } m.layers.enable(7); scene.overrideMaterial = flat; r.shadowMap.autoUpdate = false; r.setRenderTarget(to)
+    try { r.render(scene, eye) } finally { r.setRenderTarget(was[0]); scene.overrideMaterial = was[1]; r.shadowMap.autoUpdate = was[2]; m.layers.disable(7); for (const o of up) o.visible = false } await rest() } }
+function* fitting(id, bot, w, emit) {
   if (bot.dojo) return bot.dojo
   const me = WHO[id], n = IDS.indexOf(id), clip = SIGNATURE[id], start = RULES.moves[16 + n][0], root = bot.root, was = { p: root.position.clone(), s: root.scale.clone(), r: root.rotation.y }; root.position.set(0, 0, 0); root.scale.setScalar(1); root.rotation.y = 0; bot.setLost([])
   const reach = new Reach(bot), list = [...SAME]; if (me.sig.y) list.push([clip, start, me.sig.y]); const x = EXTRA[id]; if (x) list.push([x[0], x[1] || start, me.sig.y])
-  reach.learn(list); const touch = new Touch(bot), turn = bot.turn ??= new Turn(bot, id); turn.style(id); const leap = bot.leap ??= new Leap(bot, turn), mate = new Mate(bot, reach, turn, emit), gaze = new Gaze(bot, reach, turn, id === 'volt')
-  bot.pose('idle', 0, 0, 0, true); root.updateMatrixWorld(true); let tall = 0; for (const { bone, P } of touch.parts) for (const p of P) tall = Math.max(tall, p.clone().applyMatrix4(bone.matrixWorld).y)
-  mate.tall = id === 'volt' ? 1 : (tall + .12) / 2.12; const K = bot.dojo = { id, n, bot, who: me, sig: clip, reach, touch, turn, leap, mate, gaze, tall: id === 'volt' ? 2.12 : tall + .12, goes: ways(w, n), shells: {} }
+  for (const x of list) { reach.learn([x]); yield } const touch = new Touch(bot, true); yield* touch.more; const turn = bot.turn ??= new Turn(bot, id); turn.style(id); const leap = bot.leap ??= new Leap(bot, turn), mate = new Mate(bot, reach, turn, emit), gaze = new Gaze(bot, reach, turn, id === 'volt'); yield; for (const n of ['walk_f', 'walk_b']) { turn.pace(n); yield }
+  yield; if (bot.dojo) return bot.dojo; bot.pose('idle', 0, 0, 0, true); root.updateMatrixWorld(true); let tall = 0; for (const { bone, P } of touch.parts) for (const p of P) tall = Math.max(tall, p.clone().applyMatrix4(bone.matrixWorld).y)
+  const goes = ways(w, n); mate.tall = id === 'volt' ? 1 : (tall + .12) / 2.12; const K = bot.dojo = { id, n, bot, who: me, sig: clip, reach, touch, turn, leap, mate, gaze, tall: id === 'volt' ? 2.12 : tall + .12, goes, shells: {} }
   root.position.copy(was.p); root.scale.copy(was.s); root.rotation.y = was.r; return K
 }
 // how far the rules carry him forward between a tick of the strike and its contact: asked of the rules themselves, on an empty stage. The fight that may be running is put back afterwards
