@@ -1,0 +1,374 @@
+{
+ "chest_1": [
+  "impact/clank_06",
+  "impact/oil_tank_parts_01",
+  "impact/tank_machine_02"
+ ],
+ "chest_2": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "chest_3": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "chest_4": [
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/tank_machine_03"
+ ],
+ "chest_5": [
+  "impact/clank_06",
+  "impact/oil_tank_parts_01",
+  "impact/tank_machine_02"
+ ],
+ "belly_1": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "belly_2": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "belly_3": [
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/tank_machine_03"
+ ],
+ "belly_4": [
+  "impact/clank_06",
+  "impact/oil_tank_parts_01",
+  "impact/tank_machine_02"
+ ],
+ "belly_5": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "leg_1": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "leg_2": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "leg_3": [
+  "impact/clank_06",
+  "impact/oil_tank_parts_01",
+  "impact/tank_machine_02"
+ ],
+ "leg_4": [
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/tank_machine_03"
+ ],
+ "leg_5": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "arm_1": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "arm_2": [
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/tank_machine_03"
+ ],
+ "arm_3": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "arm_4": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "arm_5": [
+  "impact/clank_06",
+  "impact/oil_tank_parts_06",
+  "impact/tank_machine_02"
+ ],
+ "head_1": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "head_2": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "head_3": [
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/tank_machine_03"
+ ],
+ "head_4": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "head_5": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "hand_1": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "hand_2": [
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/tank_machine_03"
+ ],
+ "hand_3": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "hand_4": [
+  "impact/clank_06",
+  "impact/oil_tank_parts_06",
+  "impact/tank_machine_02"
+ ],
+ "hand_5": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "antenna_1": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/oil_tank_parts_06",
+  "impact/tank_machine_02"
+ ],
+ "antenna_2": [
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "antenna_3": [
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/oil_tank_parts_06",
+  "impact/tank_machine_03"
+ ],
+ "antenna_4": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_02"
+ ],
+ "antenna_5": [
+  "impact/clank_06",
+  "impact/oil_tank_parts_06",
+  "impact/tank_machine_02"
+ ],
+ "eye_1": [
+  "glass/clink_01",
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "eye_2": [
+  "glass/clink_01",
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/tank_machine_03"
+ ],
+ "eye_3": [
+  "glass/clink_01",
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03"
+ ],
+ "eye_4": [
+  "glass/clink_01",
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02"
+ ],
+ "eye_5": [
+  "glass/clink_01",
+  "impact/clank_06",
+  "impact/oil_tank_parts_06",
+  "impact/tank_machine_02"
+ ],
+ "letter_1": [
+  "impact/steel_on_wood_01",
+  "impact/thump_low_03"
+ ],
+ "letter_2": [
+  "impact/plastic_drum_01",
+  "impact/thump_low_04"
+ ],
+ "letter_3": [
+  "impact/plastic_drum_03",
+  "impact/thump_low_05"
+ ],
+ "letter_4": [
+  "impact/plastic_drum_05",
+  "impact/thump_low_06"
+ ],
+ "letter_5": [
+  "impact/steel_on_wood_01",
+  "impact/thump_low_07"
+ ],
+ "rattle_1": [
+  "debris/scrap_rattle_01"
+ ],
+ "rattle_2": [
+  "debris/scrap_rattle_02"
+ ],
+ "rattle_3": [
+  "debris/scrap_rattle_03"
+ ],
+ "rattle_4": [
+  "debris/light_rattle_02"
+ ],
+ "rattle_5": [
+  "debris/machine_rattle_01"
+ ],
+ "air_1": [
+  "impact/clank_02",
+  "sweep/stick_01"
+ ],
+ "air_2": [
+  "impact/clank_03",
+  "sweep/stick_02"
+ ],
+ "air_3": [
+  "impact/clank_04",
+  "sweep/stick_03"
+ ],
+ "air_4": [
+  "impact/clank_05",
+  "sweep/stick_01"
+ ],
+ "air_5": [
+  "impact/clank_06",
+  "sweep/stick_02"
+ ],
+ "wakecore_1": [
+  "gear/column_shift_01",
+  "hum/transformer_house_01",
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/tank_machine_02",
+  "impact/thump_low_01",
+  "motor/crane_start_stop_01"
+ ],
+ "wakecore_2": [
+  "gear/column_shift_02",
+  "hum/transformer_house_01",
+  "impact/clank_08",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03",
+  "impact/thump_low_02",
+  "motor/crane_start_stop_01"
+ ],
+ "wakecore_3": [
+  "gear/column_shift_01",
+  "hum/transformer_house_01",
+  "impact/clank_06",
+  "impact/oil_tank_parts_01",
+  "impact/tank_machine_02",
+  "impact/thump_low_03",
+  "motor/crane_start_stop_01"
+ ],
+ "wakecore_4": [
+  "gear/column_shift_02",
+  "hum/transformer_house_01",
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/tank_machine_03",
+  "impact/thump_low_04",
+  "motor/crane_start_stop_01"
+ ],
+ "wakelift_1": [
+  "hydraulic/loader_bucket_01",
+  "impact/steel_on_steel_01",
+  "servo/window_lift_01"
+ ],
+ "wakelift_2": [
+  "hydraulic/loader_bucket_01",
+  "impact/steel_on_steel_02",
+  "servo/window_lift_01"
+ ],
+ "wakelift_3": [
+  "hydraulic/loader_bucket_01",
+  "impact/steel_on_steel_03",
+  "servo/window_lift_01"
+ ],
+ "wakelift_4": [
+  "hydraulic/loader_bucket_01",
+  "impact/steel_on_steel_04",
+  "servo/window_lift_01"
+ ],
+ "wakestand_1": [
+  "impact/clank_08",
+  "impact/hung_metal_01",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_03",
+  "impact/thump_low_05",
+  "steam/burst_05"
+ ],
+ "wakestand_2": [
+  "impact/brake_drum_hung_03",
+  "impact/clank_06",
+  "impact/hung_metal_04",
+  "impact/tank_machine_02",
+  "impact/thump_low_06",
+  "steam/burst_04"
+ ],
+ "wakestand_3": [
+  "impact/clank_06",
+  "impact/metal_bang_03",
+  "impact/oil_tank_parts_01",
+  "impact/tank_machine_02",
+  "impact/thump_low_07",
+  "steam/burst_08"
+ ],
+ "wakestand_4": [
+  "impact/brake_drum_hung_01",
+  "impact/clank_08",
+  "impact/hung_metal_06",
+  "impact/tank_machine_03",
+  "impact/thump_low_08",
+  "steam/burst_07"
+ ],
+ "wakeeye_1": [
+  "electric/lamps_power_up_01",
+  "mechanism/shutter_03",
+  "servo/lens_focus_06"
+ ],
+ "wakeeye_2": [
+  "electric/lamps_power_up_01",
+  "mechanism/lock_12",
+  "servo/lens_focus_06"
+ ],
+ "wakeeye_3": [
+  "electric/lamps_power_up_01",
+  "mechanism/shutter_04",
+  "servo/lens_focus_06"
+ ],
+ "wakeeye_4": [
+  "electric/lamps_power_up_01",
+  "mechanism/lock_05",
+  "servo/lens_focus_06"
+ ]
+}

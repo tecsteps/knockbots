@@ -1,0 +1,30 @@
+# repo | instrument | regular expression on the path. Every repository's LICENSE must be CC0 1.0 (checked by fetch.py).
+sgossner/VCSL | strumstick | Chordophones/Strumstick/Finger/
+sgossner/VCSL | xylo | Xylophone/Medium Mallets/
+sgossner/VCSL | glock | Struck Idiophones/Glockenspiel/
+sgossner/VCSL | upright | Upright Piano, Knight/Sustains/
+sgossner/VCSL | woodblock | Struck Idiophones/Woodblock/
+sgossner/VCSL | guiro | Struck Idiophones/Guiro/
+sgossner/VCSL | ratchet | Struck Idiophones/Ratchet/
+sgossner/VCSL | triangle | Struck Idiophones/Triangles/Triangle1_Hit
+sgossner/VSCO-2-CE | bassoon_stac | Woodwinds/Bassoon/stac/
+sgossner/VSCO-2-CE | bassoon | Woodwinds/Bassoon/vib/
+sgossner/VSCO-2-CE | clarinet_stac | Woodwinds/Clarinet/stac/
+sgossner/VSCO-2-CE | flute_stac | Woodwinds/Flute/stac/
+sgossner/VSCO-2-CE | tpt_harmon | Brass/Trumpet/harmonM-sus/
+sgossner/VSCO-2-CE | tpt_mute | Brass/Trumpet/straightM-sus/
+sgossner/VSCO-2-CE | tbn_short | Brass/OldTrombone/Short/
+sgossner/VSCO-2-CE | tuba | Brass/Tuba/sus/
+sgossner/VSCO-2-CE | tbn | Brass/Tenor Trombone/sus/
+sgossner/VSCO-2-CE | tuba_stac | Brass/Tuba/stac/
+sgossner/VSCO-2-CE | vla_pizz | Strings/Viola Section/pizz/
+sgossner/VSCO-2-CE | vlnsolo_pizz | Strings/Solo Violin/Pizz/
+sfzinstruments/karoryfer.war-tuba | wartuba | Samples/[a-g]b?[0-9]_ss?_vl[0-9]_rr[0-9]_cnd
+sfzinstruments/karoryfer.sneakybass | ubass | Samples/(pluck|finger|ghost)/
+sfzinstruments/ganjo | ganjo | Common/
+sfzinstruments/body_percussion | body | Samples/body/
+sfzinstruments/karoryfer.swirly-drums | b_snare | Samples/snare_(main|edge)/.*_top
+sfzinstruments/karoryfer.swirly-drums | b_stir | Samples/snare_(stir|flutter)/
+sfzinstruments/karoryfer.swirly-drums | b_hat | Samples/hat_(closed|foot|tight|quarter)/
+sfzinstruments/karoryfer.swirly-drums | b_kick | Samples/(cajon_kick/.*_front|marching_kick/.*_beater)
+sfzinstruments/karoryfer.swirly-drums | b_splash | Samples/splash/

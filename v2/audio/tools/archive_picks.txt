@@ -1,0 +1,19 @@
+# category: archive.org item numbers, radio aporee (each item is one field recording, dedicated by its recordist)
+insects: 46799_53145 69243_80489 73386_85757 51142_58375 31997_36745
+bell: 69690_81154 70093_81640 17364_20210
+water: 17363_20209 38448_43953 26384_30474
+factory: 14428_16795 38609_44122 27119_31259 13777_16079 53880_61599 53881_61600 26729_30834 26643_30744 33669_38735 53006_60574 42522_48500 60554_69585 59723_68556 61242_70440
+engine: 14901_17372 14520_16907 58348_66939 58313_66888
+hum: 33854_38945 33859_38950 51842_59208 28020_32295 13260_15495 50168_57242 15295_17830 15294_17829 19494_22639
+fan: 19027_22069 61619_70871 40781_46556 56874_65054 54091_61825 69972_81498 35615_40888
+rain: 27597_31815 66172_76498 41776_47627 45619_51802 33479_38513
+city: 58031_66531 13544_15798 51829_59195
+wind: 56164_64221 30692_35302 51852_59218
+stress: 54081_61813 51887_59254 51835_59201 49881_56890 50174_57248 54082_61814 51839_59205
+thunder: 41798_47650 31512_36206
+crowd: 51855_59221 31056_35699 38280_43777 59427_68197 22882_26577
+steam: 46261_52556 53014_60582 53048_60619 36175_41493 70792_82542 53555_74930
+gear: 48794_82775 42072_47963
+ir: 17475_20352 44865_50983 21518_25028 33784_38864 56667_64823 64496_74437 25205_29235 13068_15298 27568_31784 58312_66887
+# NASA (US government work), digitised by the audio control room of the Johnson Space Center
+thruster: NasaAudioHighlightReels/Launch-Sound_Shuttle-Launch-Close.wav NasaAudioHighlightReels/Launch-Sound_Shuttle-Launch-Close-2.wav NasaAudioHighlightReels/Launch-Sound_Launch-texture.wav NasaAudioHighlightReels/Launch-Sound_STS-1-Idling-and-Launch.wav NasaAudioHighlightReels/Launch-Sound_Low-End-Far.wav NasaAudioHighlightReels/Launch-Sound_Delta-2-Launch-2.wav NasaAudioHighlightReels/Launch-Sound_Shuttle-Launch-Strong-Popcorn.wav NasaAudioHighlightReels/Launch-Sound_Titan-4A-Launch.wav NasaAudioHighlightReels/Launch-Sound_Sonic-Booms.wav NasaAudioHighlightReels/Launch-Sound_Shuttle-Launch-Popcorn.wav

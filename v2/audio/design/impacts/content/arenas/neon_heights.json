@@ -1,0 +1,3 @@
+{
+  "slots": {"slam": "floor.neon_heights.slam", "fall": "floor.neon_heights.fall", "part_land": "floor.neon_heights.part", "wall": "floor.neon_heights.wall"}
+}

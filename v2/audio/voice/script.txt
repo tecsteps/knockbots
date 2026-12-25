@@ -1,0 +1,311 @@
+# How every spoken line is acted. id | emotion (volt.json) | words | extra direction
+# In the words: |0.7| = exactly this pause, |0.4~| = this pause, may shrink when the line has to fit its movement, // = next part is acted on its own (with pause: //0.5//)
+hello_shoved | flat | So that is the sound button. |0.35~| Me.
+hello_1 | gentle | You can hear me? |0.7| You missed a lot.
+hello_2 | plain | I have been handsome in silence. | He reports a problem that has now been solved.
+hello_3 | proud | I held this pose for you. | It is the truth and he expects praise for it.
+hello_4 | proud | Finally. |0.15~| Somebody with ears. | Quiet satisfaction of an artist.
+hello_5 | lonely | Nobody came. |0.7| I counted. | A dry report; the second sentence smaller and a little sad.
+hello_6 | gentle | You look well. |0.7| Now me. | Perfect manners, then an expectant, dry request for a compliment.
+hello_7 | proud | I have been practising. |0.7| Standing. | A grand announcement, a pause, then one modest dry word.
+hello_8 | tender | I kept the light on. |0.7| It is my eye. | Warm and tender, then dry and exact.
+wait_2 | caught | What. | One single flat word, caught doing something private. Not a question.
+wait_4 | proud | Nine letters. |0.7| Ten, with me. | A dry inventory; then a correction, very pleased with himself.
+wait_5 | plain | No hurry. |1.2| Bit of hurry. | Very dry and light, a clear H in hurry. The second sentence is a small confession, softer.
+wait_8 | lonely | Where did the arrow go. |0.6| I liked the arrow.
+wait_9 | icy | Looking is free. |0.6~| Touching is under review. | Like a polite notice in a museum, quiet, exact, every word complete.
+combo_1 | plain | That was four. |0.35~| You saw two.
+round_1 | wounded | People forget I have legs.
+fist_1 | proud | I also win backwards. | Over his shoulder, in passing, an item from a long list.
+circ_1 | icy | Do not blink. | Low, private, a promise. Three separate words.
+circ_2 | wounded | You blinked, |0.15~| did you not.
+adm_2 | tender | Who is strong. |0.4~| You are. | He is in love with his own right fist. He asks it like a puppy, melting, and answers himself, very quietly, almost kissing it.
+adm_4 | icy | We were talking.
+knock_1 | friendly | Hello? | One friendly word, asked through a closed door.
+flex_1 | politeq | Excuse me. | An offended little pause is in it. Icy good manners towards an arm that has just let him down in front of everybody. Falling, not a question.
+flex_2 | whisper | Not in front of people. | Whispered sideways to his own arm, embarrassed, urgent, almost no voice.
+flex_3 | tender | My elbow is shy. | A proud father explains his child to visitors: warm, lowered voice, on his side.
+miss_2 | covering | Floor's wet.
+owl_2 | proud | Can you do that? |0.6| Don't.
+shad_2 | dark | No.
+shad_3 | wounded | He started it.
+dance_1 | proud | My teacher cried. | Bright and proud, he thinks it was the highest praise. Rising, beaming, no sadness at all.
+dance_3 | plain | So that is how it ends.
+polish_3 | proud | There you are. |0.4~| You look good on me.
+dbrk_1 | wounded | I was dancing.
+dbrk_3 | cold | You don't like music.
+head_2 | offended | Those are not handles.
+chest_1 | patient | People usually just read that. | Very patient, kindly, about the name plate on his chest that somebody has just punched.
+belly_1 | curious | That is not a button.
+shoulder_1 | offended | That is my good shoulder.
+shoulder_2 | offended | That is my other good shoulder.
+arm_1 | proud | That arm |0.12~| has won things. | Very clear diction, slow; has and won are two separate, full words. Modest pride about a decorated veteran.
+arm_2 | protective | Not him. |0.3~| He has had a day.
+leg_1 | plain | I |0.06~| am using that. | Every word separate and complete, a small stress on am. Politely puzzled that this needs explaining.
+same_belly | gentle | There is nothing in there for you. | Kind and final, like somebody closing a fridge.
+same_chest | patient | It says the same thing every time.
+same_shoulder | covering | It's not loose. |0.8| It's loose.
+same_leg | plain | When I fall, I fall forwards.
+parry_3 | smug | You again. |0.3~| Same door. | A bored doorman who knows this visitor.
+wary_2 | patient | He is off today.
+wary_3 | proud | I can do this all day.
+wary_4 | caught | Short day. | A clear soft SH at the beginning. Dry and a little embarrassed.
+feint_1 | wounded | You WERE not even going to. | Said in one flowing breath. The word were is long and stressed. Hurt dignity: he has just learned that the blow was never meant.
+tri_2 | delighted | Hah! //0.7// Excuse me. | One single bright open syllable of victory with a full, long, loud vowel, sung out rather than breathed. Exactly one. // Suddenly correct again, very polite and quiet, embarrassed.
+count_3 | dark | Three.
+count_4 | dark | Four.
+count_5 | dark | Five. //0.6// Was that five? | One dark, heavy, clean word, strong but not shouted. // Suddenly unsure of himself: a quick, honest question.
+count_6 | wounded | You made me lose count.
+count_1 | dark | One.
+who_1 | plain | There are only two of us here.
+who_2 | plain | The shadow says it was you. | He passes on a witness statement, without taking sides.
+insp_1 | plain | No dent. |0.4~| We can still be friends.
+fing_2 | patient | There is an entire menu for this. | To a guest who keeps clicking on the waiter.
+dust_1 | mutter | Fingerprints.
+tap_1 | mutter | Lovely. | Said to the ceiling, dry, long-suffering, falling.
+knuck_1 | icy | That sound was expensive. | He wanted to be frightening, and has heard something break.
+stomp_1 | order | You! |0.2~| There! |0.1~| Stay! | Three quick, clipped, barked commands in one second, as to a dog. Very short vowels, hard consonants, no drawl.
+spin_1 | proud | And let that be a lesson. | A strict headmaster ends his speech: level, firm, low, evenly spoken, not sung.
+tant_1 | clipped | I! //0.1// Am! //0.1// Per! //0.1// Fect! //0.1// Lee! //0.1// Calm. | One short strict syllable like a stamped foot, clean open vowel. // One short strict syllable like a stamped foot, clean open vowel. // One short strict syllable like a stamped foot, a hard P. // One short strict syllable like a stamped foot, hard consonants. // One short strict syllable like a stamped foot, clean bright vowel. // One tiny, sweet, tight little word: calm that costs him everything.
+swat_1 | whisper | Got you.
+swat_3 | covering | It had a family. | He has missed the arrow with both hands and now explains why, noble and a little too quick.
+last_1 | close | I had planned |0.18~| for one |0.2~| fewer. | Icy, bored, terribly slow and very quiet, every word on its own and falling. A soft clear F, then two syllables: few-er.
+exhale_1 | spent | Right.
+splutter_1 | wounded | I was breathing.
+walk_1 | icy | No, no. |0.05~| Stay there. |0.1~| I will come to you.
+walk_2 | mutter | Four buttons. |0.3~| You had four buttons.
+stare_1 | whisper | Hello. | Perfect customer service from two inches away: polite, slow, much too close, almost no voice. Falling.
+stare_2 | icy | You look smaller than you click.
+stare_4 | plain | I do not blink.
+flinch_1 | timid | Has it gone?
+wipe_1 | offended | That is where I keep the world. | Quietly shocked: somebody has put a thumb on his only eye.
+shake_1 | timid | That was a good screw. | A quiet obituary for a small part of himself, holding very still.
+shut_1 | plain | Closed.
+dodge_1 | curious | I am this big. |0.5~| How? | A plain fact. Then one separate, honest, puzzled word with a strong clear H.
+rap_1 | friendly | Are you still in there?
+lean_1 | curious | What is that behind you?
+lean_2 | covering | Never mind.
+beside_1 | friendly | I am the yellow one.
+wind_1 | icy | This will hurt.
+regret_1 | hurt | I was right. | First the pain: the word I is a groan. Then victory: right is proud and complete.
+glass_1 | hurt | That is glass.
+glass_2 | dizzy | Still |0.1~| glass. | Slow, aching, defeated: he has just hit it again with his head. Two clear words, a real G and L in glass.
+glass_3 | hurt | Who keeps putting glass here. | Through clenched pain, bitter, holding his head, blaming somebody. The first word is a groan.
+regret_2 | worried | Are you hurt? //0.7// Thank goodness. | Terrified: he has knocked over a child. High, shaking, breathless, very fast, rising strongly on hurt. No smile. // Weak with relief, two words in one breath without any gap, sinking, soft, almost in tears.
+crack_1 | covering | That was there before. | The first word, that, is very clear with a strong voiced beginning. Too quick, too casual.
+counter_1 | offended | I had my eye closed. | Offended, as if that settled the matter.
+blinks_1 | covering | That was a wink.
+blinks_3 | caught | Another wink.
+beaten_1 | dizzy | I have found the wall. | Dizzy and grateful, a discovery: he has been looking for it.
+beaten_2 | honest | Respect.
+beaten_3 | honest | You hit like a heavyweight. |0.7| A small one.
+wins_1 | gentle | I will get that.
+wins_2 | delighted | Thank you. |0.25~| Thank you. |0.6| Sit down. | Gracious to an adoring crowd, bright, higher, smiling; then after a pause suddenly firm and short: sit down.
+enough_1 | noble | One of us has to be the bigger one.
+enough_2 | noble | I am not angry. |0.35~| I am tall.
+home_3 | gentle | Still there. //0.6// Good. | Suspicious, looking over his shoulder. // One very small, warm, soft word that escapes him, relieved.
+sulk_1 | wounded | It is fine. |0.3~| I am fine.
+sulk_2 | wounded | I |0.06~| am not looking. | Every word separate and complete; the am is stressed. Hurt pride.
+sulk_3 | cold | I am not here.
+sulk_4 | offended | That is my back. |0.35~| I need that too.
+forgive_1 | gentle | Friends. |0.4~| From a distance.
+forgive_2 | gentle | This forgiving is becoming a habit. | Worried about his own softness.
+menu_solo_2 | dark | Ronin. |0.35~| He knows what he did.
+menu_online | wounded | Other people. |0.6| I see.
+menu_moves | proud | That page is mostly me.
+menu_settings | worried | Am I too loud? //0.6// Better? | A concerned question at normal level. // The tiniest high squeak of a voice, on tiptoe, rising, terrified of being too loud again.
+menu_dither | plain | I can only turn my head so often. | He has followed the pointer up and down the menu six times.
+return_1 | caught | Oh. |0.3~| I was not waiting.
+return_2 | offended | You left in the middle of my. //0.4// Hm! | Reproachful and dignified, a very clear first word: you. The sentence stops dead in the middle, before the most important word. // One very short, small, satisfied hum with closed lips, falling.
+return_lost | protective | The left one |0.12~| would like to apologise.
+night_2 | whisper | Quietly. |0.35~| The letters are asleep.
+flee_1 | covering | I have an appointment.
+hide_1 | whisper | I am a letter. //0.4// I am a letter. | He tells himself under his breath, squeezed in behind a letter, afraid of being found. British, with a sharp dry real T: LET-ter. // The same again, smaller, even quieter, a prayer.
+hide_2 | hiss | There is nobody in here.
+found_1 | curious | But we are the same yellow.
+found_2 | covering | I was reading.
+found_3 | noble | Fine. |0.6~| I was tired of being a letter. | He resigns from a high office, with great dignity.
+flee_2 | proud | It went well, thank you.
+trust_1 | tender | Good |0.16~| arrow. | He coos to a tiny animal that has landed on his hand and must not fly away: hardly breathing, melting, slow. Two separate words; arrow has two clear syllables: a-row.
+col_1 | curious | You clicked something.
+col_2 | covering | It was him.
+col_3 | proud | It is seasonal.
+col_4 | proud | It does suit me.
+col_try1 | flat | Worse. | One flat verdict. It begins with a long, round, clearly voiced W.
+col_try3 | gentle | I am a professional. | Soothing, to a nervous patient, over a loose cable.
+col_try4 | tender | Softly. | Very soft, to himself, as when setting down an egg. Two neat syllables, a clear T: soft-ly, warm.
+col_almost | proud | That is mustard.
+col_user1 | offended | I was about to do that.
+col_user2 | gentle | Thanks. |0.5~| Nobody needs to know. | The thanks is tiny and shy. After a pause a dry, quiet, confidential warning.
+fin_1 | icy | That was the left one.
+fin_2 | curious | You can see the cracks, yes?
+fin_3 | plain | And you are still clicking.
+fin_4 | whisper | Fine. | One tiny, terribly polite, icy word with almost no voice. The end of patience.
+fin_dark2 | whisper | Nobody |0.16| move. | A child in a dark cellar: tiny whisper, really frightened. Two separate words, a clear N, a clear M.
+fin_5 | covering | Lovely day. |0.35~| Nothing happened in it. | A very bad liar beside a broken window. Not sunny at all: tight, too quick, the last word too high.
+fin_6 | friendly | Careful. |0.3~| That is new glass. //0.1// Old glass. | Casual, helpful, proud of his brand-new screen; the last word is long, clear and open: glahss. // Suddenly very fast and innocent, a correction in passing.
+thr_1 | icy | You like buttons. |0.35~| I like letters. | To the player, before he turns to the wall. An exchange of hobbies.
+thr_3 | icy | Catch. | One word, quiet, pleasant, terrible. A clear hard C and a clear CH.
+thr_4 | timid | Those were mine. | Tiny, slow, appalled at himself.
+thr_5 | whisper | Nobody saw that. | To himself, with a look to both sides. Straight past the player.
+thr_9 | mutter | No. |0.2~| No. |0.2~| That is a menu. | He rummages in a cupboard and talks to what he finds, busy, quick.
+thr_8 | plain | Minor transport damage. | A delivery driver reads it off a form, brisk and flat.
+thr_14 | tender | Stay. | One soft word to a puppy that has just learned to sit.
+thr_15 | proud | Everything here is original. | A museum guide in front of a very obvious repair, smooth, proud, a trace too quick.
+hic_1 | caught | Pardon. | Very small, very well mannered, mouth almost closed.
+hic_2 | proud | Cured. | One proud, final, complete word.
+hic_3 | caught | Almost cured. | Small and dry, the first word leaned on.
+grab_1 | proud | I have your arrow. | Quiet triumph, a conjuror before the reveal.
+grab_2 | wounded | I had your arrow. | The word had is long and hurt.
+fly_1 | covering | It was on my face. | A reasonable man explains a reasonable blow.
+fly_2 | honest | Worthy opponent. | A salute to an equal. Completely serious.
+scr_1 | covering | That is not mine. | Quick, casual, before anybody asks.
+scr_2 | covering | Also not mine. | Quicker, higher, a lost cause.
+stat_1 | whisper | I am furniture. | Without moving his lips, hardly a breath, hoping.
+stat_2 | smug | You are it. | Slow, pleased, the T of it is crisp.
+self_1 | offended | You are in my picture. | He holds the phone out as evidence.
+self_2 | proud | They are all my good side. | An expert opinion, warm, deeply satisfied.
+rope_1 | spent | We have agreed on a draw. | Out of breath, dignified, a diplomat after a long night.
+gym_1 | clipped | It was lighter yesterday. | Pressed out under an enormous weight that he denies. All words short, the voice strained and tight.
+hoop_1 | smug | It knows the way home. | A shepherd with a very good dog.
+bat_1 | politeq | Look away, please. | Embarrassed and correct, like someone who has to change his trousers.
+bat_2 | delighted | I can hear colours. | Overcharged, delighted, eyes wide open, a bit too fast.
+fgt_start_1 | icy | Do not scratch the yellow. | House rules, polite, final.
+fgt_start_2 | noble | I will try not to enjoy this. | He will not manage it.
+fgt_start_3 | plain | Bring a dustpan. | A practical hint, dry. A clear hard P in the middle: dust-pan.
+fgt_hurt_1 | offended | That was load-bearing. | An engineer, about himself.
+fgt_hurt_2 | wounded | I felt that in my paint. | The paint is the worst part.
+fgt_part_1 | covering | I have another one. | Too quickly, too casually, looking at where his arm used to be.
+fgt_won_1 | gentle | You may pick yourself up now. | Meant kindly, taken literally.
+fgt_won_2 | proud | And I was holding back. | He was not.
+fgt_lost_1 | spent | I was about to win. | From the floor, on the last bit of air, still convinced.
+fgt_lost_2 | spent | Tell them I was standing. | A last wish, very low, dignified.
+# sounds that need a mouth: the actor gives shape and melody, the machine does the rest
+miss_fx | panic | Whoa, oa, oa, oa! //0.05// Hup! | Losing balance, sliding up and down in panic, one long wobbling vowel. // One very short, clipped landing.
+grunt_head | grunt | Dunk! | One very short dull involuntary syllable, like a knock on a helmet.
+grunt_chest | grunt | Oof! | All the air is knocked out of a big chest in one short burst: a round dark OO that ends in a soft F.
+grunt_belly | grunt | Hoo! | One short, round, surprised, undignified syllable.
+grunt_shoulder | grunt | Tch. | Only one short click of disapproval with the tongue. No voice.
+grunt_arm | grunt | Hey! | One very short, low, open protest, mostly vowel.
+grunt_leg | grunt | Whoa! //0.16// Op! | One short startled syllable sliding up, cut off, as if losing a foot. // One short, low, heavy syllable: the foot lands with all his weight.
+hop_fx | grunt | Hup! | One very short push of effort.
+tilt_1 | curious | Hm? | Only a short, surprised, questioning hum with closed lips, rising at the end.
+eye_fx | grunt | Ah! | One very short, small, high cry of surprise and pain.
+bonk_fx | grunt | Nk! | One extremely short, choked, nasal syllable, cut off by a wall.
+sulk_fx | grunt | Hmpf. | One short, offended huff through the nose with closed lips.
+dbrk_fx | grunt | Hk! | One extremely short choked syllable, throat closed.
+col_fx | grunt | Oh! | One tiny, short, high, sharply cut-off gasp of real shock when he sees his own colour. No laugh, no air through the nose.
+
+# practice room: Volt to and about Dent
+prc_in_1 | proud | Welcome to my office. | He opens the door for a guest. Pleased.
+prc_in_2 | gentle | That is Dent. |0.35~| He volunteered. | Introduces a colleague; the second sentence is not quite true.
+prc_in_3 | curious | Where did that little fellow come from? | He looks down and finds somebody at his feet.
+prc_in_4 | proud | I teach. |0.3~| He falls over. | The timetable, dry.
+prc_hat_1 | curious | What kind of helmet is that? | A cooking pot has just landed on the little one's head. Honest interest.
+prc_hat_2 | plain | It suits you. |0.4~| Soup night? | A compliment, then a sincere question. Clear P in soup.
+prc_hat_3 | proud | Does that come in yellow? | A customer in a very good shop.
+prc_hatoff_1 | gentle | Put your hat back on. | A kind uncle in winter.
+prc_hatoff_2 | politeq | Hats off. |0.3~| Very polite. | He praises good manners that were not voluntary.
+prc_slip_1 | gentle | He cannot see me. |0.35~| Poor thing. | Real pity: somebody is missing the view.
+prc_head_1 | covering | He always loses his head. | To a visitor, too casual.
+prc_head_2 | curious | Is that thing meant to come off? | An honest technical question.
+prc_arm_1 | gentle | You dropped something. | Helpful, in passing.
+prc_arm_2 | politeq | Thank you. |0.3~| I have two. | He politely refuses an arm that was flung at him.
+prc_leg_1 | patient | Stand up straight. |0.4~| If you can. | A strict teacher who notices halfway that it is unfair.
+prc_bit_1 | covering | That was only decoration. | Quick, reassuring.
+prc_bit_2 | covering | He will not miss that one. | Looks after a small rolling part.
+prc_heap_1 | covering | I barely touched him. | He stands before a heap of parts. Too quick.
+prc_heap_2 | curious | Oh. |0.3~| He comes in parts. | A small discovery, interested.
+prc_mend_1 | proud | Take your time. |0.35~| I look good waiting. | Generous, chin up.
+prc_mend_2 | friendly | Call me if a screw is left over. | A helpful neighbour who does not help.
+prc_wrong_1 | patient | That is not where that goes. | Watches somebody build a shelf.
+prc_wrong_2 | honest | New arrangement. |0.35~| I like it. | An art critic, serious.
+prc_ready_1 | tender | There you are. |0.4~| All of you. | Warm, he has counted the parts.
+prc_ready_2 | proud | Good as new. |0.3~| Nearly the same order. | Vouches for a repair he did not do.
+prc_ready_3 | curious | Where did he suddenly come from? | A moment ago this was a heap.
+prc_combo_1 | smug | Oh. |0.2~| That was easy. | Surprised at how good he is.
+prc_combo_2 | proud | I was not even counting. | He was.
+prc_sig_1 | proud | That one has my name on it. | Points out a work of art.
+prc_sig_2 | smug | Smell that? |0.35~| Talent. | After a discharge, sniffing the air.
+prc_throw_1 | politeq | Have a seat. | A perfect host.
+prc_miss_1 | covering | That was a warm-up. | Before anybody asks.
+prc_miss_2 | wounded | The air had it coming. | Dignified.
+prc_same_1 | patient | That one again? |0.3~| He knows it by heart. | To a pupil who practises only one thing.
+prc_same_2 | gentle | We do have other moves, you know. | Careful advice.
+prc_parry_1 | patient | Good idea. |0.35~| Bit late. | A fair teacher.
+prc_hide_1 | friendly | I can still see you. | The little one hides behind its own mitts.
+prc_punch_1 | gentle | Careful. |0.3~| You will hurt the air. | The little one has boxed at nothing.
+prc_copy_1 | proud | Shoulders back. |0.35~| Now be taller. | He is being imitated and helps.
+prc_salute_1 | noble | At ease. |0.3~| Both of you. | To the little one and its antenna, a general.
+prc_polish_1 | proud | You missed a spot. |0.3~| Up here. | The little one polishes the target; he means himself.
+prc_nap_1 | whisper | Quiet. |0.3~| He is charging. | A father at the bedroom door.
+prc_bored_1 | plain | No rush. |0.35~| He needed the break. | The player does nothing. Kind, about the little one.
+prc_letters_1 | worried | Mind the letters. |0.3~| They are mine. | The little one has flown into the wall of type.
+prc_done_1 | proud | Every single move. |0.4~| I taught you well. | He takes the credit, moved.
+prc_poke_1 | curious | Did you just poke me? | He looks down slowly. Real surprise.
+prc_poke_2 | politeq | That was my knee. |0.3~| Hello. | Icy good manners towards somebody very small.
+prc_kick_1 | noble | I felt nothing. |0.4~| Ow. | Great dignity, then a tiny honest syllable.
+prc_kick_2 | covering | Who taught him that? |0.35~| Oh. | Outraged, then he remembers who the teacher is.
+prc_trip_1 | covering | I meant to do that. | From the floor, too quick.
+prc_trip_2 | wounded | The floor started it. | From the floor, dignified.
+prc_floor_1 | proud | Nice view from here. |0.35~| Very clean. | He sits on the floor and pretends he wanted to.
+prc_floor_2 | whisper | You saw nothing. | Sideways to the player, from the floor.
+prc_toss_1 | offended | Did you just throw a screw at me? | Slow disbelief.
+prc_toss_2 | politeq | You dropped this. |0.3~| On my head. | Hands it back.
+prc_caught_1 | smug | I can see you, you know. | Without turning round, amused.
+prc_caught_2 | patient | Whatever that is, |0.15~| put it down. | A teacher with eyes in the back of his head.
+
+# settings page: Volt about the keys. Letters are written as they sound
+key_any_1 | gentle | Good choice. | A short, honest compliment. He means it, a little surprised.
+key_any_2 | proud | I would have said the same. | Takes half the credit. Calm.
+key_any_3 | plain | Solid key. |0.3~| Good posture. | He inspects a colleague. Two short reports.
+key_any_4 | proud | That one goes with my eye. | A remark about taste, by the way.
+key_any_5 | plain | My hands are too big for any of these. | A quiet report about a real problem. No self-pity.
+key_fav_1 | tender | That one is my favourite. | Confides it. Completely sincere.
+key_fav_2 | covering | Also my favourite. | Same sincerity as before, a hair too quick.
+key_fav_3 | caught | I have a lot of favourites. |0.4~| I am generous. | He notices that he has been noticed, and makes it a virtue.
+key_fav_4 | caught | All right. |0.55~| It is Vee. | A long breath, then the confession. V clear and warm.
+key_v_1 | delighted | Vee! |0.4~| Like Volt. | The best news of the day. Tiny pause, then his own name, with love.
+key_v_2 | delighted | Vee! |0.35~| Now that is a letter. | He looks at a painting.
+key_v_3 | delighted | You pressed me. | Touched and flattered, half a laugh.
+key_v_4 | delighted | Finally. |0.35~| The good one. | Relief after a long wait, then pride.
+key_v_5 | delighted | Vee. |0.55~| I may need a moment. | Overcome, fighting for dignity.
+key_swap_1 | plain | They have traded places. |0.4~| Nobody cried. | A report from the scene.
+key_swap_2 | smug | Musical chairs. |0.4~| I win. | Pause, then dry triumph. He was not playing.
+key_no_1 | politeq | No. |0.4~| It has a job. | Friendly doorman.
+key_no_2 | plain | That one is taken. |0.35~| I checked. | He did not check.
+key_no_m | worried | Not that one! |0.3~| That is my off switch. | Quick on the first half, quietly alarmed on the second. (M mutes the sound.)
+key_no_p | plain | That one freezes me. |0.5~| Not my best side. | A warning, then vanity. (P freezes the picture.)
+key_esc_1 | plain | Nothing happened. |0.35~| I saw it. | A witness statement.
+key_same_1 | gentle | The same one. |0.45~| Loyal. |0.25~| I like that. | Notices it, thinks, approves.
+key_same_2 | politeq | It was already that. |0.4~| Well done. | Icily encouraging, but kind.
+key_std_1 | proud | Just as I left them. |0.4~| Perfect. | He never touched them.
+key_std_2 | covering | Back to normal. |0.35~| We do not speak of it. | Closes the file.
+key_many_1 | plain | You will run out of keys. | Friendly forecast.
+key_many_2 | politeq | Shall I hold the alphabet still? | A real offer, very polite.
+key_space | honest | The big one. |0.35~| I respect that. | One heavyweight about another. (Space bar.)
+key_arrow | tender | An arrow. |0.45~| I like arrows. | Echo of "I liked the arrow" on the home screen.
+key_x | plain | Ex. |0.35~| Very dramatic. | Connoisseur.
+key_y | smug | Why? |0.5~| Why not. | Plain, a pause, plain again. He is very pleased and hides it.
+key_z | protective | Zee. |0.35~| Always picked last. |0.45~| Not today. | Stands up for the small one. American Z, zee, and very clear.
+key_q | gentle | Queue. |0.35~| Nobody ever asks Queue. | Pity for a lonely letter.
+key_o | caught | Oh. |0.45~| I have hidden in that one. | A memory he should have kept to himself.
+key_num | offended | A number. |0.45~| I can count, you know. | He once lost count in public.
+
+# the switch in his chest. pow_off_*: the end runs down like a record (volt.json, lines, rundown)
+pow_off_1 | caught | Not the button. | A protest that the switch cuts down. Quick at the start.
+pow_off_2 | offended | I was not finished. | Injured dignity, quick; he does not get to the end.
+pow_off_3 | noble | Remember me shiny. | Famous last words, meant completely seriously.
+pow_off_4 | politeq | I am in the middle. | Polite objection. Even the word is not finished.
+pow_off_5 | gentle | Good night. | Kind and tired.
+pow_wake_1 | dizzy | What year is it? |0.45~| Never mind. |0.35~| I still look good. | He comes round slowly. The last part is already himself again.
+pow_wake_2 | dizzy | Who am I? |0.5~| Ah. Yes. |0.35~| Magnificent. | Lost, then he finds the answer and is very happy with it.
+pow_wake_4 | offended | Rude. | One flat word, straight at the user.
+pow_wake_5 | offended | You switched off a work of art. | He gives them time to be ashamed.
+pow_wake_6 | icy | I have a name. |0.4~| Use that next time. | House rules, icily polite.
+pow_wake_7 | covering | I was awake. |0.35~| I was resting the eye. | Too quick. Nobody has asked.
+pow_wake_8 | covering | That was a nap. |0.35~| I had planned it. | A statement to the press.
+pow_wake_9 | covering | I heard everything. |0.45~| What did you say? | Sure of himself, a pause, then an honest question.
+pow_guard_1 | politeq | That one is private. | A hand over it. Good manners, final.
+pow_guard_2 | patient | We have talked about this. | A teacher, very patient.
+pow_guard_3 | smug | Ha! | One short bark of triumph.

@@ -1,0 +1,17 @@
+{
+ "neutral/loop*": {
+  "trim": false
+ },
+ "neutral/sweep": {
+  "trim": false
+ },
+ "neutral/music*": {
+  "trim": false,
+  "kbps": 96,
+  "channels": 2
+ },
+ "neutral/loop_air": {
+  "channels": 2,
+  "kbps": 80
+ }
+}

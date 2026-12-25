@@ -1,0 +1,106 @@
+{
+ "note": "96 bpm, 68 bars; the first 4 are an introduction, the other 64 repeat every 160.0 s",
+ "gain": 1,
+ "length": 10.0,
+ "loopFrom": 2,
+ "stems": {
+  "base": [
+   "music/sunset_shrine/base_start",
+   "music/sunset_shrine/base_01",
+   "music/sunset_shrine/base_02",
+   "music/sunset_shrine/base_03",
+   "music/sunset_shrine/base_04",
+   "music/sunset_shrine/base_05",
+   "music/sunset_shrine/base_06",
+   "music/sunset_shrine/base_07",
+   "music/sunset_shrine/base_08",
+   "music/sunset_shrine/base_09",
+   "music/sunset_shrine/base_10",
+   "music/sunset_shrine/base_11",
+   "music/sunset_shrine/base_12",
+   "music/sunset_shrine/base_13",
+   "music/sunset_shrine/base_14",
+   "music/sunset_shrine/base_15",
+   "music/sunset_shrine/base_16",
+   "music/sunset_shrine/base_again"
+  ],
+  "fight": [
+   "music/sunset_shrine/fight_start",
+   "music/sunset_shrine/fight_01",
+   "music/sunset_shrine/fight_02",
+   "music/sunset_shrine/fight_03",
+   "music/sunset_shrine/fight_04",
+   "music/sunset_shrine/fight_05",
+   "music/sunset_shrine/fight_06",
+   "music/sunset_shrine/fight_07",
+   "music/sunset_shrine/fight_08",
+   "music/sunset_shrine/fight_09",
+   "music/sunset_shrine/fight_10",
+   "music/sunset_shrine/fight_11",
+   "music/sunset_shrine/fight_12",
+   "music/sunset_shrine/fight_13",
+   "music/sunset_shrine/fight_14",
+   "music/sunset_shrine/fight_15",
+   "music/sunset_shrine/fight_16",
+   "music/sunset_shrine/fight_again"
+  ],
+  "final": [
+   "music/sunset_shrine/final_start",
+   "music/sunset_shrine/final_01",
+   "music/sunset_shrine/final_02",
+   "music/sunset_shrine/final_03",
+   "music/sunset_shrine/final_04",
+   "music/sunset_shrine/final_05",
+   "music/sunset_shrine/final_06",
+   "music/sunset_shrine/final_07",
+   "music/sunset_shrine/final_08",
+   "music/sunset_shrine/final_09",
+   "music/sunset_shrine/final_10",
+   "music/sunset_shrine/final_11",
+   "music/sunset_shrine/final_12",
+   "music/sunset_shrine/final_13",
+   "music/sunset_shrine/final_14",
+   "music/sunset_shrine/final_15",
+   "music/sunset_shrine/final_16",
+   "music/sunset_shrine/final_again"
+  ]
+ },
+ "beat": 0.625,
+ "by": {
+  "fight": {
+   "param": "fight",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "final": {
+   "param": "intensity",
+   "curve": [
+    [
+     0.55,
+     -60
+    ],
+    [
+     0.62,
+     0
+    ]
+   ]
+  }
+ },
+ "switch": {
+  "fight": 1,
+  "final": 4
+ },
+ "result": {
+  "win": "sunset_shrine_win",
+  "lose": "sunset_shrine_lose",
+  "draw": "sunset_shrine_draw"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "floor.step": {
+  "bus": "machines",
+  "priority": 38,
+  "max": 3,
+  "cooldown": 0.05,
+  "note": "what the floor answers; the robot half is @self.step",
+  "layers": [
+   {
+    "clips": {
+     "steel": [
+      "floor/steel_1",
+      "floor/steel_2",
+      "floor/steel_3",
+      "floor/steel_4"
+     ],
+     "stone": [
+      "floor/stone_1",
+      "floor/stone_2",
+      "floor/stone_3",
+      "floor/stone_4"
+     ],
+     "concrete": [
+      "floor/concrete_1",
+      "floor/concrete_2",
+      "floor/concrete_3",
+      "floor/concrete_4"
+     ],
+     "grass": [
+      "floor/grass_1",
+      "floor/grass_2",
+      "floor/grass_3",
+      "floor/grass_4"
+     ],
+     "*": [
+      "floor/concrete_1",
+      "floor/concrete_2",
+      "floor/concrete_3",
+      "floor/concrete_4"
+     ]
+    },
+    "choose": "floor",
+    "align": "hit",
+    "gain": -12.7,
+    "gainRange": [-2, 1],
+    "pitchRange": [-1.5, 1.5],
+    "by": {
+     "gain": [
+      {
+       "param": "energy",
+       "curve": [
+        [0.15, -8],
+        [0.45, 0],
+        [1.1, 6]
+       ]
+      },
+      {
+       "param": "mass",
+       "curve": [
+        [180, -6],
+        [420, 0],
+        [900, 4]
+       ]
+      }
+     ],
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [180, 3],
+       [420, 0],
+       [900, -4]
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

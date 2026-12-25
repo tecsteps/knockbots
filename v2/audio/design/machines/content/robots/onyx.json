@@ -1,0 +1,581 @@
+{
+ "mass": 540,
+ "materials": {
+  "head": "forged",
+  "body": "forged",
+  "legs": "forged",
+  "fist": "forged",
+  "foot": "steel",
+  "bare": "frame"
+ },
+ "slots": {
+  "latch": "onyx.latch",
+  "push": "onyx.push",
+  "drive_burst": "onyx.effort",
+  "air": "onyx.air",
+  "joint": "onyx.joint",
+  "step": "onyx.step",
+  "land": "onyx.land",
+  "jump": "onyx.jump",
+  "fault": "onyx.fault",
+  "stall": "onyx.stall",
+  "ready": "onyx.ready",
+  "power_up": "onyx.up",
+  "power_down": "onyx.down"
+ },
+ "loops": [
+  {
+   "id": "idle",
+   "clip": "onyx/idle",
+   "gain": -14.3,
+   "attack": 0.6,
+   "release": 0.35,
+   "smooth": 0.09,
+   "wet": 0.5,
+   "by": {
+    "gain": [
+     {
+      "param": "alive",
+      "curve": [
+       [0, -80],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "fight",
+      "curve": [
+       [0, -9],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "over",
+      "curve": [
+       [0, 0],
+       [1, 9]
+      ]
+     },
+     {
+      "param": "load",
+      "curve": [
+       [0.08, 0],
+       [0.45, -0.7],
+       [1, -1]
+      ]
+     },
+     {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -15]
+      ]
+     },
+     {
+      "param": "leg",
+      "curve": [
+       [0.4, 0],
+       [0.6, 2.5],
+       [0.7, 0]
+      ]
+     }
+    ],
+    "pitch": [
+     {
+      "param": "load",
+      "curve": [
+       [0.1, -0.5],
+       [1, 1.5]
+      ]
+     },
+     {
+      "param": "leg",
+      "curve": [
+       [0.4, 0],
+       [0.6, -0.9],
+       [0.7, 0]
+      ]
+     },
+     {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.2]
+      ]
+     }
+    ],
+    "lowpass": {
+     "param": "load",
+     "curve": [
+      [0.1, 1800],
+      [0.35, 3240.0],
+      [1, 18000]
+     ]
+    }
+   },
+   "mode": "grain",
+   "position": {
+    "param": "time",
+    "curve": [
+     [0, 0.5],
+     [1, 0.5]
+    ]
+   },
+   "grain": {
+    "size": 1.3,
+    "overlap": 3,
+    "jitter": 4.6
+   }
+  },
+  {
+   "id": "sag",
+   "clip": "onyx/sag",
+   "gain": -12.3,
+   "xfade": 0.3,
+   "attack": 0.3,
+   "release": 0.3,
+   "smooth": 0.09,
+   "wet": 0.5,
+   "note": "only when critical: the drive binds and breaks free",
+   "by": {
+    "gain": [
+     {
+      "param": "alive",
+      "curve": [
+       [0, -80],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "fight",
+      "curve": [
+       [0, -9],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "over",
+      "curve": [
+       [0, 0],
+       [1, 9]
+      ]
+     },
+     {
+      "param": "critical",
+      "curve": [
+       [0, -62],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "load",
+      "curve": [
+       [0.08, 0],
+       [1, -0.5]
+      ]
+     }
+    ],
+    "lowpass": {
+     "param": "load",
+     "curve": [
+      [0.1, 1800],
+      [0.35, 3240.0],
+      [1, 18000]
+     ]
+    }
+   }
+  },
+  {
+   "id": "idle2",
+   "clip": "onyx/idle2",
+   "gain": -20.1,
+   "attack": 0.3,
+   "release": 0.4,
+   "smooth": 0.2,
+   "wet": 0.6,
+   "note": "a second bed, uncorrelated with the first",
+   "by": {
+    "gain": [
+     {
+      "param": "alive",
+      "curve": [
+       [0, -80],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "fight",
+      "curve": [
+       [0, -9],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "over",
+      "curve": [
+       [0, 0],
+       [1, 9]
+      ]
+     },
+     {
+      "param": "load",
+      "curve": [
+       [0.08, 0],
+       [0.45, -0.7],
+       [1, -1]
+      ]
+     }
+    ],
+    "pitch": [
+     {
+      "param": "load",
+      "curve": [
+       [0.1, 0],
+       [1, 1.5]
+      ]
+     },
+     {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.2]
+      ]
+     }
+    ],
+    "lowpass": {
+     "param": "load",
+     "curve": [
+      [0.1, 1800],
+      [0.35, 3240.0],
+      [1, 18000]
+     ]
+    }
+   },
+   "mode": "grain",
+   "position": {
+    "param": "time",
+    "curve": [
+     [0, 0.5],
+     [1, 0.5]
+    ]
+   },
+   "grain": {
+    "size": 1.3,
+    "overlap": 3,
+    "jitter": 3.7
+   }
+  },
+  {
+   "id": "arm",
+   "clip": "onyx/arm",
+   "gain": -5.1,
+   "attack": 0.08,
+   "release": 0.25,
+   "smooth": 0.08,
+   "wet": 0.7,
+   "by": {
+    "gain": [
+     {
+      "param": "arm",
+      "curve": [
+       [0.06, -62],
+       [0.13, -19],
+       [0.35, -11],
+       [0.6, -7],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "load",
+      "curve": [
+       [0.1, -2],
+       [0.4, 0],
+       [1, 2]
+      ]
+     }
+    ],
+    "lowpass": {
+     "param": "arm",
+     "curve": [
+      [0.1, 900],
+      [0.4, 1800],
+      [1, 18000]
+     ]
+    },
+    "pitch": [
+     {
+      "param": "arm",
+      "curve": [
+       [0.05, -0.9],
+       [1, 0.32]
+      ]
+     },
+     {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.2]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "leg",
+   "clip": "onyx/leg",
+   "gain": -5.7,
+   "attack": 0.08,
+   "release": 0.25,
+   "smooth": 0.08,
+   "wet": 0.7,
+   "by": {
+    "gain": [
+     {
+      "param": "leg",
+      "curve": [
+       [0.06, -62],
+       [0.13, -19],
+       [0.35, -11],
+       [0.6, -7],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "load",
+      "curve": [
+       [0.1, -2],
+       [0.4, 0],
+       [1, 2]
+      ]
+     }
+    ],
+    "lowpass": {
+     "param": "leg",
+     "curve": [
+      [0.1, 900],
+      [0.4, 1800],
+      [1, 18000]
+     ]
+    },
+    "pitch": [
+     {
+      "param": "leg",
+      "curve": [
+       [0.05, -0.9],
+       [1, 0.32]
+      ]
+     },
+     {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.2]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "strain",
+   "clip": "onyx/strain",
+   "gain": -9.0,
+   "attack": 0.08,
+   "release": 0.25,
+   "wet": 0.6,
+   "by": {
+    "gain": [
+     {
+      "param": "load",
+      "curve": [
+       [0.32, -62],
+       [0.5, -14],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "alive",
+      "curve": [
+       [0, -80],
+       [1, 0]
+      ]
+     }
+    ],
+    "pitch": {
+     "param": "load",
+     "curve": [
+      [0.3, 0.5],
+      [1, -0.8]
+     ]
+    }
+   },
+   "mode": "grain",
+   "position": {
+    "param": "time",
+    "curve": [
+     [0, 0.5],
+     [1, 0.5]
+    ]
+   },
+   "grain": {
+    "size": 0.8,
+    "overlap": 3,
+    "jitter": 2.6
+   }
+  },
+  {
+   "id": "loose",
+   "clip": "onyx/loose",
+   "gain": -7.2,
+   "attack": 0.03,
+   "release": 0.12,
+   "wet": 0.6,
+   "note": "torn mounts: only with worn modules, and only while something moves",
+   "by": {
+    "gain": [
+     {
+      "param": "wear",
+      "curve": [
+       [0.35, -62],
+       [0.55, -14],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "load",
+      "curve": [
+       [0.08, -16],
+       [0.3, -5],
+       [0.8, 0]
+      ]
+     },
+     {
+      "param": "alive",
+      "curve": [
+       [0, -80],
+       [1, 0]
+      ]
+     }
+    ],
+    "pitch": {
+     "param": "load",
+     "curve": [
+      [0, -1],
+      [1, 1]
+     ]
+    }
+   }
+  },
+  {
+   "id": "leak",
+   "clip": "onyx/leak",
+   "gain": -18.6,
+   "attack": 0.3,
+   "release": 0.5,
+   "wet": 0.6,
+   "by": {
+    "gain": [
+     {
+      "param": "damage",
+      "curve": [
+       [0.55, -62],
+       [0.68, -10],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "load",
+      "curve": [
+       [0.1, -3],
+       [1, 2]
+      ]
+     },
+     {
+      "param": "alive",
+      "curve": [
+       [0, -8],
+       [1, 0]
+      ]
+     },
+     {
+      "param": "over",
+      "curve": [
+       [0, 0],
+       [1, -6]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "twitch",
+   "mode": "scatter",
+   "sound": "onyx.twitch",
+   "every": [
+    {
+     "param": "load",
+     "curve": [
+      [0.08, 0.025],
+      [0.2, 0]
+     ]
+    },
+    {
+     "param": "fight",
+     "curve": [
+      [0, -0.03],
+      [1, 0]
+     ]
+    },
+    {
+     "param": "alive",
+     "curve": [
+      [0, -0.03],
+      [1, 0]
+     ]
+    }
+   ],
+   "gap": 9
+  },
+  {
+   "id": "ticks",
+   "mode": "scatter",
+   "sound": "onyx.tick",
+   "every": [
+    {
+     "param": "load",
+     "curve": [
+      [0.08, 0.04],
+      [0.4, 0.01]
+     ]
+    },
+    {
+     "param": "fight",
+     "curve": [
+      [0, -0.05],
+      [1, 0]
+     ]
+    },
+    {
+     "param": "alive",
+     "curve": [
+      [0, -0.05],
+      [1, 0]
+     ]
+    }
+   ],
+   "gap": 6
+  },
+  {
+   "id": "faults",
+   "mode": "scatter",
+   "sound": "onyx.fault",
+   "every": {
+    "param": "damage",
+    "curve": [
+     [0.5, 0],
+     [0.68, 0.25],
+     [1, 0.9]
+    ]
+   },
+   "gap": 0.7
+  }
+ ]
+}

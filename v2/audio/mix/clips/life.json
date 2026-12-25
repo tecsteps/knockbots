@@ -1,0 +1,242 @@
+{
+ "mix/life/door_open_1": [
+  "chain/rattle_02",
+  "impact/gate_close_02",
+  "impact/metal_bang_03",
+  "motor/gantry_move_03",
+  "space/tunnel_clap_01"
+ ],
+ "mix/life/door_open_2": [
+  "chain/grind_02",
+  "impact/gate_close_03",
+  "impact/metal_bang_03",
+  "motor/crane_travel_02",
+  "space/tunnel_clap_01"
+ ],
+ "mix/life/door_shut_1": [
+  "impact/gate_close_01",
+  "impact/metal_bang_03",
+  "impact/thump_low_02",
+  "space/tunnel_clap_01"
+ ],
+ "mix/life/door_shut_2": [
+  "impact/gate_close_02",
+  "impact/metal_bang_03",
+  "impact/thump_low_05",
+  "space/tunnel_clap_01"
+ ],
+ "mix/life/door_shut_3": [
+  "impact/gate_close_03",
+  "impact/metal_bang_03",
+  "impact/thump_low_01",
+  "space/tunnel_clap_01"
+ ],
+ "mix/life/slab": [
+  "chain/grind_02",
+  "motor/crane_travel_03",
+  "steam/hiss_01"
+ ],
+ "mix/life/crane": [
+  "impact/metal_bang_03",
+  "motor/crane_travel_02",
+  "space/tunnel_clap_01"
+ ],
+ "mix/life/pour": [
+  "fire/furnace_roar_01",
+  "impact/metal_bang_03",
+  "space/tunnel_clap_01",
+  "steam/hiss_04",
+  "water/mud_pool_01"
+ ],
+ "mix/life/pour_start": [
+  "fire/torch_ignition_01",
+  "impact/metal_bang_03",
+  "space/tunnel_clap_01",
+  "steam/hiss_04"
+ ],
+ "mix/life/birds_1": [
+  "impact/sheet_hit_02",
+  "impact/sheet_hit_04",
+  "impact/sheet_hit_06",
+  "src/field_bang",
+  "sweep/stick_01",
+  "sweep/stick_02",
+  "sweep/stick_03"
+ ],
+ "mix/life/birds_2": [
+  "impact/sheet_hit_03",
+  "impact/sheet_hit_05",
+  "impact/sheet_hit_07",
+  "src/field_bang",
+  "sweep/stick_01",
+  "sweep/stick_02",
+  "sweep/stick_03"
+ ],
+ "mix/life/bats": [
+  "impact/metal_bang_03",
+  "space/tunnel_clap_01",
+  "sweep/stick_01",
+  "sweep/stick_02",
+  "sweep/stick_03"
+ ],
+ "mix/life/crawler": [
+  "impact/metal_bang_03",
+  "motor/gantry_move_04",
+  "space/tunnel_clap_01",
+  "water/mud_pool_01"
+ ],
+ "mix/life/alarm": [
+  "electric/lamps_power_up_01",
+  "impact/metal_bang_03",
+  "space/tunnel_clap_01"
+ ],
+ "mix/life/catch_1": [
+  "foot/gravel_step_01",
+  "hydraulic/loader_bucket_01",
+  "impact/oil_tank_parts_04",
+  "impact/thump_low_02",
+  "percussion/bassdrum_hit_f_01"
+ ],
+ "mix/life/catch_2": [
+  "foot/gravel_step_01",
+  "hydraulic/loader_bucket_01",
+  "impact/oil_tank_parts_04",
+  "impact/thump_low_05",
+  "percussion/bassdrum_hit_f_01"
+ ],
+ "mix/life/set": [
+  "impact/oil_tank_parts_04",
+  "impact/thump_low_09",
+  "stress/spring_door_01"
+ ],
+ "mix/life/bump_1": [
+  "chain/bike_hits_01",
+  "impact/oil_tank_parts_04",
+  "impact/thump_low_06"
+ ],
+ "mix/life/bump_2": [
+  "chain/bike_hits_02",
+  "impact/oil_tank_parts_04",
+  "impact/thump_low_07"
+ ],
+ "mix/life/bump_3": [
+  "chain/bike_hits_03",
+  "impact/oil_tank_parts_04",
+  "impact/thump_low_08"
+ ],
+ "mix/life/wrench_1": [
+  "impact/angle_iron_01",
+  "impact/oil_tank_parts_04"
+ ],
+ "mix/life/wrench_2": [
+  "impact/angle_iron_02",
+  "impact/oil_tank_parts_04"
+ ],
+ "mix/life/rover": [
+  "debris/rocks_bag_01",
+  "impact/oil_tank_parts_04",
+  "motor/crane_travel_01"
+ ],
+ "mix/life/engine": [
+  "impact/oil_tank_parts_04",
+  "jet/rocket_texture_01"
+ ],
+ "mix/life/lock": [
+  "impact/gate_close_03",
+  "impact/oil_tank_parts_04",
+  "motor/gantry_move_04"
+ ],
+ "mix/life/click_1": [
+  "electric/crackle_01",
+  "ratchet/drill_click_05",
+  "steam/hiss_01"
+ ],
+ "mix/life/click_2": [
+  "electric/crackle_01",
+  "ratchet/drill_click_05",
+  "steam/hiss_01"
+ ],
+ "mix/life/mark_nine": [
+  "bell/tubular_01",
+  "ratchet/drill_click_05",
+  "steam/hiss_01"
+ ],
+ "mix/life/mark_ten": [
+  "bell/tubular_01",
+  "ratchet/drill_click_05",
+  "steam/hiss_01"
+ ],
+ "mix/life/mark_four": [
+  "bell/tubular_01",
+  "ratchet/drill_click_05",
+  "steam/hiss_01"
+ ],
+ "mix/life/line": [
+  "ratchet/drill_click_05",
+  "steam/hiss_01"
+ ],
+ "mix/life/stone_eye": [
+  "foot/stone_step_02",
+  "scrape/rock_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/life/stone_drum_1": [
+  "foot/stone_step_01",
+  "foot/stone_step_02",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/life/stone_drum_2": [
+  "foot/stone_step_01",
+  "foot/stone_step_02",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/life/stone_freeze": [
+  "debris/rocks_bucket_01",
+  "foot/stone_step_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/life/stone_scratch": [
+  "debris/rocks_bag_01",
+  "debris/rocks_bucket_01",
+  "scrape/rock_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/life/stone_shrug": [
+  "debris/rocks_bag_01",
+  "debris/rocks_bucket_01",
+  "foot/stone_step_01",
+  "scrape/rock_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/life/stone_doze": [
+  "foot/stone_step_02",
+  "scrape/rock_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/life/stone_thumb": [
+  "debris/rocks_bucket_01",
+  "foot/stone_step_01",
+  "scrape/rock_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/life/blow": [
+  "src/castle_claps",
+  "src/cave_stones",
+  "steam/hiss_04"
+ ],
+ "mix/life/heron": [
+  "src/castle_claps",
+  "src/cave_stones",
+  "sweep/stick_01",
+  "sweep/stick_02",
+  "sweep/stick_03"
+ ]
+}

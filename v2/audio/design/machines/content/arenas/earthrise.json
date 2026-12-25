@@ -1,0 +1,9 @@
+{
+ "floor": "steel",
+ "reverb": {
+  "level": -11,
+  "rt60": 1.6
+ },
+ "loops": [],
+ "slots": {}
+}

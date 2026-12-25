@@ -1,0 +1,3 @@
+{
+  "slots": {"slam": "floor.lost_circuit.slam", "fall": "floor.lost_circuit.fall", "part_land": "floor.lost_circuit.part", "wall": "floor.lost_circuit.wall"}
+}

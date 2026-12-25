@@ -1,0 +1,20 @@
+{
+ "note": "Beds of mode grain start a new passage of a long recording every few seconds at a random place, so nothing comes back in a fixed order. Low sun in the garden of a shrine. The cicadas swell and rest; late in the fight they thin out and crickets take over. A small river runs on the left, wind moves the oaks, the banners and the wooden plaques, somebody comes to pray and rings, and the temple bell in the valley is struck.",
+ "floor": "stone",
+ "slots": {"ready": "shrine.ready", "start": "shrine.start", "ko": "shrine.ko", "end": "shrine.start", "result": "shrine.result"},
+ "loops": [
+   {"id": "gardenL", "mode": "grain", "clip": "world/shrine/garden", "gain": 6, "position": {"param": "fight", "curve": [[0, 0.5], [1, 0.5]]}, "grain": {"size": 11, "overlap": 2, "jitter": 15.6, "ahead": 0.1}, "attack": 3, "release": 5, "by": {"gain": {"param": "intensity", "curve": [[0, 0], [0.5, -0.5], [1, -2]]}}, "pan": -0.7},
+   {"id": "gardenR", "mode": "grain", "clip": "world/shrine/garden", "gain": 6, "position": {"param": "fight", "curve": [[0, 0.5], [1, 0.5]]}, "grain": {"size": 11, "overlap": 2, "jitter": 15.6, "ahead": 0.1}, "attack": 3, "release": 5, "by": {"gain": {"param": "intensity", "curve": [[0, 0], [0.5, -0.5], [1, -2]]}}, "pan": 0.7},
+   {"id": "crickets", "mode": "grain", "clip": "world/shrine/crickets", "gain": -9, "position": {"param": "fight", "curve": [[0, 0.5], [1, 0.5]]}, "grain": {"size": 9, "overlap": 2, "jitter": 13, "ahead": 0.1}, "attack": 1, "release": 1, "pan": -0.5, "by": {"gain": {"param": "intensity", "curve": [[0.15, -50], [0.4, -7], [1, 3]]}}},
+   {"id": "cricketsR", "mode": "grain", "clip": "world/shrine/crickets", "gain": -9, "position": {"param": "fight", "curve": [[0, 0.5], [1, 0.5]]}, "grain": {"size": 9, "overlap": 2, "jitter": 13, "ahead": 0.1}, "attack": 1, "release": 1, "pan": 0.6, "by": {"gain": {"param": "intensity", "curve": [[0.15, -50], [0.4, -7], [1, 3]]}}},
+   {"id": "waterL", "clip": "world/shrine/water", "gain": -11, "xfade": 2.5, "attack": 1.5, "release": 1, "pan": -0.9},
+   {"id": "waterR", "clip": "world/shrine/water", "gain": -11, "xfade": 2.5, "attack": 1.5, "release": 1, "pan": 0.9},
+   {"id": "insect", "mode": "scatter", "sound": "shrine.insect", "every": 26, "gap": 20, "at": [4, 3, -5, 10]},
+   {"id": "gusts", "mode": "scatter", "sound": "shrine.gust", "every": 13, "gap": 6, "at": [0, 4, -5, 10]},
+   {"id": "timber", "mode": "scatter", "sound": "shrine.timber", "every": 22, "gap": 8, "at": [0, 5, -7, 8]},
+   {"id": "wood", "mode": "scatter", "sound": "shrine.wood", "every": 13, "gap": 7, "at": [-5, 1, -9, 3]},
+   {"id": "visitor", "mode": "scatter", "sound": "shrine.visitor", "every": 16, "gap": 20, "at": [6, 1, -10, 2]},
+   {"id": "plaques", "mode": "scatter", "sound": "shrine.plaques", "every": 30, "gap": 40, "at": [-6, 1.5, -6, 2]},
+   {"id": "bell", "mode": "scatter", "sound": "shrine.bell", "every": 9, "gap": 26, "at": [-5, 4, -14, 3]} ],
+ "reverb": {"note": "Predelay and early reflections are part of the recording.", "ir": "world/ir/sunset_shrine", "level": -11, "predelay": 0}
+}

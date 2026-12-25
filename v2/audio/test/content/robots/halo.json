@@ -1,0 +1,11 @@
+{
+ "mass": 180,
+ "materials": {
+  "head": "ceramic",
+  "body": "ceramic",
+  "legs": "ceramic",
+  "fist": "steel",
+  "foot": "steel",
+  "bare": "frame"
+ }
+}

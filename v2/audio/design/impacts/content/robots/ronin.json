@@ -1,0 +1,5 @@
+{
+  "mass": 310,
+  "materials": {"head": "lamella", "body": "lamella", "legs": "lamella", "fist": "steel", "foot": "steel", "bare": "frame"},
+  "slots": {"armour": "armour.ronin", "armour_block": "armour.ronin.block", "body": "body.ronin", "loose": "loose.ronin", "signature_charge": "signature.ronin.charge", "signature_release": "signature.ronin.release", "signature_hit": "signature.ronin.hit", "signature_block": "signature.ronin.block", "signature_wave": "signature.ronin.wave"}
+}

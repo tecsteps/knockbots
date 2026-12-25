@@ -1,0 +1,32 @@
+{
+ "gain": -3,
+ "length": 4,
+ "loopFrom": 1,
+ "stems": {
+  "base": [
+   "neutral/music_a1",
+   "neutral/music_a2",
+   "neutral/music_a3"
+  ],
+  "high": [
+   "neutral/music_b1",
+   "neutral/music_b2",
+   "neutral/music_b3"
+  ]
+ },
+ "by": {
+  "high": {
+   "param": "intensity",
+   "curve": [
+    [
+     0.2,
+     -60
+    ],
+    [
+     0.7,
+     0
+    ]
+   ]
+  }
+ }
+}

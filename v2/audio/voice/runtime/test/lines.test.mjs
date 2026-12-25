@@ -1,0 +1,50 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'
+import { Mind } from '../mind.js'; import { NEEDS, SILENT } from '../rules.js'; import { SCRIPT, DOC, EVENTS, play, seeded } from './tools.mjs'
+
+test('every condition in lines.json has a rule, and no rule is left over', () => {
+  const used = new Set(DOC.lines.flatMap(l => l.needs)); assert.deepEqual([...used].filter(n => !NEEDS[n]), []); assert.deepEqual(Object.keys(NEEDS).filter(n => !used.has(n)), []); assert.equal(SILENT.length, DOC.silent.length)
+})
+test('every line has its recordings, and every recording belongs to a line', () => {
+  const ids = new Set(DOC.lines.map(l => l.id)); for (const l of DOC.lines) assert.ok(SCRIPT.clips.some(c => c.id === l.id), l.id); for (const c of SCRIPT.clips) { assert.ok(ids.has(c.id), c.id); assert.ok(fs.existsSync(new URL('../../clips/' + c.file, import.meta.url)), c.file); assert.ok(Math.abs(c.level.length / 50 - c.seconds) < .1, c.file) }
+  for (const l of DOC.lines) { if (l.pair) assert.ok(ids.has(l.pair)); for (const n of l.needs) { const m = /^(\w+?_\w+) (just played|heard before|played)/.exec(n); if (m) assert.ok(ids.has(m[1]), n) } }
+})
+
+// Small stories for lines that need something rare. [events, options]
+const S = (t, part = 'chest') => [t, 'shove', { part }], B = (t, name) => [t, 'bit', { name }], E = (t, name, x) => [t, 'bitEnd', { name, ...x }], seen = heard => ({ memory: { sound: true, seen: ['flex', 'shadow'], heard } })
+const N = (t, scene, name) => [t, 'beatNow', { name, scene }], mad = t => [B(t, 'confront'), [t, 'confront', { name: 'start' }], [t + .01, 'servo', { strength: .5 }]], butts = n => [...mad(0), ...Array.from({ length: n }, (_, i) => [[9 + 14 * i, 'windup', {}], [9.8 + 14 * i, 'glass', { name: 'butt' }], [10.1 + 14 * i, 'dizzy', {}]]).flat()], RARE = {
+  grab_1: [[B(0, 'grab'), N(3, 'grab', 'got')]], grab_2: [[B(0, 'grab'), N(3, 'grab', 'got'), N(5, 'grab', 'empty')]], stat_1: [[B(0, 'statue'), N(3, 'statue', 'held')]], stat_2: [[B(0, 'statue'), N(6, 'statue', 'tag')]], self_1: [[B(0, 'selfie'), N(5, 'selfie', 'bomb')]], scr_2: [EVENTS['scene screw'], { only: ['scr_1', 'scr_2'] }], hic_3: [EVENTS['scene hiccup'], { only: ['hic_2', 'hic_3'] }], thr_5: [EVENTS['scene throw'], { only: ['thr_5'] }],
+  hello_1: [[[0, 'soundOn', { hit: false }]], { fresh: true, memory: {} }], ...Object.fromEntries([2, 3, 4, 5, 6, 7, 8].map(n => ['hello_' + n, [[[0, 'soundOn', { hit: false }]], { fresh: true }]])), hello_shoved: [[S(.1)], { fresh: true }],
+  wait_2: [[[20, 'idle', { name: '20' }]]], wait_4: [[[45, 'idle', { name: '45' }]], { world: { pointerY: .9 } }], wait_5: [[[35, 'idle', { name: '35' }]]], wait_6: [[[20, 'idle', { name: '20' }]]], wait_8: [[[5, 'pointerGone', {}]]], wait_9: [[S(1), [15, 'hoverBody', { name: '3' }]]],
+  night_2: [[[20, 'idle', { name: '20' }]], { world: { hour: 1 } }], night_fx: [[[35, 'idle', { name: '35' }]], { world: { hour: 1 } }],
+  flex_2: [EVENTS['scene flex'], seen([])], dbrk_3: [[S(-20), B(0, 'dance'), S(3), E(3, 'dance', { interrupted: true }), B(30, 'dance'), S(33), E(33, 'dance', { interrupted: true })]], dance_3: [[B(0, 'dance'), S(3), E(3, 'dance', { interrupted: true }), ...EVENTS['scene dance'].map(([t, n, d]) => [t + 30, n, d])], { only: ['dance_3', 'dance_hum'] }],
+  belly_1: [[S(1), S(20, 'belly')], { only: ['belly_1'] }], shoulder_2: [[S(1), S(20, 'shoulder_L'), S(40, 'shoulder_R')], { only: ['shoulder_1', 'shoulder_2'] }],
+  same_belly: [[S(1), S(2), S(3), S(30, 'belly'), S(32, 'belly'), S(34, 'belly')], { only: ['same_belly', 'count_3'] }], same_chest: [[S(1, 'belly'), S(2, 'belly'), S(3), S(30), S(32), S(34)], { only: ['same_chest', 'count_3'] }], same_leg: [[S(1), S(2), S(3), S(30, 'leg_L'), S(32, 'leg_R'), S(34, 'leg_L')], { only: ['same_leg', 'count_3'] }], same_shoulder: [[S(1), S(2), S(3), S(30, 'shoulder_L'), S(32, 'shoulder_L'), S(34, 'shoulder_L')], { only: ['same_shoulder', 'count_3'] }],
+  fly_2: [[B(0, 'fly'), [3, 'beatNow', { name: 'respect', scene: 'fly' }], E(6, 'fly')]], // only if the visitor hits the fly
+  parry_3: [[B(0, 'parry'), [.3, 'clank', {}], E(1, 'parry'), B(20, 'parry'), [20.3, 'clank', {}], E(21, 'parry')]], hop_fx: [[B(0, 'dodge'), [.2, 'hop', {}]]], wary_4: [[B(0, 'dodge'), [.1, 'dodge', { name: 'leg' }], [.8, 'step', { strength: .5 }], [3, 'wobble', { name: 'lost' }]], { only: ['wary_3', 'wary_4', 'wary_1', 'wary_2'] }],
+  found_1: [[B(0, 'flee'), [0, 'flee', { name: 'letters' }], [9, 'found', { nth: 1 }]], { only: ['found_1'] }], found_2: [[B(0, 'flee'), [0, 'flee', { name: 'letters' }], [9, 'found', { nth: 1 }], [19, 'found', { nth: 2 }]], { only: ['found_2'] }], found_3: [[B(0, 'flee'), [0, 'flee', { name: 'letters' }], [29, 'giveUp', {}]], { only: ['found_3'] }],
+  splutter_fx: [[...mad(0), [1, 'inhale', { duration: 2.2 }], S(2), [2, 'splutter', { nth: 1 }]]], splutter_1: [[...mad(0), [1, 'inhale', { duration: 2.2 }], S(2), [2, 'splutter', { nth: 1 }]]],
+  rap_1: [[...mad(0), [.5, 'focus', {}], [2, 'stare', {}], [5, 'bit', { name: 'close.rap' }], [6, 'glass', { name: 'knock' }], [6.3, 'glass', { name: 'knock' }], [6.6, 'glass', { name: 'knock' }]], { only: ['rap_1'] }], lean_1: [[...mad(0), [.5, 'focus', {}], [2, 'stare', {}], [6, 'focus', {}], [8, 'focus', {}]], { only: ['lean_1', 'lean_2'] }], lean_2: [[...mad(0), [.5, 'focus', {}], [2, 'stare', {}], [6, 'focus', {}], [8, 'focus', {}]], { only: ['lean_1', 'lean_2'] }],
+  sulk_3: [[S(-20), B(0, 'sulk'), S(3)]], sulk_4: [[B(0, 'sulk'), S(3), S(9)]], forgive_2: [[B(0, 'sulk'), [5, 'ting', {}], E(6, 'sulk'), B(40, 'sulk'), [45, 'ting', {}]], { only: ['forgive_1', 'forgive_2'] }],
+  menu_dither: [[[1, 'menuDither', {}]]], menu_solo_2: [[[1, 'menu', { name: 'play' }]], { world: { opponent: 'ronin' } }], return_1: [[[1, 'return', { hidden: 90 }]]], return_2: [[[1, 'return', { hidden: 5, midLine: true }]]], return_lost: [[[1, 'home', { name: 'lost' }]], seen([])], home_3: [[B(0, 'confront'), [1, 'lookBack', {}], E(2, 'confront'), B(20, 'confront'), [21, 'lookBack', {}]], { only: ['home_3', 'home_1', 'home_2'] }],
+  dbrk_fx: [[S(-20), B(0, 'dance'), S(3)]], dbrk_1: [[S(-20), B(0, 'dance'), S(3)]], count_6: [[S(5), S(9), S(13), S(17), S(21), S(25)]], menu_online: [[[1, 'menu', { name: 'online' }]]], whistle_near: [[[1, 'shatter', {}], B(4, 'innocent'), [5, 'whistle', { name: 'short', duration: 1.6 }]]],
+  ...Object.fromEntries([['glass_1', 1], ['glass_2', 2], ['glass_3', 3]].map(([id, n]) => [id, [butts(n), { only: ['glass_1', 'glass_2', 'glass_3'] }]])),
+  wind_1: [[...mad(0), [9, 'windup', {}], [9.8, 'glass', { name: 'butt' }], [10.1, 'dizzy', {}]], { only: ['wind_1', 'regret_1'] }], regret_1: [[...mad(0), [9, 'windup', {}], [9.8, 'glass', { name: 'butt' }], [10.1, 'dizzy', {}]], { only: ['wind_1', 'regret_1'] }],
+  col_try1: [[B(0, 'colour'), [1, 'stomp', {}], [1.7, 'stomp', {}]]], col_try3: [[B(0, 'colour'), [1, 'colourTry', { name: 'knock' }]]], col_user1: [[B(0, 'colour'), [1, 'colourBreak', { name: 'blue' }], [9, 'colourFixed', { name: 'user' }]], { only: ['col_user1'] }],
+  who_2: [[[0, 'swing', { name: 'shadow' }], B(20, 'whoWasIt')], { only: ['who_2'] }],
+  col_2: [[[0, 'swing', { name: 'shadow' }], B(20, 'colour'), [22, 'colourBreak', { name: 'pink' }]], { only: ['col_2'] }], col_user2: [[B(0, 'colour'), [1, 'colourBreak', { name: 'blue' }], [9, 'colourFixed', { name: 'user' }]], { ...seen(['col_user1']), only: ['col_user2'] }], col_almost: [EVENTS['scene colour'], {}],
+  fin_1: [[...mad(0), [3, 'punchGlass', {}], [3, 'crack', { name: 'first' }]]], fin_4: [[...mad(0), [3, 'finale', {}], [5, 'windup', { name: 'full' }], [5, 'soon', { event: 'shatter', in: 2.3 }], [7.3, 'shatter', {}]]], fin_yell: [[...mad(0), [3, 'finale', {}], [5, 'windup', { name: 'full' }], [5, 'soon', { event: 'shatter', in: 2.3 }], [7.3, 'shatter', {}]]],
+  fin_dark2: [[...mad(0), [6, 'shatter', {}], [7, 'rumble', {}]], { only: ['fin_dark2'] }], fin_dark3: [[...mad(0), [6, 'shatter', {}], [7, 'rumble', {}]], { only: ['fin_dark3'] }], fin_6: [[S(-9), ...mad(0), [6, 'shatter', {}], [8, 'restart', {}], E(8, 'confront'), S(20)]], fin_3: [[...mad(0), [3, 'crack', { name: 'first' }], [9, 'look', { name: 'cracks' }]], { ...seen(['fin_2']), only: ['fin_3'] }], fin_2: [[...mad(0), [3, 'crack', { name: 'first' }], [9, 'look', { name: 'cracks' }]], { only: ['fin_2'] }],
+}
+test('every line can really be heard', () => {
+  const heard = new Set(), bad = []; for (const [k, e] of Object.entries(EVENTS)) for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) for (const memory of [{ sound: true }, { sound: true, seen: ['flex', 'shadow'], heard: ['stare_1', 'blinks_1', 'beaten_2', 'enough_1'] }]) for (const id of play(e, { seed, sure: true, memory }).heard) heard.add(id)
+  const rest = SCRIPT.lines.filter(l => !/fight|practice|keys|power/.test(l.group) && !heard.has(l.id)).map(l => l.id); for (const e of Object.values(EVENTS)) for (const id of rest) if (!heard.has(id) && play(e, { sure: true, only: [id] }).heard.includes(id)) heard.add(id) // two lines of one scene may be too close for both: then chance decides, and each has its evenings
+  for (const [id, [e, o]] of Object.entries(RARE)) { let ok = false; for (let seed = 1; seed < 60 && !ok; seed++) { const p = play(e, { sure: true, seed, ...o }); ok = p.heard.includes(id) } if (!ok) bad.push(id); heard.add(id) }
+  assert.deepEqual(bad, [], 'never heard in its own scene')
+  assert.deepEqual(DOC.lines.filter(l => !/fight|practice|keys|power/.test(l.group)).map(l => l.id).filter(i => !heard.has(i)), [])
+})
+
+test('a line without a recording is left out in the packed script and on the home screen', () => {
+  const have = new Set(SCRIPT.clips.map(c => c.id)); assert.deepEqual(SCRIPT.lines.filter(l => !have.has(l.id)).map(l => l.id), [])
+  const m = new Mind({ script: { lines: SCRIPT.lines, clips: [] }, act: w => assert.fail(w) }); m.event('soundOn', { hit: false }, 0); m.event('bit', { name: 'flex' }, 1); m.event('shove', { part: 'chest' }, 2); m.tick(5)
+})
+

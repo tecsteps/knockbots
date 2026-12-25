@@ -1,0 +1,47 @@
+{
+ "music/*": {
+  "level": false,
+  "trim": false,
+  "channels": 2,
+  "kbps": 46
+ },
+ "music/training/bass*": {
+  "kbps": 42,
+  "channels": 1
+ },
+ "music/training/kit*": {
+  "kbps": 34
+ },
+ "music/training/chords*": {
+  "kbps": 30
+ },
+ "music/training/thrash*": {
+  "kbps": 40
+ },
+ "music/training/repair*": {
+  "kbps": 28
+ },
+ "music/training/repair_tune": {
+  "kbps": 42
+ },
+ "music/training/repair_wrong": {
+  "kbps": 36
+ },
+ "music/training/repair_bass": {
+  "kbps": 40,
+  "channels": 1
+ },
+ "music/training/oops*": {
+  "kbps": 34
+ },
+ "music/training/ready*": {
+  "kbps": 34
+ },
+ "music/training/small*": {
+  "kbps": 34
+ },
+ "music/training/lonely*": {
+  "kbps": 36,
+  "channels": 1
+ }
+}

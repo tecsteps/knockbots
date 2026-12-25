@@ -1,0 +1,1215 @@
+{
+"music": {},
+"clips": {
+"music/earthrise/base_01": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -14.7,
+"rms": -23.1,
+"peakAt": 4.31262,
+"hitAt": 0.015,
+"file": {
+"opus": "music/a99df9d167bdab81d56eafbd.webm"
+}
+},
+"music/earthrise/base_02": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -13.3,
+"rms": -21.7,
+"peakAt": 0.02777,
+"hitAt": 0.016,
+"file": {
+"opus": "music/7d184fd034a9eed0142d55e2.webm"
+}
+},
+"music/earthrise/base_03": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -13.1,
+"rms": -21.8,
+"peakAt": 2.16529,
+"hitAt": 0.011,
+"file": {
+"opus": "music/541684bb076b1913182b93fd.webm"
+}
+},
+"music/earthrise/base_04": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -12.6,
+"rms": -20.3,
+"peakAt": 6.47021,
+"hitAt": 0.011,
+"file": {
+"opus": "music/bab223d46968d394e8ad446e.webm"
+}
+},
+"music/earthrise/base_05": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -13,
+"rms": -22,
+"peakAt": 6.50421,
+"hitAt": 0.016,
+"file": {
+"opus": "music/a350c00fe2036108424dc46c.webm"
+}
+},
+"music/earthrise/base_06": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -13.5,
+"rms": -22.3,
+"peakAt": 6.43888,
+"hitAt": 0.009,
+"file": {
+"opus": "music/fc2c9dc05d5252356dec408b.webm"
+}
+},
+"music/earthrise/base_07": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -12.9,
+"rms": -21.2,
+"peakAt": 6.46569,
+"hitAt": 0.011,
+"file": {
+"opus": "music/ea8ffc408ad823100e06aecc.webm"
+}
+},
+"music/earthrise/base_08": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -11.6,
+"rms": -19.7,
+"peakAt": 5.44069,
+"hitAt": 0.014,
+"file": {
+"opus": "music/ad0893dae81d512f24d484b4.webm"
+}
+},
+"music/earthrise/base_09": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -8.4,
+"rms": -17.1,
+"peakAt": 6.46242,
+"hitAt": 0.018,
+"file": {
+"opus": "music/1a1e3759f77e00307bda5730.webm"
+}
+},
+"music/earthrise/base_10": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -12.4,
+"rms": -22,
+"peakAt": 4.31173,
+"hitAt": 0.013,
+"file": {
+"opus": "music/985161e514400bbdd059fb36.webm"
+}
+},
+"music/earthrise/base_11": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -13.1,
+"rms": -21.5,
+"peakAt": 0.04102,
+"hitAt": 0.009,
+"file": {
+"opus": "music/f51ec691900ab95be84b20cb.webm"
+}
+},
+"music/earthrise/base_12": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -12,
+"rms": -21.5,
+"peakAt": 4.3619,
+"hitAt": 0.031,
+"file": {
+"opus": "music/3d2f9182fc9beb83652ae29a.webm"
+}
+},
+"music/earthrise/base_13": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -12.8,
+"rms": -20.9,
+"peakAt": 6.495,
+"hitAt": 0.009,
+"file": {
+"opus": "music/a63166812fa89570a5f84007.webm"
+}
+},
+"music/earthrise/base_14": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -12.4,
+"rms": -20.8,
+"peakAt": 0.04146,
+"hitAt": 0.013,
+"file": {
+"opus": "music/abe184bb273e4c2217b94553.webm"
+}
+},
+"music/earthrise/base_15": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -13.7,
+"rms": -22.1,
+"peakAt": 0.05492,
+"hitAt": 0.011,
+"file": {
+"opus": "music/5aa0c370919aa49d3192e21d.webm"
+}
+},
+"music/earthrise/base_16": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -11.6,
+"rms": -21,
+"peakAt": 4.3315,
+"hitAt": 0.016,
+"file": {
+"opus": "music/a7e24238bff69e8f9e607a60.webm"
+}
+},
+"music/earthrise/base_again": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -14.4,
+"rms": -23.1,
+"peakAt": 0.0426,
+"hitAt": 0.016,
+"file": {
+"opus": "music/b51f50e794b603d0db4c9074.webm"
+}
+},
+"music/earthrise/base_start": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -11.5,
+"rms": -19.9,
+"peakAt": 2.19108,
+"hitAt": 0.032,
+"file": {
+"opus": "music/a1fe2d758231642e23eb4ae3.webm"
+}
+},
+"music/earthrise/fight_01": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -6,
+"rms": -15.5,
+"peakAt": 5.90163,
+"hitAt": 0.011,
+"file": {
+"opus": "music/e80f27875de1835b1595388b.webm"
+}
+},
+"music/earthrise/fight_02": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -7.1,
+"rms": -16.1,
+"peakAt": 6.46075,
+"hitAt": 0.017,
+"file": {
+"opus": "music/b976e31c358d7aa408f3d0ba.webm"
+}
+},
+"music/earthrise/fight_03": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -6,
+"rms": -15.9,
+"peakAt": 6.44854,
+"hitAt": 0.018,
+"file": {
+"opus": "music/53197af68b092b993cd9e180.webm"
+}
+},
+"music/earthrise/fight_04": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -5.2,
+"rms": -14.6,
+"peakAt": 6.48146,
+"hitAt": 0.015,
+"file": {
+"opus": "music/549e52ec4c0291ff507b0594.webm"
+}
+},
+"music/earthrise/fight_05": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -5.5,
+"rms": -15.1,
+"peakAt": 0.82488,
+"hitAt": 0.009,
+"file": {
+"opus": "music/9eea25e1edc1661848235857.webm"
+}
+},
+"music/earthrise/fight_06": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -5.6,
+"rms": -14.5,
+"peakAt": 5.10627,
+"hitAt": 0.01,
+"file": {
+"opus": "music/bcc33025eec5d7ade3f6286f.webm"
+}
+},
+"music/earthrise/fight_07": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -7.1,
+"rms": -16,
+"peakAt": 6.45965,
+"hitAt": 0.01,
+"file": {
+"opus": "music/9a552446123a71433f703872.webm"
+}
+},
+"music/earthrise/fight_08": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -18.7,
+"rms": -25.9,
+"peakAt": 4.31794,
+"hitAt": 0.014,
+"file": {
+"opus": "music/3cd85958f70881bd05924d75.webm"
+}
+},
+"music/earthrise/fight_09": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -12,
+"rms": -22.7,
+"peakAt": 8.57856,
+"hitAt": 0.012,
+"file": {
+"opus": "music/2299bec0cd17e7b90cfe7d00.webm"
+}
+},
+"music/earthrise/fight_10": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -7.6,
+"rms": -15.1,
+"peakAt": 5.90988,
+"hitAt": 0.006,
+"file": {
+"opus": "music/571ad83b3db96ff4d76eb16f.webm"
+}
+},
+"music/earthrise/fight_11": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -4.7,
+"rms": -14,
+"peakAt": 5.9104,
+"hitAt": 0.01,
+"file": {
+"opus": "music/48a1593015b8633299e480c0.webm"
+}
+},
+"music/earthrise/fight_12": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -4.1,
+"rms": -13.7,
+"peakAt": 1.64771,
+"hitAt": 0.015,
+"file": {
+"opus": "music/08ac999f44057f7ad433c094.webm"
+}
+},
+"music/earthrise/fight_13": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -4.3,
+"rms": -14.4,
+"peakAt": 6.4526,
+"hitAt": 0.007,
+"file": {
+"opus": "music/c6881d31e96b6e42a29ff136.webm"
+}
+},
+"music/earthrise/fight_14": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -4.1,
+"rms": -13.4,
+"peakAt": 6.45804,
+"hitAt": 0.014,
+"file": {
+"opus": "music/a3f352e7940e3abbbab99d3e.webm"
+}
+},
+"music/earthrise/fight_15": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -3.9,
+"rms": -14.7,
+"peakAt": 7.2476,
+"hitAt": 0.015,
+"file": {
+"opus": "music/30b2088c7c3445f8d4329640.webm"
+}
+},
+"music/earthrise/fight_16": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -5.7,
+"rms": -15.7,
+"peakAt": 0.05333,
+"hitAt": 0.013,
+"file": {
+"opus": "music/c2464ce7ae11e858b53c6369.webm"
+}
+},
+"music/earthrise/fight_again": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -6,
+"rms": -15.5,
+"peakAt": 5.90163,
+"hitAt": 0.015,
+"file": {
+"opus": "music/d06dd9d3228cb0944f87686a.webm"
+}
+},
+"music/earthrise/fight_start": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -9.5,
+"rms": -17.7,
+"peakAt": 0.02081,
+"hitAt": 0.011,
+"file": {
+"opus": "music/71069d3c2e236cdcae1b3148.webm"
+}
+},
+"music/earthrise/final_01": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -8.4,
+"rms": -17.4,
+"peakAt": 8.33135,
+"hitAt": 0.017,
+"file": {
+"opus": "music/81e420a05449542daabd823a.webm"
+}
+},
+"music/earthrise/final_02": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -8.6,
+"rms": -16.4,
+"peakAt": 8.46206,
+"hitAt": 0.009,
+"file": {
+"opus": "music/7fc3831503cab12417ec9fa3.webm"
+}
+},
+"music/earthrise/final_03": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -7.6,
+"rms": -16.7,
+"peakAt": 0.04337,
+"hitAt": 0.007,
+"file": {
+"opus": "music/14318c8b3362b9216e2ec40d.webm"
+}
+},
+"music/earthrise/final_04": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -5.5,
+"rms": -14,
+"peakAt": 0.03029,
+"hitAt": 0.01,
+"file": {
+"opus": "music/9140e976195a6daf328b8752.webm"
+}
+},
+"music/earthrise/final_05": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -6.8,
+"rms": -15.1,
+"peakAt": 6.45965,
+"hitAt": 0.007,
+"file": {
+"opus": "music/28fa447769ab316cdff45c24.webm"
+}
+},
+"music/earthrise/final_06": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -7.3,
+"rms": -16.4,
+"peakAt": 6.45946,
+"hitAt": 0.013,
+"file": {
+"opus": "music/564b031767bbab46e636db28.webm"
+}
+},
+"music/earthrise/final_07": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -8.4,
+"rms": -16.1,
+"peakAt": 2.16617,
+"hitAt": 0.009,
+"file": {
+"opus": "music/b2f137490edb70d5b54dbd46.webm"
+}
+},
+"music/earthrise/final_08": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -7.7,
+"rms": -18.2,
+"peakAt": 0.04104,
+"hitAt": 0.009,
+"file": {
+"opus": "music/02c30a69ade8639c26c53543.webm"
+}
+},
+"music/earthrise/final_09": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -7,
+"rms": -15.7,
+"peakAt": 5.09938,
+"hitAt": 0.015,
+"file": {
+"opus": "music/7c5f5673435cbc64a83d99ba.webm"
+}
+},
+"music/earthrise/final_10": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -7.9,
+"rms": -15.9,
+"peakAt": 6.43521,
+"hitAt": 0.012,
+"file": {
+"opus": "music/6a8213ce5fc7a232ef5e744e.webm"
+}
+},
+"music/earthrise/final_11": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -8.3,
+"rms": -16.2,
+"peakAt": 0.02546,
+"hitAt": 0.013,
+"file": {
+"opus": "music/f74bfe10168740750c19d955.webm"
+}
+},
+"music/earthrise/final_12": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -7.1,
+"rms": -14.7,
+"peakAt": 8.33573,
+"hitAt": 0.007,
+"file": {
+"opus": "music/1354a6529deb15ebb6610d30.webm"
+}
+},
+"music/earthrise/final_13": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -7.5,
+"rms": -15.2,
+"peakAt": 3.77946,
+"hitAt": 0.008,
+"file": {
+"opus": "music/b18e77cedbaf306e4d70e577.webm"
+}
+},
+"music/earthrise/final_14": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -7.3,
+"rms": -16.1,
+"peakAt": 8.57021,
+"hitAt": 0.007,
+"file": {
+"opus": "music/327457b2036348cffe8cbb23.webm"
+}
+},
+"music/earthrise/final_15": {
+"duration": 8.59142,
+"channels": 2,
+"peak": -6.9,
+"rms": -15.3,
+"peakAt": 4.32131,
+"hitAt": 0.007,
+"file": {
+"opus": "music/e7f00d7fac43b683ae37f273.webm"
+}
+},
+"music/earthrise/final_16": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -6.7,
+"rms": -15.4,
+"peakAt": 1.64315,
+"hitAt": 0.009,
+"file": {
+"opus": "music/40620c551bc81a931f595a62.webm"
+}
+},
+"music/earthrise/final_again": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -8.2,
+"rms": -17.4,
+"peakAt": 0.0439,
+"hitAt": 0.009,
+"file": {
+"opus": "music/59e247980cccca87cb78511f.webm"
+}
+},
+"music/earthrise/final_start": {
+"duration": 8.59144,
+"channels": 2,
+"peak": -6.7,
+"rms": -17.3,
+"peakAt": 6.45875,
+"hitAt": 0.005,
+"file": {
+"opus": "music/7ab9bba989b64dd452cba79b.webm"
+}
+},
+"music/ironworks/base_01": {
+"duration": 10.02,
+"channels": 2,
+"peak": -8.4,
+"rms": -18.6,
+"peakAt": 3.86979,
+"hitAt": 0.007,
+"file": {
+"opus": "music/bf7d96f53fbc7f28407833d2.webm"
+}
+},
+"music/ironworks/base_02": {
+"duration": 10.02,
+"channels": 2,
+"peak": -9.9,
+"rms": -17.6,
+"peakAt": 6.33933,
+"hitAt": 0.009,
+"file": {
+"opus": "music/b579397b4e6a21fea09e419b.webm"
+}
+},
+"music/ironworks/base_03": {
+"duration": 10.02,
+"channels": 2,
+"peak": -10.8,
+"rms": -19.4,
+"peakAt": 7.52804,
+"hitAt": 0.016,
+"file": {
+"opus": "music/cdedc31a3e1548775e385060.webm"
+}
+},
+"music/ironworks/base_04": {
+"duration": 10.02,
+"channels": 2,
+"peak": -12,
+"rms": -19.5,
+"peakAt": 0.02388,
+"hitAt": 0.006,
+"file": {
+"opus": "music/a6a045caf7d0609be0b68950.webm"
+}
+},
+"music/ironworks/base_05": {
+"duration": 10.02,
+"channels": 2,
+"peak": -10.7,
+"rms": -18.3,
+"peakAt": 5.0175,
+"hitAt": 0.008,
+"file": {
+"opus": "music/007718ed45d0818110cac2ad.webm"
+}
+},
+"music/ironworks/base_06": {
+"duration": 10.02,
+"channels": 2,
+"peak": -10.4,
+"rms": -19,
+"peakAt": 7.49894,
+"hitAt": 0.01,
+"file": {
+"opus": "music/7889d89d273b1af80826e93d.webm"
+}
+},
+"music/ironworks/base_07": {
+"duration": 10.02,
+"channels": 2,
+"peak": -10.6,
+"rms": -18.8,
+"peakAt": 7.53388,
+"hitAt": 0.011,
+"file": {
+"opus": "music/9322080a5f9b6b787e97c1a2.webm"
+}
+},
+"music/ironworks/base_08": {
+"duration": 10.02,
+"channels": 2,
+"peak": -9.7,
+"rms": -19.7,
+"peakAt": 0.02421,
+"hitAt": 0.011,
+"file": {
+"opus": "music/ae5c4e7ffb5154ec51b184aa.webm"
+}
+},
+"music/ironworks/base_09": {
+"duration": 10.02,
+"channels": 2,
+"peak": -10.8,
+"rms": -19,
+"peakAt": 7.56073,
+"hitAt": 0.011,
+"file": {
+"opus": "music/6d4a105c73c6da22bcf2131b.webm"
+}
+},
+"music/ironworks/base_10": {
+"duration": 10.02,
+"channels": 2,
+"peak": -12.1,
+"rms": -21.7,
+"peakAt": 2.53779,
+"hitAt": 0.008,
+"file": {
+"opus": "music/8e532102fe5591e0d09ca45b.webm"
+}
+},
+"music/ironworks/base_11": {
+"duration": 10.02,
+"channels": 2,
+"peak": -10.9,
+"rms": -20.2,
+"peakAt": 7.56167,
+"hitAt": 0.015,
+"file": {
+"opus": "music/09d4369aaa5b8cf29363d3f5.webm"
+}
+},
+"music/ironworks/base_12": {
+"duration": 10.02,
+"channels": 2,
+"peak": -9.1,
+"rms": -18.7,
+"peakAt": 7.52523,
+"hitAt": 0.013,
+"file": {
+"opus": "music/f1659bf7566ba086c94d64cb.webm"
+}
+},
+"music/ironworks/base_13": {
+"duration": 10.02,
+"channels": 2,
+"peak": -9.9,
+"rms": -19.3,
+"peakAt": 7.52915,
+"hitAt": 0.007,
+"file": {
+"opus": "music/e36800fb74ed47d44351782d.webm"
+}
+},
+"music/ironworks/base_14": {
+"duration": 10.02,
+"channels": 2,
+"peak": -8.6,
+"rms": -18.2,
+"peakAt": 7.58885,
+"hitAt": 0.01,
+"file": {
+"opus": "music/d2634e948aa0c76e05d76d58.webm"
+}
+},
+"music/ironworks/base_15": {
+"duration": 10.02,
+"channels": 2,
+"peak": -10.6,
+"rms": -18.9,
+"peakAt": 7.52798,
+"hitAt": 0.007,
+"file": {
+"opus": "music/406b6ece046802f2ca572780.webm"
+}
+},
+"music/ironworks/base_16": {
+"duration": 10.02,
+"channels": 2,
+"peak": -12.3,
+"rms": -20.3,
+"peakAt": 2.50894,
+"hitAt": 0.006,
+"file": {
+"opus": "music/bbc919601d51e21ad3a74e45.webm"
+}
+},
+"music/ironworks/base_again": {
+"duration": 10.02,
+"channels": 2,
+"peak": -8.4,
+"rms": -18.6,
+"peakAt": 3.86979,
+"hitAt": 0.007,
+"file": {
+"opus": "music/bd923d47961af51ba90c3cf0.webm"
+}
+},
+"music/ironworks/base_start": {
+"duration": 10.02,
+"channels": 2,
+"peak": -8.9,
+"rms": -18.3,
+"peakAt": 5.03879,
+"hitAt": 0.005,
+"file": {
+"opus": "music/cd82ab410dfe301cd7fb90c1.webm"
+}
+},
+"music/ironworks/fight_01": {
+"duration": 10.02,
+"channels": 2,
+"peak": -4,
+"rms": -14.4,
+"peakAt": 7.52094,
+"hitAt": 0.013,
+"file": {
+"opus": "music/24919e57e4fa147e7c894daa.webm"
+}
+},
+"music/ironworks/fight_02": {
+"duration": 10.02,
+"channels": 2,
+"peak": -5.3,
+"rms": -16.1,
+"peakAt": 2.51627,
+"hitAt": 0.012,
+"file": {
+"opus": "music/b13f1e6cb47674bb3bb40cc0.webm"
+}
+},
+"music/ironworks/fight_03": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.9,
+"rms": -14.7,
+"peakAt": 8.46063,
+"hitAt": 0.01,
+"file": {
+"opus": "music/7796aa637e1bb4c78e43ccdf.webm"
+}
+},
+"music/ironworks/fight_04": {
+"duration": 10.02,
+"channels": 2,
+"peak": -4.9,
+"rms": -13.2,
+"peakAt": 5.49423,
+"hitAt": 0.009,
+"file": {
+"opus": "music/d22cfa3a179ac853fdbd53b7.webm"
+}
+},
+"music/ironworks/fight_05": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.4,
+"rms": -14.8,
+"peakAt": 2.50787,
+"hitAt": 0.009,
+"file": {
+"opus": "music/8bad1e35fae7c7da3845e818.webm"
+}
+},
+"music/ironworks/fight_06": {
+"duration": 10.02,
+"channels": 2,
+"peak": -2.9,
+"rms": -13.8,
+"peakAt": 3.46923,
+"hitAt": 0.011,
+"file": {
+"opus": "music/4e897ced3450df18f1fe8fe8.webm"
+}
+},
+"music/ironworks/fight_07": {
+"duration": 10.02,
+"channels": 2,
+"peak": -7.2,
+"rms": -16.6,
+"peakAt": 3.756,
+"hitAt": 0.007,
+"file": {
+"opus": "music/9334a2d188d115f29770db6d.webm"
+}
+},
+"music/ironworks/fight_08": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3,
+"rms": -15.1,
+"peakAt": 7.5321,
+"hitAt": 0.013,
+"file": {
+"opus": "music/362d1950056403070bb09cad.webm"
+}
+},
+"music/ironworks/fight_09": {
+"duration": 10.02,
+"channels": 2,
+"peak": -4.9,
+"rms": -15.1,
+"peakAt": 3.76156,
+"hitAt": 0.01,
+"file": {
+"opus": "music/97508ee494d54f2a4f0f8d27.webm"
+}
+},
+"music/ironworks/fight_10": {
+"duration": 10.02,
+"channels": 2,
+"peak": -14.6,
+"rms": -22.7,
+"peakAt": 0.02652,
+"hitAt": 0.014,
+"file": {
+"opus": "music/4d993659f886546c2844a57f.webm"
+}
+},
+"music/ironworks/fight_11": {
+"duration": 10.02,
+"channels": 2,
+"peak": -14.5,
+"rms": -23.6,
+"peakAt": 3.75163,
+"hitAt": 0.01,
+"file": {
+"opus": "music/652cd6a553d302b556b91942.webm"
+}
+},
+"music/ironworks/fight_12": {
+"duration": 10.02,
+"channels": 2,
+"peak": -7.6,
+"rms": -18.4,
+"peakAt": 7.52762,
+"hitAt": 0.008,
+"file": {
+"opus": "music/3752bdd713b62bdd1d214735.webm"
+}
+},
+"music/ironworks/fight_13": {
+"duration": 10.02,
+"channels": 2,
+"peak": -4,
+"rms": -14.6,
+"peakAt": 3.76321,
+"hitAt": 0.011,
+"file": {
+"opus": "music/37b416d24f544ae4b07aa63a.webm"
+}
+},
+"music/ironworks/fight_14": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.4,
+"rms": -14.4,
+"peakAt": 8.75737,
+"hitAt": 0.008,
+"file": {
+"opus": "music/791bb1f5b8a27d2652f74a0d.webm"
+}
+},
+"music/ironworks/fight_15": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.4,
+"rms": -13.7,
+"peakAt": 0.48656,
+"hitAt": 0.008,
+"file": {
+"opus": "music/27fcc7a41f1270d0677bb5ff.webm"
+}
+},
+"music/ironworks/fight_16": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.2,
+"rms": -14.3,
+"peakAt": 2.51948,
+"hitAt": 0.012,
+"file": {
+"opus": "music/c9847520b934fec6d9bcd139.webm"
+}
+},
+"music/ironworks/fight_again": {
+"duration": 10.02,
+"channels": 2,
+"peak": -4,
+"rms": -14.4,
+"peakAt": 7.52094,
+"hitAt": 0.013,
+"file": {
+"opus": "music/d72fcec47b055661e67d7f8a.webm"
+}
+},
+"music/ironworks/fight_start": {
+"duration": 10.02,
+"channels": 2,
+"peak": -4.6,
+"rms": -14.7,
+"peakAt": 6.27258,
+"hitAt": 0.004,
+"file": {
+"opus": "music/ebfd0ab4e90b447c6c02177f.webm"
+}
+},
+"music/ironworks/final_01": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.3,
+"rms": -16.2,
+"peakAt": 1.87794,
+"hitAt": 0.012,
+"file": {
+"opus": "music/590c77ef3d9e47c0cd5b101c.webm"
+}
+},
+"music/ironworks/final_02": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.4,
+"rms": -15.9,
+"peakAt": 1.88456,
+"hitAt": 0.01,
+"file": {
+"opus": "music/5bb03cf3159be4d5dff904b8.webm"
+}
+},
+"music/ironworks/final_03": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.3,
+"rms": -15.6,
+"peakAt": 4.05996,
+"hitAt": 0.013,
+"file": {
+"opus": "music/07a09debe6d29e8db77c6835.webm"
+}
+},
+"music/ironworks/final_04": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.1,
+"rms": -15.6,
+"peakAt": 0.94325,
+"hitAt": 0.011,
+"file": {
+"opus": "music/edb3b1984799745729bfcfb7.webm"
+}
+},
+"music/ironworks/final_05": {
+"duration": 10.02,
+"channels": 2,
+"peak": -2.6,
+"rms": -15.3,
+"peakAt": 3.12237,
+"hitAt": 0.01,
+"file": {
+"opus": "music/6d794ac75062b3c92fc186e1.webm"
+}
+},
+"music/ironworks/final_06": {
+"duration": 10.02,
+"channels": 2,
+"peak": -2.7,
+"rms": -15.7,
+"peakAt": 0.31979,
+"hitAt": 0.016,
+"file": {
+"opus": "music/32112b9ff2ae50b9bc874eeb.webm"
+}
+},
+"music/ironworks/final_07": {
+"duration": 10.02,
+"channels": 2,
+"peak": -7.7,
+"rms": -16.3,
+"peakAt": 7.50983,
+"hitAt": 0.007,
+"file": {
+"opus": "music/2549a6920b3fffb361bd6744.webm"
+}
+},
+"music/ironworks/final_08": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.5,
+"rms": -15.7,
+"peakAt": 5.31406,
+"hitAt": 0.012,
+"file": {
+"opus": "music/de07f0d91e478eb03d1c9ed2.webm"
+}
+},
+"music/ironworks/final_09": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.4,
+"rms": -15.8,
+"peakAt": 4.69135,
+"hitAt": 0.013,
+"file": {
+"opus": "music/567affbb179073d9a85de153.webm"
+}
+},
+"music/ironworks/final_10": {
+"duration": 10.02,
+"channels": 2,
+"peak": -5.2,
+"rms": -15.2,
+"peakAt": 1.25117,
+"hitAt": 0.011,
+"file": {
+"opus": "music/eb4a676850b291b693cf4d15.webm"
+}
+},
+"music/ironworks/final_11": {
+"duration": 10.02,
+"channels": 2,
+"peak": -4.8,
+"rms": -13.5,
+"peakAt": 7.53069,
+"hitAt": 0.008,
+"file": {
+"opus": "music/8b373fe40b645530ce39ce82.webm"
+}
+},
+"music/ironworks/final_12": {
+"duration": 10.02,
+"channels": 2,
+"peak": -2.6,
+"rms": -12.6,
+"peakAt": 5.02538,
+"hitAt": 0.014,
+"file": {
+"opus": "music/474e4f73c044fa3777e2f24f.webm"
+}
+},
+"music/ironworks/final_13": {
+"duration": 10.02,
+"channels": 2,
+"peak": -2.7,
+"rms": -16.3,
+"peakAt": 2.49471,
+"hitAt": 0.009,
+"file": {
+"opus": "music/a420534db1f69e9428952f64.webm"
+}
+},
+"music/ironworks/final_14": {
+"duration": 10.02,
+"channels": 2,
+"peak": -2.6,
+"rms": -15.5,
+"peakAt": 5.94144,
+"hitAt": 0.011,
+"file": {
+"opus": "music/f061f011de9234ba1a01cccd.webm"
+}
+},
+"music/ironworks/final_15": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.6,
+"rms": -17.5,
+"peakAt": 5.93325,
+"hitAt": 0.015,
+"file": {
+"opus": "music/86324fa7b06a75c9174cc1d3.webm"
+}
+},
+"music/ironworks/final_16": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.4,
+"rms": -16.7,
+"peakAt": 6.87781,
+"hitAt": 0.01,
+"file": {
+"opus": "music/7076a32ea11ca83e81bb9802.webm"
+}
+},
+"music/ironworks/final_again": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.3,
+"rms": -16.2,
+"peakAt": 1.87794,
+"hitAt": 0.012,
+"file": {
+"opus": "music/601763e14708447ac40510e1.webm"
+}
+},
+"music/ironworks/final_start": {
+"duration": 10.02,
+"channels": 2,
+"peak": -3.4,
+"rms": -15.1,
+"peakAt": 0.00817,
+"hitAt": 0.005,
+"file": {
+"opus": "music/f62c5f575f422878fa293757.webm"
+}
+},
+"music/ironworks/lose": {
+"duration": 17,
+"channels": 2,
+"peak": -4.9,
+"rms": -14.6,
+"peakAt": 5.03881,
+"hitAt": 0.008,
+"file": {
+"opus": "music/b72274e59649e94176bcd344.webm"
+}
+},
+"music/ironworks/win": {
+"duration": 17,
+"channels": 2,
+"peak": -3.1,
+"rms": -13.7,
+"peakAt": 2.64967,
+"hitAt": 0.001,
+"file": {
+"opus": "music/a4e6120fc5ef7ddd4c669418.webm"
+}
+}
+}
+}

@@ -1,0 +1,534 @@
+{
+ "volt.effort": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 45,
+  "max": 2,
+  "follow": true,
+  "until": "action",
+  "fadeOut": 0.09,
+  "layers": [
+   {
+    "clips": [
+     "volt/effort_1",
+     "volt/effort_2",
+     "volt/effort_3",
+     "volt/effort_4",
+     "volt/effort_5"
+    ],
+    "align": "active",
+    "gain": -3.2,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-0.7, 0.7],
+    "when": {
+     "energy": [null, 0.6]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -5],
+       [0.6, 0]
+      ]
+     },
+     "pitch": {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.5]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "volt/heave_1",
+     "volt/heave_2",
+     "volt/heave_3"
+    ],
+    "align": "active",
+    "gain": -0.2,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.6, 0.6],
+    "when": {
+     "energy": [0.6001, null]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.6, -2],
+       [1, 1]
+      ]
+     },
+     "pitch": {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.5]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "volt.latch": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 55,
+  "max": 2,
+  "follow": true,
+  "note": "the drive is stopped or let go: exactly the first frame on which the blow counts",
+  "layers": [
+   {
+    "clips": [
+     "volt/latch_1",
+     "volt/latch_2",
+     "volt/latch_3",
+     "volt/latch_4",
+     "volt/latch_5"
+    ],
+    "align": "hit",
+    "gain": 1.5,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.8, 0.8],
+    "when": {
+     "energy": [null, 0.6]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -1.5],
+       [0.6, 0]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "volt/slam_1",
+     "volt/slam_2",
+     "volt/slam_3"
+    ],
+    "align": "hit",
+    "gain": 1.8,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.6, 0.6],
+    "when": {
+     "energy": [0.6001, null]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.6, -1.5],
+       [1, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "volt.push": {
+  "bus": "machines",
+  "priority": 36,
+  "max": 2,
+  "cooldown": 0.05,
+  "note": "weight shifts onto the standing foot before a blow; no footfall, and never as loud as the blow",
+  "layers": [
+   {
+    "clips": [
+     "volt/step_1",
+     "volt/step_2",
+     "volt/step_3",
+     "volt/step_4",
+     "volt/step_5"
+    ],
+    "align": "hit",
+    "gain": -16.9,
+    "gainRange": [-2, 1],
+    "pitchRange": [-2, 0],
+    "lowpass": 1800,
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.3, -3],
+       [0.8, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "volt.tick": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 10,
+  "max": 1,
+  "cooldown": 0.5,
+  "follow": true,
+  "note": "what the idle machine does now and then",
+  "layers": [
+   {
+    "clips": [
+     "volt/tick_1",
+     "volt/tick_2",
+     "volt/tick_3",
+     "volt/tick_4"
+    ],
+    "gain": -22.5,
+    "gainRange": [-9, 1],
+    "pitchRange": [-3, 2]
+   }
+  ]
+ },
+ "volt.air": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 30,
+  "max": 2,
+  "follow": true,
+  "until": "contact",
+  "fadeOut": 0.04,
+  "layers": [
+   {
+    "clips": [
+     "volt/air_1",
+     "volt/air_2",
+     "volt/air_3",
+     "volt/air_4"
+    ],
+    "align": "active",
+    "gain": -21.6,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-1, 1],
+    "when": {
+     "limb": [
+      "arm"
+     ]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -4],
+       [1, 3]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [0.2, 2],
+       [1, -2]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "volt/air_leg_1",
+     "volt/air_leg_2",
+     "volt/air_leg_3"
+    ],
+    "align": "active",
+    "gain": -19.4,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-1, 1],
+    "when": {
+     "limb": [
+      "leg",
+      "torso"
+     ]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -4],
+       [1, 3]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [0.2, 2],
+       [1, -2]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "volt.joint": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 25,
+  "max": 2,
+  "cooldown": 0.08,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "volt/joint_1",
+     "volt/joint_2",
+     "volt/joint_3",
+     "volt/joint_4"
+    ],
+    "gain": -12.9,
+    "gainRange": [-3, 1],
+    "pitchRange": [-1.5, 1.5]
+   }
+  ]
+ },
+ "volt.twitch": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 12,
+  "max": 1,
+  "cooldown": 0.4,
+  "follow": true,
+  "note": "standing machines correct their pose",
+  "layers": [
+   {
+    "clips": [
+     "volt/joint_1",
+     "volt/joint_2",
+     "volt/joint_3",
+     "volt/joint_4"
+    ],
+    "gain": -24.9,
+    "gainRange": [-6, 1],
+    "pitchRange": [-4, 0],
+    "lowpass": 4000
+   }
+  ]
+ },
+ "volt.step": {
+  "bus": "machines",
+  "priority": 42,
+  "max": 3,
+  "cooldown": 0.05,
+  "layers": [
+   {
+    "clips": [
+     "volt/step_1",
+     "volt/step_2",
+     "volt/step_3",
+     "volt/step_4",
+     "volt/step_5"
+    ],
+    "align": "hit",
+    "gain": -5.9,
+    "gainRange": [-2, 1],
+    "pitchRange": [-1, 1],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.15, -8],
+       [0.45, 0],
+       [1.1, 4]
+      ]
+     }
+    },
+    "when": {
+     "limp": [
+      "no"
+     ]
+    }
+   },
+   {
+    "clips": [
+     "volt/step_1",
+     "volt/step_2",
+     "volt/step_3",
+     "volt/step_4",
+     "volt/step_5"
+    ],
+    "align": "hit",
+    "gain": -5.9,
+    "gainRange": [-9, 3],
+    "pitchRange": [-2, 1],
+    "delayRange": [0, 0.02],
+    "note": "a limping machine drops one step and spares the next",
+    "when": {
+     "limp": [
+      "yes"
+     ]
+    }
+   },
+   {
+    "clips": [
+     "volt/fault_1",
+     "volt/fault_2",
+     "volt/fault_3",
+     "volt/fault_4",
+     "volt/fault_5"
+    ],
+    "length": 0.2,
+    "fadeOut": 0.12,
+    "delay": 0.05,
+    "gain": -18.2,
+    "gainRange": [-4, 0],
+    "pitchRange": [-3, 0],
+    "when": {
+     "limp": [
+      "yes"
+     ]
+    }
+   }
+  ]
+ },
+ "volt.land": {
+  "bus": "machines",
+  "priority": 60,
+  "max": 2,
+  "layers": [
+   {
+    "clips": [
+     "volt/land_1",
+     "volt/land_2",
+     "volt/land_3"
+    ],
+    "align": "hit",
+    "gain": 2.8,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.8, 0.8],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.3, -5],
+       [0.8, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "volt.jump": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 44,
+  "max": 2,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "volt/jump_1",
+     "volt/jump_2",
+     "volt/jump_3"
+    ],
+    "gain": -5.5,
+    "gainRange": [-1, 1],
+    "pitchRange": [-1, 1]
+   }
+  ]
+ },
+ "volt.fault": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 32,
+  "max": 2,
+  "cooldown": 0.15,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "volt/fault_1",
+     "volt/fault_2",
+     "volt/fault_3",
+     "volt/fault_4",
+     "volt/fault_5"
+    ],
+    "gain": -10.2,
+    "gainRange": [-5, 1],
+    "pitchRange": [-2, 2]
+   }
+  ]
+ },
+ "volt.stall": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 48,
+  "max": 1,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "volt/stall_1",
+     "volt/stall_2",
+     "volt/stall_3"
+    ],
+    "gain": -5.7,
+    "pitchRange": [-1, 1]
+   }
+  ]
+ },
+ "volt.ready": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 46,
+  "max": 1,
+  "follow": true,
+  "note": "the special attack is available again: the drive engages and locks, quietly",
+  "layers": [
+   {
+    "clips": [
+     "volt/joint_1",
+     "volt/joint_2",
+     "volt/joint_3",
+     "volt/joint_4"
+    ],
+    "gain": -11.9,
+    "gainRange": [-1, 1],
+    "pitchRange": [1, 3]
+   },
+   {
+    "clips": [
+     "volt/latch_1",
+     "volt/latch_2",
+     "volt/latch_3",
+     "volt/latch_4",
+     "volt/latch_5"
+    ],
+    "align": "hit",
+    "delay": 0.2,
+    "gain": -9.5,
+    "gainRange": [-1, 1],
+    "pitchRange": [1, 3]
+   }
+  ]
+ },
+ "volt.up": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 50,
+  "max": 1,
+  "layers": [
+   {
+    "clips": [
+     "volt/up"
+    ],
+    "gain": -2.8
+   }
+  ]
+ },
+ "volt.down": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 85,
+  "max": 1,
+  "layers": [
+   {
+    "clips": [
+     "volt/down"
+    ],
+    "gain": 2.1,
+    "delay": 0.12
+   }
+  ]
+ }
+}

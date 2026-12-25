@@ -1,0 +1,5 @@
+{
+  "floor": "concrete",
+  "reverb": {"level": -13, "rt60": 1.1, "damping": 0.45, "predelay": 12},
+  "slots": {"slam": null, "fall": null, "part_land": null, "wall": null}
+}

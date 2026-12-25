@@ -1,0 +1,28 @@
+{
+ "note": "108 bpm, 64 bars; the first 4 are an introduction, the other 60 repeat every 133.3 s",
+ "gain": 0,
+ "length": 8.888889,
+ "loopFrom": 2,
+ "stems": {
+  "base": [
+   "music/select/base_start",
+   "music/select/base_01",
+   "music/select/base_02",
+   "music/select/base_03",
+   "music/select/base_04",
+   "music/select/base_05",
+   "music/select/base_06",
+   "music/select/base_07",
+   "music/select/base_08",
+   "music/select/base_09",
+   "music/select/base_10",
+   "music/select/base_11",
+   "music/select/base_12",
+   "music/select/base_13",
+   "music/select/base_14",
+   "music/select/base_15",
+   "music/select/base_again"
+  ]
+ },
+ "beat": 0.5555556
+}

@@ -1,0 +1,534 @@
+{
+ "onyx.effort": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 45,
+  "max": 2,
+  "follow": true,
+  "until": "action",
+  "fadeOut": 0.09,
+  "layers": [
+   {
+    "clips": [
+     "onyx/effort_1",
+     "onyx/effort_2",
+     "onyx/effort_3",
+     "onyx/effort_4",
+     "onyx/effort_5"
+    ],
+    "align": "active",
+    "gain": -1.0,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-0.7, 0.7],
+    "when": {
+     "energy": [null, 0.6]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -5],
+       [0.6, 0]
+      ]
+     },
+     "pitch": {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.5]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "onyx/heave_1",
+     "onyx/heave_2",
+     "onyx/heave_3"
+    ],
+    "align": "active",
+    "gain": 0.8,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.6, 0.6],
+    "when": {
+     "energy": [0.6001, null]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.6, -2],
+       [1, 1]
+      ]
+     },
+     "pitch": {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.5]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "onyx.latch": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 55,
+  "max": 2,
+  "follow": true,
+  "note": "the drive is stopped or let go: exactly the first frame on which the blow counts",
+  "layers": [
+   {
+    "clips": [
+     "onyx/latch_1",
+     "onyx/latch_2",
+     "onyx/latch_3",
+     "onyx/latch_4",
+     "onyx/latch_5"
+    ],
+    "align": "hit",
+    "gain": 4.7,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.8, 0.8],
+    "when": {
+     "energy": [null, 0.6]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -1.5],
+       [0.6, 0]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "onyx/slam_1",
+     "onyx/slam_2",
+     "onyx/slam_3"
+    ],
+    "align": "hit",
+    "gain": 6.2,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.6, 0.6],
+    "when": {
+     "energy": [0.6001, null]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.6, -1.5],
+       [1, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "onyx.push": {
+  "bus": "machines",
+  "priority": 36,
+  "max": 2,
+  "cooldown": 0.05,
+  "note": "weight shifts onto the standing foot before a blow; no footfall, and never as loud as the blow",
+  "layers": [
+   {
+    "clips": [
+     "onyx/step_1",
+     "onyx/step_2",
+     "onyx/step_3",
+     "onyx/step_4",
+     "onyx/step_5"
+    ],
+    "align": "hit",
+    "gain": -13.8,
+    "gainRange": [-2, 1],
+    "pitchRange": [-2, 0],
+    "lowpass": 1800,
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.3, -3],
+       [0.8, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "onyx.tick": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 10,
+  "max": 1,
+  "cooldown": 0.5,
+  "follow": true,
+  "note": "what the idle machine does now and then",
+  "layers": [
+   {
+    "clips": [
+     "onyx/tick_1",
+     "onyx/tick_2",
+     "onyx/tick_3",
+     "onyx/tick_4"
+    ],
+    "gain": -21.5,
+    "gainRange": [-9, 1],
+    "pitchRange": [-3, 2]
+   }
+  ]
+ },
+ "onyx.air": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 30,
+  "max": 2,
+  "follow": true,
+  "until": "contact",
+  "fadeOut": 0.04,
+  "layers": [
+   {
+    "clips": [
+     "onyx/air_1",
+     "onyx/air_2",
+     "onyx/air_3",
+     "onyx/air_4"
+    ],
+    "align": "active",
+    "gain": -18.8,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-1, 1],
+    "when": {
+     "limb": [
+      "arm"
+     ]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -4],
+       [1, 3]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [0.2, 2],
+       [1, -2]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "onyx/air_leg_1",
+     "onyx/air_leg_2",
+     "onyx/air_leg_3"
+    ],
+    "align": "active",
+    "gain": -16.8,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-1, 1],
+    "when": {
+     "limb": [
+      "leg",
+      "torso"
+     ]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -4],
+       [1, 3]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [0.2, 2],
+       [1, -2]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "onyx.joint": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 25,
+  "max": 2,
+  "cooldown": 0.08,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "onyx/joint_1",
+     "onyx/joint_2",
+     "onyx/joint_3",
+     "onyx/joint_4"
+    ],
+    "gain": -13.0,
+    "gainRange": [-3, 1],
+    "pitchRange": [-1.5, 1.5]
+   }
+  ]
+ },
+ "onyx.twitch": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 12,
+  "max": 1,
+  "cooldown": 0.4,
+  "follow": true,
+  "note": "standing machines correct their pose",
+  "layers": [
+   {
+    "clips": [
+     "onyx/joint_1",
+     "onyx/joint_2",
+     "onyx/joint_3",
+     "onyx/joint_4"
+    ],
+    "gain": -25.0,
+    "gainRange": [-6, 1],
+    "pitchRange": [-4, 0],
+    "lowpass": 4000
+   }
+  ]
+ },
+ "onyx.step": {
+  "bus": "machines",
+  "priority": 42,
+  "max": 3,
+  "cooldown": 0.05,
+  "layers": [
+   {
+    "clips": [
+     "onyx/step_1",
+     "onyx/step_2",
+     "onyx/step_3",
+     "onyx/step_4",
+     "onyx/step_5"
+    ],
+    "align": "hit",
+    "gain": -2.8,
+    "gainRange": [-2, 1],
+    "pitchRange": [-1, 1],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.15, -8],
+       [0.45, 0],
+       [1.1, 4]
+      ]
+     }
+    },
+    "when": {
+     "limp": [
+      "no"
+     ]
+    }
+   },
+   {
+    "clips": [
+     "onyx/step_1",
+     "onyx/step_2",
+     "onyx/step_3",
+     "onyx/step_4",
+     "onyx/step_5"
+    ],
+    "align": "hit",
+    "gain": -2.8,
+    "gainRange": [-9, 3],
+    "pitchRange": [-2, 1],
+    "delayRange": [0, 0.02],
+    "note": "a limping machine drops one step and spares the next",
+    "when": {
+     "limp": [
+      "yes"
+     ]
+    }
+   },
+   {
+    "clips": [
+     "onyx/fault_1",
+     "onyx/fault_2",
+     "onyx/fault_3",
+     "onyx/fault_4",
+     "onyx/fault_5"
+    ],
+    "length": 0.2,
+    "fadeOut": 0.12,
+    "delay": 0.05,
+    "gain": -15.5,
+    "gainRange": [-4, 0],
+    "pitchRange": [-3, 0],
+    "when": {
+     "limp": [
+      "yes"
+     ]
+    }
+   }
+  ]
+ },
+ "onyx.land": {
+  "bus": "machines",
+  "priority": 60,
+  "max": 2,
+  "layers": [
+   {
+    "clips": [
+     "onyx/land_1",
+     "onyx/land_2",
+     "onyx/land_3"
+    ],
+    "align": "hit",
+    "gain": 5.4,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.8, 0.8],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.3, -5],
+       [0.8, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "onyx.jump": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 44,
+  "max": 2,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "onyx/jump_1",
+     "onyx/jump_2",
+     "onyx/jump_3"
+    ],
+    "gain": -4.8,
+    "gainRange": [-1, 1],
+    "pitchRange": [-1, 1]
+   }
+  ]
+ },
+ "onyx.fault": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 32,
+  "max": 2,
+  "cooldown": 0.15,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "onyx/fault_1",
+     "onyx/fault_2",
+     "onyx/fault_3",
+     "onyx/fault_4",
+     "onyx/fault_5"
+    ],
+    "gain": -10.0,
+    "gainRange": [-5, 1],
+    "pitchRange": [-2, 2]
+   }
+  ]
+ },
+ "onyx.stall": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 48,
+  "max": 1,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "onyx/stall_1",
+     "onyx/stall_2",
+     "onyx/stall_3"
+    ],
+    "gain": -4.8,
+    "pitchRange": [-1, 1]
+   }
+  ]
+ },
+ "onyx.ready": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 46,
+  "max": 1,
+  "follow": true,
+  "note": "the special attack is available again: the drive engages and locks, quietly",
+  "layers": [
+   {
+    "clips": [
+     "onyx/joint_1",
+     "onyx/joint_2",
+     "onyx/joint_3",
+     "onyx/joint_4"
+    ],
+    "gain": -12.0,
+    "gainRange": [-1, 1],
+    "pitchRange": [1, 3]
+   },
+   {
+    "clips": [
+     "onyx/latch_1",
+     "onyx/latch_2",
+     "onyx/latch_3",
+     "onyx/latch_4",
+     "onyx/latch_5"
+    ],
+    "align": "hit",
+    "delay": 0.2,
+    "gain": -8.3,
+    "gainRange": [-1, 1],
+    "pitchRange": [1, 3]
+   }
+  ]
+ },
+ "onyx.up": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 50,
+  "max": 1,
+  "layers": [
+   {
+    "clips": [
+     "onyx/up"
+    ],
+    "gain": -3.4
+   }
+  ]
+ },
+ "onyx.down": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 85,
+  "max": 1,
+  "layers": [
+   {
+    "clips": [
+     "onyx/down"
+    ],
+    "gain": 1.4,
+    "delay": 0.12
+   }
+  ]
+ }
+}

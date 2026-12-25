@@ -1,0 +1,6890 @@
+{
+"note": "Evidence for each licence: v2/audio/library/licences; for names starting with x/: ../sources/sources.json. CC0 only.",
+"recordings": {
+"airtool/drill_whine_01": {
+"title": "Pneumatic drill - Atlas Copco lbv45 - Start 1",
+"author": "ldezem",
+"url": "https://freesound.org/s/386258/",
+"license": "CC0-1.0",
+"sha256": "7575f29993b762f73c6086bca404d3359cfebbec90e070eac9b4926d1cc4da5f"
+},
+"airtool/riveter_start_05": {
+"title": "Pneumatic hammer - Deprag zn231 - Start 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386307/",
+"license": "CC0-1.0",
+"sha256": "a056fa883dd3a7ca4fb464fcfb1bc811f8e0f8acb5cefa7f21658ade980d0247"
+},
+"airtool/riveter_start_06": {
+"title": "Pneumatic hammer - Deprag zn231 - Start 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386307/",
+"license": "CC0-1.0",
+"sha256": "50b649559ecb5712319235094be860e3b23af450cca3bc4ef952ddd082b853ed"
+},
+"airtool/riveter_start_07": {
+"title": "Pneumatic hammer - Deprag zn231 - Start 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386307/",
+"license": "CC0-1.0",
+"sha256": "61c9740ef3e0f35ba6a8fbb0f01d0680f9a8fc815e0ef5d63bd2265d23897c4a"
+},
+"airtool/riveter_start_08": {
+"title": "Pneumatic hammer - Deprag zn231 - Start 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386307/",
+"license": "CC0-1.0",
+"sha256": "49e6c540fe8f9c6e83dd4c7e0b92d713abfbcc4a440f2c1d6b41e5c34aecbd38"
+},
+"anvil/back_01": {
+"title": "Anvil - Lokomo A 100 kg - Hammer on back 1 time short",
+"author": "ldezem",
+"url": "https://freesound.org/s/386100/",
+"license": "CC0-1.0",
+"sha256": "a25c39896a1a156f22159b7b4d625b927982f1b76888177208203a0b8f6f3a04"
+},
+"anvil/hammer_on_metal_01": {
+"title": "Metal Hammer on Metal",
+"author": "qubodup",
+"url": "https://freesound.org/s/182821/",
+"license": "CC0-1.0",
+"sha256": "6b250f87abb5d9d6e080cd5b90e1b47072a9319bf69b78389c7b5f54c0b2a3e0"
+},
+"anvil/hammer_on_metal_02": {
+"title": "Metal Hammer on Metal",
+"author": "qubodup",
+"url": "https://freesound.org/s/182821/",
+"license": "CC0-1.0",
+"sha256": "4b47a2785f88d3685c2136b24fa6e6a32b89e1278106b6cecbb959aaeeb99d28"
+},
+"anvil/hammer_on_metal_03": {
+"title": "Metal Hammer on Metal",
+"author": "qubodup",
+"url": "https://freesound.org/s/182821/",
+"license": "CC0-1.0",
+"sha256": "70cfc34c94a116052fc3c5ad6fbd68e37ec8f9104c9dc6fe4b2fe748d8eb956e"
+},
+"anvil/hammer_on_metal_04": {
+"title": "Metal Hammer on Metal",
+"author": "qubodup",
+"url": "https://freesound.org/s/182821/",
+"license": "CC0-1.0",
+"sha256": "d77e537fd1ebdfe1e1e5be429709b27fc973ae2082109caa396f9e6597d4d618"
+},
+"anvil/hammer_on_metal_05": {
+"title": "Metal Hammer on Metal",
+"author": "qubodup",
+"url": "https://freesound.org/s/182821/",
+"license": "CC0-1.0",
+"sha256": "458a4abe31983c8587374ccd544e709d0ea54650661a885444cc7486f1100f22"
+},
+"anvil/horn_01": {
+"title": "Anvil - Lokomo A 100 kg - Hammer on horn 1 time",
+"author": "ldezem",
+"url": "https://freesound.org/s/386102/",
+"license": "CC0-1.0",
+"sha256": "bd82c1ef616a8ed193cebb3c1493139897594745dbbd87cb62b5551e3d28fda6"
+},
+"anvil/hot_steel_01": {
+"title": "Anvil - Lokomo A 100 kg - Forging hot steel 1 time",
+"author": "ldezem",
+"url": "https://freesound.org/s/386116/",
+"license": "CC0-1.0",
+"sha256": "7de4309b0f40b9382335c4b899d6a5118197b16c120f6e4231456c2155680c3e"
+},
+"anvil/hot_steel_02": {
+"title": "Anvil - Lokomo A 100 kg - Forging very hot steel 1 time",
+"author": "ldezem",
+"url": "https://freesound.org/s/386119/",
+"license": "CC0-1.0",
+"sha256": "d4c1691c87a8a311ece1d39daca9be75cb9cc24b0c0b8aabe78dd2813cf73f63"
+},
+"anvil/hot_steel_03": {
+"title": "Anvil - Lokomo A 100 kg - Forging extremely hot steel 1 time",
+"author": "ldezem",
+"url": "https://freesound.org/s/386122/",
+"license": "CC0-1.0",
+"sha256": "f55ee6a0aa116885d2a5c1481fc39394833f68de7bc4ecce82ec880bbfa41883"
+},
+"anvil/plate_3mm_01": {
+"title": "Anvil - Lokomo 125 kg - Hammer on 3mm steel 1 time",
+"author": "ldezem",
+"url": "https://freesound.org/s/386111/",
+"license": "CC0-1.0",
+"sha256": "362027374b3f2eb1b4b5a886888d64f28b12be9e35f3150ef1c500d6123eaed0"
+},
+"anvil/plate_3mm_02": {
+"title": "Anvil - Lokomo 125 kg - Hammer on 3mm steel 1 time short v2",
+"author": "ldezem",
+"url": "https://freesound.org/s/386114/",
+"license": "CC0-1.0",
+"sha256": "5b2ec6f1f44b5195f09a6e0100cb57cb5d1c78b6fd3f2abe2934431c4688f606"
+},
+"bell/gong_01": {
+"title": "VSCO 1 Percussion/varMetal/Gong/gong_hit_ff.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/VSCO%201%20Percussion/varMetal/Gong/gong_hit_ff.wav",
+"license": "CC0-1.0",
+"sha256": "7fab53a3ed7f6f1695376b86d96d4239d245125349e0718068b4a5aecd1c0345"
+},
+"bell/gong_03": {
+"title": "VSCO 1 Percussion/varMetal/Gong/gong_roll_medium_ff.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/VSCO%201%20Percussion/varMetal/Gong/gong_roll_medium_ff.wav",
+"license": "CC0-1.0",
+"sha256": "885b4fe416274a3ffe26b653dbce4c6084497d9b2e0378d7730ab876d1edd3b0"
+},
+"bell/gong_sabi_01": {
+"title": "Gong sabi 2.wav",
+"author": "Veiler",
+"url": "https://freesound.org/s/209917/",
+"license": "CC0-1.0",
+"sha256": "3e78e756b48cd1a330567a543a3c207e67a27562643e7319201a6f1c2a36431a"
+},
+"bell/gong_sabi_02": {
+"title": "Gong sabi 1.wav",
+"author": "Veiler",
+"url": "https://freesound.org/s/209918/",
+"license": "CC0-1.0",
+"sha256": "eca21fead568a1b4c4e98cb990d1c00080f6971cf486ed5b7472cf5f4dbf471b"
+},
+"bell/hand_nepal_01": {
+"title": "Idiophones/Struck Idiophones/Hand Bells, Nepalese/HB_1.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Bells%2C%20Nepalese/HB_1.wav",
+"license": "CC0-1.0",
+"sha256": "b38703b88b8341ebafbf9296c5b4987f12ec41979dea5180c9f281f3753a80c8"
+},
+"bell/hiroshima_peace_01": {
+"title": "25822 heigh-hoo peace-bell-hiroshima.wav",
+"author": "Heigh-hoo",
+"url": "https://commons.wikimedia.org/wiki/File:25822_heigh-hoo_peace-bell-hiroshima.wav",
+"license": "CC0-1.0",
+"sha256": "4ec8366623cb5cfc2f5728060bdf6ccf776319ca969663c3c7878aa312ebf831"
+},
+"chain/drop_01": {
+"title": "Steel - Chain drop",
+"author": "ldezem",
+"url": "https://freesound.org/s/386213/",
+"license": "CC0-1.0",
+"sha256": "052b45225b5b36aac4137ff787e98e6c3908851a87ac90302a8d7d985976fa3e"
+},
+"chain/drop_02": {
+"title": "Metallic_Chain_Dropping_Onto_Wood.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340534/",
+"license": "CC0-1.0",
+"sha256": "9c489f75e1bc489e28c3abc0c6ac161f000dcdd285137dc6c754f4f4a09b521f"
+},
+"chain/rattle_01": {
+"title": "Sonido de Cadenas.wav",
+"author": "Josethehedgehog",
+"url": "https://freesound.org/s/390368/",
+"license": "CC0-1.0",
+"sha256": "bc673b497b5368347e5c74196996c6ad3aa3c2d27280fae4487f5d4d0fd2e3d6"
+},
+"chain/smash_hall_01": {
+"title": "Wood_Metal_Chain_Smash_Hall.aif",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/104003/",
+"license": "CC0-1.0",
+"sha256": "83860151c7090762c21400e020b9f32699e43644552aeae9a820e34054a9edcf"
+},
+"debris/cutlery_01": {
+"title": "forks and spoons",
+"author": "13F_Panska_Koprivikova_Klara",
+"url": "https://freesound.org/s/378309/",
+"license": "CC0-1.0",
+"sha256": "87facf1f16403a8d60951a1684ef7735f6f7841faf3f0b5918863c08cf4fb727"
+},
+"debris/part_fall_01": {
+"title": "small metal object fall ",
+"author": "nicktermer",
+"url": "https://freesound.org/s/259553/",
+"license": "CC0-1.0",
+"sha256": "0adb9f40687a7b4cb4f5679f74f7443f4cfbf54bc8d36c060a5ff5f765997cc1"
+},
+"debris/pots_01": {
+"title": "Small Metal Pots Rattling.wav",
+"author": "CapsLok",
+"url": "https://freesound.org/s/181261/",
+"license": "CC0-1.0",
+"sha256": "2b28a2e347858274b4642adaf1b5c919d4c8209c47e0c297a2903045ebdc72be"
+},
+"debris/pots_02": {
+"title": "Small Metal Pots Rattling.wav",
+"author": "CapsLok",
+"url": "https://freesound.org/s/181261/",
+"license": "CC0-1.0",
+"sha256": "3e58d73dd031f7a7bf7906d5a80b4ea58d73f3ea1ce2a6f914a6f87691ff4514"
+},
+"debris/pots_03": {
+"title": "Small Metal Pots Rattling.wav",
+"author": "CapsLok",
+"url": "https://freesound.org/s/181261/",
+"license": "CC0-1.0",
+"sha256": "ef9cd6a0327b9d871c3bee2d780739ef5afee252271a4421cafb5d22aa25bb04"
+},
+"debris/pots_04": {
+"title": "Small Metal Pots Rattling.wav",
+"author": "CapsLok",
+"url": "https://freesound.org/s/181261/",
+"license": "CC0-1.0",
+"sha256": "edef283d9d31522a02f1ed66a989aa9ff375faebfcaccce7cac0e76ae45984f2"
+},
+"debris/pots_05": {
+"title": "Small Metal Pots Rattling.wav",
+"author": "CapsLok",
+"url": "https://freesound.org/s/181261/",
+"license": "CC0-1.0",
+"sha256": "4b6f157b36c65ab2c16404edce505a3c2afc681bc863cecf768b8ca8e22c8e86"
+},
+"debris/ringing_clicks_02": {
+"title": "Metallic_Ringing_Clicks_Hits.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340523/",
+"license": "CC0-1.0",
+"sha256": "d52b86522bec82759735c76bd2a6690f93a5564769aea246cca2bed0f575e1fb"
+},
+"debris/ringing_clicks_03": {
+"title": "Metallic_Ringing_Clicks_Hits.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340523/",
+"license": "CC0-1.0",
+"sha256": "b84bfb4a0b95188adf842f744150ae4ab6846ea212877281d9ad84d428f5b1d7"
+},
+"debris/ringing_clicks_05": {
+"title": "Metallic_Ringing_Clicks_Hits.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340523/",
+"license": "CC0-1.0",
+"sha256": "8524b497af29c6dc0e56c7487b37a5dcce2e2fd0ff3014340a06ff2197013db3"
+},
+"debris/ringing_clicks_07": {
+"title": "Metallic_Ringing_Clicks_Hits.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340523/",
+"license": "CC0-1.0",
+"sha256": "d55ecb009d0f85206660ba5d6c44815242583895ffa1a670b80514ac5a60aed8"
+},
+"debris/ringing_clicks_08": {
+"title": "Metallic_Ringing_Clicks_Hits.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340523/",
+"license": "CC0-1.0",
+"sha256": "ae513e74c096589c810d86e24c196dd02891251c8124c830b320bbc797c16c7e"
+},
+"debris/rocks_bag_01": {
+"title": "Running with leather bag filled with rocks",
+"author": "Ephisus",
+"url": "https://freesound.org/s/391882/",
+"license": "CC0-1.0",
+"sha256": "201f862bbd7e9be71f74f282baa2f1e7b43d21d26cf0e13b0b80303ab3718ebd"
+},
+"debris/rocks_bucket_01": {
+"title": "Rocks in a bucket.wav",
+"author": "Hortilux",
+"url": "https://freesound.org/s/204110/",
+"license": "CC0-1.0",
+"sha256": "3afc7402666ffbfa6c9f07729ec4001ac3ac01cdc6f7a09864bdd0db363459fd"
+},
+"debris/scrap_rattle_01": {
+"title": "Metallic_Rattle_Heavy_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340574/",
+"license": "CC0-1.0",
+"sha256": "960da9f39bd6968bbb1e3a73e26fc17580e8432f6bc6866641ac0a400a5aa67e"
+},
+"debris/scrap_rattle_03": {
+"title": "Metallic_Rattle.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340552/",
+"license": "CC0-1.0",
+"sha256": "4440e49a42fc464aa1b575b289311e772e3bd59300bf3ab227117af759c334fe"
+},
+"debris/scrap_rummage_01": {
+"title": "Scrap_Metal_Rummaging_4.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340579/",
+"license": "CC0-1.0",
+"sha256": "eede650930fbe2b286bb06202c1366040022b72c2facf5f07e9f4333ee121d18"
+},
+"debris/toolbox_01": {
+"title": "Fumbling around in toolbox",
+"author": "GreekIrish",
+"url": "https://freesound.org/s/265311/",
+"license": "CC0-1.0",
+"sha256": "78bccc0c057983ec6557dd5a9cf9724457718b3038390fe4ec942166190c0517"
+},
+"debris/toolbox_02": {
+"title": "Metal drawer with objects inside",
+"author": "LloydEvans09",
+"url": "https://freesound.org/s/185838/",
+"license": "CC0-1.0",
+"sha256": "7f69ed67997412f7110b095eeb80582e3403d826ee47bf028546ccfbf5652316"
+},
+"electric/crackle_01": {
+"title": "keeponcracklin.wav",
+"author": "dayvonjersen",
+"url": "https://freesound.org/s/156335/",
+"license": "CC0-1.0",
+"sha256": "1dbc9f3a5a42ad7d58254561eddb71e094c79a507133c8829ae77d8a0b0808aa"
+},
+"electric/hum_buzz_01": {
+"title": "Electricity 4",
+"author": "PureAudioNinja",
+"url": "https://freesound.org/s/341612/",
+"license": "CC0-1.0",
+"sha256": "d5d34564bf1fcb3d73b291179719088b47e1cd2edde1d17580378ca480003c2f"
+},
+"electric/spark_ignition_01": {
+"title": "Stove electric ignition",
+"author": "leosalom",
+"url": "https://freesound.org/s/234882/",
+"license": "CC0-1.0",
+"sha256": "990ad250f4b2dd8d51b8c6594ba83d75d6b2dddf1ebd2df454602a0a4256fb85"
+},
+"electric/spark_ignition_02": {
+"title": "Stove electric ignition",
+"author": "leosalom",
+"url": "https://freesound.org/s/234882/",
+"license": "CC0-1.0",
+"sha256": "c84d68ab2ce88a732b4f3c21fc869fdadc190ab67bef0baf39598b6f4c4fb1c3"
+},
+"electric/spark_ignition_03": {
+"title": "Stove electric ignition",
+"author": "leosalom",
+"url": "https://freesound.org/s/234882/",
+"license": "CC0-1.0",
+"sha256": "a2155347bceb64186f6302aea5e8ee8b5729824247bb60c1abd5ffb1e3d5d942"
+},
+"electric/spark_ignition_04": {
+"title": "Stove electric ignition",
+"author": "leosalom",
+"url": "https://freesound.org/s/234882/",
+"license": "CC0-1.0",
+"sha256": "1b3862a282325d94026901d2810bbbec530ce1c4fee5540b48660ead29072d9c"
+},
+"electric/spark_ignition_05": {
+"title": "Stove electric ignition",
+"author": "leosalom",
+"url": "https://freesound.org/s/234882/",
+"license": "CC0-1.0",
+"sha256": "d6484c6198c32bec669be1b08dd4fb303cdf0ed0ec0c1aa0e41a3cffd816fef1"
+},
+"electric/spark_ignition_06": {
+"title": "Stove electric ignition",
+"author": "leosalom",
+"url": "https://freesound.org/s/234882/",
+"license": "CC0-1.0",
+"sha256": "8f5c2854e5bd3693376336554d051f9b8973c44aa59215ca3eb34c849860a7f1"
+},
+"electric/spark_ignition_07": {
+"title": "Stove electric ignition",
+"author": "leosalom",
+"url": "https://freesound.org/s/234882/",
+"license": "CC0-1.0",
+"sha256": "5e2a3fe4fd55f4a06abdeedee3d1726bedf6a7e7568ef363aaa44779490dcead"
+},
+"electric/spark_ignition_08": {
+"title": "Stove electric ignition",
+"author": "leosalom",
+"url": "https://freesound.org/s/234882/",
+"license": "CC0-1.0",
+"sha256": "9b4c5a4fab240f0ea78fa454ef0673cb694276bce909f2e3eb094081621aa8da"
+},
+"electric/weld_sparks_01": {
+"title": "Welding_Electric Sparks.wav",
+"author": "weaveofkev",
+"url": "https://freesound.org/s/396240/",
+"license": "CC0-1.0",
+"sha256": "051751a40ae56788d9d5c508ef6540375612f351b3edb90eeb7321da9377dfc6"
+},
+"fire/coal_01": {
+"title": "Forge - Adding coal shortest",
+"author": "ldezem",
+"url": "https://freesound.org/s/386145/",
+"license": "CC0-1.0",
+"sha256": "e147197564361eea623ea325cfce586c5821d4c248f9081491afdc68eb8e2190"
+},
+"fire/forge_ignition_01": {
+"title": "Gas furnace - Relaxed ignition ",
+"author": "ldezem",
+"url": "https://freesound.org/s/386162/",
+"license": "CC0-1.0",
+"sha256": "18efcd232b4fc99312bd7ae02a1c1ac3ba31136f3a0dee85a6f90028d637bda8"
+},
+"fire/forge_ignition_02": {
+"title": "Gas furnace - Ignition tight",
+"author": "ldezem",
+"url": "https://freesound.org/s/386163/",
+"license": "CC0-1.0",
+"sha256": "6e3e78467b364919cc4b417e06d4a851994ea0935f9167185905d2622b328a71"
+},
+"fire/forge_ignition_03": {
+"title": "Gas furnace - Ignition long",
+"author": "ldezem",
+"url": "https://freesound.org/s/386164/",
+"license": "CC0-1.0",
+"sha256": "3155baa5a9624d6d704dfa3f360881368f39475cdc2f23275c90dfb0c874a0f5"
+},
+"fire/furnace_roar_01": {
+"title": "Fire -massive no cracking.wav",
+"author": "Aegersum",
+"url": "https://freesound.org/s/387924/",
+"license": "CC0-1.0",
+"sha256": "8129035b8011cf493c5a151b19befb89841be618e4f935c381e4afdfd1345e9a"
+},
+"fire/torch_ignition_01": {
+"title": "Torch - Ignite flame on",
+"author": "ldezem",
+"url": "https://freesound.org/s/386379/",
+"license": "CC0-1.0",
+"sha256": "d0d6ba3de6cd4f8d41d42a7260842c74ef1b69aa7a79b46883a799a1d6b9668a"
+},
+"fire/torch_ignition_02": {
+"title": "Torch - Ignite flame bang",
+"author": "ldezem",
+"url": "https://freesound.org/s/386380/",
+"license": "CC0-1.0",
+"sha256": "e2c06985a1a63315eef1f65f51e4a0c28a644a7ad162fc2142baff92ee6d1753"
+},
+"fire/torch_ignition_03": {
+"title": "Torch - Ignite flame on soft",
+"author": "ldezem",
+"url": "https://freesound.org/s/386385/",
+"license": "CC0-1.0",
+"sha256": "6e3d41441e498e02bae6b4ecb37c8cb026b78b330699e42ad0462e98d3d32bba"
+},
+"foot/concrete_heavy_01": {
+"title": "25-pasos fuerte sobre concreto.wav",
+"author": "Tomycatts",
+"url": "https://freesound.org/s/429317/",
+"license": "CC0-1.0",
+"sha256": "5070e64ba42724dd63f101b797c6e90b603f974fc12c9f1a983646f81a45757d"
+},
+"foot/concrete_heavy_02": {
+"title": "25-pasos fuerte sobre concreto.wav",
+"author": "Tomycatts",
+"url": "https://freesound.org/s/429317/",
+"license": "CC0-1.0",
+"sha256": "be1886298f35ec94cfee74a35da86c887bab31188e66ba0aa406f9ab9fe59005"
+},
+"foot/concrete_heavy_03": {
+"title": "25-pasos fuerte sobre concreto.wav",
+"author": "Tomycatts",
+"url": "https://freesound.org/s/429317/",
+"license": "CC0-1.0",
+"sha256": "8f6aa475f9e9898975f2bb5a6416d193dddaf9ee2b5b16aea2ba7313dded0774"
+},
+"foot/concrete_heavy_04": {
+"title": "25-pasos fuerte sobre concreto.wav",
+"author": "Tomycatts",
+"url": "https://freesound.org/s/429317/",
+"license": "CC0-1.0",
+"sha256": "624b12f81bb72bc11e31e2f1b37c6a54bf6f0fc5e02bc8491937531257ed095a"
+},
+"foot/concrete_heavy_06": {
+"title": "25-pasos fuerte sobre concreto.wav",
+"author": "Tomycatts",
+"url": "https://freesound.org/s/429317/",
+"license": "CC0-1.0",
+"sha256": "c28757ef5dff0d4eb20f9b45b4c5972b412e621891d49f9c00e6fa203ab4c463"
+},
+"foot/concrete_heavy_07": {
+"title": "25-pasos fuerte sobre concreto.wav",
+"author": "Tomycatts",
+"url": "https://freesound.org/s/429317/",
+"license": "CC0-1.0",
+"sha256": "67986cd359afe44c9c7bf12e12ecbfdac1c2a1bf68b57ccc5ec2b3e078734237"
+},
+"foot/metal_jump_01": {
+"title": "Jump_Metal_1.wav",
+"author": "GiocoSound",
+"url": "https://freesound.org/s/421141/",
+"license": "CC0-1.0",
+"sha256": "2f47525de9692aed2b67c8a48330492c87c2ea6857f14da5d4f57ee1dcbcda49"
+},
+"foot/metal_step_01": {
+"title": "Footstep_Metal_1.wav",
+"author": "GiocoSound",
+"url": "https://freesound.org/s/421134/",
+"license": "CC0-1.0",
+"sha256": "742b40927213d57ec9a25847b342686e56fe0fe999c129ae36968dd210baabc5"
+},
+"foot/metal_step_02": {
+"title": "Footstep_Metal_Crouch_1.wav",
+"author": "GiocoSound",
+"url": "https://freesound.org/s/421147/",
+"license": "CC0-1.0",
+"sha256": "489249a7cca92de5f70475e39a1af87447f3857b7158fe78b6c9f111664478be"
+},
+"foot/metal_walk_01": {
+"title": "Footsteps Metallic Muffled Louder.wav",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/50724/",
+"license": "CC0-1.0",
+"sha256": "c61feafbe85f3662d2c82c3aa7a9a1895fda7ff964872e23e44f1378b76c960a"
+},
+"foot/metal_walk_02": {
+"title": "Footsteps Metallic Muffled Louder.wav",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/50724/",
+"license": "CC0-1.0",
+"sha256": "90db156fafeb9021a620000d9f2df6b3e12b8500ecabcf1aed9934d9e3fdc99a"
+},
+"foot/metal_walk_03": {
+"title": "Footsteps Metallic Muffled Louder.wav",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/50724/",
+"license": "CC0-1.0",
+"sha256": "17ed1da6a8e425017fca3ce8fbdfb3f0478512c7498c4ee425fd3127f556f033"
+},
+"foot/metal_walk_04": {
+"title": "Footsteps Metallic Muffled Louder.wav",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/50724/",
+"license": "CC0-1.0",
+"sha256": "295ce7b4a58e573c1f02a56476aecf636a7895e23a311117b16bd2ce6650c9f5"
+},
+"foot/metal_walk_05": {
+"title": "Footsteps Metallic Muffled Louder.wav",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/50724/",
+"license": "CC0-1.0",
+"sha256": "566dffd6c5d4822c4ef68c0200d7a87bc4996f98cff69c3382217aa322a7393d"
+},
+"foot/metal_walk_06": {
+"title": "Footsteps Metallic Muffled Louder.wav",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/50724/",
+"license": "CC0-1.0",
+"sha256": "02d09b27ac1da0d87a079aeb55649e16c7580520b54497f97a3e08107ddf8735"
+},
+"foot/stone_step_01": {
+"title": "Footsteps_Stone_2.wav",
+"author": "KieranKeegan",
+"url": "https://freesound.org/s/422756/",
+"license": "CC0-1.0",
+"sha256": "48d395b529256bc32f10adba947ecbe70f707533d6d7cc2f6d648484c0b7fd23"
+},
+"foot/stone_step_02": {
+"title": "Footsteps_Stone_4.wav",
+"author": "KieranKeegan",
+"url": "https://freesound.org/s/422762/",
+"license": "CC0-1.0",
+"sha256": "7809ed382001f9733001d59bb03860a00760d5c0aed5b4b0ab1564cdfa29c544"
+},
+"gear/column_shift_01": {
+"title": "Column Gear Select Up (mono).wav",
+"author": "E-Audio",
+"url": "https://freesound.org/s/118243/",
+"license": "CC0-1.0",
+"sha256": "a811e5f8f6f303d5b4931441773c83f7fbf691da5a960c9eca6a4795a9eb31c8"
+},
+"gear/column_shift_02": {
+"title": "Column Gear Select Down (mono).wav",
+"author": "E-Audio",
+"url": "https://freesound.org/s/118242/",
+"license": "CC0-1.0",
+"sha256": "25b321126d1de9228de6c83367acb83d8d4d5b55c5dd612d6aa5029620e47046"
+},
+"grind/grinder_on_steel_01": {
+"title": "Angle grinder - Fein 230mm - Grind 1 times",
+"author": "ldezem",
+"url": "https://freesound.org/s/386097/",
+"license": "CC0-1.0",
+"sha256": "8e6cc3f8adbb0f9940c506e81c5d7a1f5fc64ba30b4d92708d45ca4f36acf26c"
+},
+"hydraulic/loader_relief_01": {
+"title": "JCB_Bucket_Maxed_Out_1.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340712/",
+"license": "CC0-1.0",
+"sha256": "5b3c4e6963a6de097c7026a487ebe99a13be7579a4d465cf285af6ff31454dc3"
+},
+"hydraulic/loader_relief_02": {
+"title": "JCB_Bucket_Maxed_Out_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340713/",
+"license": "CC0-1.0",
+"sha256": "23a08024802036865a6c60f25777189ae070f7f0eed07454e2943fd86787dbe2"
+},
+"hydraulic/loader_shake_02": {
+"title": "JCB_Bucket_Rattling.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340733/",
+"license": "CC0-1.0",
+"sha256": "7aa436b0330225d4ab9587f464d4b6605a85d3d91b3649259df1cb4d83cb3b27"
+},
+"ice/break_01": {
+"title": "ice1.wav",
+"author": "jwb4",
+"url": "https://freesound.org/s/135446/",
+"license": "CC0-1.0",
+"sha256": "96c84ab31f7a92ba389142aaeb3a37d58d6ac642359e523ee4bef64bb874ab3e"
+},
+"ice/break_02": {
+"title": "ice2.wav",
+"author": "jwb4",
+"url": "https://freesound.org/s/135445/",
+"license": "CC0-1.0",
+"sha256": "0b2806d70b51a5e5ca6aa9b49a4fcf9f31ed8e37fa9da023b2bd07f26976a10f"
+},
+"ice/crack_01": {
+"title": "Ice 1",
+"author": "JarredGibb",
+"url": "https://freesound.org/s/263905/",
+"license": "CC0-1.0",
+"sha256": "0fabc9d7aeb4ad13e081bdf89143d161b830a99632c5d1f95aed644aff5b035a"
+},
+"ice/crack_03": {
+"title": "Ice 4",
+"author": "JarredGibb",
+"url": "https://freesound.org/s/263931/",
+"license": "CC0-1.0",
+"sha256": "a729bf39be2b6eeb965099bd5fcc0eb5d08c9d1c5ffed5ec3253c72b74be06a2"
+},
+"ice/crack_04": {
+"title": "Ice 8",
+"author": "JarredGibb",
+"url": "https://freesound.org/s/263920/",
+"license": "CC0-1.0",
+"sha256": "1737d252c3e1d2b892b3f4d9048c560357b61c6dfc3180cf0cc5f46adea5e920"
+},
+"ice/crack_06": {
+"title": "Ice Crack 2",
+"author": "j_p_higgins",
+"url": "https://freesound.org/s/262634/",
+"license": "CC0-1.0",
+"sha256": "83f506aff3c3c2c585681f4b757f3049cf61916f438c232b16a2496132cfa08c"
+},
+"ice/crack_09": {
+"title": "Crack and Crunch",
+"author": "Aurelon",
+"url": "https://freesound.org/s/422623/",
+"license": "CC0-1.0",
+"sha256": "b65ff1ac40e757bc1adbbf5fa0f70b1b14c524697493751a77e724c5026baec3"
+},
+"ice/smash_01": {
+"title": "sharp smashing ice.wav",
+"author": "cognito perceptu",
+"url": "https://freesound.org/s/267573/",
+"license": "CC0-1.0",
+"sha256": "bd9663e15ed0ae8de23233ded97627bf7fb6e2d9e949f1e58acb0e59b11a83bd"
+},
+"ice/smash_03": {
+"title": "sharp smashing ice.wav",
+"author": "cognito perceptu",
+"url": "https://freesound.org/s/267573/",
+"license": "CC0-1.0",
+"sha256": "36a8d9289f675d7cee3f783270a3694acb017ade39c6f90a7323da4f076491ff"
+},
+"ice/smash_04": {
+"title": "sharp smashing ice.wav",
+"author": "cognito perceptu",
+"url": "https://freesound.org/s/267573/",
+"license": "CC0-1.0",
+"sha256": "003c283f4521c8c6ca2f04756d854fe2000dcd152ec7f3e4fb0603ca739f365e"
+},
+"ice/smash_05": {
+"title": "sharp smashing ice.wav",
+"author": "cognito perceptu",
+"url": "https://freesound.org/s/267573/",
+"license": "CC0-1.0",
+"sha256": "f8379b09c1db97f6ff760a9efae72fe922ef730d3d8b64671950c0389c88d57e"
+},
+"impact/angle_iron_01": {
+"title": "Steel - Angle iron drop small",
+"author": "ldezem",
+"url": "https://freesound.org/s/386214/",
+"license": "CC0-1.0",
+"sha256": "95503470b58114d054dea4caae9878c5fbc95b9a6a5bb22081d6fc3af31adb3a"
+},
+"impact/angle_iron_02": {
+"title": "Steel - Angle iron drop big",
+"author": "ldezem",
+"url": "https://freesound.org/s/386215/",
+"license": "CC0-1.0",
+"sha256": "254b4d7e98f8d144d4fbc653a78a20472fc173e3c0d503d6fdefe4749f137aa3"
+},
+"impact/barrel_boom_01": {
+"title": "bmb1.wav",
+"author": "suzenako",
+"url": "https://freesound.org/s/388552/",
+"license": "CC0-1.0",
+"sha256": "6cc3ce9678c2772a2c8f3416846d308f2e86ebe03c63873a30b448d316301a1f"
+},
+"impact/barrel_boom_02": {
+"title": "bmb0.wav",
+"author": "suzenako",
+"url": "https://freesound.org/s/388553/",
+"license": "CC0-1.0",
+"sha256": "89befeec89459a1dd14a6998d201c764884901e1d20dad76edb42c33450032bc"
+},
+"impact/barrel_drum_01": {
+"title": "Steel_Drum_Bangs.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340498/",
+"license": "CC0-1.0",
+"sha256": "fdca692c9ebe7dc2990caca2e1e0dd904170144a957e54dd3af70206d34c3f61"
+},
+"impact/barrel_drum_02": {
+"title": "Steel_Drum_Bangs.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340498/",
+"license": "CC0-1.0",
+"sha256": "de71b2647d38af548f90d4c1e95cb57d70b5d9d5aaa3ca85f268b149541f2518"
+},
+"impact/barrel_drum_03": {
+"title": "Steel_Drum_Bangs.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340498/",
+"license": "CC0-1.0",
+"sha256": "df7ccc480126e507c6c1ab6c8282abe9c1a96fe6c37e3662a58dc7f47a044d72"
+},
+"impact/barrel_drum_04": {
+"title": "Steel_Drum_Bangs.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340498/",
+"license": "CC0-1.0",
+"sha256": "698e8c96e4a71bed8d312de1ec705fe2a06bd950650a3cd42f4f1769e35b85a0"
+},
+"impact/barrel_drum_05": {
+"title": "Steel_Drum_Bangs.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340498/",
+"license": "CC0-1.0",
+"sha256": "d4bee96d20996fc0d39538c1ba1bd34fd20d6be862e5fb3acd57dc54c3963391"
+},
+"impact/barrel_drum_06": {
+"title": "Steel_Drum_Bangs.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340498/",
+"license": "CC0-1.0",
+"sha256": "5c3ea66926b93d8b8ee0122d97b95daa8c226139d9c1173871e02b800363d0b8"
+},
+"impact/barrel_hit_01": {
+"title": "Metallic_Barrel_Hits_Various.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340496/",
+"license": "CC0-1.0",
+"sha256": "c34049513f8a9a72939ef5a1f24d0077c689e53dc01769e2ab9aa874966cee5e"
+},
+"impact/barrel_hit_02": {
+"title": "Metallic_Barrel_Hits_Various.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340496/",
+"license": "CC0-1.0",
+"sha256": "458bb1164c3ed3ada2249a743d8ea864ce32a5c6a2ec0c8f3e97a35223b7b0d8"
+},
+"impact/barrel_hit_03": {
+"title": "Metallic_Barrel_Hits_Various.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340496/",
+"license": "CC0-1.0",
+"sha256": "e0e3a0492990dfa05f01900aa5cb36cc79177595ace7236c933d98ae12710d9d"
+},
+"impact/barrel_hit_04": {
+"title": "Metallic_Barrel_Hits_Various.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340496/",
+"license": "CC0-1.0",
+"sha256": "aaabceaca0434be40368228878142574e9d6ebc54774e8a72e49cc9a3a23bb28"
+},
+"impact/barrel_hit_05": {
+"title": "Metallic_Barrel_Hits_Various.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340496/",
+"license": "CC0-1.0",
+"sha256": "c9c88995eb4b6b3f5f98dc08961549a3781bad195c8d14a83ea0e12a81b19345"
+},
+"impact/barrel_hit_06": {
+"title": "Metallic_Barrel_Hits_Various.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340496/",
+"license": "CC0-1.0",
+"sha256": "db6143e23d97f1c3b5d2148dc0a00a88d63197a6849ad7c4d34b452adfb9ca22"
+},
+"impact/barrel_hit_07": {
+"title": "Metallic_Barrel_Hits_Various.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340496/",
+"license": "CC0-1.0",
+"sha256": "abf34f8733f8d761f7ad0446a7de05840e805db3067191d95861702349228420"
+},
+"impact/barrel_hit_08": {
+"title": "Metallic_Barrel_Hits_Various.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340496/",
+"license": "CC0-1.0",
+"sha256": "bcca093c023d524e20e5e7a5b32d7cdce83bd6d63db11c6902fddecbb4e029dd"
+},
+"impact/barrel_hit_09": {
+"title": "Metallic_Barrel_Hits_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340533/",
+"license": "CC0-1.0",
+"sha256": "5b7896a5d6cdccfcb15ea6c1c46e5837d473a2c69f72a31b7fbfb0ddb8f8532a"
+},
+"impact/barrel_hit_10": {
+"title": "Metallic_Barrel_Hits_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340533/",
+"license": "CC0-1.0",
+"sha256": "834cff214b76dd5c4c563cf8e3e410ca6807d2ac759515c2274a7bb34ff41d1c"
+},
+"impact/barrel_hit_11": {
+"title": "Metallic_Barrel_Hits_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340533/",
+"license": "CC0-1.0",
+"sha256": "ae23a1d47d7031ad4f90cda4d35b493425f3f8fcc9ca91f7c05598245701e848"
+},
+"impact/barrel_hit_12": {
+"title": "Metallic_Barrel_Hits_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340533/",
+"license": "CC0-1.0",
+"sha256": "128e69dbc33b79c34ed6e3701d9f044c151e312471c726810dff7b4a189ddffa"
+},
+"impact/barrel_hit_13": {
+"title": "Metallic_Barrel_Hits_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340533/",
+"license": "CC0-1.0",
+"sha256": "4bc2d5f3503d6d1fdf9b98b59959592b6bfc47dad12b0f9f4840b74ef5d719f1"
+},
+"impact/barrel_hit_14": {
+"title": "Metallic_Barrel_Hits_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340533/",
+"license": "CC0-1.0",
+"sha256": "84c47735a28c3326b3c26ae9866477348315f401c781b981dae65b3add357a3a"
+},
+"impact/box_hit_01": {
+"title": "caja4.wav",
+"author": "suzenako",
+"url": "https://freesound.org/s/388555/",
+"license": "CC0-1.0",
+"sha256": "4e3ce8c675882f560ec884b0ceef9d5403f1ca88a987e00fe3202c33818254b3"
+},
+"impact/box_hit_03": {
+"title": "caja1.wav",
+"author": "suzenako",
+"url": "https://freesound.org/s/388558/",
+"license": "CC0-1.0",
+"sha256": "f5a7b349e141a8e1a5dfc16e51ac0bc19205c981b15be540d62fcb37d54d5727"
+},
+"impact/box_hit_04": {
+"title": "caja.wav",
+"author": "suzenako",
+"url": "https://freesound.org/s/388551/",
+"license": "CC0-1.0",
+"sha256": "b938c96956da3abccde1e175ce4d1d4ce70d8100c733c545adcee1e0937ce722"
+},
+"impact/brake_disc_01": {
+"title": "VSCO 1 Percussion/varMetal/various/brake_fff.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/VSCO%201%20Percussion/varMetal/various/brake_fff.wav",
+"license": "CC0-1.0",
+"sha256": "4ac48ca15dc8ed7e4d0c40333ae2479949fc2028c5646df3d37b76295378e3f4"
+},
+"impact/brake_disc_02": {
+"title": "VSCO 1 Percussion/varMetal/various/brake_fff_2.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/VSCO%201%20Percussion/varMetal/various/brake_fff_2.wav",
+"license": "CC0-1.0",
+"sha256": "0d08b1c4730c8ce7eabcc14de8d44c655c1a1c42c38ddc2a823cd5015e2de1e3"
+},
+"impact/brake_drum_01": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Hammer_v2_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum1_Hammer_v2_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "144e81e0ac6417062d044a3823e80e8fd09831304d8dfd9db04216d5e92c38b8"
+},
+"impact/brake_drum_02": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Hammer_v3_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum1_Hammer_v3_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "1e131cb2b37ec010b4fcb84b209c319ff026cb62ebfe7ab759dee903ad90047a"
+},
+"impact/brake_drum_03": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer1_v2_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum2_Hammer1_v2_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "a72315c03cbb3681ee11f376947d09310a2fffaefc58d585420ef8e758d249d5"
+},
+"impact/brake_drum_04": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer3_v2_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum2_Hammer3_v2_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "7a9baa84bf00bcb35ba93956233950069b88b027d42c4c040397aa8bc8a2ad74"
+},
+"impact/brake_drum_05": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer3_v3_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum2_Hammer3_v3_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "830002bc2b906e6fdcac61438cfa9223e1d5b9b369d1124f664c8f4f339a6973"
+},
+"impact/brake_drum_hung_01": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Susp_v1_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum1_Susp_v1_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "e1fdc04e1b07b3a37e93e33e3d1a2847f63b06044cf5c2ba3012f26eaf6dd307"
+},
+"impact/brake_drum_hung_02": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum1_Susp_v3_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum1_Susp_v3_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "3ac4e2dae36b178119bf7a17d7b36c8667d6c9af884d2bc035e448fa754ae8df"
+},
+"impact/brake_drum_hung_03": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Susp_v1_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum2_Susp_v1_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "0dc85c25179072fb81650a1f5dd57b1a8bb5963de7adf3dbe0462aaf44375b15"
+},
+"impact/brake_drum_hung_04": {
+"title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Susp_v2_rr1_Mid.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum2_Susp_v2_rr1_Mid.wav",
+"license": "CC0-1.0",
+"sha256": "c35992810dee4c5231d775925bb898cf275e44f332bd7cb072bf008ac0cf0965"
+},
+"impact/car_crash_01": {
+"title": "Car Accident with Squeal and Crash",
+"author": "HoBoTrails",
+"url": "https://freesound.org/s/426021/",
+"license": "CC0-1.0",
+"sha256": "c6bd0f1157fa6b022b922dbbb0d0ac099f1f19f5a255038b032c0e86d8650ad6"
+},
+"impact/car_door_01": {
+"title": "Open & Close Car Door in Large Shed.wav",
+"author": "theneedle.tv",
+"url": "https://freesound.org/s/379916/",
+"license": "CC0-1.0",
+"sha256": "1a5cc3c4a470fdf91f4a92fd9a5f1d43f8b4fd589165c6cc19bc21bc6dfc4149"
+},
+"impact/car_door_02": {
+"title": "Open & Close Car Door in Large Shed.wav",
+"author": "theneedle.tv",
+"url": "https://freesound.org/s/379916/",
+"license": "CC0-1.0",
+"sha256": "ef266d200d81fd5cc0cd9e482e6589c49addfa56524f89287fdbe946d6bdf06c"
+},
+"impact/car_door_03": {
+"title": "Open & Close Car Door in Large Shed.wav",
+"author": "theneedle.tv",
+"url": "https://freesound.org/s/379916/",
+"license": "CC0-1.0",
+"sha256": "a28af9f44c94c4798ecd87ef3d744c9e251861a5a7f132e96a7c487e970c0b2c"
+},
+"impact/car_door_04": {
+"title": "Open & Close Car Door in Large Shed.wav",
+"author": "theneedle.tv",
+"url": "https://freesound.org/s/379916/",
+"license": "CC0-1.0",
+"sha256": "80fb5cc0de76902b1c711766176aa891eae8c69ed8f6c13d0a1635630eb85e8a"
+},
+"impact/car_hood_01": {
+"title": "bus_engine hood_closing.wav",
+"author": "13FPanska_Sychra_Petr",
+"url": "https://freesound.org/s/379377/",
+"license": "CC0-1.0",
+"sha256": "fe027dddcaab33b6f8a3ccc414feb625266531e54d8428d710022380c1cada79"
+},
+"impact/cemetery_gate_01": {
+"title": "cemeterygate3.aif",
+"author": "celadon_noise",
+"url": "https://freesound.org/s/399453/",
+"license": "CC0-1.0",
+"sha256": "c99ce30b5d0fb90201cde35feef028f6500319bd025863a61191023abe50cc90"
+},
+"impact/clank_01": {
+"title": "Clank2.wav",
+"author": "markgia",
+"url": "https://freesound.org/s/176227/",
+"license": "CC0-1.0",
+"sha256": "a6886ded566856a3e53c95ee12849688ea5f126dbb9a6dc5bdb47813025cf239"
+},
+"impact/clank_02": {
+"title": "Clank2.wav",
+"author": "markgia",
+"url": "https://freesound.org/s/176227/",
+"license": "CC0-1.0",
+"sha256": "894b48373baa84446f75e70ab2c393041b54c6b8c617aef48f4b1a8baf259666"
+},
+"impact/clank_03": {
+"title": "Clank2.wav",
+"author": "markgia",
+"url": "https://freesound.org/s/176227/",
+"license": "CC0-1.0",
+"sha256": "2f6100651cb5f08889ce18a9468a95c34ad10b490c4083ef91c64fc15917625f"
+},
+"impact/clank_04": {
+"title": "Clank2.wav",
+"author": "markgia",
+"url": "https://freesound.org/s/176227/",
+"license": "CC0-1.0",
+"sha256": "02a8bc1e714bce989b0e13d17ebe4c1ece3b58d7a4053486c43c22e77ea69a6e"
+},
+"impact/clank_05": {
+"title": "Clank2.wav",
+"author": "markgia",
+"url": "https://freesound.org/s/176227/",
+"license": "CC0-1.0",
+"sha256": "13b32d4b5284518d76a9ddaa348dedb905e9295acfd268b8ad879730335f49c0"
+},
+"impact/clank_06": {
+"title": "Clank2.wav",
+"author": "markgia",
+"url": "https://freesound.org/s/176227/",
+"license": "CC0-1.0",
+"sha256": "8538d18502c93e088a1f702e7699a2572b6162165ec2bdfd774d72ac7f711799"
+},
+"impact/clank_08": {
+"title": "Clank2.wav",
+"author": "markgia",
+"url": "https://freesound.org/s/176227/",
+"license": "CC0-1.0",
+"sha256": "91a2e64ccd9855a90759e369896917febada20ba23ec8bf4fc815fd6498d1d2b"
+},
+"impact/concrete_slam_01": {
+"title": "VSH-02-fist-slam-concrete wall-long.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369075/",
+"license": "CC0-1.0",
+"sha256": "6d1bc5946d261722ebbfb4b77a4af5d3530147e5d67c58c1666fa9b817968373"
+},
+"impact/concrete_slam_02": {
+"title": "VSH-14-fist-slam-concrete wall-short.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369109/",
+"license": "CC0-1.0",
+"sha256": "64cb98a35f2223e7aaf4d07dffec7ef92c1ef3e986e028092f78de4d3ccad067"
+},
+"impact/crane_bang_01": {
+"title": "Factory_Crane_Bang.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340632/",
+"license": "CC0-1.0",
+"sha256": "3d98864ccc1cd7cf012c0f909cd8da360fd1859651555668f9054aa06b5df3c4"
+},
+"impact/disk_bang_01": {
+"title": "Steel_Disk_Bang_Multiple.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340583/",
+"license": "CC0-1.0",
+"sha256": "d95477918d13532450ebd0e38b7215570fcd89647a08a06be2a826d20856df2a"
+},
+"impact/disk_bang_02": {
+"title": "Steel_Disk_Bang_Multiple.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340583/",
+"license": "CC0-1.0",
+"sha256": "a597898c6656f2643af1b9f5394f7d428b826cc23cf38681dc634cfc3c7b57e0"
+},
+"impact/disk_bang_03": {
+"title": "Steel_Disk_Bang_Multiple.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340583/",
+"license": "CC0-1.0",
+"sha256": "f5dd5a79e066284c541909eae37318a6d92300a4429d6827c4135b8008d21236"
+},
+"impact/disk_bang_04": {
+"title": "Steel_Disk_Bang_Multiple.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340583/",
+"license": "CC0-1.0",
+"sha256": "052dfc1e0afed499c098c9523e41b0743e3cf2cef69af25ed3863d384b58006d"
+},
+"impact/disk_bang_05": {
+"title": "Steel_Disk_Bang_Multiple.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340583/",
+"license": "CC0-1.0",
+"sha256": "31899285267af95813e2d7c34b4e326fd8dc54723d055716963a96975bca1958"
+},
+"impact/door_slam_01": {
+"title": "Metal Door Slam_SoundSmith.wav",
+"author": "Lunardrive",
+"url": "https://freesound.org/s/48980/",
+"license": "CC0-1.0",
+"sha256": "d8e88a31dba970736ff6869270e349f8d654548f25154b562ff9f921bc703809"
+},
+"impact/door_slam_02": {
+"title": "Cabinet Door Hard Slam Resonant.wav",
+"author": "djtiii",
+"url": "https://freesound.org/s/218821/",
+"license": "CC0-1.0",
+"sha256": "bdc2037dbebef09733965ee6060f25ffd02cfc9fd2ee2a465a249cbfe59d3872"
+},
+"impact/dumpster_01": {
+"title": "Concrete and Glass breaking in dumpster",
+"author": "rodincoil",
+"url": "https://freesound.org/s/321143/",
+"license": "CC0-1.0",
+"sha256": "91a1146f369e4298cba9ca93aa553e4f5005c49fe240fb10e559f2ace2bef4b0"
+},
+"impact/gate_close_01": {
+"title": "020_emergency_gate_closing.wav",
+"author": "Lau7",
+"url": "https://freesound.org/s/153362/",
+"license": "CC0-1.0",
+"sha256": "6c09696bbad71c9b548db4853c9c6ffb8ceede7e56379db35dae2ca77810b81b"
+},
+"impact/gate_close_02": {
+"title": "GateShutThumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/401041/",
+"license": "CC0-1.0",
+"sha256": "27f88e3c989a810916c3f3f53b542f5be5b26fb3e9efb5506a1e6d138685dfb4"
+},
+"impact/gate_close_03": {
+"title": "GateShutThumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/401041/",
+"license": "CC0-1.0",
+"sha256": "efb698a68d33731a5873e7087e22a631bf5f2066685607de984ae1c4f54c3e4f"
+},
+"impact/hollow_thud_01": {
+"title": "Hollow_Thuds_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340567/",
+"license": "CC0-1.0",
+"sha256": "ba29bc5644d1ea2f84256362a857656f1f01894233e62f40bae5a2aa420a473c"
+},
+"impact/hollow_thud_02": {
+"title": "Hollow_Thuds_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340567/",
+"license": "CC0-1.0",
+"sha256": "c129f594f455d154159e79aac858c485a6a445013ee4af66be0c22767998b9b8"
+},
+"impact/hollow_thud_03": {
+"title": "Hollow_Thuds_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340567/",
+"license": "CC0-1.0",
+"sha256": "4c50ee515c940ee4ca7d9b8be478d3106e9bbd2d428465c8000422ecf2ac379d"
+},
+"impact/hollow_thud_04": {
+"title": "Hollow_Thuds_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340567/",
+"license": "CC0-1.0",
+"sha256": "0e97458abd488643e808fb8c56e874fd0041a80642775c58e2413f7dfa26347d"
+},
+"impact/hung_metal_01": {
+"title": "Miscellania Raw/Misc 1/metal_hit1.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit1.wav",
+"license": "CC0-1.0",
+"sha256": "2907313694983bb898d4a8577db4d19f25cae27313cd9a7fb73e1e0d7bfcd31f"
+},
+"impact/hung_metal_02": {
+"title": "Miscellania Raw/Misc 1/metal_hit10.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit10.wav",
+"license": "CC0-1.0",
+"sha256": "ccbdc1be6952bdcad0a271df5e8570231effde685469fc5b1ae4b51688622f46"
+},
+"impact/hung_metal_03": {
+"title": "Miscellania Raw/Misc 1/metal_hit11.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit11.wav",
+"license": "CC0-1.0",
+"sha256": "2c6a5713b459bc69e5027e2cd7e9607dc4bf2e59cd9627ef3de017c525677ef5"
+},
+"impact/hung_metal_04": {
+"title": "Miscellania Raw/Misc 1/metal_hit13.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit13.wav",
+"license": "CC0-1.0",
+"sha256": "f421a336a8478cf160194357bb1c9bc9dea31b2b16fe0c60523264fbe8b73c9a"
+},
+"impact/hung_metal_05": {
+"title": "Miscellania Raw/Misc 1/metal_hit14.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit14.wav",
+"license": "CC0-1.0",
+"sha256": "0ba164b679c843a56f1178d4e7938766f75ce6169be650840ce555ba43e9ce4c"
+},
+"impact/hung_metal_06": {
+"title": "Miscellania Raw/Misc 1/metal_hit2.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit2.wav",
+"license": "CC0-1.0",
+"sha256": "ff5a441570e80d8a897869fa64f7d25564bb733eb66bea538b92e86470f91101"
+},
+"impact/hung_metal_07": {
+"title": "Miscellania Raw/Misc 1/metal_hit6.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit6.wav",
+"license": "CC0-1.0",
+"sha256": "929989a7466a8caad053a4b263f5f3cda120b15e9cbe99eede66c0eb95c65032"
+},
+"impact/hung_metal_08": {
+"title": "Miscellania Raw/Misc 1/metal_hit8.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit8.wav",
+"license": "CC0-1.0",
+"sha256": "3a3640120324ea50967173f9b3c6ed628f9a5162f764b98e8ab63903403ee55b"
+},
+"impact/hung_metal_09": {
+"title": "Miscellania Raw/Misc 1/metal_hit9.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit9.wav",
+"license": "CC0-1.0",
+"sha256": "222b9bbb7d499600589077f77f7a924041889718b993f1d0884e4e49f7a8dc15"
+},
+"impact/jar_bang_01": {
+"title": "Metal_Jar_Banging.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340490/",
+"license": "CC0-1.0",
+"sha256": "134e0b22e3b73f8859092ef9c88efb452e4c3e11ebe35ee01528e9331bd4a4e7"
+},
+"impact/jar_bang_02": {
+"title": "Metal_Jar_Banging.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340490/",
+"license": "CC0-1.0",
+"sha256": "8ce3eec2aa7af2ebacd75e0ff982f3e2516acd6f9ac78fae6c1779a61d89eaf5"
+},
+"impact/jar_bang_03": {
+"title": "Metal_Jar_Banging.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340490/",
+"license": "CC0-1.0",
+"sha256": "6941dae4f35e880b39d7a06612ad85537859c7cc05c4ca31e4c691e8431caee0"
+},
+"impact/jar_bang_04": {
+"title": "Metal_Jar_Banging.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340490/",
+"license": "CC0-1.0",
+"sha256": "9618a701b72a85cf379c028c4fc0e31060430a51a0f868a4e60b6cc9cc12fb1c"
+},
+"impact/jar_bang_05": {
+"title": "Metal_Jar_Banging.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340490/",
+"license": "CC0-1.0",
+"sha256": "b891f6fb68f048040b1bb9829a3a113be673ca942455285560aa9e987d163cb9"
+},
+"impact/lid_ring_01": {
+"title": "lid04.wav",
+"author": "Necrosensual",
+"url": "https://freesound.org/s/33921/",
+"license": "CC0-1.0",
+"sha256": "0281d73501582f04c3fa56b604f14596d4efbeb2c6e7fe519e501afd4e76df03"
+},
+"impact/lid_ring_02": {
+"title": "lid06.wav",
+"author": "Necrosensual",
+"url": "https://freesound.org/s/33923/",
+"license": "CC0-1.0",
+"sha256": "c2976d99f74ed59d8371308a373b24d5dc5f7c31951f92f4719ee87c3965feb4"
+},
+"impact/lid_ring_03": {
+"title": "lid09.wav",
+"author": "Necrosensual",
+"url": "https://freesound.org/s/33926/",
+"license": "CC0-1.0",
+"sha256": "9efa9879307c0cb4462c019bb590df9e94d37b268c6e1fdfaac842931b0d098f"
+},
+"impact/lid_ring_04": {
+"title": "lid02.wav",
+"author": "Necrosensual",
+"url": "https://freesound.org/s/33919/",
+"license": "CC0-1.0",
+"sha256": "c76fa7fc2a562ee9e3a33974c6321276a69fc31f9438c1f3f9d4b1c13ad91962"
+},
+"impact/metal_bang_01": {
+"title": "metal bang.mp3",
+"author": "Link-Boy",
+"url": "https://freesound.org/s/414848/",
+"license": "CC0-1.0",
+"sha256": "cecc5950f15a5791f136d79a5bf4515e0e59ad1e3317f8e1a06131cff2ff14a8"
+},
+"impact/metal_bang_02": {
+"title": "Big impact.wav",
+"author": "AudioPapkin",
+"url": "https://freesound.org/s/430977/",
+"license": "CC0-1.0",
+"sha256": "512b0b88319ba63ba5d4abf2561c6b1cfc4fa0d8099810041b12f550af9f4b62"
+},
+"impact/metal_bang_03": {
+"title": "Reverberant Door Slamming",
+"author": "FairhavenCollection",
+"url": "https://freesound.org/s/372901/",
+"license": "CC0-1.0",
+"sha256": "c9a7cc13a4fa364a2d06adbe57698bdccb0f06cdec6fb469895739a2c8900074"
+},
+"impact/metal_bang_04": {
+"title": "door metal big heavy close kinda slam thud echo offmic.wav",
+"author": "kyles",
+"url": "https://freesound.org/s/406197/",
+"license": "CC0-1.0",
+"sha256": "26ca48e4100c965e6efe63c1f63bdff0d1d3956517d7080b75e44c713c12f8ba"
+},
+"impact/metal_boom_01": {
+"title": "Metal Boom",
+"author": "Johnnyfarmer",
+"url": "https://freesound.org/s/209772/",
+"license": "CC0-1.0",
+"sha256": "17453d4582ee57f98609ea5ae7b8aa40f4b8fd0db13b905354c5cffab5082e5a"
+},
+"impact/on_concrete_01": {
+"title": "metal on concrete",
+"author": "zaneclampett",
+"url": "https://freesound.org/s/263619/",
+"license": "CC0-1.0",
+"sha256": "6a6ab1a64978480e74cedd6feb14b02dc217cba32dfb9739d080c7aa37398084"
+},
+"impact/on_concrete_02": {
+"title": "metal on concrete",
+"author": "zaneclampett",
+"url": "https://freesound.org/s/263619/",
+"license": "CC0-1.0",
+"sha256": "ecbc8463cb1e80d5bc41cf658f0f7c81309ce65ebd7a0e6ee9d1435db4d84da2"
+},
+"impact/on_concrete_03": {
+"title": "metal on concrete",
+"author": "zaneclampett",
+"url": "https://freesound.org/s/263619/",
+"license": "CC0-1.0",
+"sha256": "85b9999250702941147f725400a195025c07d8f9e27423ba552dee9e6d74f218"
+},
+"impact/on_concrete_04": {
+"title": "metal on concrete",
+"author": "zaneclampett",
+"url": "https://freesound.org/s/263619/",
+"license": "CC0-1.0",
+"sha256": "e7cded6b71cb443555ebedadf89e3008144da21a104a214a72b3b5274e06faf5"
+},
+"impact/on_concrete_05": {
+"title": "metal on concrete",
+"author": "zaneclampett",
+"url": "https://freesound.org/s/263619/",
+"license": "CC0-1.0",
+"sha256": "7b20022fa0d21ddf4fa0129d43cf864806a0cdd7a74864fa40ac86346c990b22"
+},
+"impact/on_concrete_06": {
+"title": "metal on concrete",
+"author": "zaneclampett",
+"url": "https://freesound.org/s/263619/",
+"license": "CC0-1.0",
+"sha256": "e1d2d0d4b8960fe59a00bca7195bf04ca36a172561c64ab6c28b078eed7ad219"
+},
+"impact/on_concrete_07": {
+"title": "metal on concrete",
+"author": "zaneclampett",
+"url": "https://freesound.org/s/263619/",
+"license": "CC0-1.0",
+"sha256": "a634152190c0140714b92a325ff37a5362aeaefbf8d01bff1fd96a74da439822"
+},
+"impact/on_concrete_08": {
+"title": "metal on concrete",
+"author": "zaneclampett",
+"url": "https://freesound.org/s/263619/",
+"license": "CC0-1.0",
+"sha256": "415fad49876645b54bf9006d914251b6234da503aab87c039f4ce31031080e37"
+},
+"impact/pan_01": {
+"title": "Pan impact 4.wav",
+"author": "Adam_N",
+"url": "https://freesound.org/s/164573/",
+"license": "CC0-1.0",
+"sha256": "38798ca6cf70d748bd23f0fd461a5003bc111d59d6a250bbffae7b90ae10cba4"
+},
+"impact/pan_02": {
+"title": "Pan impact 12.wav",
+"author": "Adam_N",
+"url": "https://freesound.org/s/164574/",
+"license": "CC0-1.0",
+"sha256": "e2d064dfc139428db44cee223b8f872a4e1f08816cc90dc65a9c70d37d900730"
+},
+"impact/pile_driver_05": {
+"title": "6AM Pile Driver",
+"author": "Locopomo",
+"url": "https://freesound.org/s/412401/",
+"license": "CC0-1.0",
+"sha256": "adb08fb71e3108e94d28e34fcefd6e73e7851e3c397e1c6d7682f67be5b2cd7c"
+},
+"impact/pipe_fist_01": {
+"title": "VSH-10-fist-thump-metal pipe-short.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369081/",
+"license": "CC0-1.0",
+"sha256": "cff826ad16d75429e890d21ca0722534890dc1637c2e261300da6d1e8d8591dc"
+},
+"impact/pipe_fist_02": {
+"title": "VSH-09-fist-thump-metal pipe-med.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369082/",
+"license": "CC0-1.0",
+"sha256": "ae79ee7585ab5b9f71024e1819b634b2b14aeefad2b8971f67be79f146057377"
+},
+"impact/pipe_fist_03": {
+"title": "VSH-13-fist-thump-metal pipe-short.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369110/",
+"license": "CC0-1.0",
+"sha256": "a97a2a9f08ae51b63e508b78288f48ce7596e5f32478890ed4b02c581c2a9ae5"
+},
+"impact/pipe_fist_04": {
+"title": "VSH-11-fist-thump-metal pipe-short.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369112/",
+"license": "CC0-1.0",
+"sha256": "bf8bf0d4072e9540b7649f69096cd4644d24f43a4da70aafc9226daf69442bb5"
+},
+"impact/pipe_slap_01": {
+"title": "VSH-30-hand-slap-metal pipe-short.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369088/",
+"license": "CC0-1.0",
+"sha256": "0c33c1c7c2f5a0767ad7877b4fb3d78419d13e2308278c1b077ae050c8040b36"
+},
+"impact/plastic_drum_01": {
+"title": "Plastic_Drum_Thuds_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340611/",
+"license": "CC0-1.0",
+"sha256": "52bddbaefa10ec3eb61978c8420d48b8cae324e1d01d730fe58478436e1cc0d7"
+},
+"impact/plastic_drum_02": {
+"title": "Plastic_Drum_Thuds_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340611/",
+"license": "CC0-1.0",
+"sha256": "28254dfdb0ead9466b55d25304a046b3ad4c0a8ef95d38a382006ebb492c3e89"
+},
+"impact/plastic_drum_03": {
+"title": "Plastic_Drum_Thuds_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340611/",
+"license": "CC0-1.0",
+"sha256": "33b8f095730c71ec8e40fd379dc23d1996cfc701aa3c993a0059f132f143fcf6"
+},
+"impact/plastic_drum_04": {
+"title": "Plastic_Drum_Thuds_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340611/",
+"license": "CC0-1.0",
+"sha256": "9d14d436e3312feee534fe2a99d3a3bde15214358e392928ff9c7bc2c670a7e8"
+},
+"impact/plastic_drum_05": {
+"title": "Plastic_Drum_Thuds_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340611/",
+"license": "CC0-1.0",
+"sha256": "30544081c1f8c5f5aef18d738da260e5fb5070698bf98246a2fc3ef0ca30c1e3"
+},
+"impact/plastic_drum_06": {
+"title": "Plastic_Drum_Thuds_Various_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340611/",
+"license": "CC0-1.0",
+"sha256": "8eef2478d7f8c98bf101001bc8126a4880ceff0c8fff9e362a9bc96c7695a1a0"
+},
+"impact/pot_dull_01": {
+"title": "pot1.wav",
+"author": "Necrosensual",
+"url": "https://freesound.org/s/33931/",
+"license": "CC0-1.0",
+"sha256": "5a01ec54818b8758fa32af02f0e35c473c8acbb619205876396be6fa06f9da87"
+},
+"impact/sheet_change_01": {
+"title": "Laser_Machine_Sheet_Change.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340642/",
+"license": "CC0-1.0",
+"sha256": "f2eb3e020ec61df0572015ec747724b1273a18d2ddab22dfa68cdd129663d856"
+},
+"impact/sheet_change_02": {
+"title": "Laser_Machine_Sheet_Change.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340642/",
+"license": "CC0-1.0",
+"sha256": "6f638149ec1197ebb0d90422bd4f122e26e129305d56966db31a0e513e31351f"
+},
+"impact/sheet_hit_01": {
+"title": "Steel_Sheet_Hitting.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340494/",
+"license": "CC0-1.0",
+"sha256": "11d3f739ebd7f4e38c8cdd017596bb9cbecda5467862590edf6a98200cbc6c66"
+},
+"impact/sheet_hit_02": {
+"title": "Steel_Sheet_Hitting.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340494/",
+"license": "CC0-1.0",
+"sha256": "deff9bbbe5704a6fc5b0ec786b8f2c239595b6139262690b495e5951015966d5"
+},
+"impact/sheet_hit_03": {
+"title": "Steel_Sheet_Hitting.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340494/",
+"license": "CC0-1.0",
+"sha256": "a93670972e63781b86b7430d147ebf05b0e72446b6d5e1c4ec289d0aa11e5c17"
+},
+"impact/sheet_hit_04": {
+"title": "Steel_Sheet_Hitting.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340494/",
+"license": "CC0-1.0",
+"sha256": "edb506ae1282d9e9e980261c8ff93582ef6de13a75180ef49722d465e451a3fe"
+},
+"impact/sheet_hit_05": {
+"title": "Steel_Sheet_Banging.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340495/",
+"license": "CC0-1.0",
+"sha256": "4e86098a93dbf2fe4eeef35b717c45051c9ad5c2f762fd55e5ab87b473a41cdc"
+},
+"impact/sheet_hit_06": {
+"title": "Steel_Sheet_Banging.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340495/",
+"license": "CC0-1.0",
+"sha256": "07041da31294f4dc71c9c82ec94faf8ccf3c7a7a0282fbe91ae3aa21c3fbe5df"
+},
+"impact/sheet_hit_07": {
+"title": "Steel_Sheet_Banging.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340495/",
+"license": "CC0-1.0",
+"sha256": "65027c7d3156bcd0c4ebe0547fa08f0fd09e4f39b786a06295833fd5251ff31b"
+},
+"impact/smash_01": {
+"title": "Metallic_Smash.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340566/",
+"license": "CC0-1.0",
+"sha256": "b48f92b8b149dacf7f11a6ff5873eb916566f6bd0d81a9bc5674a66098dcf1f6"
+},
+"impact/steel_bundle_01": {
+"title": "Steel - Combination drop short",
+"author": "ldezem",
+"url": "https://freesound.org/s/386218/",
+"license": "CC0-1.0",
+"sha256": "1d0cd3f2a1c02edd15a55e403ca2bcd60efafa74e31f23444ec405c2a86f1a16"
+},
+"impact/steel_on_steel_01": {
+"title": "Steel_On_Steel_Impacts_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340493/",
+"license": "CC0-1.0",
+"sha256": "e41dcf8a323fb18f5f27663088f51ecda91501832861c2d87027ead69204ec3e"
+},
+"impact/steel_on_steel_02": {
+"title": "Steel_On_Steel_Impacts_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340493/",
+"license": "CC0-1.0",
+"sha256": "60148ff6355848f52cd3cf465a3e7494315e25f9eaf2f140576e9273cbd100c8"
+},
+"impact/steel_on_steel_03": {
+"title": "Steel_On_Steel_Impacts_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340493/",
+"license": "CC0-1.0",
+"sha256": "0a9676820b99ee524500a9161e5e25fdd49db49efa57a1e7682330adab1cc651"
+},
+"impact/steel_on_steel_04": {
+"title": "Steel_On_Steel_Impacts_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340493/",
+"license": "CC0-1.0",
+"sha256": "d929e7935390c91d06e45f1ef944dde71082f24dfbd5d086cbaf0628b408e929"
+},
+"impact/steel_on_steel_05": {
+"title": "Steel_On_Steel_Impacts_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340493/",
+"license": "CC0-1.0",
+"sha256": "e15ede43c7681b82a0ea7393a0509fa682c55a16faf1a931554d333917aebfe2"
+},
+"impact/steel_on_steel_06": {
+"title": "Steel_On_Steel_Impacts_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340493/",
+"license": "CC0-1.0",
+"sha256": "5e3520348fede70386395b4c657eb749a2d9dc0e25eedf4d9d5a24b20eaf50e5"
+},
+"impact/steel_on_steel_07": {
+"title": "Steel_On_Steel_Impacts_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340493/",
+"license": "CC0-1.0",
+"sha256": "0084c4e9510df87d1fc43e3909bb9e1d12b647d831ace0c90fa43a3a814de4d7"
+},
+"impact/steel_on_steel_08": {
+"title": "Steel_On_Steel_Impacts_Many.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340493/",
+"license": "CC0-1.0",
+"sha256": "0d91584d2f7fa19136c7eaf3d607ca6a0a08813031dddbe63f6dfda9cf3cfd56"
+},
+"impact/steel_on_wood_01": {
+"title": "Wood - Steel on Wood 1",
+"author": "ldezem",
+"url": "https://freesound.org/s/386226/",
+"license": "CC0-1.0",
+"sha256": "61cc6f9c35cf148ab6e11c768f668c0f5ed2bc8bb381c4f0bcb8a756041303f5"
+},
+"impact/thud_metallic_01": {
+"title": "Thud_metallic_1.wav",
+"author": "Adam_N",
+"url": "https://freesound.org/s/164220/",
+"license": "CC0-1.0",
+"sha256": "212493877fb06748f7ce5a3f0258598b8528c06029ac324ac71b8d103812c935"
+},
+"impact/thump_low_01": {
+"title": "metallic thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400866/",
+"license": "CC0-1.0",
+"sha256": "86ac5ae1d8a5a0672c21af6c443f865b766cff08355861c290851f0e9c729532"
+},
+"impact/thump_low_02": {
+"title": "metallic thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400866/",
+"license": "CC0-1.0",
+"sha256": "73d85a866662783e466f8d234596ff118b633484e45f0bd21402deb4d2d4e949"
+},
+"impact/thump_low_03": {
+"title": "metallic thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400866/",
+"license": "CC0-1.0",
+"sha256": "6fb401491724fed330b24f5cc87abe655d07109ccde1a185a074bdab586e421c"
+},
+"impact/thump_low_04": {
+"title": "metallic thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400866/",
+"license": "CC0-1.0",
+"sha256": "7a81b75ab700f2e9688484d428575ef9a40fc953ff102cfab5cca28d68a40ba4"
+},
+"impact/thump_low_05": {
+"title": "metallic thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400866/",
+"license": "CC0-1.0",
+"sha256": "7739a8b732d44c2ba892bfc7bde7e2d8c0a58c20f667dbce0dbe5fd3753735f0"
+},
+"impact/thump_low_06": {
+"title": "AlmostThereThumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/401126/",
+"license": "CC0-1.0",
+"sha256": "a7e43162c895e58264cfc8913ce3f7aaac142f60396bf1aaa2faee6d7b038ac9"
+},
+"impact/thump_low_07": {
+"title": "AlmostThereThumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/401126/",
+"license": "CC0-1.0",
+"sha256": "26c075f69dc131e24089217a89df599acfcc32e96cf4a6ea8021daee83d12681"
+},
+"impact/thump_low_08": {
+"title": "AlmostThereThumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/401126/",
+"license": "CC0-1.0",
+"sha256": "b5b31506cee2df5ece0ba94e3dbb4942fe4b5bd22966d5aad23bea60b03f4b34"
+},
+"impact/thump_low_09": {
+"title": "AlmostThereThumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/401126/",
+"license": "CC0-1.0",
+"sha256": "36b8e2d09f058fd6ec9f2d476519dec518b44c24713aa9f1f38b54b471afd316"
+},
+"impact/thump_low_10": {
+"title": "AlmostThereThumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/401126/",
+"license": "CC0-1.0",
+"sha256": "5a419d3f65c69d1c3a3d7558101749abcaf1da2c82e711bbbc839e02bd3f806a"
+},
+"impact/thump_low_11": {
+"title": "Deep Thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400997/",
+"license": "CC0-1.0",
+"sha256": "0657f1a6f7a714291f0ae0c471159642f8fd09579f63b5d248e7caf140fa247d"
+},
+"impact/thump_low_12": {
+"title": "Deep Thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400997/",
+"license": "CC0-1.0",
+"sha256": "7710c841dae07e0c5f82906efb36bfe099f8eb31e58780bd54db514c891f14f5"
+},
+"impact/thump_low_13": {
+"title": "Deep Thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400997/",
+"license": "CC0-1.0",
+"sha256": "d644a6c81c4eb8622ddf61969b995da094e1533f0ef99d22521b5c139171f6cf"
+},
+"impact/thump_low_14": {
+"title": "Deep Thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400997/",
+"license": "CC0-1.0",
+"sha256": "1e24ded0a19fcefa5d6d166356a164def5226b7a48eb2b54b6297c39d516ffb0"
+},
+"impact/thump_low_15": {
+"title": "Deep Thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400997/",
+"license": "CC0-1.0",
+"sha256": "44a2d735e7a34cf5ba866320ec1ad99c7cb4e02b2ef353d3ca1c7f8cb7dffbbc"
+},
+"impact/thump_low_16": {
+"title": "Deep Thumps.wav",
+"author": "eardeer",
+"url": "https://freesound.org/s/400997/",
+"license": "CC0-1.0",
+"sha256": "25c350d7851905ad595d825918d55bb9d5483d61587f9e4dfb8fef981d129654"
+},
+"jet/idle_01": {
+"title": "Idle F-22 Jet Plane.flac",
+"author": "qubodup",
+"url": "https://freesound.org/s/187734/",
+"license": "CC0-1.0",
+"sha256": "083dcf4c722bbd38085a13a1e3d587640a99749c025e5e276f35211fe6a1e98f"
+},
+"mechanism/drawer_01": {
+"title": "Tool-case - Drawer open fast",
+"author": "ldezem",
+"url": "https://freesound.org/s/386406/",
+"license": "CC0-1.0",
+"sha256": "f373adbe5220f738a45705a36bdc14471fdb621d8110119acce1037835a83d68"
+},
+"mechanism/lead_screw_vise_02": {
+"title": "Leg vise - Clang",
+"author": "ldezem",
+"url": "https://freesound.org/s/386196/",
+"license": "CC0-1.0",
+"sha256": "01e84bb03c0d54fe54da1310d07fbf82698ace8b14169ec57691c116ba9bf08b"
+},
+"mechanism/toolcase_01": {
+"title": "Tool-case - Close",
+"author": "ldezem",
+"url": "https://freesound.org/s/386402/",
+"license": "CC0-1.0",
+"sha256": "57c463b5e9269f5e2b4da21da371b99a7453c5898e8012ea2aa2677c7e0b2016"
+},
+"mechanism/toolcase_02": {
+"title": "Tool-case - Big Tool-case close",
+"author": "ldezem",
+"url": "https://freesound.org/s/386404/",
+"license": "CC0-1.0",
+"sha256": "551b87d5af91baa1386f0656088b43c90d119f73476262e0fda16e4a778d3ce8"
+},
+"percussion/bassdrum_hit_f_01": {
+"title": "Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_f.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Bass%20Drum%202/bassdrum_hit_f.wav",
+"license": "CC0-1.0",
+"sha256": "85a2d13c56e3a9cd8a89b54e173c71db0ca922f78db76935b9de7e686d2445ba"
+},
+"percussion/bassdrum_hit_ff_01": {
+"title": "Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_ff.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Bass%20Drum%202/bassdrum_hit_ff.wav",
+"license": "CC0-1.0",
+"sha256": "c73e112d7e919386e95827a23a6d61999217bea6129d33ec22dec5daf625677f"
+},
+"percussion/bassdrum_rub10_01": {
+"title": "Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_rub10.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Bass%20Drum%202/bassdrum_rub10.wav",
+"license": "CC0-1.0",
+"sha256": "03f7d21f256d1dcfccd3d7043a51542e3a0661d9728042d8326dea83d826ded5"
+},
+"pneumatic/air_brake_04": {
+"title": "Depressurization of the brakes of a train.mp3",
+"author": "Oscar de Ávila",
+"url": "https://freesound.org/s/140036/",
+"license": "CC0-1.0",
+"sha256": "d471c89e8a454b2cec41117282c9196aa0cb9d8f0e4f5dd86868c9d775b4a11f"
+},
+"pneumatic/air_burst_01": {
+"title": "Air Hiss",
+"author": "josepharaoh99",
+"url": "https://freesound.org/s/367125/",
+"license": "CC0-1.0",
+"sha256": "d738eb40e221dad3b1f0441bd92048503b49605928c59f8e9c8fea9ae4ae196c"
+},
+"pneumatic/air_burst_02": {
+"title": "Air Explosion.wav",
+"author": "1histori",
+"url": "https://freesound.org/s/401609/",
+"license": "CC0-1.0",
+"sha256": "accc6d4385b74866cd414d1688ead5e4d1f409e62a7a411a15f2ebee3813cabf"
+},
+"pneumatic/exhaust_vent_01": {
+"title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+"author": "ldezem",
+"url": "https://freesound.org/s/386365/",
+"license": "CC0-1.0",
+"sha256": "9918e5dbbe9b914fa825de20e21932ec476ccdddaa0fcfc007d797324e0ea7d6"
+},
+"pneumatic/exhaust_vent_02": {
+"title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+"author": "ldezem",
+"url": "https://freesound.org/s/386365/",
+"license": "CC0-1.0",
+"sha256": "346646653efc898b80159a818e74c89c252b753cb0a838218c1c43d8999a737a"
+},
+"pneumatic/exhaust_vent_03": {
+"title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+"author": "ldezem",
+"url": "https://freesound.org/s/386365/",
+"license": "CC0-1.0",
+"sha256": "52bb7942059edbce3bd2aa13bcfa75b4aba89104d23f961c701d44e9091ffe19"
+},
+"pneumatic/exhaust_vent_04": {
+"title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+"author": "ldezem",
+"url": "https://freesound.org/s/386365/",
+"license": "CC0-1.0",
+"sha256": "7aea222309ac1975cef0ad014ad807d10faba23f32923bd0bceb8d17cd0e0ed7"
+},
+"pneumatic/exhaust_vent_05": {
+"title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+"author": "ldezem",
+"url": "https://freesound.org/s/386365/",
+"license": "CC0-1.0",
+"sha256": "3b071e432a70d68c7fec31d0ad0d44e445e769873dee362f56119f182dde2f4d"
+},
+"pneumatic/exhaust_vent_06": {
+"title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+"author": "ldezem",
+"url": "https://freesound.org/s/386365/",
+"license": "CC0-1.0",
+"sha256": "4019aeee3ef9a2e2cffd1654b807d920e4ca3246718676e7d0fe96290389f12f"
+},
+"pneumatic/exhaust_vent_07": {
+"title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+"author": "ldezem",
+"url": "https://freesound.org/s/386365/",
+"license": "CC0-1.0",
+"sha256": "77be57218d428de784aa116244ed1105d64d6b25b8f4483b96c6ee3a393e78bd"
+},
+"pneumatic/exhaust_vent_08": {
+"title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+"author": "ldezem",
+"url": "https://freesound.org/s/386365/",
+"license": "CC0-1.0",
+"sha256": "e45cadca6dba3d165c20201584668694f0ff1bc5e753f0329a6ec6ca503c4796"
+},
+"pneumatic/hose_coupler_02": {
+"title": "Hose - Coupler remove repeat 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386185/",
+"license": "CC0-1.0",
+"sha256": "d7d4b1e3b9244aa88df51e9d341a10f73915c5c3e9de47bea234d86000d0715f"
+},
+"pneumatic/hose_coupler_03": {
+"title": "Hose - Coupler remove repeat 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386185/",
+"license": "CC0-1.0",
+"sha256": "ba01f45383536701bf54e935040e1c2e765f87ace17b95f61d32ca3366e1e47a"
+},
+"pneumatic/hose_coupler_04": {
+"title": "Hose - Coupler remove repeat 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386185/",
+"license": "CC0-1.0",
+"sha256": "0d284c1c82c1a6e478c5927571e8c9ca8b270f11106f4efb514e2e7283f18542"
+},
+"pneumatic/suction_vent_01": {
+"title": "Power hammer - Billeter Klunz 50kg - Suction vent end",
+"author": "ldezem",
+"url": "https://freesound.org/s/386360/",
+"license": "CC0-1.0",
+"sha256": "29f94ec2947d990e64bbab9591f54a0b4f3acc5cf56d98de0a7b8888e10b6874"
+},
+"ratchet/coaster_lift_01": {
+"title": "Rollercoaster ratchet.wav",
+"author": "esperar",
+"url": "https://freesound.org/s/171510/",
+"license": "CC0-1.0",
+"sha256": "f1179ff4883f7074c819f67e30f53297d6f6164c27b3c08d0726d4bf16ec4536"
+},
+"ratchet/coaster_lift_02": {
+"title": "MontagnesRusses.wav",
+"author": "davidou",
+"url": "https://freesound.org/s/88468/",
+"license": "CC0-1.0",
+"sha256": "7838c356853da6d3a7e374db2b45a2d32245b313c1d7fb86d83eac9776116fe3"
+},
+"ratchet/drill_click_03": {
+"title": "Ratchet drill - Unbranded - Tighten",
+"author": "ldezem",
+"url": "https://freesound.org/s/386208/",
+"license": "CC0-1.0",
+"sha256": "e00a39e446d067dc8501977ce0963d2e5155563a4d7e237172795ee56a209968"
+},
+"ratchet/drill_click_04": {
+"title": "Ratchet drill - Unbranded - Tighten",
+"author": "ldezem",
+"url": "https://freesound.org/s/386208/",
+"license": "CC0-1.0",
+"sha256": "e122c75dd7fc92fbc3166df61d370d38ed0535ca671c75474cff615e529575c7"
+},
+"ratchet/drill_click_05": {
+"title": "Ratchet drill - Unbranded - Tighten",
+"author": "ldezem",
+"url": "https://freesound.org/s/386208/",
+"license": "CC0-1.0",
+"sha256": "b0eeee8a34b5ea457aea18c399c20d1d06f392e3edf5c6ff87029fb51b814bdd"
+},
+"ratchet/hoist_pawl_01": {
+"title": "Chain pulley 750kg - Pulled up 1 short",
+"author": "ldezem",
+"url": "https://freesound.org/s/386172/",
+"license": "CC0-1.0",
+"sha256": "414238243b9dd562d33da21ca68f69d55b5bfbb5874f29bd372f07b3ca7b952b"
+},
+"ratchet/hoist_pawl_02": {
+"title": "Chain pulley 750kg - Pulled down 1 short",
+"author": "ldezem",
+"url": "https://freesound.org/s/386173/",
+"license": "CC0-1.0",
+"sha256": "eaee01e63624b9f760a5ff67e9bd519da3a584bb28ca2a65a99912c2b78a7b5f"
+},
+"ratchet/wrench_click_07": {
+"title": "Ratchet - Stahlwille - Tighten 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386205/",
+"license": "CC0-1.0",
+"sha256": "68c7bcb5644b749d9a963f9f3984aaa78387392a677beabd9d37a1997eee42e6"
+},
+"ratchet/wrench_click_08": {
+"title": "Ratchet - Stahlwille - Tighten 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386205/",
+"license": "CC0-1.0",
+"sha256": "f651fe2712af57bf9b237702a74e42a7678c4f5069651ee24ad2cacdfe169603"
+},
+"ratchet/wrench_click_09": {
+"title": "Ratchet - Stahlwille - Tighten 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386205/",
+"license": "CC0-1.0",
+"sha256": "c5df6a1fea5053b9044b810e824e2b41adfd42c60f9ee3831fdc3a2f145903d5"
+},
+"ratchet/wrench_click_12": {
+"title": "Ratchet - Stahlwille - Tighten 4",
+"author": "ldezem",
+"url": "https://freesound.org/s/386205/",
+"license": "CC0-1.0",
+"sha256": "5a5f57c2fe0be13bee089bffd672a2af9a6388e6bbd2613614cb016397daff04"
+},
+"scrape/disk_01": {
+"title": "Steel_Disk_Scrape_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340605/",
+"license": "CC0-1.0",
+"sha256": "6dcc46e83bbc569288cd1b1763bbc42df881f23008d16cc7fc287608a060989d"
+},
+"scrape/disk_on_concrete_03": {
+"title": "Steel_Disk_Scraping_Concrete_2.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340608/",
+"license": "CC0-1.0",
+"sha256": "c4014df6f3ee4b50b6af7680d43d76ac424701dd41091d292d270f7e29ffdfe0"
+},
+"scrape/fork_01": {
+"title": "Fork scraping metal 3",
+"author": "humanoide7000",
+"url": "https://freesound.org/s/328525/",
+"license": "CC0-1.0",
+"sha256": "6f9cbf4fa6041cac4ac5c9b9e4c1378446cbf0e9d1125f5171cfced4a1de5fc0"
+},
+"scrape/gong_01": {
+"title": "Idiophones/Struck Idiophones/Gong 1/gong_scrape_mf.wav",
+"author": "sgossner",
+"url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Gong%201/gong_scrape_mf.wav",
+"license": "CC0-1.0",
+"sha256": "e49279b22373ddf00e4a427d1bad8a47a31142c069c8e75bf16aa0d29c59b17c"
+},
+"scrape/knife_01": {
+"title": "Knife scrape",
+"author": "Caitlin_100",
+"url": "https://freesound.org/s/398396/",
+"license": "CC0-1.0",
+"sha256": "b38d33beb734a3dc3fc546f9bd0d89e2ba7bf5e378bd278037aa701b2f719a52"
+},
+"scrape/metal_strokes_01": {
+"title": "Metallic_Scraping_Frantic.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340521/",
+"license": "CC0-1.0",
+"sha256": "c591880d05230e9d3b1dbe8a7bab0a1568b9c8fce28408b0f4697811ba572d2e"
+},
+"scrape/metal_strokes_02": {
+"title": "Metallic_Scraping_Broad_Strokes.wav",
+"author": "mickyman5000",
+"url": "https://freesound.org/s/340522/",
+"license": "CC0-1.0",
+"sha256": "6c2712eda9dc047c9391d8e3e7d88d32a37f7d661974e140c8dc4d23c6188337"
+},
+"scrape/on_stone_01": {
+"title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+"author": "Alexbuk",
+"url": "https://freesound.org/s/392055/",
+"license": "CC0-1.0",
+"sha256": "e1937a7a6095e5a2a5ea520547296108529f3e58c686998443a204ea8c1a99fe"
+},
+"scrape/on_stone_02": {
+"title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+"author": "Alexbuk",
+"url": "https://freesound.org/s/392055/",
+"license": "CC0-1.0",
+"sha256": "feb5e948c1b0a9a20a63c6c5343af3ee503d264c1c6d2d9bc5fde1a000c14c4c"
+},
+"scrape/on_stone_03": {
+"title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+"author": "Alexbuk",
+"url": "https://freesound.org/s/392055/",
+"license": "CC0-1.0",
+"sha256": "0f8c6a18ed96f8f9ace76e04d7f05f1966d5ef08543e1a6bf6ab9d95c162cedd"
+},
+"scrape/on_stone_04": {
+"title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+"author": "Alexbuk",
+"url": "https://freesound.org/s/392055/",
+"license": "CC0-1.0",
+"sha256": "49287ab49a30a33873865b744e17aa9acc1e26966fc96fd34851598d10af13eb"
+},
+"scrape/on_stone_05": {
+"title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+"author": "Alexbuk",
+"url": "https://freesound.org/s/392055/",
+"license": "CC0-1.0",
+"sha256": "ad0352571ff4bf91b18affc38bf33a0a74e4167967fbe88457873ce5c906c9c8"
+},
+"scrape/on_stone_06": {
+"title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+"author": "Alexbuk",
+"url": "https://freesound.org/s/392055/",
+"license": "CC0-1.0",
+"sha256": "3c0d88da0f018fc4f399821e90122ae45dc461c6f563ae3f9970ced56546eca9"
+},
+"scrape/rock_01": {
+"title": "RockScrape03.wav",
+"author": "nickyg11p",
+"url": "https://freesound.org/s/390858/",
+"license": "CC0-1.0",
+"sha256": "df919f57a5d39635baeac54c24ad5a85658b82c2034f72509102df5722678589"
+},
+"spring/release_01": {
+"title": "Spring loaded release",
+"author": "KieranKeegan",
+"url": "https://freesound.org/s/418229/",
+"license": "CC0-1.0",
+"sha256": "d1e7d434f5cebb5bbc00bc7ec391582886444eaf3f5a6e082227720fed293d72"
+},
+"spring/scissor_spring_01": {
+"title": "FX-metal cissor w_spring-090720.wav",
+"author": "ra_gun",
+"url": "https://freesound.org/s/81265/",
+"license": "CC0-1.0",
+"sha256": "3a98f6513c44ea799178d688cb54cc9f7cf413a4e91830ca4e4b29d0ad2d2988"
+},
+"spring/scissor_spring_02": {
+"title": "FX-metal cissor w_spring-090720.wav",
+"author": "ra_gun",
+"url": "https://freesound.org/s/81265/",
+"license": "CC0-1.0",
+"sha256": "04ae55584bb9441726ceea6cfbb73d1b57883f91baa85f9f1789069c8d6f6f04"
+},
+"spring/scissor_spring_03": {
+"title": "FX-metal cissor w_spring-090720.wav",
+"author": "ra_gun",
+"url": "https://freesound.org/s/81265/",
+"license": "CC0-1.0",
+"sha256": "8518fa3d03cbaea8c50b6bbb13d91aaecf8ff74d1a2b432e625369d4cbaeb089"
+},
+"spring/scissor_spring_04": {
+"title": "FX-metal cissor w_spring-090720.wav",
+"author": "ra_gun",
+"url": "https://freesound.org/s/81265/",
+"license": "CC0-1.0",
+"sha256": "78f1f06cb67f622bfc46c32ba8e7709be0bc58a49f6c0ede84f7b188105ff356"
+},
+"spring/scissor_spring_05": {
+"title": "FX-metal cissor w_spring-090720.wav",
+"author": "ra_gun",
+"url": "https://freesound.org/s/81265/",
+"license": "CC0-1.0",
+"sha256": "0552a08a169f6b8273e3559449c00f644fa43e368b6c31f3e3527c8485431a76"
+},
+"steam/burst_01": {
+"title": "steam_burst.wav",
+"author": "pengo_au",
+"url": "https://freesound.org/s/90143/",
+"license": "CC0-1.0",
+"sha256": "70442c447250804ee7b35fed8de97e660aeae1481224bd9d67ad8546806f9b24"
+},
+"steam/burst_02": {
+"title": "gas_steam.wav",
+"author": "joseph.larralde",
+"url": "https://freesound.org/s/405407/",
+"license": "CC0-1.0",
+"sha256": "1a03a7dedf1593f19a505c94fda8323ac7f41239157118f7791b229bd48122b0"
+},
+"steam/burst_05": {
+"title": "Ironer Steam",
+"author": "BEDEEN",
+"url": "https://freesound.org/s/425046/",
+"license": "CC0-1.0",
+"sha256": "b9bd6d25d3c985318271c8460b1ce5bb40dd62ba750ac2a2b87735c88b25bb79"
+},
+"steam/burst_06": {
+"title": "Ironer Steam",
+"author": "BEDEEN",
+"url": "https://freesound.org/s/425046/",
+"license": "CC0-1.0",
+"sha256": "300e66f732868665bec45d01dcf50207226e7fb4ab2d33aa82e528dcb0e377a7"
+},
+"steam/burst_07": {
+"title": "Ironer Steam",
+"author": "BEDEEN",
+"url": "https://freesound.org/s/425046/",
+"license": "CC0-1.0",
+"sha256": "338a4a3795278203f7b2573c2b9ece58c98c9e1c39bd07d62d3980837310b8c4"
+},
+"steam/burst_08": {
+"title": "Ironer Steam",
+"author": "BEDEEN",
+"url": "https://freesound.org/s/425046/",
+"license": "CC0-1.0",
+"sha256": "c12605d58afa9b6cdd4a931da959268e1ca4786d2fbcda00ce9b8ebf40ea104c"
+},
+"steam/hiss_01": {
+"title": "MrM_Gas_Steam_Escape.wav",
+"author": "mrmccormack",
+"url": "https://freesound.org/s/182359/",
+"license": "CC0-1.0",
+"sha256": "50848ab3d55c9452ea513d1e435b3c1375c8ed235718afcbc2171dde975ca996"
+},
+"steam/hiss_02": {
+"title": "Steam",
+"author": "altfuture",
+"url": "https://freesound.org/s/174628/",
+"license": "CC0-1.0",
+"sha256": "0d8400ff78820782a1f554e45dad2fc745de61942c373b0d43db43392bfd2cc5"
+},
+"steam/hiss_03": {
+"title": "metal_hissing.wav",
+"author": "vibe_crc",
+"url": "https://freesound.org/s/50620/",
+"license": "CC0-1.0",
+"sha256": "b960db09b75710b115231b943043a34b2a3bf84060ddf4354d06977a6f9b1d94"
+},
+"steam/hiss_04": {
+"title": "PressureCooker.wav",
+"author": "eduardogon",
+"url": "https://freesound.org/s/383368/",
+"license": "CC0-1.0",
+"sha256": "ec55b1d4d51b69fe79cbd3036bddeee7dded27c29e95fc63ebda585e8bc62c6e"
+},
+"steam/torch_flow_01": {
+"title": "Torch - Gas flow",
+"author": "ldezem",
+"url": "https://freesound.org/s/386384/",
+"license": "CC0-1.0",
+"sha256": "9567b8f1e553d3b124643e4b36714c48ea59ae13452bd5e307cd67d800f9ce37"
+},
+"stress/closet_door_01": {
+"title": "Squeaking Metal Closet Door in Basement 1.aif",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/104367/",
+"license": "CC0-1.0",
+"sha256": "517189bd0da77bfa489eae9432fd2776324982a914adf61f6b6e6c5e26354eab"
+},
+"stress/rusty_gate_01": {
+"title": "Scary old rusty gate squeaking",
+"author": "ihitokage",
+"url": "https://freesound.org/s/394673/",
+"license": "CC0-1.0",
+"sha256": "78b9979806e5b81b87bf73d748a1f7a9b55ebe38349782693a6d13d32b4df9c8"
+},
+"stress/ship_hinge_01": {
+"title": "creaky hinge on the USS North Carolina",
+"author": "ChrisReierson",
+"url": "https://freesound.org/s/433749/",
+"license": "CC0-1.0",
+"sha256": "d26671b8fc6dcc17243c8f9e3ec6d5d6a27bcba0867b3d0fef32f59704799c53"
+},
+"stress/spring_door_01": {
+"title": "Spring Loaded Metal Door Creak Open Close 02",
+"author": "leonelmail",
+"url": "https://freesound.org/s/429130/",
+"license": "CC0-1.0",
+"sha256": "ed0bf73a6c29d4067659a8803aa4d2481118a6ad020a9f04526edc64f1893726"
+},
+"stress/train_brake_01": {
+"title": "screeching train.wav",
+"author": "cognito perceptu",
+"url": "https://freesound.org/s/95067/",
+"license": "CC0-1.0",
+"sha256": "e8bd228d7f61a75906e794d1bddaa59fe51e5013a53b26b20aa740788199cf42"
+},
+"stress/train_brake_02": {
+"title": "subway brakes.wav",
+"author": "virelilisoi",
+"url": "https://freesound.org/s/176068/",
+"license": "CC0-1.0",
+"sha256": "a010400bf7f184da75d36ab464bd0fd140b0359fab1b4b122e7aa2df43316413"
+},
+"stress/tram_squeal_02": {
+"title": "tram_hiroshima.wav",
+"author": "Heigh-hoo",
+"url": "https://freesound.org/s/25824/",
+"license": "CC0-1.0",
+"sha256": "9a677a62de8fe331123b674750f6424b66f66c3fa1e8e6cbc57e604e6e903886"
+},
+"sweep/blade_01": {
+"title": "Swosh Sword Swing",
+"author": "qubodup",
+"url": "https://freesound.org/s/59992/",
+"license": "CC0-1.0",
+"sha256": "1ec21fc723ac391b6a469ebcd506a8758bfcb68618d5c2124763df02a23df037"
+},
+"sweep/stick_01": {
+"title": "swosh-08.flac - \"stick cutting air\"",
+"author": "qubodup",
+"url": "https://freesound.org/s/59995/",
+"license": "CC0-1.0",
+"sha256": "33c1ba452ebbe2e85fca519901b640934ae9eba6ce5ab71fca3ac9d197a9537e"
+},
+"sweep/stick_02": {
+"title": "swosh-03.flac",
+"author": "qubodup",
+"url": "https://freesound.org/s/59990/",
+"license": "CC0-1.0",
+"sha256": "af7a60eee88ef3ece0a384cb11c0bd2760e6d1ccb3cfc5d8bd8e1275f1a80539"
+},
+"sweep/stick_03": {
+"title": "Swoosh 15 Windy",
+"author": "qubodup",
+"url": "https://freesound.org/s/60002/",
+"license": "CC0-1.0",
+"sha256": "026b4cb9ba5383c7a30d4db62c0f2978c69e6495f732a66021aefc87a6c3fef0"
+},
+"tear/can_crunch_01": {
+"title": "soda - can - crunch 05.wav",
+"author": "Anthousai",
+"url": "https://freesound.org/s/398988/",
+"license": "CC0-1.0",
+"sha256": "519205097203fc640905733697bed124767be15ff39ace6ddd51dd443fea1db1"
+},
+"tear/can_crunch_03": {
+"title": "soda - can - crunch 02.wav",
+"author": "Anthousai",
+"url": "https://freesound.org/s/398983/",
+"license": "CC0-1.0",
+"sha256": "7ca1cbfea1a8a1fc8ca53e51de28aa436aed1153c3102691fced88ac756dca1b"
+},
+"tear/can_crunch_07": {
+"title": "cancrush4.flac",
+"author": "wjoojoo",
+"url": "https://freesound.org/s/188393/",
+"license": "CC0-1.0",
+"sha256": "cf6a544303176c37a1077126256536c754c6bcb38d17e39b86a69bc462fb1ac5"
+},
+"tear/can_crunch_08": {
+"title": "Beer Can Crush 04.wav",
+"author": "Glitchedtones",
+"url": "https://freesound.org/s/322427/",
+"license": "CC0-1.0",
+"sha256": "0179982ab308a252776cd2df89f72aebeb01721af67e76b14a806f9e6d69cb69"
+},
+"tear/can_crunch_09": {
+"title": "Beer Can Crush 02.wav",
+"author": "Glitchedtones",
+"url": "https://freesound.org/s/322429/",
+"license": "CC0-1.0",
+"sha256": "41566030c2f3241324cee962ab322a0d57925b09f695d69612fc442ea0e68351"
+},
+"x/anvil_smith_1": {
+"title": "Hammer and anvil",
+"author": "Duasun",
+"url": "https://freesound.org/s/321889/",
+"license": "CC0-1.0",
+"sha256": "11cca9b51c1e243cb55e538a7a445c9d2bc811b58b2ae31934f5c20684acfe55"
+},
+"x/branch_crack_1": {
+"title": "Crack_of_branch_2.wav",
+"author": "Adam_N",
+"url": "https://freesound.org/s/144945/",
+"license": "CC0-1.0",
+"sha256": "c96d61da44a484ffff9a8e3a00d468f88806158ca41dab099b86a84215a66973"
+},
+"x/branch_crack_2": {
+"title": "Crack of branch 3.wav",
+"author": "Adam_N",
+"url": "https://freesound.org/s/164472/",
+"license": "CC0-1.0",
+"sha256": "d6ae82b109848618fc239cee68403775aba39c64cf3b6d95506194c84e8a33d3"
+},
+"x/branches_1": {
+"title": "Seven branches are breaking (short), close up, H6.wav",
+"author": "Bini_trns",
+"url": "https://freesound.org/s/354095/",
+"license": "CC0-1.0",
+"sha256": "7aef0c52c8e929802df758cbfd29c72d8fc1b16c10f525217f31d678a7b3d4d1"
+},
+"x/branches_2": {
+"title": "pile of boughs and branches breaks, close up, H6.wav",
+"author": "Bini_trns",
+"url": "https://freesound.org/s/354099/",
+"license": "CC0-1.0",
+"sha256": "5484679af08194f2f112cbcd45e4652f50e56fdf50225dc14ec2b3d73e104976"
+},
+"x/can_bottom_1": {
+"title": "Coffee Can A - Bottom with Rubber 2.wav",
+"author": "crashoverride61088",
+"url": "https://freesound.org/s/348608/",
+"license": "CC0-1.0",
+"sha256": "2dfb360be0db006e1e6325c53d5c7ac8e5ee3f0ae5ee1c75979b0a48122b54cf"
+},
+"x/can_bottom_2": {
+"title": "Coffee Can A - Bottom with Rubber 1.wav",
+"author": "crashoverride61088",
+"url": "https://freesound.org/s/348609/",
+"license": "CC0-1.0",
+"sha256": "8a16c7a9d0f701e90e60ff8cd109e6b5acac08e70ae54d4aace3535c41c5ae62"
+},
+"x/car_hood": {
+"title": "Car_Hood-Open_metalic-hollow-springy.aif",
+"author": "nmscher",
+"url": "https://freesound.org/s/86233/",
+"license": "CC0-1.0",
+"sha256": "21cb2b7b59e9560d520bc2f5b0272641a6df43ddb7346c1e302b5d7f12065326"
+},
+"x/clay_pot": {
+"title": "bell clay pot.wav",
+"author": "SnazzySFX",
+"url": "https://freesound.org/s/380669/",
+"license": "CC0-1.0",
+"sha256": "902c22155bdb05c7254df75766778f3713c5062cd8053a8ed1326bebce5dab1e"
+},
+"x/cookie_sheet": {
+"title": "aluminum09.wav",
+"author": "Necrosensual",
+"url": "https://freesound.org/s/33913/",
+"license": "CC0-1.0",
+"sha256": "17796981307425a367382869badd17c7a2469872e0147945ec5a14d339a4207d"
+},
+"x/cups_2": {
+"title": "ceramicCups1.wav",
+"author": "kikuchiyo",
+"url": "https://freesound.org/s/214187/",
+"license": "CC0-1.0",
+"sha256": "c7dbc64651af3be0f2b0efd4f9f21dbd5a8893aa1f2048de38dcd17235e1f0c0"
+},
+"x/cups_3": {
+"title": "ceramicCups6.wav",
+"author": "kikuchiyo",
+"url": "https://freesound.org/s/214188/",
+"license": "CC0-1.0",
+"sha256": "98aca02a1d01d2a1543d260a1a33429297068004ac7b7257e038aca6ff12d984"
+},
+"x/cups_4": {
+"title": "ceramicCups5.wav",
+"author": "kikuchiyo",
+"url": "https://freesound.org/s/214189/",
+"license": "CC0-1.0",
+"sha256": "0368307aeec1e3431ab368e285c0f47a58fee101ab7618b99eebe2c58dc217b7"
+},
+"x/cups_5": {
+"title": "ceramicCups4.wav",
+"author": "kikuchiyo",
+"url": "https://freesound.org/s/214190/",
+"license": "CC0-1.0",
+"sha256": "2d261df70f944b40c00abd59b7cf46375dd7d8eea87d49040fee74194a370e77"
+},
+"x/cups_7": {
+"title": "ceramicCups8.wav",
+"author": "kikuchiyo",
+"url": "https://freesound.org/s/214192/",
+"license": "CC0-1.0",
+"sha256": "ee06cae247f045aa823881169ea0303abddb3e5a17f885bab45ca8b6f63a48ae"
+},
+"x/cups_8": {
+"title": "ceramicCups7.wav",
+"author": "kikuchiyo",
+"url": "https://freesound.org/s/214193/",
+"license": "CC0-1.0",
+"sha256": "8f4f816291304f127efdf5b1f1d4fe43a23652a978a32e703a5a90b3baddbb29"
+},
+"x/dirt_steps": {
+"title": "Footsteps_Dirt_02.wav",
+"author": "IPaddeh",
+"url": "https://freesound.org/s/422854/",
+"license": "CC0-1.0",
+"sha256": "c85f912d4e37d53cb831049edaa8138624c54e88c939e19268809afdd1ef7037"
+},
+"x/earthen_plate": {
+"title": "Plate.wav",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/51161/",
+"license": "CC0-1.0",
+"sha256": "0a40216ef2509afde045d52f51524877301eed0c23309f0493ffb5b41855fd8b"
+},
+"x/hammer_blows_2": {
+"title": "Hammer sound4.wav",
+"author": "OldSchool_",
+"url": "https://freesound.org/s/408763/",
+"license": "CC0-1.0",
+"sha256": "f156caa77b9878b94605a1762cd8eeb0cb8cd65ad5f3391c2d2ddce678941851"
+},
+"x/hammer_stone": {
+"title": "Tiny Hammer on Stone.wav",
+"author": "meggiepie",
+"url": "https://freesound.org/s/389692/",
+"license": "CC0-1.0",
+"sha256": "dad394b8e6959c569ec061ba0ea608b69ae5ccb4dfc6fda6eaab3fbb803246d1"
+},
+"x/jungle_mud_steps": {
+"title": "mud of jungle footsteps by paul.wav",
+"author": "aust_paul",
+"url": "https://freesound.org/s/30934/",
+"license": "CC0-1.0",
+"sha256": "4c78342f74c03e87fca805722233f0d8f6e8483c427fd64279edf4fa46c7a515"
+},
+"x/oven_door": {
+"title": "Oven Door close 2 incheswav.wav",
+"author": "Jbricker1997",
+"url": "https://freesound.org/s/426389/",
+"license": "CC0-1.0",
+"sha256": "a0a7fd6ed0917b16ef7c0a7f554b32de43bac0eb2c137b20f4566a16b1ed4aa0"
+},
+"x/pebbles": {
+"title": "Pebbles On The Beach 01.aif",
+"author": "TicAshfield",
+"url": "https://freesound.org/s/245674/",
+"license": "CC0-1.0",
+"sha256": "f46ab681075fc708eb7acf133706d31201ab3fbbb0bf7bc36eaa61cab0a4cf92"
+},
+"x/plastic_bin": {
+"title": "Plastic Trash Can",
+"author": "zembacraftworks",
+"url": "https://freesound.org/s/427390/",
+"license": "CC0-1.0",
+"sha256": "35ce71f556b8f4bc0beb716f2e4d697f45e367758053bd21b58020ee56dacbf8"
+},
+"x/plastic_slam_1": {
+"title": "VSH-48-plastic-crack-bright-slam-short.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369092/",
+"license": "CC0-1.0",
+"sha256": "379575a2ee2075ac7638be8473f8abeb59bc257ed748806eecfda7b0b15d8d77"
+},
+"x/plastic_slam_2": {
+"title": "VSH-51-plastic-crack-bright-slam-short.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369103/",
+"license": "CC0-1.0",
+"sha256": "249ad832e7f7d31a408647deb03c8d82da6d5d694baf5b11175b4fe0fa977850"
+},
+"x/plastic_slam_3": {
+"title": "VSH-49-plastic-crack-bright-slam-med.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369106/",
+"license": "CC0-1.0",
+"sha256": "03dc7df55ced4852f8e7af11761bb610390abc659a0169b8c6fbb01fcbadf64e"
+},
+"x/plastic_slam_4": {
+"title": "VSH-50-thump-bright-plastic-slam-med.wav",
+"author": "newagesoup",
+"url": "https://freesound.org/s/369107/",
+"license": "CC0-1.0",
+"sha256": "5eee2527831d5bc7606b4bca0d1e8f829cea5072408e166c13cf8e238ee81331"
+},
+"x/plastic_tap_2": {
+"title": "Tapping Plastic1.wav",
+"author": "18hiltc",
+"url": "https://freesound.org/s/217390/",
+"license": "CC0-1.0",
+"sha256": "23790580602c60f814d58bbdbc1191331e645a2418c842b393a0419fddae2d89"
+},
+"x/radiator_spoons": {
+"title": "spoons_along_radiator.aif",
+"author": "7by7",
+"url": "https://freesound.org/s/77168/",
+"license": "CC0-1.0",
+"sha256": "0315f971cd77d230f15b3f37d24c3b70c7451c486c87b27ab8d037396eeb2ff7"
+},
+"x/radiator_tap": {
+"title": "Metal Radiator Tapped.aif",
+"author": "RutgerMuller",
+"url": "https://freesound.org/s/104370/",
+"license": "CC0-1.0",
+"sha256": "2a9f0838008a8323ef9148cdf4ff80280c344549ef0768949b91228aae70ed68"
+},
+"x/screen_door_spring": {
+"title": "Screen Door Spring 4.wav",
+"author": "ingudios",
+"url": "https://freesound.org/s/119482/",
+"license": "CC0-1.0",
+"sha256": "85745c789f8e616ee6bf5e1d6427403e092b27b6756b1597134d0270130e38c2"
+},
+"x/shed_door": {
+"title": "Metal Shed Door Close 1",
+"author": "Yoyodaman234",
+"url": "https://freesound.org/s/334683/",
+"license": "CC0-1.0",
+"sha256": "2134a326f0807e4376039f4257276a256c9e04898d58375d5329bd16bdca244a"
+},
+"x/short_circuit": {
+"title": "Microwave Powers Up and Short-Circuits",
+"author": "JakIsDead",
+"url": "https://freesound.org/s/171378/",
+"license": "CC0-1.0",
+"sha256": "6ea57dfbae0de8b57419f24ea05c415180b6d14316fac147dea95007763a3794"
+},
+"x/slap_water_1": {
+"title": "Slap_003.wav",
+"author": "jamesabels",
+"url": "https://freesound.org/s/166971/",
+"license": "CC0-1.0",
+"sha256": "5994a83104914a13e211b0022dfac1056083657cccf2ff00bf3bf03e6e50b9f4"
+},
+"x/slap_water_2": {
+"title": "Slap_002.wav",
+"author": "jamesabels",
+"url": "https://freesound.org/s/166972/",
+"license": "CC0-1.0",
+"sha256": "415e8161b5a363d12e224aae6684e93ef9e5d4929d2f12d74066d9a99433970c"
+},
+"x/slap_water_3": {
+"title": "Slap_006.wav",
+"author": "jamesabels",
+"url": "https://freesound.org/s/166976/",
+"license": "CC0-1.0",
+"sha256": "919e216f76439f7c2d7794ab97c0d2c0e3d9c79810694382023bf90814352786"
+},
+"x/slap_water_4": {
+"title": "Slap_005.wav",
+"author": "jamesabels",
+"url": "https://freesound.org/s/166977/",
+"license": "CC0-1.0",
+"sha256": "4b62fa12262b1b60a005b01a1a2a3f49c441a0060c061263e50ab9703c3d2c21"
+},
+"x/slap_water_5": {
+"title": "Two_Slaps_001.wav",
+"author": "jamesabels",
+"url": "https://freesound.org/s/166985/",
+"license": "CC0-1.0",
+"sha256": "a02c12e13330db22e0945c9b575e1bfd90a35980ded333ce57062588edbb8530"
+},
+"x/splash_cement": {
+"title": "Water Splashes on cement FF235.aif",
+"author": "martinimeniscus",
+"url": "https://freesound.org/s/199452/",
+"license": "CC0-1.0",
+"sha256": "3830e7a066a8c41f478b1523bf15bc86956650ddbbec31d6d092b0e81fc6235f"
+},
+"x/splash_water": {
+"title": "Splash_003.wav",
+"author": "jamesabels",
+"url": "https://freesound.org/s/166967/",
+"license": "CC0-1.0",
+"sha256": "1ba30b9ab6415c76117d80ea3dc937de41f2cd90c8848d8709cf7ea6a79a1715"
+},
+"x/squelch": {
+"title": "Squelch_4.wav",
+"author": "Adam_N",
+"url": "https://freesound.org/s/148972/",
+"license": "CC0-1.0",
+"sha256": "5d68578b96a2ae61fc51ad55937f39fbb4ad9ddf879893d0a134089f1e3555e8"
+},
+"x/stone_drop": {
+"title": "Stone dropping to ground_northern87",
+"author": "northern87",
+"url": "https://freesound.org/s/369981/",
+"license": "CC0-1.0",
+"sha256": "de3df94f45482574acaa8732e982615ff535cdbdcbb891b67bd54ccfc8b1e70b"
+},
+"x/tile_shatter": {
+"title": "shatter.wav",
+"author": "letssfx",
+"url": "https://freesound.org/s/147867/",
+"license": "CC0-1.0",
+"sha256": "1c7d49b6f0ec4e8d9ca94e754c381c029bab845eeb55accb0bef2c3c43b59534"
+},
+"x/undergrowth": {
+"title": "Footsteps Undergrowth 01",
+"author": "aglinder",
+"url": "https://freesound.org/s/264470/",
+"license": "CC0-1.0",
+"sha256": "bab479ad70a2184c2c67097f366a439ad3511750c9971b27de12ad32e2eaf071"
+},
+"x/vase_1": {
+"title": "47. Jarrón rompiendose.wav",
+"author": "juanj105",
+"url": "https://freesound.org/s/430702/",
+"license": "CC0-1.0",
+"sha256": "26a6e9bb0c5f0368ccf52fd4ea558f3745d48f1ea0d0ca547468b74dedbc04e5"
+},
+"x/wet_grass_steps": {
+"title": "footstepswetgrass.WAV",
+"author": "stomachache",
+"url": "https://freesound.org/s/48248/",
+"license": "CC0-1.0",
+"sha256": "b5506ca82bf18683bab8c626ef6308508b1538e5d4f0d263ab11a391bbb671c7"
+}
+},
+"clips": {
+"floors/earthrise/fall_01": [
+"foot/metal_walk_02",
+"foot/metal_walk_03",
+"impact/lid_ring_01",
+"impact/metal_boom_01",
+"impact/pot_dull_01",
+"percussion/bassdrum_hit_f_01",
+"x/car_hood",
+"x/shed_door"
+],
+"floors/earthrise/fall_02": [
+"foot/metal_walk_02",
+"foot/metal_walk_04",
+"foot/metal_walk_05",
+"impact/lid_ring_01",
+"impact/pot_dull_01",
+"impact/thump_low_04",
+"impact/thump_low_15",
+"x/car_hood",
+"x/oven_door",
+"x/shed_door"
+],
+"floors/earthrise/fall_03": [
+"foot/metal_jump_01",
+"foot/metal_walk_05",
+"impact/barrel_boom_02",
+"impact/thump_low_04",
+"impact/thump_low_11",
+"x/can_bottom_2",
+"x/car_hood",
+"x/oven_door",
+"x/shed_door"
+],
+"floors/earthrise/fall_04": [
+"foot/metal_walk_01",
+"foot/metal_walk_04",
+"impact/barrel_boom_01",
+"impact/lid_ring_01",
+"impact/thump_low_13",
+"x/can_bottom_1",
+"x/oven_door",
+"x/shed_door"
+],
+"floors/earthrise/part_01": [
+"foot/metal_walk_01",
+"foot/metal_walk_03",
+"impact/metal_boom_01",
+"impact/on_concrete_05",
+"impact/pot_dull_01",
+"impact/steel_on_steel_04",
+"x/can_bottom_1"
+],
+"floors/earthrise/part_02": [
+"foot/metal_jump_01",
+"foot/metal_walk_02",
+"impact/disk_bang_04",
+"impact/lid_ring_01",
+"impact/on_concrete_05",
+"x/can_bottom_2",
+"x/car_hood"
+],
+"floors/earthrise/part_03": [
+"foot/metal_walk_03",
+"foot/metal_walk_05",
+"impact/disk_bang_04",
+"impact/on_concrete_08",
+"impact/pot_dull_01",
+"impact/thump_low_04",
+"x/oven_door"
+],
+"floors/earthrise/part_04": [
+"foot/metal_walk_02",
+"foot/metal_walk_04",
+"impact/barrel_boom_02",
+"impact/on_concrete_06",
+"impact/on_concrete_08",
+"x/car_hood",
+"x/shed_door"
+],
+"floors/earthrise/part_05": [
+"foot/metal_walk_01",
+"foot/metal_walk_05",
+"impact/barrel_boom_01",
+"impact/on_concrete_06",
+"impact/steel_on_steel_04",
+"x/can_bottom_1",
+"x/oven_door"
+],
+"floors/earthrise/slam_01": [
+"foot/metal_walk_01",
+"foot/metal_walk_03",
+"foot/metal_walk_05",
+"impact/barrel_boom_01",
+"impact/barrel_boom_02",
+"impact/pot_dull_01",
+"impact/thump_low_13",
+"x/can_bottom_1",
+"x/oven_door"
+],
+"floors/earthrise/slam_02": [
+"foot/metal_jump_01",
+"foot/metal_walk_02",
+"foot/metal_walk_03",
+"impact/barrel_boom_01",
+"impact/metal_boom_01",
+"impact/pot_dull_01",
+"impact/thump_low_06",
+"x/can_bottom_2",
+"x/car_hood",
+"x/oven_door",
+"x/shed_door"
+],
+"floors/earthrise/slam_03": [
+"foot/metal_walk_01",
+"foot/metal_walk_02",
+"foot/metal_walk_03",
+"impact/lid_ring_01",
+"impact/metal_boom_01",
+"impact/pot_dull_01",
+"percussion/bassdrum_hit_f_01",
+"x/can_bottom_1",
+"x/car_hood",
+"x/oven_door"
+],
+"floors/earthrise/slam_04": [
+"foot/metal_jump_01",
+"foot/metal_walk_01",
+"foot/metal_walk_02",
+"foot/metal_walk_03",
+"impact/lid_ring_01",
+"impact/pot_dull_01",
+"impact/thump_low_04",
+"impact/thump_low_15",
+"x/can_bottom_1",
+"x/can_bottom_2",
+"x/car_hood",
+"x/oven_door"
+],
+"floors/earthrise/slam_05": [
+"foot/metal_walk_02",
+"foot/metal_walk_03",
+"foot/metal_walk_05",
+"impact/barrel_boom_02",
+"impact/pot_dull_01",
+"impact/thump_low_04",
+"impact/thump_low_11",
+"x/car_hood",
+"x/oven_door",
+"x/shed_door"
+],
+"floors/earthrise/wall_01": [
+"impact/barrel_boom_01",
+"impact/pot_dull_01",
+"x/shed_door"
+],
+"floors/earthrise/wall_02": [
+"impact/barrel_boom_02",
+"x/can_bottom_1",
+"x/car_hood"
+],
+"floors/earthrise/wall_03": [
+"foot/metal_jump_01",
+"x/can_bottom_2",
+"x/oven_door"
+],
+"floors/earthrise/wall_04": [
+"foot/metal_walk_06",
+"x/car_hood",
+"x/shed_door"
+],
+"floors/ironworks/fall_01": [
+"anvil/back_01",
+"chain/smash_hall_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/metal_bang_01",
+"impact/metal_bang_03",
+"impact/sheet_change_02",
+"impact/smash_01",
+"impact/thump_low_01",
+"percussion/bassdrum_hit_f_01"
+],
+"floors/ironworks/fall_02": [
+"anvil/back_01",
+"impact/disk_bang_03",
+"impact/disk_bang_05",
+"impact/metal_boom_01",
+"impact/sheet_change_01",
+"impact/sheet_change_02",
+"impact/smash_01",
+"impact/thump_low_01",
+"impact/thump_low_15"
+],
+"floors/ironworks/fall_03": [
+"anvil/back_01",
+"chain/smash_hall_01",
+"impact/crane_bang_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/metal_boom_01",
+"impact/smash_01",
+"impact/thump_low_11"
+],
+"floors/ironworks/fall_04": [
+"anvil/back_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/metal_bang_02",
+"impact/metal_bang_03",
+"impact/sheet_change_01",
+"impact/thump_low_01",
+"impact/thump_low_13"
+],
+"floors/ironworks/part_01": [
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/metal_bang_01",
+"impact/metal_bang_03",
+"impact/on_concrete_05",
+"impact/smash_01",
+"impact/steel_on_steel_04"
+],
+"floors/ironworks/part_02": [
+"anvil/back_01",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/on_concrete_05",
+"impact/sheet_change_01",
+"impact/sheet_change_02",
+"impact/thump_low_01"
+],
+"floors/ironworks/part_03": [
+"chain/smash_hall_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/metal_boom_01",
+"impact/on_concrete_08",
+"impact/smash_01"
+],
+"floors/ironworks/part_04": [
+"anvil/back_01",
+"impact/crane_bang_01",
+"impact/disk_bang_05",
+"impact/metal_bang_03",
+"impact/on_concrete_06",
+"impact/on_concrete_08",
+"impact/sheet_change_01"
+],
+"floors/ironworks/part_05": [
+"chain/smash_hall_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/metal_bang_02",
+"impact/on_concrete_06",
+"impact/sheet_change_02",
+"impact/steel_on_steel_04"
+],
+"floors/ironworks/slam_01": [
+"anvil/back_01",
+"chain/smash_hall_01",
+"impact/crane_bang_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/metal_bang_02",
+"impact/metal_bang_03",
+"impact/sheet_change_02",
+"impact/thump_low_13"
+],
+"floors/ironworks/slam_02": [
+"anvil/back_01",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/metal_bang_01",
+"impact/metal_bang_02",
+"impact/metal_bang_03",
+"impact/sheet_change_01",
+"impact/sheet_change_02",
+"impact/thump_low_06"
+],
+"floors/ironworks/slam_03": [
+"anvil/back_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/metal_bang_01",
+"impact/metal_bang_03",
+"impact/sheet_change_01",
+"impact/smash_01",
+"impact/thump_low_01",
+"percussion/bassdrum_hit_f_01"
+],
+"floors/ironworks/slam_04": [
+"anvil/back_01",
+"chain/smash_hall_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/metal_bang_03",
+"impact/metal_boom_01",
+"impact/sheet_change_01",
+"impact/sheet_change_02",
+"impact/thump_low_01",
+"impact/thump_low_15"
+],
+"floors/ironworks/slam_05": [
+"anvil/back_01",
+"chain/smash_hall_01",
+"impact/crane_bang_01",
+"impact/disk_bang_03",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/metal_bang_03",
+"impact/metal_boom_01",
+"impact/smash_01",
+"impact/thump_low_11"
+],
+"floors/ironworks/wall_01": [
+"chain/drop_01",
+"chain/rattle_01",
+"impact/disk_bang_03",
+"impact/metal_bang_03"
+],
+"floors/ironworks/wall_02": [
+"chain/drop_02",
+"impact/disk_bang_05",
+"impact/metal_bang_03"
+],
+"floors/ironworks/wall_03": [
+"chain/drop_01",
+"chain/rattle_01",
+"impact/disk_bang_04",
+"impact/metal_bang_03"
+],
+"floors/ironworks/wall_04": [
+"anvil/back_01",
+"chain/rattle_01",
+"impact/metal_bang_03"
+],
+"floors/lost_circuit/fall_01": [
+"impact/plastic_drum_03",
+"impact/thump_low_02",
+"impact/thump_low_12",
+"percussion/bassdrum_hit_f_01",
+"x/branch_crack_1",
+"x/branch_crack_2",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/undergrowth",
+"x/wet_grass_steps"
+],
+"floors/lost_circuit/fall_02": [
+"impact/plastic_drum_06",
+"impact/thump_low_02",
+"impact/thump_low_15",
+"percussion/bassdrum_hit_ff_01",
+"x/branch_crack_2",
+"x/branches_2",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/undergrowth",
+"x/wet_grass_steps"
+],
+"floors/lost_circuit/fall_03": [
+"impact/concrete_slam_01",
+"impact/plastic_drum_06",
+"impact/thump_low_11",
+"percussion/bassdrum_hit_ff_01",
+"x/branch_crack_2",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/squelch",
+"x/undergrowth"
+],
+"floors/lost_circuit/fall_04": [
+"impact/pipe_fist_01",
+"impact/plastic_drum_03",
+"impact/plastic_drum_06",
+"impact/thump_low_02",
+"impact/thump_low_13",
+"x/branch_crack_2",
+"x/branches_1",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/undergrowth",
+"x/wet_grass_steps"
+],
+"floors/lost_circuit/part_01": [
+"impact/on_concrete_05",
+"impact/thump_low_12",
+"x/branch_crack_1",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/squelch"
+],
+"floors/lost_circuit/part_02": [
+"impact/disk_bang_04",
+"impact/thump_low_02",
+"x/branches_1",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin"
+],
+"floors/lost_circuit/part_03": [
+"impact/on_concrete_08",
+"impact/plastic_drum_03",
+"percussion/bassdrum_hit_ff_01",
+"x/branch_crack_2",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/wet_grass_steps"
+],
+"floors/lost_circuit/part_04": [
+"impact/concrete_slam_01",
+"impact/on_concrete_06",
+"x/branches_2",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/squelch"
+],
+"floors/lost_circuit/part_05": [
+"impact/pipe_fist_01",
+"impact/plastic_drum_06",
+"impact/steel_on_steel_04",
+"x/branch_crack_1",
+"x/jungle_mud_steps",
+"x/plastic_bin"
+],
+"floors/lost_circuit/slam_01": [
+"impact/concrete_slam_01",
+"impact/pipe_fist_01",
+"impact/plastic_drum_06",
+"impact/thump_low_13",
+"x/branch_crack_1",
+"x/branch_crack_2",
+"x/branches_1",
+"x/branches_2",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/squelch",
+"x/undergrowth"
+],
+"floors/lost_circuit/slam_02": [
+"impact/pipe_fist_01",
+"impact/plastic_drum_06",
+"impact/thump_low_06",
+"impact/thump_low_12",
+"x/branch_crack_2",
+"x/branches_1",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/undergrowth"
+],
+"floors/lost_circuit/slam_03": [
+"impact/plastic_drum_03",
+"impact/thump_low_02",
+"impact/thump_low_12",
+"percussion/bassdrum_hit_f_01",
+"x/branch_crack_1",
+"x/branch_crack_2",
+"x/branches_2",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/undergrowth"
+],
+"floors/lost_circuit/slam_04": [
+"impact/plastic_drum_03",
+"impact/plastic_drum_06",
+"impact/thump_low_02",
+"impact/thump_low_15",
+"percussion/bassdrum_hit_ff_01",
+"x/branch_crack_1",
+"x/branches_1",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/undergrowth",
+"x/wet_grass_steps"
+],
+"floors/lost_circuit/slam_05": [
+"impact/concrete_slam_01",
+"impact/plastic_drum_06",
+"impact/thump_low_11",
+"percussion/bassdrum_hit_ff_01",
+"x/branch_crack_1",
+"x/branch_crack_2",
+"x/branches_1",
+"x/dirt_steps",
+"x/jungle_mud_steps",
+"x/plastic_bin",
+"x/squelch",
+"x/undergrowth",
+"x/wet_grass_steps"
+],
+"floors/lost_circuit/wall_01": [
+"impact/hollow_thud_02",
+"x/branch_crack_1",
+"x/branches_1",
+"x/undergrowth"
+],
+"floors/lost_circuit/wall_02": [
+"impact/plastic_drum_05",
+"x/branch_crack_2",
+"x/branches_1",
+"x/undergrowth"
+],
+"floors/lost_circuit/wall_03": [
+"impact/hollow_thud_03",
+"x/branch_crack_2",
+"x/branches_2",
+"x/undergrowth"
+],
+"floors/lost_circuit/wall_04": [
+"impact/hollow_thud_02",
+"x/branch_crack_1",
+"x/branches_2",
+"x/undergrowth"
+],
+"floors/neon_heights/fall_01": [
+"foot/concrete_heavy_02",
+"impact/concrete_slam_01",
+"impact/on_concrete_02",
+"impact/on_concrete_03",
+"impact/pipe_slap_01",
+"impact/thump_low_13",
+"percussion/bassdrum_hit_f_01",
+"x/slap_water_2",
+"x/slap_water_3",
+"x/slap_water_4",
+"x/slap_water_5",
+"x/splash_cement",
+"x/splash_water"
+],
+"floors/neon_heights/fall_02": [
+"foot/concrete_heavy_02",
+"foot/concrete_heavy_03",
+"foot/concrete_heavy_04",
+"impact/on_concrete_02",
+"impact/on_concrete_03",
+"impact/pipe_slap_01",
+"impact/thump_low_15",
+"percussion/bassdrum_hit_ff_01",
+"x/slap_water_2",
+"x/slap_water_3",
+"x/slap_water_4",
+"x/slap_water_5",
+"x/splash_cement"
+],
+"floors/neon_heights/fall_03": [
+"foot/concrete_heavy_04",
+"impact/concrete_slam_01",
+"impact/concrete_slam_02",
+"impact/on_concrete_02",
+"impact/pipe_fist_04",
+"impact/pipe_slap_01",
+"impact/thump_low_11",
+"percussion/bassdrum_hit_ff_01",
+"x/slap_water_1",
+"x/slap_water_3",
+"x/slap_water_4",
+"x/slap_water_5",
+"x/splash_cement",
+"x/splash_water"
+],
+"floors/neon_heights/fall_04": [
+"foot/concrete_heavy_02",
+"foot/concrete_heavy_03",
+"impact/concrete_slam_01",
+"impact/concrete_slam_02",
+"impact/pipe_slap_01",
+"impact/thump_low_13",
+"x/slap_water_1",
+"x/slap_water_3",
+"x/slap_water_5",
+"x/splash_cement",
+"x/splash_water"
+],
+"floors/neon_heights/part_01": [
+"impact/concrete_slam_02",
+"impact/on_concrete_02",
+"impact/on_concrete_05",
+"impact/pipe_slap_01",
+"impact/steel_on_steel_04",
+"impact/thump_low_13",
+"x/slap_water_1",
+"x/slap_water_3"
+],
+"floors/neon_heights/part_02": [
+"foot/concrete_heavy_02",
+"impact/concrete_slam_01",
+"impact/disk_bang_04",
+"impact/on_concrete_03",
+"impact/on_concrete_05",
+"impact/pipe_slap_01",
+"x/slap_water_2",
+"x/splash_water"
+],
+"floors/neon_heights/part_03": [
+"foot/concrete_heavy_04",
+"impact/disk_bang_04",
+"impact/on_concrete_02",
+"impact/on_concrete_08",
+"impact/pipe_slap_01",
+"percussion/bassdrum_hit_ff_01",
+"x/slap_water_3",
+"x/slap_water_5"
+],
+"floors/neon_heights/part_04": [
+"foot/concrete_heavy_03",
+"impact/on_concrete_03",
+"impact/on_concrete_06",
+"impact/on_concrete_08",
+"impact/pipe_fist_04",
+"impact/pipe_slap_01",
+"x/slap_water_2",
+"x/splash_cement"
+],
+"floors/neon_heights/part_05": [
+"foot/concrete_heavy_04",
+"impact/concrete_slam_01",
+"impact/concrete_slam_02",
+"impact/on_concrete_06",
+"impact/pipe_slap_01",
+"impact/steel_on_steel_04",
+"x/slap_water_1",
+"x/slap_water_5"
+],
+"floors/neon_heights/slam_01": [
+"impact/concrete_slam_01",
+"impact/concrete_slam_02",
+"impact/on_concrete_03",
+"impact/pipe_fist_04",
+"impact/pipe_slap_01",
+"impact/thump_low_13",
+"x/slap_water_1",
+"x/slap_water_2",
+"x/slap_water_3",
+"x/slap_water_5",
+"x/splash_cement",
+"x/splash_water"
+],
+"floors/neon_heights/slam_02": [
+"foot/concrete_heavy_03",
+"impact/concrete_slam_01",
+"impact/on_concrete_02",
+"impact/pipe_slap_01",
+"impact/thump_low_06",
+"impact/thump_low_13",
+"x/slap_water_3",
+"x/slap_water_4",
+"x/slap_water_5",
+"x/splash_cement",
+"x/splash_water"
+],
+"floors/neon_heights/slam_03": [
+"foot/concrete_heavy_02",
+"foot/concrete_heavy_04",
+"impact/concrete_slam_01",
+"impact/on_concrete_02",
+"impact/pipe_slap_01",
+"impact/thump_low_13",
+"percussion/bassdrum_hit_f_01",
+"x/slap_water_3",
+"x/slap_water_4",
+"x/slap_water_5",
+"x/splash_cement",
+"x/splash_water"
+],
+"floors/neon_heights/slam_04": [
+"foot/concrete_heavy_02",
+"impact/concrete_slam_01",
+"impact/on_concrete_03",
+"impact/pipe_slap_01",
+"impact/thump_low_15",
+"percussion/bassdrum_hit_ff_01",
+"x/slap_water_2",
+"x/slap_water_5",
+"x/splash_cement",
+"x/splash_water"
+],
+"floors/neon_heights/slam_05": [
+"foot/concrete_heavy_04",
+"impact/concrete_slam_01",
+"impact/pipe_fist_04",
+"impact/pipe_slap_01",
+"impact/thump_low_11",
+"percussion/bassdrum_hit_ff_01",
+"x/slap_water_4",
+"x/slap_water_5",
+"x/splash_cement",
+"x/splash_water"
+],
+"floors/neon_heights/wall_01": [
+"impact/car_door_02",
+"x/radiator_spoons",
+"x/slap_water_1"
+],
+"floors/neon_heights/wall_02": [
+"impact/door_slam_02",
+"x/radiator_spoons",
+"x/splash_water"
+],
+"floors/neon_heights/wall_03": [
+"impact/dumpster_01",
+"x/radiator_spoons",
+"x/slap_water_3"
+],
+"floors/neon_heights/wall_04": [
+"impact/car_hood_01",
+"x/radiator_spoons",
+"x/slap_water_2"
+],
+"floors/sunset_shrine/fall_01": [
+"impact/pipe_fist_02",
+"impact/thump_low_15",
+"percussion/bassdrum_hit_f_01",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/stone_drop"
+],
+"floors/sunset_shrine/fall_02": [
+"foot/concrete_heavy_07",
+"impact/thump_low_15",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/fall_03": [
+"foot/concrete_heavy_07",
+"impact/thump_low_11",
+"impact/thump_low_16",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/fall_04": [
+"impact/concrete_slam_02",
+"impact/thump_low_13",
+"impact/thump_low_15",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/part_01": [
+"impact/on_concrete_05",
+"impact/pipe_fist_02",
+"impact/steel_on_steel_04",
+"x/hammer_stone",
+"x/stone_drop"
+],
+"floors/sunset_shrine/part_02": [
+"impact/disk_bang_04",
+"impact/on_concrete_05",
+"impact/thump_low_15",
+"x/hammer_stone",
+"x/stone_drop"
+],
+"floors/sunset_shrine/part_03": [
+"foot/concrete_heavy_07",
+"impact/disk_bang_04",
+"impact/on_concrete_08",
+"x/hammer_stone",
+"x/stone_drop"
+],
+"floors/sunset_shrine/part_04": [
+"impact/on_concrete_06",
+"impact/on_concrete_08",
+"impact/thump_low_16",
+"x/hammer_stone",
+"x/stone_drop"
+],
+"floors/sunset_shrine/part_05": [
+"impact/concrete_slam_02",
+"impact/on_concrete_06",
+"impact/steel_on_steel_04",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/slam_01": [
+"impact/concrete_slam_02",
+"impact/thump_low_13",
+"impact/thump_low_16",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/slam_02": [
+"impact/concrete_slam_02",
+"impact/pipe_fist_02",
+"impact/thump_low_06",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/slam_03": [
+"impact/pipe_fist_02",
+"impact/thump_low_15",
+"percussion/bassdrum_hit_f_01",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/slam_04": [
+"foot/concrete_heavy_07",
+"impact/thump_low_15",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/slam_05": [
+"foot/concrete_heavy_07",
+"impact/thump_low_11",
+"impact/thump_low_16",
+"scrape/rock_01",
+"x/hammer_stone",
+"x/pebbles",
+"x/stone_drop"
+],
+"floors/sunset_shrine/wall_01": [
+"impact/steel_on_wood_01",
+"x/branch_crack_1",
+"x/hammer_stone",
+"x/pebbles"
+],
+"floors/sunset_shrine/wall_02": [
+"debris/rocks_bag_01",
+"debris/rocks_bucket_01",
+"foot/stone_step_02",
+"x/branches_1",
+"x/hammer_stone"
+],
+"floors/sunset_shrine/wall_03": [
+"foot/stone_step_01",
+"x/branch_crack_2",
+"x/hammer_stone",
+"x/pebbles"
+],
+"floors/sunset_shrine/wall_04": [
+"debris/rocks_bag_01",
+"debris/rocks_bucket_01",
+"impact/steel_on_wood_01",
+"x/branches_2",
+"x/hammer_stone"
+],
+"impacts/arcs_01": [
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/arcs_02": [
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/arcs_03": [
+"electric/crackle_01",
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/arcs_04": [
+"electric/crackle_01",
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/arcs_05": [
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/arcs_06": [
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/arcs_07": [
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/arcs_08": [
+"electric/crackle_01",
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/arcs_09": [
+"electric/hum_buzz_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01"
+],
+"impacts/backhand_01": [
+"impact/pipe_slap_01",
+"impact/steel_on_steel_01",
+"impact/steel_on_steel_02",
+"impact/steel_on_steel_03",
+"impact/steel_on_steel_04"
+],
+"impacts/backhand_02": [
+"impact/sheet_hit_05",
+"impact/steel_on_steel_05",
+"impact/steel_on_steel_06",
+"impact/steel_on_steel_07",
+"impact/steel_on_steel_08"
+],
+"impacts/backhand_03": [
+"impact/barrel_drum_04",
+"impact/disk_bang_01",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/steel_on_steel_01"
+],
+"impacts/backhand_04": [
+"impact/sheet_hit_07",
+"impact/steel_on_steel_02",
+"impact/steel_on_steel_03",
+"impact/steel_on_steel_04",
+"impact/steel_on_steel_05"
+],
+"impacts/backhand_05": [
+"impact/barrel_drum_02",
+"impact/disk_bang_04",
+"impact/steel_on_steel_06",
+"impact/steel_on_steel_07",
+"impact/steel_on_steel_08"
+],
+"impacts/bolts_01": [
+"debris/part_fall_01",
+"impact/angle_iron_02",
+"impact/clank_03",
+"impact/steel_bundle_01"
+],
+"impacts/bolts_02": [
+"debris/scrap_rummage_01",
+"debris/toolbox_01",
+"impact/angle_iron_01",
+"impact/on_concrete_04"
+],
+"impacts/bolts_03": [
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_03",
+"impact/clank_05",
+"impact/steel_bundle_01"
+],
+"impacts/bolts_04": [
+"debris/part_fall_01",
+"debris/scrap_rummage_01",
+"debris/toolbox_01",
+"impact/on_concrete_04"
+],
+"impacts/bolts_05": [
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_05",
+"impact/steel_bundle_01"
+],
+"impacts/bolts_06": [
+"debris/part_fall_01",
+"debris/scrap_rummage_01",
+"debris/toolbox_01",
+"impact/angle_iron_02",
+"impact/clank_03",
+"impact/steel_bundle_01"
+],
+"impacts/bolts_07": [
+"impact/angle_iron_01",
+"impact/clank_05",
+"impact/on_concrete_04",
+"impact/steel_bundle_01"
+],
+"impacts/buckle_01": [
+"impact/box_hit_01",
+"tear/can_crunch_08"
+],
+"impacts/buckle_02": [
+"impact/box_hit_03",
+"impact/car_crash_01"
+],
+"impacts/buckle_03": [
+"impact/smash_01",
+"tear/can_crunch_09"
+],
+"impacts/buckle_04": [
+"impact/dumpster_01",
+"tear/can_crunch_07"
+],
+"impacts/buckle_05": [
+"impact/box_hit_01",
+"tear/can_crunch_08"
+],
+"impacts/buckle_06": [
+"impact/box_hit_03",
+"impact/car_crash_01"
+],
+"impacts/buckle_07": [
+"impact/smash_01",
+"tear/can_crunch_09"
+],
+"impacts/buckle_08": [
+"impact/dumpster_01",
+"tear/can_crunch_07"
+],
+"impacts/carry_01": [
+"hydraulic/loader_relief_02",
+"impact/sheet_hit_01",
+"impact/sheet_hit_02",
+"stress/spring_door_01"
+],
+"impacts/carry_02": [
+"hydraulic/loader_relief_01",
+"impact/sheet_hit_02",
+"impact/sheet_hit_03",
+"stress/train_brake_01"
+],
+"impacts/carry_03": [
+"hydraulic/loader_relief_02",
+"impact/sheet_hit_03",
+"impact/sheet_hit_04",
+"stress/closet_door_01"
+],
+"impacts/clash_01": [
+"impact/box_hit_01",
+"impact/metal_bang_03",
+"impact/steel_on_steel_05",
+"impact/steel_on_steel_06"
+],
+"impacts/clash_02": [
+"impact/car_crash_01",
+"impact/metal_bang_04",
+"impact/steel_on_steel_06",
+"impact/steel_on_steel_07"
+],
+"impacts/clash_03": [
+"impact/disk_bang_02",
+"impact/smash_01",
+"impact/steel_on_steel_07",
+"impact/steel_on_steel_08"
+],
+"impacts/clash_04": [
+"impact/disk_bang_04",
+"impact/hung_metal_07",
+"impact/steel_on_steel_08",
+"tear/can_crunch_07"
+],
+"impacts/contact/hard_01": [
+"impact/hung_metal_07",
+"impact/pipe_slap_01",
+"impact/steel_on_steel_05"
+],
+"impacts/contact/hard_02": [
+"foot/metal_step_01",
+"impact/hung_metal_01",
+"impact/steel_on_steel_06"
+],
+"impacts/contact/hard_03": [
+"impact/hollow_thud_01",
+"impact/hung_metal_05",
+"impact/steel_on_steel_07"
+],
+"impacts/contact/hard_04": [
+"impact/hung_metal_02",
+"impact/steel_on_steel_08",
+"impact/thud_metallic_01"
+],
+"impacts/contact/hard_05": [
+"impact/disk_bang_04",
+"impact/hollow_thud_03",
+"impact/hung_metal_09"
+],
+"impacts/contact/hard_06": [
+"impact/disk_bang_05",
+"impact/hung_metal_06",
+"impact/on_concrete_01"
+],
+"impacts/contact/hard_07": [
+"impact/disk_bang_01",
+"impact/hollow_thud_04",
+"impact/hung_metal_03"
+],
+"impacts/contact/hard_08": [
+"foot/metal_step_02",
+"impact/hung_metal_04",
+"impact/steel_on_steel_01"
+],
+"impacts/contact/hard_09": [
+"impact/hollow_thud_02",
+"impact/hung_metal_08",
+"impact/steel_on_steel_02"
+],
+"impacts/contact/light_01": [
+"impact/hollow_thud_03",
+"impact/pipe_slap_01",
+"impact/steel_on_steel_01"
+],
+"impacts/contact/light_02": [
+"foot/metal_step_01",
+"impact/steel_on_steel_02"
+],
+"impacts/contact/light_03": [
+"impact/hollow_thud_01",
+"impact/steel_on_steel_03"
+],
+"impacts/contact/light_04": [
+"foot/metal_step_02",
+"impact/steel_on_steel_04",
+"impact/thud_metallic_01"
+],
+"impacts/contact/light_05": [
+"impact/hollow_thud_03",
+"impact/steel_on_steel_05"
+],
+"impacts/contact/light_06": [
+"impact/on_concrete_01",
+"impact/steel_on_steel_06"
+],
+"impacts/contact/light_07": [
+"foot/metal_step_01",
+"impact/hollow_thud_04",
+"impact/steel_on_steel_07"
+],
+"impacts/contact/light_08": [
+"foot/metal_step_02",
+"impact/steel_on_steel_08"
+],
+"impacts/contact/light_09": [
+"impact/disk_bang_04",
+"impact/hollow_thud_02"
+],
+"impacts/contact/sole_01": [
+"foot/metal_step_01",
+"impact/car_door_02",
+"impact/thump_low_01",
+"impact/thump_low_02",
+"scrape/rock_01"
+],
+"impacts/contact/sole_02": [
+"debris/rocks_bag_01",
+"impact/box_hit_04",
+"impact/concrete_slam_02",
+"impact/door_slam_01"
+],
+"impacts/contact/sole_03": [
+"foot/concrete_heavy_02",
+"foot/metal_step_02",
+"impact/thump_low_03",
+"impact/thump_low_04",
+"scrape/rock_01"
+],
+"impacts/contact/sole_04": [
+"debris/rocks_bag_01",
+"impact/on_concrete_06",
+"impact/pipe_fist_04",
+"impact/plastic_drum_05",
+"impact/thump_low_05"
+],
+"impacts/contact/sole_05": [
+"foot/concrete_heavy_01",
+"foot/concrete_heavy_06",
+"impact/thump_low_02",
+"scrape/rock_01"
+],
+"impacts/contact/sole_06": [
+"debris/rocks_bag_01",
+"foot/metal_step_01",
+"impact/car_door_02",
+"impact/pipe_fist_01",
+"impact/thump_low_13"
+],
+"impacts/contact/sole_07": [
+"impact/box_hit_04",
+"impact/door_slam_01",
+"impact/pipe_fist_02",
+"impact/thump_low_03",
+"scrape/rock_01"
+],
+"impacts/contact/sole_08": [
+"debris/rocks_bag_01",
+"foot/concrete_heavy_02",
+"foot/metal_step_02",
+"impact/thump_low_01",
+"impact/thump_low_05"
+],
+"impacts/fluid_01": [
+"hydraulic/loader_relief_01",
+"steam/burst_05",
+"steam/hiss_01"
+],
+"impacts/fluid_02": [
+"hydraulic/loader_relief_02",
+"pneumatic/air_brake_04",
+"pneumatic/air_burst_02"
+],
+"impacts/fluid_03": [
+"hydraulic/loader_relief_01",
+"steam/burst_01",
+"steam/hiss_03"
+],
+"impacts/fluid_04": [
+"hydraulic/loader_relief_02",
+"pneumatic/air_burst_01",
+"steam/burst_07"
+],
+"impacts/fragments_01": [
+"debris/part_fall_01",
+"debris/scrap_rattle_01",
+"x/shed_door"
+],
+"impacts/fragments_02": [
+"debris/toolbox_01",
+"impact/angle_iron_01"
+],
+"impacts/fragments_03": [
+"impact/on_concrete_04"
+],
+"impacts/fragments_04": [
+"x/shed_door"
+],
+"impacts/fragments_05": [
+"debris/toolbox_01",
+"impact/on_concrete_07"
+],
+"impacts/fragments_06": [
+"impact/clank_03"
+],
+"impacts/fragments_07": [
+"debris/scrap_rattle_01"
+],
+"impacts/fragments_08": [
+"impact/angle_iron_01",
+"impact/on_concrete_07"
+],
+"impacts/fragments_09": [
+"impact/on_concrete_05"
+],
+"impacts/frame_01": [
+"hydraulic/loader_shake_02",
+"impact/disk_bang_04"
+],
+"impacts/frame_02": [
+"hydraulic/loader_shake_02",
+"impact/disk_bang_05",
+"x/shed_door"
+],
+"impacts/frame_03": [
+"hydraulic/loader_shake_02",
+"impact/disk_bang_01",
+"impact/disk_bang_05"
+],
+"impacts/frame_04": [
+"hydraulic/loader_shake_02",
+"impact/disk_bang_02",
+"impact/steel_on_steel_01"
+],
+"impacts/frame_05": [
+"hydraulic/loader_shake_02",
+"impact/disk_bang_04",
+"impact/steel_on_steel_02"
+],
+"impacts/frame_06": [
+"hydraulic/loader_shake_02",
+"impact/steel_on_steel_03",
+"x/shed_door"
+],
+"impacts/frame_07": [
+"hydraulic/loader_shake_02",
+"impact/disk_bang_05",
+"impact/steel_on_steel_04"
+],
+"impacts/grab_01": [
+"impact/box_hit_04",
+"impact/sheet_hit_01",
+"impact/steel_on_steel_03",
+"ratchet/hoist_pawl_01"
+],
+"impacts/grab_02": [
+"impact/sheet_hit_02",
+"impact/steel_on_steel_04",
+"mechanism/toolcase_01",
+"ratchet/hoist_pawl_02"
+],
+"impacts/grab_03": [
+"impact/car_door_03",
+"impact/sheet_hit_03",
+"impact/steel_on_steel_05",
+"mechanism/toolcase_02"
+],
+"impacts/grab_04": [
+"gear/column_shift_01",
+"impact/sheet_hit_04",
+"impact/steel_on_steel_06",
+"mechanism/drawer_01"
+],
+"impacts/guard_01": [
+"impact/steel_on_steel_02",
+"pneumatic/exhaust_vent_01",
+"ratchet/hoist_pawl_02"
+],
+"impacts/guard_02": [
+"gear/column_shift_01",
+"impact/steel_on_steel_03",
+"pneumatic/exhaust_vent_02"
+],
+"impacts/guard_03": [
+"impact/steel_on_steel_04",
+"mechanism/drawer_01",
+"pneumatic/exhaust_vent_08"
+],
+"impacts/guard_04": [
+"impact/steel_on_steel_05",
+"pneumatic/exhaust_vent_06",
+"ratchet/hoist_pawl_02"
+],
+"impacts/guard_05": [
+"gear/column_shift_01",
+"impact/steel_on_steel_06",
+"pneumatic/exhaust_vent_01"
+],
+"impacts/guard_06": [
+"impact/steel_on_steel_07",
+"mechanism/drawer_01",
+"pneumatic/exhaust_vent_08"
+],
+"impacts/guard_07": [
+"impact/steel_on_steel_08",
+"pneumatic/exhaust_vent_02",
+"ratchet/hoist_pawl_02"
+],
+"impacts/guard_08": [
+"gear/column_shift_01",
+"impact/disk_bang_04",
+"impact/steel_on_steel_04",
+"pneumatic/exhaust_vent_07"
+],
+"impacts/guard_09": [
+"impact/disk_bang_05",
+"impact/steel_on_steel_05",
+"mechanism/drawer_01",
+"pneumatic/exhaust_vent_05"
+],
+"impacts/guardbreak_01": [
+"impact/metal_bang_04",
+"steam/burst_05",
+"stress/closet_door_01",
+"tear/can_crunch_07",
+"tear/can_crunch_08"
+],
+"impacts/guardbreak_02": [
+"impact/box_hit_03",
+"impact/sheet_change_02",
+"pneumatic/air_burst_02",
+"stress/spring_door_01",
+"tear/can_crunch_08"
+],
+"impacts/guardbreak_03": [
+"impact/box_hit_03",
+"impact/thump_low_01",
+"steam/burst_07",
+"stress/spring_door_01",
+"tear/can_crunch_09"
+],
+"impacts/ko_01": [
+"hydraulic/loader_shake_02",
+"impact/box_hit_01",
+"impact/door_slam_01",
+"impact/metal_bang_02",
+"impact/metal_bang_04",
+"impact/sheet_change_02",
+"impact/sheet_hit_01",
+"impact/sheet_hit_05",
+"impact/sheet_hit_06",
+"impact/sheet_hit_07",
+"stress/ship_hinge_01"
+],
+"impacts/ko_02": [
+"hydraulic/loader_shake_02",
+"impact/barrel_drum_01",
+"impact/car_crash_01",
+"impact/metal_bang_02",
+"impact/metal_bang_03",
+"impact/metal_bang_04",
+"impact/sheet_change_02",
+"impact/sheet_hit_04",
+"impact/sheet_hit_05",
+"impact/thump_low_01",
+"impact/thump_low_04",
+"stress/train_brake_02"
+],
+"impacts/ko_03": [
+"hydraulic/loader_shake_02",
+"impact/barrel_drum_01",
+"impact/hung_metal_07",
+"impact/metal_bang_02",
+"impact/metal_bang_04",
+"impact/sheet_hit_01",
+"impact/sheet_hit_06",
+"impact/sheet_hit_07",
+"impact/smash_01",
+"impact/thump_low_01",
+"impact/thump_low_04",
+"scrape/gong_01"
+],
+"impacts/parry_01": [
+"impact/brake_drum_hung_04",
+"impact/disk_bang_04",
+"impact/disk_bang_05",
+"impact/metal_bang_04",
+"impact/sheet_hit_01",
+"scrape/disk_01"
+],
+"impacts/parry_02": [
+"impact/brake_disc_01",
+"impact/disk_bang_05",
+"impact/sheet_hit_02",
+"impact/thump_low_01",
+"scrape/fork_01",
+"x/shed_door"
+],
+"impacts/parry_03": [
+"impact/brake_drum_hung_03",
+"impact/disk_bang_01",
+"impact/disk_bang_04",
+"impact/hung_metal_07",
+"impact/sheet_hit_03",
+"scrape/metal_strokes_01"
+],
+"impacts/parry_04": [
+"impact/brake_disc_02",
+"impact/disk_bang_01",
+"impact/sheet_hit_04",
+"impact/steel_on_steel_01",
+"impact/thump_low_03",
+"scrape/disk_01"
+],
+"impacts/parry_05": [
+"impact/brake_drum_hung_02",
+"impact/disk_bang_02",
+"impact/door_slam_01",
+"impact/sheet_hit_05",
+"impact/steel_on_steel_02",
+"scrape/metal_strokes_02"
+],
+"impacts/rising_01": [
+"impact/steel_on_steel_01",
+"scrape/metal_strokes_02"
+],
+"impacts/rising_02": [
+"impact/steel_on_steel_02",
+"scrape/metal_strokes_01"
+],
+"impacts/rising_03": [
+"impact/steel_on_steel_03",
+"scrape/metal_strokes_02"
+],
+"impacts/rising_04": [
+"impact/steel_on_steel_04",
+"scrape/fork_01"
+],
+"impacts/rising_05": [
+"impact/steel_on_steel_05",
+"scrape/metal_strokes_01"
+],
+"impacts/settle_01": [
+"hydraulic/loader_shake_02",
+"stress/closet_door_01"
+],
+"impacts/settle_02": [
+"hydraulic/loader_shake_02",
+"impact/door_slam_01",
+"impact/metal_bang_03",
+"impact/sheet_hit_02",
+"impact/sheet_hit_06"
+],
+"impacts/settle_03": [
+"hydraulic/loader_shake_02",
+"impact/metal_bang_04",
+"impact/sheet_change_02",
+"impact/sheet_hit_07"
+],
+"impacts/settle_04": [
+"hydraulic/loader_shake_02",
+"impact/barrel_drum_01",
+"impact/sheet_change_02"
+],
+"impacts/shear/big_01": [
+"impact/angle_iron_01",
+"impact/box_hit_01",
+"impact/door_slam_01",
+"impact/hung_metal_07",
+"impact/metal_bang_04",
+"impact/sheet_hit_02",
+"impact/sheet_hit_04",
+"impact/sheet_hit_06",
+"impact/steel_on_steel_02",
+"impact/steel_on_steel_03",
+"impact/steel_on_steel_08",
+"impact/thump_low_04",
+"stress/train_brake_02"
+],
+"impacts/shear/big_02": [
+"impact/car_crash_01",
+"impact/door_slam_01",
+"impact/metal_bang_03",
+"impact/metal_bang_04",
+"impact/sheet_hit_01",
+"impact/sheet_hit_04",
+"impact/steel_on_steel_02",
+"impact/steel_on_steel_04",
+"impact/steel_on_steel_06",
+"impact/steel_on_steel_08",
+"impact/thump_low_01",
+"impact/thump_low_04",
+"stress/ship_hinge_01"
+],
+"impacts/shear/big_03": [
+"impact/barrel_drum_04",
+"impact/hung_metal_07",
+"impact/metal_bang_03",
+"impact/sheet_hit_06",
+"impact/smash_01",
+"impact/steel_on_steel_01",
+"impact/steel_on_steel_02",
+"impact/steel_on_steel_06",
+"impact/steel_on_steel_08",
+"impact/thump_low_01",
+"impact/thump_low_04",
+"stress/closet_door_01"
+],
+"impacts/shear/big_04": [
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/barrel_drum_04",
+"impact/door_slam_01",
+"impact/metal_bang_03",
+"impact/sheet_hit_01",
+"impact/sheet_hit_03",
+"impact/steel_on_steel_03",
+"impact/steel_on_steel_07",
+"impact/thump_low_02",
+"impact/thump_low_03",
+"stress/tram_squeal_02",
+"tear/can_crunch_07"
+],
+"impacts/shear/big_05": [
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/disk_bang_01",
+"impact/door_slam_01",
+"impact/sheet_change_02",
+"impact/sheet_hit_06",
+"impact/sheet_hit_07",
+"impact/steel_on_steel_06",
+"impact/steel_on_steel_07",
+"impact/thump_low_04",
+"scrape/on_stone_06",
+"tear/can_crunch_08"
+],
+"impacts/shear/big_06": [
+"impact/box_hit_03",
+"impact/hung_metal_07",
+"impact/metal_bang_04",
+"impact/sheet_hit_01",
+"impact/steel_on_steel_04",
+"impact/steel_on_steel_05",
+"impact/steel_on_steel_06",
+"impact/steel_on_steel_08",
+"impact/thump_low_02",
+"impact/thump_low_04",
+"stress/rusty_gate_01"
+],
+"impacts/shear/small_01": [
+"impact/box_hit_01",
+"impact/clank_02",
+"impact/sheet_hit_01",
+"impact/steel_on_steel_01",
+"impact/steel_on_steel_03",
+"stress/ship_hinge_01"
+],
+"impacts/shear/small_02": [
+"impact/car_crash_01",
+"impact/clank_04",
+"impact/sheet_hit_02",
+"impact/steel_on_steel_03",
+"impact/steel_on_steel_05",
+"stress/closet_door_01"
+],
+"impacts/shear/small_03": [
+"impact/clank_06",
+"impact/sheet_hit_03",
+"impact/smash_01",
+"impact/steel_on_steel_05",
+"impact/steel_on_steel_07",
+"stress/tram_squeal_02"
+],
+"impacts/shear/small_04": [
+"impact/clank_08",
+"impact/sheet_hit_04",
+"impact/steel_on_steel_01",
+"impact/steel_on_steel_07",
+"scrape/on_stone_06",
+"tear/can_crunch_07"
+],
+"impacts/shear/small_05": [
+"impact/clank_02",
+"impact/sheet_hit_05",
+"impact/steel_on_steel_01",
+"impact/steel_on_steel_03",
+"stress/rusty_gate_01",
+"tear/can_crunch_08"
+],
+"impacts/shell_01": [
+"impact/barrel_hit_01",
+"impact/jar_bang_01"
+],
+"impacts/shell_02": [
+"impact/barrel_hit_02",
+"impact/jar_bang_02"
+],
+"impacts/shell_03": [
+"impact/barrel_hit_03",
+"impact/jar_bang_03"
+],
+"impacts/shell_04": [
+"impact/barrel_hit_04",
+"impact/jar_bang_04"
+],
+"impacts/shell_05": [
+"impact/barrel_hit_05",
+"impact/jar_bang_05"
+],
+"impacts/skull_01": [
+"impact/barrel_hit_01",
+"impact/barrel_hit_04",
+"impact/jar_bang_01"
+],
+"impacts/skull_02": [
+"impact/barrel_hit_02",
+"impact/barrel_hit_05",
+"impact/jar_bang_02"
+],
+"impacts/skull_03": [
+"impact/barrel_hit_03",
+"impact/barrel_hit_06",
+"impact/jar_bang_03"
+],
+"impacts/skull_04": [
+"impact/barrel_hit_04",
+"impact/barrel_hit_07",
+"impact/jar_bang_04"
+],
+"impacts/skull_05": [
+"impact/barrel_hit_05",
+"impact/barrel_hit_08",
+"impact/jar_bang_05"
+],
+"impacts/slide_01": [
+"impact/steel_on_steel_03",
+"impact/thump_low_01",
+"scrape/metal_strokes_01"
+],
+"impacts/slide_02": [
+"impact/concrete_slam_02",
+"impact/steel_on_steel_04",
+"scrape/rock_01"
+],
+"impacts/slide_03": [
+"impact/steel_on_steel_05",
+"impact/thump_low_04",
+"scrape/metal_strokes_02"
+],
+"impacts/slide_04": [
+"impact/pipe_fist_04",
+"impact/steel_on_steel_06",
+"scrape/metal_strokes_01"
+],
+"impacts/slide_05": [
+"impact/steel_on_steel_07",
+"impact/thump_low_02",
+"scrape/rock_01"
+],
+"impacts/slide_06": [
+"impact/pipe_fist_01",
+"impact/steel_on_steel_08",
+"scrape/metal_strokes_02"
+],
+"impacts/stamp_01": [
+"impact/door_slam_01",
+"impact/thump_low_03"
+],
+"impacts/stamp_02": [
+"impact/door_slam_01",
+"impact/thump_low_04"
+],
+"impacts/stamp_03": [
+"impact/car_door_02",
+"impact/thump_low_04"
+],
+"impacts/stamp_04": [
+"impact/car_door_02",
+"impact/metal_bang_03"
+],
+"impacts/weight_01": [
+"impact/thump_low_01",
+"impact/thump_low_02"
+],
+"impacts/weight_02": [
+"impact/concrete_slam_02"
+],
+"impacts/weight_03": [
+"impact/thump_low_03",
+"impact/thump_low_04"
+],
+"impacts/weight_04": [
+"impact/pipe_fist_04",
+"impact/thump_low_05"
+],
+"impacts/weight_05": [
+"impact/thump_low_02"
+],
+"impacts/weight_06": [
+"impact/pipe_fist_01",
+"impact/thump_low_13"
+],
+"impacts/weight_07": [
+"impact/pipe_fist_02",
+"impact/thump_low_03"
+],
+"impacts/weight_08": [
+"impact/thump_low_01",
+"impact/thump_low_05"
+],
+"impacts/weight_09": [
+"impact/concrete_slam_01",
+"impact/concrete_slam_02"
+],
+"impacts/weight_10": [
+"impact/thump_low_04",
+"impact/thump_low_13"
+],
+"robots/anubis/charge_01": [
+"bell/gong_03",
+"debris/ringing_clicks_02",
+"debris/ringing_clicks_08",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_02",
+"percussion/bassdrum_rub10_01",
+"scrape/gong_01"
+],
+"robots/anubis/charge_02": [
+"bell/gong_03",
+"debris/ringing_clicks_02",
+"debris/ringing_clicks_08",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_02",
+"percussion/bassdrum_rub10_01",
+"scrape/gong_01"
+],
+"robots/anubis/charge_03": [
+"bell/gong_03",
+"debris/ringing_clicks_02",
+"debris/ringing_clicks_08",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_02",
+"percussion/bassdrum_rub10_01",
+"scrape/gong_01"
+],
+"robots/anubis/heavy_01": [
+"bell/hiroshima_peace_01",
+"impact/brake_disc_01",
+"impact/brake_drum_hung_03",
+"impact/hollow_thud_02"
+],
+"robots/anubis/heavy_02": [
+"bell/gong_sabi_02",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_03",
+"impact/hollow_thud_03"
+],
+"robots/anubis/heavy_03": [
+"bell/gong_sabi_02",
+"bell/hiroshima_peace_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_01",
+"impact/hollow_thud_02"
+],
+"robots/anubis/heavy_04": [
+"bell/gong_sabi_01",
+"bell/hiroshima_peace_01",
+"impact/brake_drum_hung_01",
+"impact/brake_drum_hung_04",
+"impact/hollow_thud_03"
+],
+"robots/anubis/heavy_05": [
+"bell/gong_sabi_01",
+"bell/hiroshima_peace_01",
+"impact/brake_disc_01",
+"impact/brake_drum_hung_04",
+"impact/hollow_thud_02"
+],
+"robots/anubis/heavy_06": [
+"bell/gong_sabi_02",
+"bell/hiroshima_peace_01",
+"impact/brake_drum_hung_01",
+"impact/brake_drum_hung_03",
+"impact/hollow_thud_03"
+],
+"robots/anubis/hit_01": [
+"bell/gong_sabi_02",
+"bell/hiroshima_peace_01",
+"debris/ringing_clicks_02",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_03",
+"impact/brake_drum_hung_04",
+"impact/door_slam_01",
+"impact/hollow_thud_02",
+"impact/pipe_fist_01"
+],
+"robots/anubis/hit_02": [
+"bell/gong_sabi_02",
+"debris/ringing_clicks_08",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_02",
+"impact/brake_drum_hung_03",
+"impact/hollow_thud_03",
+"impact/lid_ring_02",
+"impact/pipe_fist_02",
+"impact/thump_low_04"
+],
+"robots/anubis/hit_03": [
+"bell/gong_sabi_01",
+"bell/gong_sabi_02",
+"bell/hiroshima_peace_01",
+"debris/ringing_clicks_02",
+"debris/ringing_clicks_08",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_01",
+"impact/brake_drum_hung_02",
+"impact/brake_drum_hung_03",
+"impact/hollow_thud_02",
+"impact/metal_bang_03",
+"impact/pipe_fist_03"
+],
+"robots/anubis/hit_04": [
+"bell/gong_sabi_01",
+"bell/hiroshima_peace_01",
+"debris/ringing_clicks_02",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_01",
+"impact/brake_drum_hung_04",
+"impact/hollow_thud_03",
+"impact/pipe_fist_04",
+"impact/thump_low_02"
+],
+"robots/anubis/light_01": [
+"bell/hiroshima_peace_01",
+"impact/brake_disc_01",
+"impact/brake_drum_hung_03",
+"impact/hollow_thud_02"
+],
+"robots/anubis/light_02": [
+"bell/gong_sabi_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_03",
+"impact/hollow_thud_03"
+],
+"robots/anubis/light_03": [
+"bell/hiroshima_peace_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_01",
+"impact/hollow_thud_02"
+],
+"robots/anubis/light_04": [
+"bell/gong_sabi_02",
+"impact/brake_drum_hung_01",
+"impact/brake_drum_hung_04",
+"impact/hollow_thud_03"
+],
+"robots/anubis/light_05": [
+"bell/gong_sabi_02",
+"bell/hiroshima_peace_01",
+"impact/brake_disc_01",
+"impact/brake_drum_hung_04",
+"impact/hollow_thud_02"
+],
+"robots/anubis/light_06": [
+"bell/gong_sabi_01",
+"bell/hiroshima_peace_01",
+"impact/brake_drum_hung_01",
+"impact/brake_drum_hung_03",
+"impact/hollow_thud_03"
+],
+"robots/anubis/light_07": [
+"bell/gong_sabi_01",
+"bell/hiroshima_peace_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_04",
+"impact/hollow_thud_02"
+],
+"robots/anubis/loose_01": [
+"impact/brake_disc_01"
+],
+"robots/anubis/loose_02": [
+"bell/hand_nepal_01",
+"impact/brake_drum_hung_02"
+],
+"robots/anubis/loose_03": [
+"impact/brake_disc_02"
+],
+"robots/anubis/loose_04": [
+"bell/hand_nepal_01",
+"impact/brake_disc_01"
+],
+"robots/anubis/loose_05": [
+"impact/brake_drum_hung_04"
+],
+"robots/anubis/loose_06": [
+"impact/brake_disc_01",
+"impact/brake_disc_02"
+],
+"robots/anubis/loose_07": [
+"impact/brake_drum_hung_02"
+],
+"robots/anubis/loose_08": [
+"impact/brake_disc_02",
+"impact/brake_drum_hung_04"
+],
+"robots/anubis/loose_09": [
+"bell/hand_nepal_01"
+],
+"robots/anubis/release_01": [
+"bell/gong_01",
+"debris/ringing_clicks_02",
+"debris/ringing_clicks_08",
+"debris/rocks_bag_01",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_02",
+"impact/brake_drum_hung_03",
+"impact/pipe_fist_01"
+],
+"robots/anubis/release_02": [
+"bell/gong_sabi_01",
+"debris/ringing_clicks_02",
+"debris/ringing_clicks_08",
+"debris/rocks_bag_01",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_02",
+"impact/pipe_fist_02"
+],
+"robots/anubis/release_03": [
+"bell/gong_sabi_02",
+"debris/ringing_clicks_02",
+"debris/ringing_clicks_08",
+"debris/rocks_bag_01",
+"debris/scrap_rattle_03",
+"impact/brake_disc_01",
+"impact/brake_disc_02",
+"impact/brake_drum_hung_01",
+"impact/brake_drum_hung_02",
+"impact/pipe_fist_03"
+],
+"robots/brass/charge_01": [
+"gear/column_shift_01",
+"gear/column_shift_02",
+"mechanism/toolcase_02",
+"pneumatic/suction_vent_01",
+"steam/burst_06"
+],
+"robots/brass/charge_02": [
+"gear/column_shift_02",
+"mechanism/drawer_01",
+"mechanism/toolcase_01",
+"pneumatic/suction_vent_01",
+"steam/burst_06"
+],
+"robots/brass/charge_03": [
+"gear/column_shift_02",
+"pneumatic/suction_vent_01",
+"ratchet/hoist_pawl_01",
+"ratchet/hoist_pawl_02",
+"steam/burst_06"
+],
+"robots/brass/heavy_01": [
+"impact/barrel_boom_02",
+"impact/barrel_drum_01",
+"impact/barrel_drum_05",
+"impact/lid_ring_01",
+"steam/burst_08",
+"x/radiator_spoons"
+],
+"robots/brass/heavy_02": [
+"impact/barrel_drum_02",
+"impact/barrel_drum_06",
+"impact/lid_ring_04",
+"steam/burst_08",
+"x/radiator_spoons",
+"x/radiator_tap"
+],
+"robots/brass/heavy_03": [
+"impact/barrel_drum_01",
+"impact/barrel_drum_03",
+"impact/lid_ring_02",
+"steam/burst_08",
+"x/radiator_spoons",
+"x/radiator_tap"
+],
+"robots/brass/heavy_04": [
+"impact/barrel_drum_02",
+"impact/barrel_drum_04",
+"impact/lid_ring_01",
+"impact/metal_boom_01",
+"steam/burst_08",
+"x/radiator_spoons"
+],
+"robots/brass/heavy_05": [
+"impact/barrel_boom_01",
+"impact/barrel_drum_03",
+"impact/barrel_drum_05",
+"impact/lid_ring_04",
+"steam/burst_08",
+"x/radiator_spoons"
+],
+"robots/brass/heavy_06": [
+"impact/barrel_boom_02",
+"impact/barrel_drum_04",
+"impact/barrel_drum_06",
+"impact/lid_ring_02",
+"steam/burst_08",
+"x/radiator_spoons"
+],
+"robots/brass/hit_01": [
+"impact/barrel_boom_02",
+"impact/barrel_drum_01",
+"impact/barrel_drum_05",
+"impact/lid_ring_01",
+"impact/metal_bang_04",
+"impact/steel_on_steel_01",
+"impact/thump_low_01",
+"impact/thump_low_02",
+"steam/burst_01",
+"steam/burst_08",
+"x/radiator_spoons"
+],
+"robots/brass/hit_02": [
+"impact/barrel_drum_02",
+"impact/barrel_drum_06",
+"impact/concrete_slam_02",
+"impact/lid_ring_04",
+"impact/steel_on_steel_02",
+"impact/thump_low_01",
+"steam/burst_02",
+"steam/burst_08",
+"x/radiator_spoons",
+"x/radiator_tap"
+],
+"robots/brass/hit_03": [
+"impact/barrel_drum_01",
+"impact/barrel_drum_03",
+"impact/hung_metal_07",
+"impact/lid_ring_02",
+"impact/steel_on_steel_03",
+"impact/thump_low_03",
+"impact/thump_low_04",
+"steam/burst_08",
+"steam/hiss_01",
+"x/radiator_spoons",
+"x/radiator_tap"
+],
+"robots/brass/hit_04": [
+"impact/barrel_drum_02",
+"impact/barrel_drum_04",
+"impact/lid_ring_01",
+"impact/metal_boom_01",
+"impact/pipe_fist_04",
+"impact/steel_on_steel_04",
+"impact/thump_low_03",
+"impact/thump_low_05",
+"steam/burst_06",
+"steam/burst_08",
+"x/radiator_spoons"
+],
+"robots/brass/light_01": [
+"impact/barrel_drum_01",
+"impact/barrel_drum_05",
+"impact/lid_ring_01",
+"impact/metal_boom_01"
+],
+"robots/brass/light_02": [
+"impact/barrel_boom_01",
+"impact/barrel_drum_02",
+"impact/barrel_drum_06",
+"impact/lid_ring_04"
+],
+"robots/brass/light_03": [
+"impact/barrel_boom_02",
+"impact/barrel_drum_01",
+"impact/barrel_drum_03",
+"impact/lid_ring_02"
+],
+"robots/brass/light_04": [
+"impact/barrel_drum_02",
+"impact/barrel_drum_04",
+"impact/lid_ring_01",
+"x/radiator_tap"
+],
+"robots/brass/light_05": [
+"impact/barrel_drum_03",
+"impact/barrel_drum_05",
+"impact/lid_ring_04",
+"x/radiator_tap"
+],
+"robots/brass/light_06": [
+"impact/barrel_drum_04",
+"impact/barrel_drum_06",
+"impact/lid_ring_02",
+"impact/metal_boom_01"
+],
+"robots/brass/light_07": [
+"impact/barrel_boom_01",
+"impact/barrel_drum_01",
+"impact/barrel_drum_02",
+"impact/lid_ring_01"
+],
+"robots/brass/loose_01": [
+"x/radiator_spoons"
+],
+"robots/brass/loose_02": [
+"x/radiator_spoons"
+],
+"robots/brass/loose_03": [
+"x/radiator_spoons"
+],
+"robots/brass/loose_04": [
+"x/radiator_spoons"
+],
+"robots/brass/loose_05": [
+"x/radiator_spoons"
+],
+"robots/brass/loose_06": [
+"x/radiator_spoons"
+],
+"robots/brass/loose_07": [
+"x/radiator_spoons"
+],
+"robots/brass/loose_08": [
+"x/radiator_spoons"
+],
+"robots/brass/loose_09": [
+"x/radiator_spoons"
+],
+"robots/brass/release_01": [
+"impact/barrel_drum_01",
+"impact/metal_boom_01",
+"pneumatic/exhaust_vent_05",
+"steam/burst_01"
+],
+"robots/brass/release_02": [
+"impact/barrel_boom_01",
+"impact/barrel_drum_02",
+"pneumatic/exhaust_vent_06",
+"steam/burst_05"
+],
+"robots/brass/release_03": [
+"impact/barrel_boom_02",
+"impact/barrel_drum_03",
+"pneumatic/exhaust_vent_07",
+"steam/burst_02"
+],
+"robots/echo/charge_01": [
+"ratchet/coaster_lift_01",
+"spring/release_01",
+"sweep/stick_01",
+"sweep/stick_02",
+"x/plastic_slam_1"
+],
+"robots/echo/charge_02": [
+"ratchet/coaster_lift_02",
+"spring/scissor_spring_01",
+"sweep/stick_02",
+"sweep/stick_03",
+"x/plastic_slam_2"
+],
+"robots/echo/charge_03": [
+"ratchet/coaster_lift_01",
+"spring/scissor_spring_02",
+"sweep/stick_01",
+"sweep/stick_03",
+"x/plastic_tap_2"
+],
+"robots/echo/heavy_01": [
+"impact/plastic_drum_01",
+"impact/plastic_drum_02",
+"impact/plastic_drum_03",
+"spring/scissor_spring_01",
+"x/plastic_slam_1"
+],
+"robots/echo/heavy_02": [
+"impact/plastic_drum_02",
+"impact/plastic_drum_04",
+"impact/plastic_drum_06",
+"spring/scissor_spring_02",
+"x/plastic_slam_2"
+],
+"robots/echo/heavy_03": [
+"impact/plastic_drum_03",
+"impact/plastic_drum_04",
+"impact/plastic_drum_05",
+"spring/scissor_spring_03",
+"x/plastic_tap_2"
+],
+"robots/echo/heavy_04": [
+"impact/plastic_drum_02",
+"impact/plastic_drum_06",
+"spring/scissor_spring_04",
+"x/plastic_bin",
+"x/plastic_slam_4"
+],
+"robots/echo/heavy_05": [
+"impact/plastic_drum_01",
+"impact/plastic_drum_03",
+"impact/plastic_drum_04",
+"spring/scissor_spring_05",
+"x/plastic_slam_3"
+],
+"robots/echo/heavy_06": [
+"impact/plastic_drum_02",
+"impact/plastic_drum_05",
+"impact/plastic_drum_06",
+"spring/scissor_spring_01",
+"x/plastic_slam_1"
+],
+"robots/echo/hit_01": [
+"impact/metal_bang_04",
+"impact/plastic_drum_01",
+"impact/plastic_drum_02",
+"impact/plastic_drum_03",
+"impact/sheet_hit_01",
+"pneumatic/air_burst_02",
+"spring/scissor_spring_01",
+"spring/scissor_spring_04",
+"x/plastic_bin",
+"x/plastic_slam_1"
+],
+"robots/echo/hit_02": [
+"impact/plastic_drum_02",
+"impact/plastic_drum_04",
+"impact/plastic_drum_06",
+"impact/sheet_hit_02",
+"impact/thump_low_01",
+"pneumatic/air_burst_02",
+"spring/scissor_spring_02",
+"spring/scissor_spring_05",
+"x/plastic_slam_2"
+],
+"robots/echo/hit_03": [
+"impact/hung_metal_07",
+"impact/plastic_drum_01",
+"impact/plastic_drum_03",
+"impact/plastic_drum_04",
+"impact/plastic_drum_05",
+"impact/sheet_hit_03",
+"pneumatic/air_burst_02",
+"spring/scissor_spring_03",
+"x/plastic_tap_2",
+"x/screen_door_spring"
+],
+"robots/echo/hit_04": [
+"impact/plastic_drum_02",
+"impact/plastic_drum_06",
+"impact/sheet_hit_04",
+"impact/thump_low_03",
+"pneumatic/air_burst_02",
+"spring/scissor_spring_04",
+"x/plastic_bin",
+"x/plastic_slam_4",
+"x/screen_door_spring"
+],
+"robots/echo/light_01": [
+"impact/plastic_drum_03",
+"spring/scissor_spring_01",
+"x/plastic_bin",
+"x/plastic_slam_1"
+],
+"robots/echo/light_02": [
+"impact/plastic_drum_01",
+"impact/plastic_drum_06",
+"spring/scissor_spring_02",
+"x/plastic_slam_2"
+],
+"robots/echo/light_03": [
+"impact/plastic_drum_02",
+"impact/plastic_drum_03",
+"spring/scissor_spring_03",
+"x/plastic_tap_2"
+],
+"robots/echo/light_04": [
+"impact/plastic_drum_04",
+"impact/plastic_drum_06",
+"spring/scissor_spring_04",
+"x/plastic_slam_4"
+],
+"robots/echo/light_05": [
+"impact/plastic_drum_03",
+"impact/plastic_drum_05",
+"spring/scissor_spring_05",
+"x/plastic_slam_3"
+],
+"robots/echo/light_06": [
+"impact/plastic_drum_06",
+"spring/scissor_spring_01",
+"x/plastic_bin",
+"x/plastic_slam_1"
+],
+"robots/echo/light_07": [
+"impact/plastic_drum_01",
+"impact/plastic_drum_03",
+"spring/scissor_spring_02",
+"x/plastic_slam_2"
+],
+"robots/echo/loose_01": [
+"spring/scissor_spring_01"
+],
+"robots/echo/loose_02": [
+"spring/scissor_spring_02",
+"spring/scissor_spring_04"
+],
+"robots/echo/loose_03": [
+"spring/scissor_spring_01",
+"spring/scissor_spring_03",
+"spring/scissor_spring_05"
+],
+"robots/echo/loose_04": [
+"spring/scissor_spring_04"
+],
+"robots/echo/loose_05": [
+"spring/scissor_spring_05"
+],
+"robots/echo/loose_06": [
+"spring/scissor_spring_02",
+"spring/scissor_spring_04",
+"x/plastic_tap_2"
+],
+"robots/echo/loose_07": [
+"spring/scissor_spring_01"
+],
+"robots/echo/loose_08": [
+"spring/scissor_spring_02",
+"spring/scissor_spring_04",
+"x/plastic_tap_2"
+],
+"robots/echo/loose_09": [
+"spring/scissor_spring_03",
+"spring/scissor_spring_05"
+],
+"robots/echo/release_01": [
+"spring/scissor_spring_03",
+"sweep/stick_03",
+"x/plastic_tap_2"
+],
+"robots/echo/release_02": [
+"spring/scissor_spring_04",
+"sweep/stick_02",
+"x/plastic_slam_4"
+],
+"robots/echo/release_03": [
+"spring/scissor_spring_05",
+"sweep/stick_03",
+"x/plastic_slam_3"
+],
+"robots/frost/charge_01": [
+"ice/crack_06",
+"impact/lid_ring_03",
+"mechanism/lead_screw_vise_02",
+"steam/hiss_04"
+],
+"robots/frost/charge_02": [
+"ice/crack_06",
+"impact/lid_ring_03",
+"mechanism/lead_screw_vise_02",
+"steam/hiss_01"
+],
+"robots/frost/charge_03": [
+"ice/crack_06",
+"impact/lid_ring_03",
+"mechanism/lead_screw_vise_02",
+"steam/hiss_02"
+],
+"robots/frost/heavy_01": [
+"ice/break_01",
+"ice/smash_01",
+"ice/smash_05",
+"impact/barrel_hit_10",
+"impact/brake_drum_01",
+"impact/thump_low_13",
+"x/cups_2",
+"x/cups_3",
+"x/cups_4",
+"x/cups_7"
+],
+"robots/frost/heavy_02": [
+"ice/crack_03",
+"ice/crack_04",
+"ice/smash_01",
+"impact/barrel_hit_09",
+"impact/barrel_hit_12",
+"impact/thump_low_14",
+"x/cups_2",
+"x/cups_3",
+"x/cups_5",
+"x/cups_8"
+],
+"robots/frost/heavy_03": [
+"ice/break_01",
+"ice/smash_01",
+"ice/smash_04",
+"impact/barrel_hit_14",
+"impact/brake_drum_03",
+"impact/thump_low_15",
+"x/cups_3",
+"x/cups_4",
+"x/cups_7",
+"x/cups_8"
+],
+"robots/frost/heavy_04": [
+"ice/crack_04",
+"ice/crack_06",
+"ice/smash_01",
+"impact/barrel_hit_10",
+"impact/barrel_hit_11",
+"impact/thump_low_13",
+"x/cups_2",
+"x/cups_5",
+"x/cups_7",
+"x/cups_8"
+],
+"robots/frost/heavy_05": [
+"ice/break_01",
+"ice/crack_04",
+"ice/smash_03",
+"impact/barrel_hit_12",
+"impact/brake_drum_04",
+"impact/thump_low_14",
+"x/cups_3",
+"x/cups_4",
+"x/cups_7",
+"x/cups_8"
+],
+"robots/frost/heavy_06": [
+"ice/crack_04",
+"ice/smash_01",
+"impact/barrel_hit_13",
+"impact/barrel_hit_14",
+"impact/thump_low_15",
+"x/cups_2",
+"x/cups_4",
+"x/cups_5",
+"x/cups_7"
+],
+"robots/frost/hit_01": [
+"ice/break_01",
+"ice/crack_04",
+"ice/crack_09",
+"ice/smash_01",
+"ice/smash_05",
+"impact/barrel_hit_10",
+"impact/brake_drum_01",
+"impact/metal_bang_04",
+"impact/thump_low_01",
+"impact/thump_low_02",
+"impact/thump_low_13",
+"x/cups_2",
+"x/cups_3",
+"x/cups_4",
+"x/cups_5",
+"x/cups_7",
+"x/cups_8",
+"x/vase_1"
+],
+"robots/frost/hit_02": [
+"ice/break_01",
+"ice/crack_03",
+"ice/crack_04",
+"ice/smash_01",
+"ice/smash_05",
+"impact/barrel_hit_09",
+"impact/barrel_hit_12",
+"impact/concrete_slam_02",
+"impact/thump_low_01",
+"impact/thump_low_14",
+"x/cups_2",
+"x/cups_3",
+"x/cups_4",
+"x/cups_5",
+"x/cups_7",
+"x/cups_8",
+"x/vase_1"
+],
+"robots/frost/hit_03": [
+"ice/break_01",
+"ice/crack_03",
+"ice/crack_04",
+"ice/smash_01",
+"ice/smash_04",
+"impact/barrel_hit_14",
+"impact/brake_drum_03",
+"impact/hung_metal_07",
+"impact/thump_low_03",
+"impact/thump_low_04",
+"impact/thump_low_15",
+"x/cups_2",
+"x/cups_3",
+"x/cups_4",
+"x/cups_5",
+"x/cups_7",
+"x/cups_8",
+"x/vase_1"
+],
+"robots/frost/hit_04": [
+"ice/break_01",
+"ice/crack_04",
+"ice/crack_06",
+"ice/smash_01",
+"ice/smash_03",
+"ice/smash_04",
+"impact/barrel_hit_10",
+"impact/barrel_hit_11",
+"impact/pipe_fist_04",
+"impact/thump_low_03",
+"impact/thump_low_05",
+"impact/thump_low_13",
+"x/cups_2",
+"x/cups_3",
+"x/cups_4",
+"x/cups_5",
+"x/cups_7",
+"x/cups_8",
+"x/vase_1"
+],
+"robots/frost/light_01": [
+"ice/smash_01",
+"impact/barrel_hit_10",
+"impact/brake_drum_01",
+"impact/thump_low_13",
+"x/cups_2",
+"x/cups_7"
+],
+"robots/frost/light_02": [
+"ice/crack_04",
+"ice/crack_09",
+"impact/barrel_hit_09",
+"impact/barrel_hit_12",
+"impact/thump_low_14",
+"x/cups_3",
+"x/cups_8"
+],
+"robots/frost/light_03": [
+"ice/smash_01",
+"ice/smash_05",
+"impact/barrel_hit_14",
+"impact/brake_drum_03",
+"impact/thump_low_15",
+"x/cups_4",
+"x/cups_7"
+],
+"robots/frost/light_04": [
+"ice/crack_03",
+"ice/crack_04",
+"impact/barrel_hit_10",
+"impact/barrel_hit_11",
+"impact/thump_low_13",
+"x/cups_5",
+"x/cups_8"
+],
+"robots/frost/light_05": [
+"ice/break_01",
+"ice/smash_04",
+"impact/barrel_hit_12",
+"impact/brake_drum_04",
+"impact/thump_low_14",
+"x/cups_4",
+"x/cups_7"
+],
+"robots/frost/light_06": [
+"ice/crack_04",
+"ice/crack_06",
+"impact/barrel_hit_13",
+"impact/barrel_hit_14",
+"impact/thump_low_15",
+"x/cups_2",
+"x/cups_5"
+],
+"robots/frost/light_07": [
+"ice/break_01",
+"ice/smash_03",
+"impact/barrel_hit_10",
+"impact/lid_ring_03",
+"impact/thump_low_13",
+"x/cups_3",
+"x/cups_4"
+],
+"robots/frost/loose_01": [
+"ice/break_01",
+"ice/break_02"
+],
+"robots/frost/loose_02": [
+"ice/break_02",
+"ice/crack_04"
+],
+"robots/frost/loose_03": [
+"ice/break_01"
+],
+"robots/frost/loose_04": [
+"ice/break_01",
+"ice/crack_01",
+"ice/crack_04"
+],
+"robots/frost/loose_05": [
+"ice/break_02",
+"ice/smash_03"
+],
+"robots/frost/loose_06": [
+"ice/break_01",
+"ice/break_02",
+"ice/crack_01"
+],
+"robots/frost/loose_07": [
+"ice/smash_03"
+],
+"robots/frost/loose_08": [
+"ice/break_01",
+"ice/break_02",
+"ice/smash_03"
+],
+"robots/frost/loose_09": [
+"ice/break_02",
+"ice/crack_04"
+],
+"robots/frost/release_01": [
+"ice/smash_01",
+"impact/brake_drum_01",
+"steam/burst_06"
+],
+"robots/frost/release_02": [
+"ice/smash_05",
+"impact/barrel_hit_09",
+"steam/burst_08"
+],
+"robots/frost/release_03": [
+"ice/smash_04",
+"impact/brake_drum_03",
+"steam/burst_02"
+],
+"robots/frost/wave_01": [
+"ice/break_02",
+"ice/crack_03",
+"ice/crack_06",
+"ice/crack_09",
+"ice/smash_01",
+"ice/smash_03",
+"ice/smash_04",
+"ice/smash_05",
+"steam/hiss_04"
+],
+"robots/frost/wave_02": [
+"ice/break_02",
+"ice/crack_03",
+"ice/crack_06",
+"ice/crack_09",
+"ice/smash_01",
+"ice/smash_03",
+"ice/smash_04",
+"ice/smash_05",
+"steam/hiss_04"
+],
+"robots/frost/wave_03": [
+"ice/break_02",
+"ice/crack_03",
+"ice/crack_06",
+"ice/crack_09",
+"ice/smash_01",
+"ice/smash_03",
+"ice/smash_04",
+"ice/smash_05",
+"steam/hiss_04"
+],
+"robots/halo/charge_01": [
+"airtool/drill_whine_01",
+"fire/forge_ignition_01",
+"fire/furnace_roar_01",
+"fire/torch_ignition_01",
+"jet/idle_01",
+"ratchet/drill_click_03",
+"scrape/disk_on_concrete_03",
+"steam/torch_flow_01"
+],
+"robots/halo/charge_02": [
+"airtool/drill_whine_01",
+"fire/forge_ignition_02",
+"fire/furnace_roar_01",
+"fire/torch_ignition_02",
+"jet/idle_01",
+"ratchet/drill_click_04",
+"scrape/disk_on_concrete_03",
+"steam/torch_flow_01"
+],
+"robots/halo/charge_03": [
+"airtool/drill_whine_01",
+"fire/forge_ignition_03",
+"fire/furnace_roar_01",
+"fire/torch_ignition_03",
+"jet/idle_01",
+"ratchet/drill_click_05",
+"scrape/disk_on_concrete_03",
+"steam/torch_flow_01"
+],
+"robots/halo/heavy_01": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/heavy_02": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/heavy_03": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter",
+"x/vase_1"
+],
+"robots/halo/heavy_04": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/heavy_05": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter",
+"x/vase_1"
+],
+"robots/halo/heavy_06": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/hit_01": [
+"airtool/drill_whine_01",
+"fire/furnace_roar_01",
+"impact/hollow_thud_02",
+"impact/steel_on_steel_03",
+"jet/idle_01",
+"scrape/disk_on_concrete_03",
+"steam/torch_flow_01",
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/hit_02": [
+"airtool/drill_whine_01",
+"fire/furnace_roar_01",
+"impact/hollow_thud_03",
+"impact/steel_on_steel_04",
+"jet/idle_01",
+"scrape/disk_on_concrete_03",
+"steam/torch_flow_01",
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/hit_03": [
+"airtool/drill_whine_01",
+"fire/furnace_roar_01",
+"impact/hollow_thud_04",
+"impact/steel_on_steel_05",
+"jet/idle_01",
+"scrape/disk_on_concrete_03",
+"steam/torch_flow_01",
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter",
+"x/vase_1"
+],
+"robots/halo/hit_04": [
+"airtool/drill_whine_01",
+"fire/furnace_roar_01",
+"impact/hollow_thud_02",
+"impact/steel_on_steel_06",
+"jet/idle_01",
+"scrape/disk_on_concrete_03",
+"steam/torch_flow_01",
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/light_01": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/light_02": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/vase_1"
+],
+"robots/halo/light_03": [
+"x/clay_pot",
+"x/tile_shatter"
+],
+"robots/halo/light_04": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/light_05": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter",
+"x/vase_1"
+],
+"robots/halo/light_06": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/light_07": [
+"x/clay_pot",
+"x/earthen_plate",
+"x/vase_1"
+],
+"robots/halo/loose_01": [
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/loose_02": [
+"x/earthen_plate"
+],
+"robots/halo/loose_03": [
+"x/tile_shatter"
+],
+"robots/halo/loose_04": [
+"x/tile_shatter"
+],
+"robots/halo/loose_05": [
+"x/earthen_plate"
+],
+"robots/halo/loose_06": [
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/loose_07": [
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/loose_08": [
+"x/earthen_plate",
+"x/tile_shatter"
+],
+"robots/halo/loose_09": [
+"x/tile_shatter"
+],
+"robots/halo/release_01": [
+"airtool/drill_whine_01",
+"debris/rocks_bucket_01",
+"fire/forge_ignition_01",
+"fire/furnace_roar_01",
+"jet/idle_01",
+"scrape/disk_on_concrete_03",
+"steam/burst_08",
+"steam/torch_flow_01",
+"x/pebbles"
+],
+"robots/halo/release_02": [
+"airtool/drill_whine_01",
+"debris/rocks_bucket_01",
+"fire/forge_ignition_02",
+"fire/furnace_roar_01",
+"jet/idle_01",
+"scrape/disk_on_concrete_03",
+"steam/burst_08",
+"steam/torch_flow_01",
+"x/pebbles"
+],
+"robots/halo/release_03": [
+"airtool/drill_whine_01",
+"debris/rocks_bucket_01",
+"fire/forge_ignition_03",
+"fire/furnace_roar_01",
+"jet/idle_01",
+"scrape/disk_on_concrete_03",
+"steam/burst_08",
+"steam/torch_flow_01",
+"x/pebbles"
+],
+"robots/onyx/charge_01": [
+"anvil/hammer_on_metal_01",
+"anvil/plate_3mm_01",
+"anvil/plate_3mm_02",
+"fire/coal_01",
+"fire/forge_ignition_01",
+"fire/furnace_roar_01",
+"fire/torch_ignition_01",
+"impact/disk_bang_02",
+"steam/torch_flow_01"
+],
+"robots/onyx/charge_02": [
+"anvil/hammer_on_metal_01",
+"anvil/hammer_on_metal_05",
+"anvil/plate_3mm_02",
+"fire/coal_01",
+"fire/forge_ignition_02",
+"fire/furnace_roar_01",
+"fire/torch_ignition_02",
+"impact/disk_bang_02",
+"steam/torch_flow_01"
+],
+"robots/onyx/charge_03": [
+"anvil/hammer_on_metal_03",
+"anvil/hammer_on_metal_05",
+"anvil/plate_3mm_02",
+"fire/coal_01",
+"fire/forge_ignition_03",
+"fire/furnace_roar_01",
+"fire/torch_ignition_03",
+"impact/disk_bang_02",
+"steam/torch_flow_01"
+],
+"robots/onyx/heavy_01": [
+"anvil/hot_steel_01",
+"impact/disk_bang_02",
+"impact/thump_low_11",
+"x/anvil_smith_1"
+],
+"robots/onyx/heavy_02": [
+"anvil/hot_steel_03",
+"impact/disk_bang_03",
+"impact/thump_low_12",
+"x/hammer_blows_2"
+],
+"robots/onyx/heavy_03": [
+"anvil/back_01",
+"anvil/hot_steel_02",
+"impact/thump_low_16",
+"x/hammer_blows_2"
+],
+"robots/onyx/heavy_04": [
+"anvil/horn_01",
+"anvil/hot_steel_01",
+"impact/thump_low_11",
+"x/hammer_blows_2"
+],
+"robots/onyx/heavy_05": [
+"impact/disk_bang_02",
+"impact/thump_low_12",
+"x/hammer_blows_2"
+],
+"robots/onyx/heavy_06": [
+"anvil/hot_steel_02",
+"anvil/hot_steel_03",
+"impact/thump_low_16",
+"x/anvil_smith_1"
+],
+"robots/onyx/hit_01": [
+"anvil/hot_steel_01",
+"anvil/hot_steel_02",
+"fire/furnace_roar_01",
+"fire/torch_ignition_01",
+"impact/car_crash_01",
+"impact/dumpster_01",
+"impact/metal_bang_04",
+"impact/sheet_change_01",
+"impact/steel_on_steel_04",
+"impact/steel_on_steel_05",
+"impact/steel_on_steel_06",
+"scrape/metal_strokes_01",
+"scrape/on_stone_01",
+"scrape/on_stone_02",
+"scrape/on_stone_03",
+"scrape/on_stone_04",
+"scrape/on_stone_05",
+"steam/torch_flow_01",
+"tear/can_crunch_01",
+"tear/can_crunch_03",
+"tear/can_crunch_08",
+"tear/can_crunch_09",
+"x/hammer_blows_2"
+],
+"robots/onyx/hit_02": [
+"anvil/hot_steel_03",
+"chain/smash_hall_01",
+"fire/furnace_roar_01",
+"fire/torch_ignition_02",
+"impact/car_crash_01",
+"impact/disk_bang_02",
+"impact/disk_bang_04",
+"impact/dumpster_01",
+"impact/steel_on_steel_07",
+"impact/steel_on_steel_08",
+"impact/thump_low_01",
+"scrape/metal_strokes_01",
+"scrape/on_stone_01",
+"scrape/on_stone_02",
+"scrape/on_stone_03",
+"scrape/on_stone_04",
+"scrape/on_stone_05",
+"steam/torch_flow_01",
+"tear/can_crunch_01",
+"tear/can_crunch_03",
+"tear/can_crunch_08",
+"tear/can_crunch_09",
+"x/hammer_blows_2"
+],
+"robots/onyx/hit_03": [
+"anvil/hot_steel_01",
+"anvil/hot_steel_02",
+"chain/smash_hall_01",
+"fire/furnace_roar_01",
+"fire/torch_ignition_03",
+"impact/car_crash_01",
+"impact/disk_bang_01",
+"impact/disk_bang_05",
+"impact/hung_metal_07",
+"impact/sheet_change_01",
+"impact/steel_on_steel_01",
+"scrape/metal_strokes_01",
+"scrape/on_stone_01",
+"scrape/on_stone_02",
+"scrape/on_stone_03",
+"scrape/on_stone_04",
+"scrape/on_stone_05",
+"steam/torch_flow_01",
+"tear/can_crunch_01",
+"tear/can_crunch_03",
+"tear/can_crunch_08",
+"tear/can_crunch_09",
+"x/hammer_blows_2"
+],
+"robots/onyx/hit_04": [
+"anvil/hot_steel_02",
+"chain/smash_hall_01",
+"fire/furnace_roar_01",
+"fire/torch_ignition_01",
+"impact/disk_bang_02",
+"impact/dumpster_01",
+"impact/sheet_change_01",
+"impact/steel_on_steel_02",
+"impact/steel_on_steel_03",
+"impact/steel_on_steel_04",
+"impact/thump_low_03",
+"scrape/metal_strokes_01",
+"scrape/on_stone_01",
+"scrape/on_stone_02",
+"scrape/on_stone_03",
+"scrape/on_stone_04",
+"steam/torch_flow_01",
+"tear/can_crunch_01",
+"tear/can_crunch_03",
+"tear/can_crunch_08",
+"tear/can_crunch_09",
+"x/hammer_blows_2"
+],
+"robots/onyx/light_01": [
+"anvil/horn_01",
+"anvil/hot_steel_01",
+"impact/disk_bang_02",
+"impact/thump_low_11"
+],
+"robots/onyx/light_02": [
+"anvil/hot_steel_03",
+"impact/disk_bang_02",
+"impact/thump_low_12",
+"x/hammer_blows_2"
+],
+"robots/onyx/light_03": [
+"anvil/hot_steel_02",
+"impact/thump_low_16",
+"x/anvil_smith_1",
+"x/hammer_blows_2"
+],
+"robots/onyx/light_04": [
+"anvil/hot_steel_01",
+"impact/disk_bang_03",
+"impact/thump_low_11",
+"x/hammer_blows_2"
+],
+"robots/onyx/light_05": [
+"anvil/back_01",
+"impact/disk_bang_02",
+"impact/thump_low_12",
+"x/hammer_blows_2"
+],
+"robots/onyx/light_06": [
+"anvil/horn_01",
+"anvil/hot_steel_02",
+"anvil/hot_steel_03",
+"impact/thump_low_16"
+],
+"robots/onyx/light_07": [
+"impact/disk_bang_02",
+"impact/thump_low_11",
+"x/hammer_blows_2"
+],
+"robots/onyx/loose_01": [
+"anvil/plate_3mm_01"
+],
+"robots/onyx/loose_02": [
+"anvil/hammer_on_metal_01",
+"anvil/hammer_on_metal_05"
+],
+"robots/onyx/loose_03": [
+"anvil/plate_3mm_02"
+],
+"robots/onyx/loose_04": [
+"anvil/hammer_on_metal_02",
+"anvil/hammer_on_metal_05"
+],
+"robots/onyx/loose_05": [
+"anvil/hammer_on_metal_03"
+],
+"robots/onyx/loose_06": [
+"anvil/hammer_on_metal_02",
+"anvil/plate_3mm_01"
+],
+"robots/onyx/loose_07": [
+"anvil/hammer_on_metal_04"
+],
+"robots/onyx/loose_08": [
+"anvil/plate_3mm_01",
+"anvil/plate_3mm_02"
+],
+"robots/onyx/loose_09": [
+"anvil/hammer_on_metal_01"
+],
+"robots/onyx/release_01": [
+"fire/furnace_roar_01",
+"fire/torch_ignition_02",
+"steam/torch_flow_01",
+"sweep/blade_01"
+],
+"robots/onyx/release_02": [
+"fire/furnace_roar_01",
+"fire/torch_ignition_03",
+"steam/torch_flow_01",
+"sweep/stick_03"
+],
+"robots/onyx/release_03": [
+"fire/furnace_roar_01",
+"fire/torch_ignition_01",
+"steam/torch_flow_01",
+"sweep/stick_01"
+],
+"robots/ronin/charge_01": [
+"ratchet/wrench_click_07",
+"ratchet/wrench_click_12",
+"scrape/fork_01",
+"scrape/knife_01",
+"scrape/metal_strokes_02",
+"scrape/on_stone_06"
+],
+"robots/ronin/charge_02": [
+"ratchet/wrench_click_08",
+"ratchet/wrench_click_12",
+"scrape/fork_01",
+"scrape/knife_01",
+"scrape/metal_strokes_02",
+"scrape/on_stone_06"
+],
+"robots/ronin/charge_03": [
+"ratchet/wrench_click_09",
+"ratchet/wrench_click_12",
+"scrape/fork_01",
+"scrape/knife_01",
+"scrape/metal_strokes_02",
+"scrape/on_stone_06"
+],
+"robots/ronin/heavy_01": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_01",
+"impact/steel_bundle_01"
+],
+"robots/ronin/heavy_02": [
+"debris/pots_04",
+"debris/scrap_rattle_03",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_02",
+"impact/steel_bundle_01"
+],
+"robots/ronin/heavy_03": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_03",
+"impact/steel_bundle_01"
+],
+"robots/ronin/heavy_04": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_04",
+"impact/steel_bundle_01"
+],
+"robots/ronin/heavy_05": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_01",
+"impact/steel_bundle_01"
+],
+"robots/ronin/heavy_06": [
+"debris/pots_04",
+"debris/scrap_rattle_03",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_02",
+"impact/steel_bundle_01"
+],
+"robots/ronin/hit_01": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/brake_drum_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/door_slam_01",
+"impact/pipe_fist_01",
+"impact/steel_bundle_01",
+"impact/steel_on_steel_01",
+"impact/steel_on_steel_06",
+"scrape/disk_01",
+"steam/burst_06"
+],
+"robots/ronin/hit_02": [
+"debris/pots_04",
+"debris/scrap_rattle_03",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_02",
+"impact/steel_bundle_01",
+"impact/steel_on_steel_02",
+"impact/steel_on_steel_07",
+"impact/thump_low_04",
+"scrape/disk_01",
+"steam/burst_06"
+],
+"robots/ronin/hit_03": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/brake_drum_05",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/metal_bang_03",
+"impact/pipe_fist_03",
+"impact/steel_bundle_01",
+"impact/steel_on_steel_03",
+"impact/steel_on_steel_08",
+"scrape/disk_01",
+"steam/burst_06"
+],
+"robots/ronin/hit_04": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/disk_bang_04",
+"impact/pipe_fist_04",
+"impact/steel_bundle_01",
+"impact/steel_on_steel_04",
+"impact/thump_low_02",
+"scrape/disk_01",
+"steam/burst_06"
+],
+"robots/ronin/light_01": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_04",
+"impact/clank_06",
+"impact/pipe_fist_01",
+"impact/steel_bundle_01"
+],
+"robots/ronin/light_02": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_02",
+"impact/steel_bundle_01"
+],
+"robots/ronin/light_03": [
+"debris/cutlery_01",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_03",
+"impact/steel_bundle_01"
+],
+"robots/ronin/light_04": [
+"debris/pots_04",
+"debris/scrap_rattle_03",
+"impact/angle_iron_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_04",
+"impact/steel_bundle_01"
+],
+"robots/ronin/light_05": [
+"debris/cutlery_01",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_08",
+"impact/pipe_fist_01",
+"impact/steel_bundle_01"
+],
+"robots/ronin/light_06": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_02",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_06",
+"impact/clank_08",
+"impact/pipe_fist_02",
+"impact/steel_bundle_01"
+],
+"robots/ronin/light_07": [
+"debris/cutlery_01",
+"debris/pots_04",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_01",
+"impact/clank_02",
+"impact/clank_04",
+"impact/clank_08",
+"impact/pipe_fist_03"
+],
+"robots/ronin/loose_01": [
+"impact/angle_iron_01",
+"impact/angle_iron_02"
+],
+"robots/ronin/loose_02": [
+"debris/pots_01",
+"debris/pots_04",
+"debris/scrap_rattle_03"
+],
+"robots/ronin/loose_03": [
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"impact/clank_06"
+],
+"robots/ronin/loose_04": [
+"debris/pots_01",
+"debris/scrap_rattle_03"
+],
+"robots/ronin/loose_05": [
+"impact/clank_06"
+],
+"robots/ronin/loose_06": [
+"debris/pots_01"
+],
+"robots/ronin/loose_07": [
+"impact/angle_iron_01"
+],
+"robots/ronin/loose_08": [
+"debris/pots_04"
+],
+"robots/ronin/loose_09": [
+"impact/angle_iron_02"
+],
+"robots/ronin/release_01": [
+"fire/torch_ignition_01",
+"impact/brake_disc_01",
+"impact/disk_bang_05",
+"scrape/disk_01",
+"sweep/blade_01"
+],
+"robots/ronin/release_02": [
+"fire/torch_ignition_02",
+"impact/clank_03",
+"impact/disk_bang_04",
+"scrape/disk_01",
+"sweep/stick_03"
+],
+"robots/ronin/release_03": [
+"fire/torch_ignition_03",
+"impact/brake_disc_02",
+"impact/steel_on_steel_08",
+"scrape/disk_01",
+"sweep/stick_02"
+],
+"robots/ronin/wave_01": [
+"debris/pots_04",
+"debris/scrap_rattle_03",
+"fire/torch_ignition_01",
+"grind/grinder_on_steel_01",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"steam/burst_06"
+],
+"robots/ronin/wave_02": [
+"debris/pots_01",
+"debris/scrap_rattle_03",
+"fire/torch_ignition_02",
+"grind/grinder_on_steel_01",
+"impact/angle_iron_01",
+"impact/clank_06",
+"steam/burst_06"
+],
+"robots/ronin/wave_03": [
+"debris/pots_04",
+"debris/scrap_rattle_03",
+"fire/torch_ignition_03",
+"grind/grinder_on_steel_01",
+"impact/angle_iron_01",
+"impact/angle_iron_02",
+"steam/burst_06"
+],
+"robots/titan/charge_01": [
+"hydraulic/loader_relief_01",
+"impact/car_door_03",
+"mechanism/toolcase_02",
+"ratchet/hoist_pawl_01",
+"stress/closet_door_01"
+],
+"robots/titan/charge_02": [
+"hydraulic/loader_relief_02",
+"impact/car_door_04",
+"mechanism/toolcase_02",
+"ratchet/hoist_pawl_02",
+"stress/spring_door_01"
+],
+"robots/titan/charge_03": [
+"gear/column_shift_01",
+"hydraulic/loader_relief_01",
+"impact/car_door_01",
+"mechanism/toolcase_02",
+"stress/rusty_gate_01"
+],
+"robots/titan/heavy_01": [
+"impact/car_crash_01",
+"impact/gate_close_02",
+"impact/metal_bang_04",
+"impact/thump_low_06",
+"impact/thump_low_07"
+],
+"robots/titan/heavy_02": [
+"impact/crane_bang_01",
+"impact/gate_close_03",
+"impact/pile_driver_05",
+"impact/thump_low_08",
+"impact/thump_low_09"
+],
+"robots/titan/heavy_03": [
+"impact/gate_close_01",
+"impact/gate_close_02",
+"impact/metal_bang_04",
+"impact/thump_low_06",
+"impact/thump_low_10"
+],
+"robots/titan/heavy_04": [
+"impact/crane_bang_01",
+"impact/metal_bang_01",
+"impact/metal_bang_02",
+"impact/thump_low_08",
+"percussion/bassdrum_hit_f_01"
+],
+"robots/titan/heavy_05": [
+"impact/car_crash_01",
+"impact/gate_close_01",
+"impact/gate_close_02",
+"impact/gate_close_03",
+"impact/thump_low_07"
+],
+"robots/titan/heavy_06": [
+"impact/gate_close_03",
+"impact/metal_bang_01",
+"impact/pile_driver_05",
+"impact/thump_low_06",
+"impact/thump_low_09"
+],
+"robots/titan/hit_01": [
+"debris/rocks_bucket_01",
+"impact/car_crash_01",
+"impact/gate_close_02",
+"impact/metal_bang_04",
+"impact/sheet_change_02",
+"impact/thump_low_01",
+"impact/thump_low_02",
+"impact/thump_low_06",
+"impact/thump_low_07",
+"x/pebbles"
+],
+"robots/titan/hit_02": [
+"debris/rocks_bag_01",
+"debris/rocks_bucket_01",
+"impact/concrete_slam_02",
+"impact/crane_bang_01",
+"impact/gate_close_03",
+"impact/metal_bang_04",
+"impact/pile_driver_05",
+"impact/thump_low_08",
+"impact/thump_low_09",
+"x/pebbles"
+],
+"robots/titan/hit_03": [
+"debris/rocks_bucket_01",
+"impact/gate_close_01",
+"impact/gate_close_02",
+"impact/metal_bang_04",
+"impact/thump_low_01",
+"impact/thump_low_03",
+"impact/thump_low_04",
+"impact/thump_low_06",
+"impact/thump_low_10",
+"x/pebbles"
+],
+"robots/titan/hit_04": [
+"debris/rocks_bag_01",
+"debris/rocks_bucket_01",
+"impact/crane_bang_01",
+"impact/hung_metal_07",
+"impact/metal_bang_01",
+"impact/metal_bang_02",
+"impact/pipe_fist_04",
+"impact/thump_low_05",
+"impact/thump_low_08",
+"percussion/bassdrum_hit_f_01",
+"x/pebbles"
+],
+"robots/titan/light_01": [
+"impact/car_crash_01",
+"impact/gate_close_02",
+"impact/metal_bang_04",
+"impact/thump_low_07"
+],
+"robots/titan/light_02": [
+"impact/crane_bang_01",
+"impact/gate_close_03",
+"impact/pile_driver_05",
+"impact/thump_low_09"
+],
+"robots/titan/light_03": [
+"impact/gate_close_01",
+"impact/gate_close_02",
+"impact/metal_bang_04",
+"impact/thump_low_06"
+],
+"robots/titan/light_04": [
+"impact/crane_bang_01",
+"impact/metal_bang_01",
+"impact/thump_low_08",
+"percussion/bassdrum_hit_f_01"
+],
+"robots/titan/light_05": [
+"impact/car_crash_01",
+"impact/gate_close_01",
+"impact/thump_low_07",
+"impact/thump_low_10"
+],
+"robots/titan/light_06": [
+"impact/metal_bang_01",
+"impact/metal_bang_02",
+"impact/pile_driver_05",
+"impact/thump_low_09"
+],
+"robots/titan/light_07": [
+"impact/crane_bang_01",
+"impact/gate_close_02",
+"impact/metal_bang_04"
+],
+"robots/titan/loose_01": [
+"debris/toolbox_02",
+"hydraulic/loader_shake_02",
+"impact/cemetery_gate_01",
+"impact/disk_bang_01"
+],
+"robots/titan/loose_02": [
+"hydraulic/loader_shake_02",
+"impact/cemetery_gate_01",
+"impact/disk_bang_01"
+],
+"robots/titan/loose_03": [
+"debris/toolbox_02",
+"hydraulic/loader_shake_02"
+],
+"robots/titan/loose_04": [
+"hydraulic/loader_shake_02",
+"impact/cemetery_gate_01"
+],
+"robots/titan/loose_05": [
+"debris/toolbox_02",
+"hydraulic/loader_shake_02",
+"impact/disk_bang_01"
+],
+"robots/titan/loose_06": [
+"debris/toolbox_02",
+"hydraulic/loader_shake_02",
+"impact/cemetery_gate_01"
+],
+"robots/titan/loose_07": [
+"impact/disk_bang_01"
+],
+"robots/titan/loose_08": [
+"debris/toolbox_02",
+"hydraulic/loader_shake_02",
+"impact/disk_bang_01"
+],
+"robots/titan/loose_09": [
+"hydraulic/loader_shake_02"
+],
+"robots/titan/release_01": [
+"debris/rocks_bucket_01",
+"impact/concrete_slam_01",
+"impact/metal_bang_02",
+"impact/metal_bang_04",
+"impact/thump_low_01",
+"impact/thump_low_02",
+"x/pebbles"
+],
+"robots/titan/release_02": [
+"debris/rocks_bag_01",
+"debris/rocks_bucket_01",
+"impact/concrete_slam_02",
+"impact/gate_close_02",
+"impact/thump_low_01",
+"x/pebbles"
+],
+"robots/titan/release_03": [
+"debris/rocks_bucket_01",
+"foot/concrete_heavy_04",
+"impact/gate_close_03",
+"impact/hung_metal_07",
+"impact/thump_low_03",
+"impact/thump_low_04",
+"x/pebbles"
+],
+"robots/titan/wave_01": [
+"debris/rocks_bag_01",
+"impact/barrel_drum_01",
+"impact/barrel_drum_02",
+"impact/barrel_drum_03",
+"impact/barrel_drum_04",
+"impact/barrel_drum_05",
+"impact/barrel_drum_06",
+"impact/car_crash_01",
+"impact/gate_close_01",
+"impact/metal_bang_04",
+"impact/sheet_hit_01",
+"impact/sheet_hit_03",
+"impact/sheet_hit_05",
+"impact/sheet_hit_06",
+"impact/sheet_hit_07",
+"stress/train_brake_01"
+],
+"robots/titan/wave_02": [
+"debris/rocks_bag_01",
+"impact/barrel_drum_01",
+"impact/barrel_drum_02",
+"impact/barrel_drum_03",
+"impact/barrel_drum_04",
+"impact/barrel_drum_05",
+"impact/barrel_drum_06",
+"impact/car_crash_01",
+"impact/gate_close_01",
+"impact/metal_bang_04",
+"impact/pile_driver_05",
+"impact/sheet_hit_01",
+"impact/sheet_hit_02",
+"impact/sheet_hit_03",
+"impact/sheet_hit_04",
+"impact/sheet_hit_06",
+"stress/train_brake_01"
+],
+"robots/titan/wave_03": [
+"debris/rocks_bag_01",
+"impact/barrel_drum_01",
+"impact/barrel_drum_02",
+"impact/barrel_drum_03",
+"impact/barrel_drum_04",
+"impact/barrel_drum_06",
+"impact/crane_bang_01",
+"impact/metal_bang_01",
+"impact/pile_driver_05",
+"impact/sheet_hit_01",
+"impact/sheet_hit_02",
+"impact/sheet_hit_03",
+"impact/sheet_hit_04",
+"impact/sheet_hit_05",
+"impact/sheet_hit_07",
+"stress/train_brake_01"
+],
+"robots/viper/charge_01": [
+"impact/pan_01",
+"pneumatic/exhaust_vent_02",
+"scrape/metal_strokes_01",
+"scrape/metal_strokes_02",
+"scrape/rock_01"
+],
+"robots/viper/charge_02": [
+"pneumatic/exhaust_vent_03",
+"scrape/metal_strokes_01",
+"scrape/metal_strokes_02",
+"scrape/rock_01",
+"x/cookie_sheet"
+],
+"robots/viper/charge_03": [
+"debris/pots_03",
+"pneumatic/exhaust_vent_04",
+"scrape/metal_strokes_02",
+"scrape/rock_01"
+],
+"robots/viper/heavy_01": [
+"debris/pots_05",
+"impact/hollow_thud_01",
+"impact/pan_01",
+"x/can_bottom_1"
+],
+"robots/viper/heavy_02": [
+"impact/hollow_thud_04",
+"tear/can_crunch_08",
+"x/cookie_sheet"
+],
+"robots/viper/heavy_03": [
+"debris/pots_02",
+"debris/pots_03",
+"impact/hollow_thud_01",
+"x/can_bottom_2"
+],
+"robots/viper/heavy_04": [
+"impact/hollow_thud_04",
+"impact/pan_01",
+"impact/pan_02",
+"x/car_hood"
+],
+"robots/viper/heavy_05": [
+"debris/pots_05",
+"impact/hollow_thud_01",
+"x/cookie_sheet"
+],
+"robots/viper/heavy_06": [
+"debris/pots_03",
+"impact/hollow_thud_04",
+"x/can_bottom_1",
+"x/cookie_sheet"
+],
+"robots/viper/hit_01": [
+"debris/pots_05",
+"impact/hollow_thud_01",
+"impact/hollow_thud_02",
+"impact/pan_01",
+"impact/steel_on_steel_05",
+"x/can_bottom_1"
+],
+"robots/viper/hit_02": [
+"impact/hollow_thud_04",
+"impact/pipe_fist_02",
+"impact/steel_on_steel_06",
+"tear/can_crunch_08",
+"x/cookie_sheet"
+],
+"robots/viper/hit_03": [
+"debris/pots_02",
+"debris/pots_03",
+"impact/hollow_thud_01",
+"impact/hollow_thud_03",
+"impact/steel_on_steel_07",
+"x/can_bottom_2"
+],
+"robots/viper/hit_04": [
+"impact/hollow_thud_02",
+"impact/hollow_thud_04",
+"impact/pan_01",
+"impact/pan_02",
+"impact/steel_on_steel_08",
+"x/car_hood"
+],
+"robots/viper/light_01": [
+"debris/pots_05",
+"impact/hollow_thud_01",
+"impact/pan_01",
+"x/car_hood"
+],
+"robots/viper/light_02": [
+"impact/hollow_thud_04",
+"x/cookie_sheet"
+],
+"robots/viper/light_03": [
+"debris/pots_02",
+"debris/pots_03",
+"impact/hollow_thud_01",
+"x/can_bottom_1"
+],
+"robots/viper/light_04": [
+"impact/hollow_thud_04",
+"impact/pan_01",
+"impact/pan_02",
+"tear/can_crunch_08"
+],
+"robots/viper/light_05": [
+"debris/pots_05",
+"impact/hollow_thud_01",
+"x/can_bottom_2",
+"x/cookie_sheet"
+],
+"robots/viper/light_06": [
+"debris/pots_03",
+"impact/hollow_thud_04",
+"x/car_hood",
+"x/cookie_sheet"
+],
+"robots/viper/light_07": [
+"debris/pots_02",
+"impact/hollow_thud_01",
+"impact/pan_02",
+"x/cookie_sheet"
+],
+"robots/viper/loose_01": [
+"debris/pots_02"
+],
+"robots/viper/loose_02": [
+"debris/pots_03",
+"debris/pots_05"
+],
+"robots/viper/loose_03": [
+"debris/pots_02",
+"impact/pan_02"
+],
+"robots/viper/loose_04": [
+"debris/pots_03",
+"debris/pots_05"
+],
+"robots/viper/loose_05": [
+"debris/pots_02"
+],
+"robots/viper/loose_06": [
+"debris/pots_03",
+"debris/pots_05"
+],
+"robots/viper/loose_07": [
+"debris/pots_02",
+"impact/pan_02"
+],
+"robots/viper/loose_08": [
+"debris/pots_03",
+"debris/pots_05"
+],
+"robots/viper/loose_09": [
+"debris/pots_02",
+"impact/pan_02"
+],
+"robots/viper/release_01": [
+"pneumatic/hose_coupler_02",
+"scrape/metal_strokes_01",
+"scrape/metal_strokes_02",
+"scrape/rock_01"
+],
+"robots/viper/release_02": [
+"pneumatic/hose_coupler_03",
+"scrape/metal_strokes_02",
+"scrape/rock_01"
+],
+"robots/viper/release_03": [
+"pneumatic/hose_coupler_04",
+"scrape/metal_strokes_02",
+"scrape/rock_01"
+],
+"robots/volt/charge_01": [
+"airtool/riveter_start_05",
+"electric/hum_buzz_01",
+"electric/weld_sparks_01",
+"ratchet/hoist_pawl_01",
+"ratchet/hoist_pawl_02"
+],
+"robots/volt/charge_02": [
+"airtool/riveter_start_06",
+"electric/hum_buzz_01",
+"electric/weld_sparks_01",
+"gear/column_shift_01",
+"ratchet/hoist_pawl_02"
+],
+"robots/volt/charge_03": [
+"airtool/riveter_start_07",
+"electric/hum_buzz_01",
+"electric/weld_sparks_01",
+"gear/column_shift_01",
+"ratchet/hoist_pawl_02"
+],
+"robots/volt/heavy_01": [
+"impact/sheet_hit_01",
+"impact/sheet_hit_05",
+"impact/steel_on_steel_01",
+"impact/thump_low_01"
+],
+"robots/volt/heavy_02": [
+"impact/sheet_hit_02",
+"impact/sheet_hit_06",
+"impact/steel_on_steel_07",
+"impact/thump_low_02"
+],
+"robots/volt/heavy_03": [
+"impact/sheet_hit_03",
+"impact/sheet_hit_07",
+"impact/steel_on_steel_02",
+"impact/thump_low_03"
+],
+"robots/volt/heavy_04": [
+"impact/sheet_hit_01",
+"impact/sheet_hit_04",
+"impact/thud_metallic_01",
+"impact/thump_low_04"
+],
+"robots/volt/heavy_05": [
+"impact/sheet_hit_02",
+"impact/sheet_hit_05",
+"impact/steel_on_steel_03",
+"impact/thump_low_05"
+],
+"robots/volt/heavy_06": [
+"impact/sheet_hit_03",
+"impact/sheet_hit_06",
+"impact/steel_on_steel_05",
+"impact/thump_low_01"
+],
+"robots/volt/hit_01": [
+"electric/crackle_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/weld_sparks_01",
+"impact/metal_bang_04",
+"impact/sheet_hit_01",
+"x/short_circuit"
+],
+"robots/volt/hit_02": [
+"electric/crackle_01",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/spark_ignition_06",
+"electric/spark_ignition_07",
+"electric/weld_sparks_01",
+"impact/sheet_hit_02",
+"impact/thump_low_01",
+"x/short_circuit"
+],
+"robots/volt/hit_03": [
+"electric/crackle_01",
+"electric/spark_ignition_01",
+"electric/spark_ignition_07",
+"electric/spark_ignition_08",
+"electric/weld_sparks_01",
+"impact/hung_metal_07",
+"impact/sheet_hit_03",
+"x/short_circuit"
+],
+"robots/volt/hit_04": [
+"electric/crackle_01",
+"electric/spark_ignition_02",
+"electric/spark_ignition_03",
+"electric/spark_ignition_04",
+"electric/spark_ignition_05",
+"electric/weld_sparks_01",
+"impact/sheet_hit_04",
+"impact/thump_low_03",
+"x/short_circuit"
+],
+"robots/volt/light_01": [
+"impact/sheet_hit_01",
+"impact/sheet_hit_05",
+"impact/steel_on_steel_03",
+"impact/thump_low_01"
+],
+"robots/volt/light_02": [
+"impact/sheet_hit_02",
+"impact/sheet_hit_06",
+"impact/steel_on_steel_05",
+"impact/thump_low_02"
+],
+"robots/volt/light_03": [
+"impact/sheet_hit_03",
+"impact/sheet_hit_07",
+"impact/steel_on_steel_01",
+"impact/thump_low_03"
+],
+"robots/volt/light_04": [
+"impact/sheet_hit_01",
+"impact/sheet_hit_04",
+"impact/steel_on_steel_07",
+"impact/thump_low_04"
+],
+"robots/volt/light_05": [
+"impact/sheet_hit_02",
+"impact/sheet_hit_05",
+"impact/steel_on_steel_02",
+"impact/thump_low_05"
+],
+"robots/volt/light_06": [
+"impact/sheet_hit_03",
+"impact/sheet_hit_06",
+"impact/thud_metallic_01",
+"impact/thump_low_01"
+],
+"robots/volt/light_07": [
+"impact/sheet_hit_04",
+"impact/sheet_hit_07",
+"impact/steel_on_steel_03",
+"impact/thump_low_02"
+],
+"robots/volt/loose_01": [
+"debris/part_fall_01",
+"debris/ringing_clicks_03",
+"debris/ringing_clicks_07"
+],
+"robots/volt/loose_02": [
+"debris/ringing_clicks_05",
+"debris/toolbox_01"
+],
+"robots/volt/loose_03": [
+"debris/ringing_clicks_07"
+],
+"robots/volt/loose_04": [
+"debris/toolbox_01"
+],
+"robots/volt/loose_05": [
+"debris/part_fall_01",
+"debris/ringing_clicks_03",
+"debris/ringing_clicks_07"
+],
+"robots/volt/loose_06": [
+"debris/ringing_clicks_05",
+"debris/toolbox_01"
+],
+"robots/volt/loose_07": [
+"debris/ringing_clicks_03",
+"debris/ringing_clicks_07"
+],
+"robots/volt/loose_08": [
+"debris/ringing_clicks_05",
+"debris/toolbox_01"
+],
+"robots/volt/loose_09": [
+"debris/ringing_clicks_07"
+],
+"robots/volt/release_01": [
+"airtool/riveter_start_06",
+"pneumatic/exhaust_vent_03",
+"x/short_circuit"
+],
+"robots/volt/release_02": [
+"airtool/riveter_start_08",
+"pneumatic/exhaust_vent_04",
+"x/short_circuit"
+],
+"robots/volt/release_03": [
+"airtool/riveter_start_07",
+"pneumatic/exhaust_vent_05",
+"x/short_circuit"
+]
+}
+}

@@ -1,0 +1,5 @@
+{
+  "mass": 700,
+  "materials": {"head": "boiler", "body": "boiler", "legs": "boiler", "fist": "steel", "foot": "steel", "bare": "frame"},
+  "slots": {"armour": "armour.brass", "armour_block": "armour.brass.block", "body": "body.brass", "loose": "loose.brass", "signature_charge": "signature.brass.charge", "signature_release": "signature.brass.release", "signature_hit": "signature.brass.hit", "signature_block": "signature.brass.block"}
+}

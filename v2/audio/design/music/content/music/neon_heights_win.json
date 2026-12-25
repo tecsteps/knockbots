@@ -1,0 +1,33 @@
+{
+ "note": "win: two bars and a chord that rings out; the calm layer fades in under its end, from the middle of the fifth bar",
+ "gain": 1,
+ "length": 8.727273,
+ "loopFrom": 3,
+ "stems": {
+  "base": [
+   "music/neon_heights/win",
+   "music/neon_heights/base_start",
+   "music/neon_heights/base_01",
+   "music/neon_heights/base_02",
+   "music/neon_heights/base_03",
+   "music/neon_heights/base_04",
+   "music/neon_heights/base_05",
+   "music/neon_heights/base_06",
+   "music/neon_heights/base_07",
+   "music/neon_heights/base_08",
+   "music/neon_heights/base_09",
+   "music/neon_heights/base_10",
+   "music/neon_heights/base_11",
+   "music/neon_heights/base_12",
+   "music/neon_heights/base_13",
+   "music/neon_heights/base_14",
+   "music/neon_heights/base_15",
+   "music/neon_heights/base_16",
+   "music/neon_heights/base_again"
+  ]
+ },
+ "beat": 0.5454545,
+ "direct": true,
+ "first": 9.818182,
+ "rise": 4.363636
+}

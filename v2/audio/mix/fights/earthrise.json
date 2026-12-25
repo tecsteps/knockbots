@@ -1,0 +1,13 @@
+{
+ "note": "Both sides mix all moves until the knock-out. The seed was chosen by tools/find-fights.mjs.",
+ "fighters": [
+  "halo",
+  "onyx"
+ ],
+ "arena": "earthrise",
+ "seed": 428,
+ "players": [
+  "brawl",
+  "brawl"
+ ]
+}

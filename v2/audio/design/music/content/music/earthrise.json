@@ -1,0 +1,106 @@
+{
+ "note": "112 bpm, 68 bars; the first 4 are an introduction, the other 64 repeat every 137.1 s",
+ "gain": 1,
+ "length": 8.571429,
+ "loopFrom": 2,
+ "stems": {
+  "base": [
+   "music/earthrise/base_start",
+   "music/earthrise/base_01",
+   "music/earthrise/base_02",
+   "music/earthrise/base_03",
+   "music/earthrise/base_04",
+   "music/earthrise/base_05",
+   "music/earthrise/base_06",
+   "music/earthrise/base_07",
+   "music/earthrise/base_08",
+   "music/earthrise/base_09",
+   "music/earthrise/base_10",
+   "music/earthrise/base_11",
+   "music/earthrise/base_12",
+   "music/earthrise/base_13",
+   "music/earthrise/base_14",
+   "music/earthrise/base_15",
+   "music/earthrise/base_16",
+   "music/earthrise/base_again"
+  ],
+  "fight": [
+   "music/earthrise/fight_start",
+   "music/earthrise/fight_01",
+   "music/earthrise/fight_02",
+   "music/earthrise/fight_03",
+   "music/earthrise/fight_04",
+   "music/earthrise/fight_05",
+   "music/earthrise/fight_06",
+   "music/earthrise/fight_07",
+   "music/earthrise/fight_08",
+   "music/earthrise/fight_09",
+   "music/earthrise/fight_10",
+   "music/earthrise/fight_11",
+   "music/earthrise/fight_12",
+   "music/earthrise/fight_13",
+   "music/earthrise/fight_14",
+   "music/earthrise/fight_15",
+   "music/earthrise/fight_16",
+   "music/earthrise/fight_again"
+  ],
+  "final": [
+   "music/earthrise/final_start",
+   "music/earthrise/final_01",
+   "music/earthrise/final_02",
+   "music/earthrise/final_03",
+   "music/earthrise/final_04",
+   "music/earthrise/final_05",
+   "music/earthrise/final_06",
+   "music/earthrise/final_07",
+   "music/earthrise/final_08",
+   "music/earthrise/final_09",
+   "music/earthrise/final_10",
+   "music/earthrise/final_11",
+   "music/earthrise/final_12",
+   "music/earthrise/final_13",
+   "music/earthrise/final_14",
+   "music/earthrise/final_15",
+   "music/earthrise/final_16",
+   "music/earthrise/final_again"
+  ]
+ },
+ "beat": 0.5357143,
+ "by": {
+  "fight": {
+   "param": "fight",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "final": {
+   "param": "intensity",
+   "curve": [
+    [
+     0.55,
+     -60
+    ],
+    [
+     0.62,
+     0
+    ]
+   ]
+  }
+ },
+ "switch": {
+  "fight": 1,
+  "final": 4
+ },
+ "result": {
+  "win": "earthrise_win",
+  "lose": "earthrise_lose",
+  "draw": "earthrise_draw"
+ }
+}

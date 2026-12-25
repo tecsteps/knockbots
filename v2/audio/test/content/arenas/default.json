@@ -1,0 +1,40 @@
+{
+ "floor": "concrete",
+ "loops": [
+  {
+   "id": "air",
+   "clip": "neutral/loop_air",
+   "gain": -6,
+   "attack": 0.6,
+   "release": 0.6,
+   "xfade": 0.5
+  }
+ ],
+ "reverb": {
+  "level": -13,
+  "rt60": 1.1,
+  "damping": 0.45,
+  "predelay": 12,
+  "tail": 0,
+  "early": [
+   {
+    "ms": 14,
+    "db": -9,
+    "pan": -0.5,
+    "lowpass": 5000
+   },
+   {
+    "ms": 21,
+    "db": -11,
+    "pan": 0.6,
+    "lowpass": 4500
+   },
+   {
+    "ms": 33,
+    "db": -13,
+    "pan": -0.2,
+    "lowpass": 3500
+   }
+  ]
+ }
+}

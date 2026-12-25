@@ -1,0 +1,5 @@
+{
+  "mass": 180,
+  "materials": {"head": "ceramic", "body": "ceramic", "legs": "ceramic", "fist": "steel", "foot": "steel", "bare": "frame"},
+  "slots": {"armour": "armour.halo", "armour_block": "armour.halo.block", "body": "body.halo", "loose": "loose.halo", "signature_charge": "signature.halo.charge", "signature_release": "signature.halo.release", "signature_hit": "signature.halo.hit", "signature_block": "signature.halo.block"}
+}

@@ -1,0 +1,1153 @@
+{
+ "note": "Recordings heard in the voices of the other robots (crew/crew.json, crew/onyx.py), from v2/audio/library/library.json.",
+ "recordings": [
+  {
+   "file": "anvil/hammer_on_metal_03",
+   "source": "fs182821",
+   "title": "Metal Hammer on Metal",
+   "author": "qubodup",
+   "url": "https://freesound.org/s/182821/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "182821",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "anvil/hammer_on_metal_04",
+   "source": "fs182821",
+   "title": "Metal Hammer on Metal",
+   "author": "qubodup",
+   "url": "https://freesound.org/s/182821/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "182821",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "anvil/hot_steel_02",
+   "source": "fs386119",
+   "title": "Anvil - Lokomo A 100 kg - Forging very hot steel 1 time",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386119/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386119",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "bell/gong_sabi_01",
+   "source": "fs209917",
+   "title": "Gong sabi 2.wav",
+   "author": "Veiler",
+   "url": "https://freesound.org/s/209917/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "209917",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "bell/gong_sabi_02",
+   "source": "fs209918",
+   "title": "Gong sabi 1.wav",
+   "author": "Veiler",
+   "url": "https://freesound.org/s/209918/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "209918",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "bell/singing_bowl_01",
+   "source": "fs421829",
+   "title": "Tibetan bowl_center hit.wav",
+   "author": "dersinnsspace",
+   "url": "https://freesound.org/s/421829/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "421829",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "brass/didgeridoo1_sus8_main_01",
+   "source": "gh56b79a072e",
+   "title": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Sus8_Main.wav",
+   "author": "sgossner",
+   "url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Lip%20Aerophones/Didgeridoo/Didgeridoo1_Sus8_Main.wav",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/sgossner__VCSL-LICENSE.txt",
+    "key": "CC0 1.0 Universal",
+    "field": "text",
+    "value": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE"
+   }
+  },
+  {
+   "file": "brass/tenortbn_sus_f1_v3_1_01",
+   "source": "gh1b738ab8fc",
+   "title": "Brass/Tenor Trombone/sus/tenortbn_sus_F1_v3_1.wav",
+   "author": "sgossner",
+   "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_F1_v3_1.wav",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/sgossner__VSCO-2-CE-LICENSE.txt",
+    "key": "CC0 1.0 Universal",
+    "field": "text",
+    "value": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+   }
+  },
+  {
+   "file": "brass/tuba3_sus_as1_v3_rr1_mid_01",
+   "source": "gha7d4a54dbd",
+   "title": "Brass/Tuba/sus/Tuba3_sus_A#1_v3_rr1_Mid.wav",
+   "author": "sgossner",
+   "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_A%231_v3_rr1_Mid.wav",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/sgossner__VSCO-2-CE-LICENSE.txt",
+    "key": "CC0 1.0 Universal",
+    "field": "text",
+    "value": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+   }
+  },
+  {
+   "file": "engine/diesel_idle_01",
+   "source": "fs340699",
+   "title": "Zetor_6945_Engine_Very_Low_Rev.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340699/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340699",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "engine/diesel_idle_02",
+   "source": "fs340701",
+   "title": "Zetor_6945_Engine_Low_Rev.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340701/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340701",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "fan/air_conditioner_01",
+   "source": "fs273620",
+   "title": "Old air conditioning unit",
+   "author": "mikemovies",
+   "url": "https://freesound.org/s/273620/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "273620",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "fan/ventilation_01",
+   "source": "fs372548",
+   "title": "Loud air condition/ventilator",
+   "author": "askeseverin",
+   "url": "https://freesound.org/s/372548/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "372548",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "fire/coal_01",
+   "source": "fs386145",
+   "title": "Forge - Adding coal shortest",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386145/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386145",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "fire/furnace_roar_01",
+   "source": "fs387924",
+   "title": "Fire -massive no cracking.wav",
+   "author": "Aegersum",
+   "url": "https://freesound.org/s/387924/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "387924",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "fire/hot_steel_on_wood_01",
+   "source": "fs386220",
+   "title": "Steel - Hot steel burning wood",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386220/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386220",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "fire/torch_ignition_02",
+   "source": "fs386380",
+   "title": "Torch - Ignite flame bang",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386380/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386380",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "foot/concrete_heavy_01",
+   "source": "fs429317",
+   "title": "25-pasos fuerte sobre concreto.wav",
+   "author": "Tomycatts",
+   "url": "https://freesound.org/s/429317/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "429317",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "foot/concrete_heavy_02",
+   "source": "fs429317",
+   "title": "25-pasos fuerte sobre concreto.wav",
+   "author": "Tomycatts",
+   "url": "https://freesound.org/s/429317/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "429317",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "foot/concrete_heavy_03",
+   "source": "fs429317",
+   "title": "25-pasos fuerte sobre concreto.wav",
+   "author": "Tomycatts",
+   "url": "https://freesound.org/s/429317/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "429317",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "foot/concrete_heavy_04",
+   "source": "fs429317",
+   "title": "25-pasos fuerte sobre concreto.wav",
+   "author": "Tomycatts",
+   "url": "https://freesound.org/s/429317/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "429317",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "gear/spinning_01",
+   "source": "fs336328",
+   "title": "gear-spinning-loop",
+   "author": "newagesoup",
+   "url": "https://freesound.org/s/336328/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "336328",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "gear/tower_clock_01",
+   "source": "iab060c8e05e",
+   "title": "Clockwork of Townhall, Rynek 1, 64-100 Leszno, Polska - Clockwork",
+   "author": "Miku",
+   "url": "https://archive.org/details/aporee_42072_47963",
+   "license": "PDM-1.0",
+   "evidence": {
+    "file": "licences/archive-items.json",
+    "key": "aporee_42072_47963/ratusz161220151108320.mp3",
+    "field": "metadata.licenseurl",
+    "value": "http://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  },
+  {
+   "file": "glass/bottles_rattle_02",
+   "source": "fs259671",
+   "title": "Glass Bottles rattle and chink",
+   "author": "LampEight",
+   "url": "https://freesound.org/s/259671/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "259671",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "glass/bottles_rattle_04",
+   "source": "fs259671",
+   "title": "Glass Bottles rattle and chink",
+   "author": "LampEight",
+   "url": "https://freesound.org/s/259671/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "259671",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "glass/clink_01",
+   "source": "fs416288",
+   "title": "Empty Beer Bottles Clinking, Clanking.wav",
+   "author": "Fugeni",
+   "url": "https://freesound.org/s/416288/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "416288",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "hum/fridge_01",
+   "source": "fs200978",
+   "title": "Freezer hum.wav",
+   "author": "NHumphrey",
+   "url": "https://freesound.org/s/200978/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "200978",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "hum/fridge_02",
+   "source": "fs433998",
+   "title": "Retro Fridge",
+   "author": "Snake16547",
+   "url": "https://freesound.org/s/433998/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "433998",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "hydraulic/loader_bucket_02",
+   "source": "fs340731",
+   "title": "JCB_Bucket_Rotating_2.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340731/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340731",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "hydraulic/loader_relief_01",
+   "source": "fs340712",
+   "title": "JCB_Bucket_Maxed_Out_1.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340712/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340712",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "hydraulic/loader_steering_01",
+   "source": "fs340686",
+   "title": "JCB_Hydraulic_Power_Steering.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340686/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340686",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "impact/barrel_hit_03",
+   "source": "fs340496",
+   "title": "Metallic_Barrel_Hits_Various.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340496/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340496",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "impact/barrel_hit_06",
+   "source": "fs340496",
+   "title": "Metallic_Barrel_Hits_Various.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340496/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340496",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "jet/tank_turbine_whine_01",
+   "source": "wc624cb759dc",
+   "title": "Staying on Track.ogv",
+   "author": "Jordan Walker",
+   "url": "https://commons.wikimedia.org/wiki/File:Staying_on_Track.ogv",
+   "license": "Public-Domain",
+   "evidence": {
+    "file": "licences/commons-files.json",
+    "key": "Staying on Track.ogv",
+    "field": "imageinfo.0.extmetadata.LicenseShortName.value",
+    "value": "Public domain"
+   }
+  },
+  {
+   "file": "mechanism/drawer_01",
+   "source": "fs386406",
+   "title": "Tool-case - Drawer open fast",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386406/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386406",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "mechanism/drawer_02",
+   "source": "fs185842",
+   "title": "Metal drawer",
+   "author": "LloydEvans09",
+   "url": "https://freesound.org/s/185842/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "185842",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "motor/contact_mic_razor_01",
+   "source": "fs418458",
+   "title": "Contact Microphone on an Electric Razor 1",
+   "author": "JavierZumer",
+   "url": "https://freesound.org/s/418458/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "418458",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/air_brake_02",
+   "source": "fs388565",
+   "title": "Train Air Brake 02.wav",
+   "author": "totalcult",
+   "url": "https://freesound.org/s/388565/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "388565",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/air_brake_03",
+   "source": "fs393663",
+   "title": "WaHi Airbrakes blast.mp3",
+   "author": "chripei",
+   "url": "https://freesound.org/s/393663/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "393663",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/air_brake_04",
+   "source": "fs140036",
+   "title": "Depressurization of the brakes of a train.mp3",
+   "author": "Oscar de Ávila",
+   "url": "https://freesound.org/s/140036/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "140036",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/air_brake_05",
+   "source": "fs263116",
+   "title": "Bus Pop",
+   "author": "lauramellis",
+   "url": "https://freesound.org/s/263116/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "263116",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/compressor_run_01",
+   "source": "fs340627",
+   "title": "Compressor_Running.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340627/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340627",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/exhaust_vent_03",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386365/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386365",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/exhaust_vent_04",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386365/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386365",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/hose_coupler_02",
+   "source": "fs386185",
+   "title": "Hose - Coupler remove repeat 4",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386185/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386185",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/suction_vent_01",
+   "source": "fs386360",
+   "title": "Power hammer - Billeter Klunz 50kg - Suction vent end",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386360/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386360",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "scrape/metal_strokes_01",
+   "source": "fs340521",
+   "title": "Metallic_Scraping_Frantic.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340521/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340521",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "scrape/on_stone_01",
+   "source": "fs392055",
+   "title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+   "author": "Alexbuk",
+   "url": "https://freesound.org/s/392055/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "392055",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "scrape/on_stone_02",
+   "source": "fs392055",
+   "title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+   "author": "Alexbuk",
+   "url": "https://freesound.org/s/392055/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "392055",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "scrape/on_stone_03",
+   "source": "fs392055",
+   "title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+   "author": "Alexbuk",
+   "url": "https://freesound.org/s/392055/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "392055",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "scrape/on_stone_04",
+   "source": "fs392055",
+   "title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+   "author": "Alexbuk",
+   "url": "https://freesound.org/s/392055/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "392055",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "scrape/on_stone_05",
+   "source": "fs392055",
+   "title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+   "author": "Alexbuk",
+   "url": "https://freesound.org/s/392055/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "392055",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_02",
+   "source": "fs116608",
+   "title": "MrM_OldAutoFocus_Nikon2020.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/116608/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "116608",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_03",
+   "source": "fs116608",
+   "title": "MrM_OldAutoFocus_Nikon2020.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/116608/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "116608",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_04",
+   "source": "fs116608",
+   "title": "MrM_OldAutoFocus_Nikon2020.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/116608/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "116608",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_05",
+   "source": "fs116608",
+   "title": "MrM_OldAutoFocus_Nikon2020.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/116608/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "116608",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_06",
+   "source": "fs116608",
+   "title": "MrM_OldAutoFocus_Nikon2020.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/116608/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "116608",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_07",
+   "source": "fs116608",
+   "title": "MrM_OldAutoFocus_Nikon2020.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/116608/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "116608",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_08",
+   "source": "fs116608",
+   "title": "MrM_OldAutoFocus_Nikon2020.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/116608/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "116608",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_09",
+   "source": "fs104816",
+   "title": "SamsungST60-FocusingSound.wav",
+   "author": "qubodup",
+   "url": "https://freesound.org/s/104816/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "104816",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/lens_focus_11",
+   "source": "fs104816",
+   "title": "SamsungST60-FocusingSound.wav",
+   "author": "qubodup",
+   "url": "https://freesound.org/s/104816/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "104816",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/scanner_01",
+   "source": "fs424389",
+   "title": "scanner preview grayscale.wav",
+   "author": "GamerGuy150",
+   "url": "https://freesound.org/s/424389/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "424389",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "servo/toy_drill_01",
+   "source": "fs417983",
+   "title": "Electric toydrill.",
+   "author": "PappaBert",
+   "url": "https://freesound.org/s/417983/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "417983",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "spring/scissor_spring_01",
+   "source": "fs81265",
+   "title": "FX-metal cissor w_spring-090720.wav",
+   "author": "ra_gun",
+   "url": "https://freesound.org/s/81265/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "81265",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "spring/scissor_spring_02",
+   "source": "fs81265",
+   "title": "FX-metal cissor w_spring-090720.wav",
+   "author": "ra_gun",
+   "url": "https://freesound.org/s/81265/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "81265",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "spring/scissor_spring_03",
+   "source": "fs81265",
+   "title": "FX-metal cissor w_spring-090720.wav",
+   "author": "ra_gun",
+   "url": "https://freesound.org/s/81265/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "81265",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "spring/scissor_spring_04",
+   "source": "fs81265",
+   "title": "FX-metal cissor w_spring-090720.wav",
+   "author": "ra_gun",
+   "url": "https://freesound.org/s/81265/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "81265",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "spring/scissor_spring_05",
+   "source": "fs81265",
+   "title": "FX-metal cissor w_spring-090720.wav",
+   "author": "ra_gun",
+   "url": "https://freesound.org/s/81265/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "81265",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_01",
+   "source": "fs90143",
+   "title": "steam_burst.wav",
+   "author": "pengo_au",
+   "url": "https://freesound.org/s/90143/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "90143",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_02",
+   "source": "fs405407",
+   "title": "gas_steam.wav",
+   "author": "joseph.larralde",
+   "url": "https://freesound.org/s/405407/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "405407",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_03",
+   "source": "fs234782",
+   "title": "Steam/hiss",
+   "author": "wubitog",
+   "url": "https://freesound.org/s/234782/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "234782",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_04",
+   "source": "fs425046",
+   "title": "Ironer Steam",
+   "author": "BEDEEN",
+   "url": "https://freesound.org/s/425046/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "425046",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_05",
+   "source": "fs425046",
+   "title": "Ironer Steam",
+   "author": "BEDEEN",
+   "url": "https://freesound.org/s/425046/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "425046",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_06",
+   "source": "fs425046",
+   "title": "Ironer Steam",
+   "author": "BEDEEN",
+   "url": "https://freesound.org/s/425046/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "425046",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_07",
+   "source": "fs425046",
+   "title": "Ironer Steam",
+   "author": "BEDEEN",
+   "url": "https://freesound.org/s/425046/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "425046",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_08",
+   "source": "fs425046",
+   "title": "Ironer Steam",
+   "author": "BEDEEN",
+   "url": "https://freesound.org/s/425046/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "425046",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/hiss_01",
+   "source": "fs182359",
+   "title": "MrM_Gas_Steam_Escape.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/182359/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "182359",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/hiss_02",
+   "source": "fs174628",
+   "title": "Steam",
+   "author": "altfuture",
+   "url": "https://freesound.org/s/174628/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "174628",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/torch_flow_01",
+   "source": "fs386384",
+   "title": "Torch - Gas flow",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386384/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386384",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "strings/bkctbss_susnv_g0_v3_rr1_01",
+   "source": "ghfebad2d4eb",
+   "title": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_G0_v3_rr1.wav",
+   "author": "sgossner",
+   "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_G0_v3_rr1.wav",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/sgossner__VSCO-2-CE-LICENSE.txt",
+    "key": "CC0 1.0 Universal",
+    "field": "text",
+    "value": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+   }
+  },
+  {
+   "file": "strings/susvib_g1_v3_1_01",
+   "source": "gh1b41ea3241",
+   "title": "Strings/Cello Section/susvib/susvib_G1_v3_1.wav",
+   "author": "sgossner",
+   "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G1_v3_1.wav",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/sgossner__VSCO-2-CE-LICENSE.txt",
+    "key": "CC0 1.0 Universal",
+    "field": "text",
+    "value": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+   }
+  },
+  {
+   "file": "sweep/blade_01",
+   "source": "fs59992",
+   "title": "Swosh Sword Swing",
+   "author": "qubodup",
+   "url": "https://freesound.org/s/59992/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "59992",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  }
+ ]
+}

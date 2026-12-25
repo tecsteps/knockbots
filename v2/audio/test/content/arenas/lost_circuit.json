@@ -1,0 +1,7 @@
+{
+ "floor": "grass",
+ "reverb": {
+  "level": -18,
+  "rt60": 0.8
+ }
+}

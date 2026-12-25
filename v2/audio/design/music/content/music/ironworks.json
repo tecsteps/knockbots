@@ -1,0 +1,106 @@
+{
+ "note": "96 bpm, 68 bars; the first 4 are an introduction, the other 64 repeat every 160.0 s",
+ "gain": 1,
+ "length": 10.0,
+ "loopFrom": 2,
+ "stems": {
+  "base": [
+   "music/ironworks/base_start",
+   "music/ironworks/base_01",
+   "music/ironworks/base_02",
+   "music/ironworks/base_03",
+   "music/ironworks/base_04",
+   "music/ironworks/base_05",
+   "music/ironworks/base_06",
+   "music/ironworks/base_07",
+   "music/ironworks/base_08",
+   "music/ironworks/base_09",
+   "music/ironworks/base_10",
+   "music/ironworks/base_11",
+   "music/ironworks/base_12",
+   "music/ironworks/base_13",
+   "music/ironworks/base_14",
+   "music/ironworks/base_15",
+   "music/ironworks/base_16",
+   "music/ironworks/base_again"
+  ],
+  "fight": [
+   "music/ironworks/fight_start",
+   "music/ironworks/fight_01",
+   "music/ironworks/fight_02",
+   "music/ironworks/fight_03",
+   "music/ironworks/fight_04",
+   "music/ironworks/fight_05",
+   "music/ironworks/fight_06",
+   "music/ironworks/fight_07",
+   "music/ironworks/fight_08",
+   "music/ironworks/fight_09",
+   "music/ironworks/fight_10",
+   "music/ironworks/fight_11",
+   "music/ironworks/fight_12",
+   "music/ironworks/fight_13",
+   "music/ironworks/fight_14",
+   "music/ironworks/fight_15",
+   "music/ironworks/fight_16",
+   "music/ironworks/fight_again"
+  ],
+  "final": [
+   "music/ironworks/final_start",
+   "music/ironworks/final_01",
+   "music/ironworks/final_02",
+   "music/ironworks/final_03",
+   "music/ironworks/final_04",
+   "music/ironworks/final_05",
+   "music/ironworks/final_06",
+   "music/ironworks/final_07",
+   "music/ironworks/final_08",
+   "music/ironworks/final_09",
+   "music/ironworks/final_10",
+   "music/ironworks/final_11",
+   "music/ironworks/final_12",
+   "music/ironworks/final_13",
+   "music/ironworks/final_14",
+   "music/ironworks/final_15",
+   "music/ironworks/final_16",
+   "music/ironworks/final_again"
+  ]
+ },
+ "beat": 0.625,
+ "by": {
+  "fight": {
+   "param": "fight",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "final": {
+   "param": "intensity",
+   "curve": [
+    [
+     0.55,
+     -60
+    ],
+    [
+     0.62,
+     0
+    ]
+   ]
+  }
+ },
+ "switch": {
+  "fight": 1,
+  "final": 4
+ },
+ "result": {
+  "win": "ironworks_win",
+  "lose": "ironworks_lose",
+  "draw": "ironworks_draw"
+ }
+}

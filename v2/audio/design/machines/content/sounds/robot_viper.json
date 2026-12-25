@@ -1,0 +1,534 @@
+{
+ "viper.effort": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 45,
+  "max": 2,
+  "follow": true,
+  "until": "action",
+  "fadeOut": 0.09,
+  "layers": [
+   {
+    "clips": [
+     "viper/effort_1",
+     "viper/effort_2",
+     "viper/effort_3",
+     "viper/effort_4",
+     "viper/effort_5"
+    ],
+    "align": "active",
+    "gain": -8.3,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-0.7, 0.7],
+    "when": {
+     "energy": [null, 0.6]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -5],
+       [0.6, 0]
+      ]
+     },
+     "pitch": {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.5]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "viper/heave_1",
+     "viper/heave_2",
+     "viper/heave_3"
+    ],
+    "align": "active",
+    "gain": -6.3,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.6, 0.6],
+    "when": {
+     "energy": [0.6001, null]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.6, -2],
+       [1, 1]
+      ]
+     },
+     "pitch": {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.5]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "viper.latch": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 55,
+  "max": 2,
+  "follow": true,
+  "note": "the drive is stopped or let go: exactly the first frame on which the blow counts",
+  "layers": [
+   {
+    "clips": [
+     "viper/latch_1",
+     "viper/latch_2",
+     "viper/latch_3",
+     "viper/latch_4",
+     "viper/latch_5"
+    ],
+    "align": "hit",
+    "gain": -2.5,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.8, 0.8],
+    "when": {
+     "energy": [null, 0.6]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -1.5],
+       [0.6, 0]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "viper/slam_1",
+     "viper/slam_2",
+     "viper/slam_3"
+    ],
+    "align": "hit",
+    "gain": -0.3,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.6, 0.6],
+    "when": {
+     "energy": [0.6001, null]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.6, -1.5],
+       [1, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "viper.push": {
+  "bus": "machines",
+  "priority": 36,
+  "max": 2,
+  "cooldown": 0.05,
+  "note": "weight shifts onto the standing foot before a blow; no footfall, and never as loud as the blow",
+  "layers": [
+   {
+    "clips": [
+     "viper/step_1",
+     "viper/step_2",
+     "viper/step_3",
+     "viper/step_4",
+     "viper/step_5"
+    ],
+    "align": "hit",
+    "gain": -19.6,
+    "gainRange": [-2, 1],
+    "pitchRange": [-2, 0],
+    "lowpass": 1800,
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.3, -3],
+       [0.8, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "viper.tick": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 10,
+  "max": 1,
+  "cooldown": 0.5,
+  "follow": true,
+  "note": "what the idle machine does now and then",
+  "layers": [
+   {
+    "clips": [
+     "viper/tick_1",
+     "viper/tick_2",
+     "viper/tick_3",
+     "viper/tick_4"
+    ],
+    "gain": -25.5,
+    "gainRange": [-9, 1],
+    "pitchRange": [-3, 2]
+   }
+  ]
+ },
+ "viper.air": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 30,
+  "max": 2,
+  "follow": true,
+  "until": "contact",
+  "fadeOut": 0.04,
+  "layers": [
+   {
+    "clips": [
+     "viper/air_1",
+     "viper/air_2",
+     "viper/air_3",
+     "viper/air_4"
+    ],
+    "align": "active",
+    "gain": -25.6,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-1, 1],
+    "when": {
+     "limb": [
+      "arm"
+     ]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -4],
+       [1, 3]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [0.2, 2],
+       [1, -2]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "viper/air_leg_1",
+     "viper/air_leg_2",
+     "viper/air_leg_3"
+    ],
+    "align": "active",
+    "gain": -23.1,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-1, 1],
+    "when": {
+     "limb": [
+      "leg",
+      "torso"
+     ]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -4],
+       [1, 3]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [0.2, 2],
+       [1, -2]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "viper.joint": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 25,
+  "max": 2,
+  "cooldown": 0.08,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "viper/joint_1",
+     "viper/joint_2",
+     "viper/joint_3",
+     "viper/joint_4"
+    ],
+    "gain": -17.1,
+    "gainRange": [-3, 1],
+    "pitchRange": [-1.5, 1.5]
+   }
+  ]
+ },
+ "viper.twitch": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 12,
+  "max": 1,
+  "cooldown": 0.4,
+  "follow": true,
+  "note": "standing machines correct their pose",
+  "layers": [
+   {
+    "clips": [
+     "viper/joint_1",
+     "viper/joint_2",
+     "viper/joint_3",
+     "viper/joint_4"
+    ],
+    "gain": -29.1,
+    "gainRange": [-6, 1],
+    "pitchRange": [-4, 0],
+    "lowpass": 4000
+   }
+  ]
+ },
+ "viper.step": {
+  "bus": "machines",
+  "priority": 42,
+  "max": 3,
+  "cooldown": 0.05,
+  "layers": [
+   {
+    "clips": [
+     "viper/step_1",
+     "viper/step_2",
+     "viper/step_3",
+     "viper/step_4",
+     "viper/step_5"
+    ],
+    "align": "hit",
+    "gain": -8.6,
+    "gainRange": [-2, 1],
+    "pitchRange": [-1, 1],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.15, -8],
+       [0.45, 0],
+       [1.1, 4]
+      ]
+     }
+    },
+    "when": {
+     "limp": [
+      "no"
+     ]
+    }
+   },
+   {
+    "clips": [
+     "viper/step_1",
+     "viper/step_2",
+     "viper/step_3",
+     "viper/step_4",
+     "viper/step_5"
+    ],
+    "align": "hit",
+    "gain": -8.6,
+    "gainRange": [-9, 3],
+    "pitchRange": [-2, 1],
+    "delayRange": [0, 0.02],
+    "note": "a limping machine drops one step and spares the next",
+    "when": {
+     "limp": [
+      "yes"
+     ]
+    }
+   },
+   {
+    "clips": [
+     "viper/fault_1",
+     "viper/fault_2",
+     "viper/fault_3",
+     "viper/fault_4",
+     "viper/fault_5"
+    ],
+    "length": 0.2,
+    "fadeOut": 0.12,
+    "delay": 0.05,
+    "gain": -22.0,
+    "gainRange": [-4, 0],
+    "pitchRange": [-3, 0],
+    "when": {
+     "limp": [
+      "yes"
+     ]
+    }
+   }
+  ]
+ },
+ "viper.land": {
+  "bus": "machines",
+  "priority": 60,
+  "max": 2,
+  "layers": [
+   {
+    "clips": [
+     "viper/land_1",
+     "viper/land_2",
+     "viper/land_3"
+    ],
+    "align": "hit",
+    "gain": -1.8,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.8, 0.8],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.3, -5],
+       [0.8, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "viper.jump": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 44,
+  "max": 2,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "viper/jump_1",
+     "viper/jump_2",
+     "viper/jump_3"
+    ],
+    "gain": -10.0,
+    "gainRange": [-1, 1],
+    "pitchRange": [-1, 1]
+   }
+  ]
+ },
+ "viper.fault": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 32,
+  "max": 2,
+  "cooldown": 0.15,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "viper/fault_1",
+     "viper/fault_2",
+     "viper/fault_3",
+     "viper/fault_4",
+     "viper/fault_5"
+    ],
+    "gain": -13.5,
+    "gainRange": [-5, 1],
+    "pitchRange": [-2, 2]
+   }
+  ]
+ },
+ "viper.stall": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 48,
+  "max": 1,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "viper/stall_1",
+     "viper/stall_2",
+     "viper/stall_3"
+    ],
+    "gain": -10.3,
+    "pitchRange": [-1, 1]
+   }
+  ]
+ },
+ "viper.ready": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 46,
+  "max": 1,
+  "follow": true,
+  "note": "the special attack is available again: the drive engages and locks, quietly",
+  "layers": [
+   {
+    "clips": [
+     "viper/joint_1",
+     "viper/joint_2",
+     "viper/joint_3",
+     "viper/joint_4"
+    ],
+    "gain": -16.1,
+    "gainRange": [-1, 1],
+    "pitchRange": [1, 3]
+   },
+   {
+    "clips": [
+     "viper/latch_1",
+     "viper/latch_2",
+     "viper/latch_3",
+     "viper/latch_4",
+     "viper/latch_5"
+    ],
+    "align": "hit",
+    "delay": 0.2,
+    "gain": -13.5,
+    "gainRange": [-1, 1],
+    "pitchRange": [1, 3]
+   }
+  ]
+ },
+ "viper.up": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 50,
+  "max": 1,
+  "layers": [
+   {
+    "clips": [
+     "viper/up"
+    ],
+    "gain": -9.2
+   }
+  ]
+ },
+ "viper.down": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 85,
+  "max": 1,
+  "layers": [
+   {
+    "clips": [
+     "viper/down"
+    ],
+    "gain": -1.8,
+    "delay": 0.12
+   }
+  ]
+ }
+}

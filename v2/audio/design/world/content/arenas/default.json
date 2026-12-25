@@ -1,0 +1,4 @@
+{ "note": "Fallback only. Every arena below fills the slots ready, start, ko, end and result.",
+  "floor": "concrete", "loops": [],
+  "slots": { "ready": null, "start": null, "ko": null, "end": null, "result": "round.result" },
+  "reverb": { "level": -13, "rt60": 1.1, "damping": 0.45, "predelay": 12, "early": [ { "ms": 14, "db": -9, "pan": -0.5, "lowpass": 5000 }, { "ms": 21, "db": -11, "pan": 0.6, "lowpass": 4500 } ] } }

@@ -1,0 +1,15 @@
+{
+ "floor": "concrete",
+ "reverb": {
+  "level": -20,
+  "rt60": 0.6,
+  "early": [
+   {
+    "ms": 55,
+    "db": -14,
+    "pan": 0.8,
+    "lowpass": 2500
+   }
+  ]
+ }
+}

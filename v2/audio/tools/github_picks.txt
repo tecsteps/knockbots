@@ -1,0 +1,44 @@
+# repo | category | regular expression on the path. Repositories whose LICENSE file is CC0 1.0.
+sgossner/VCSL | anvil | Struck Idiophones/Anvil/
+sgossner/VCSL | impact | Struck Idiophones/Brake Drum/.*(Hammer|Susp)
+sgossner/VCSL | scrape | Struck Idiophones/Brake Drum/.*Bowed
+sgossner/VCSL | bell | Struck Idiophones/Gong 1/gong_(fff|mf|2_f|scrape_mf)\.wav
+sgossner/VCSL | bell | Tubular Bells 1/chimes_(C3_f|D3_ff|E3_ff|A#3_ff)
+sgossner/VCSL | bell | Hand Bells, Nepalese/
+sgossner/VCSL | scrape | Suspended Cymbal 1/susCymb1_(bow_|scrape)
+sgossner/VCSL | perc_metal | Suspended Cymbal 1/susCymb1_(hit_fff1|cresc_2s|cresc_4s)
+sgossner/VCSL | perc_metal | Clash Cymbals 1/.*(fff|_ff)
+sgossner/VCSL | gear | Struck Idiophones/Ratchet/
+sgossner/VCSL | stress | Struck Idiophones/Flexatone/flexatone_(slap1|slap2|long|extralong)
+sgossner/VCSL | perc_low | Bass Drum 1/.*(v5|v7)
+sgossner/VCSL | perc_low | Bass Drum 2/bassdrum_(hit_(f|ff|mf1|mf2|pp1)|cresc_short|roll_ff|rub10|rub2)\.wav
+sgossner/VCSL | perc_low | Timpani 1/Hit/Timpani[1-5]_Hit_v(2|4)_rr1
+sgossner/VCSL | perc_low | Timpani 1/Roll/Timpani[135]_Roll_v5
+sgossner/VCSL | perc_low | Frame Drum/HDrumL_Hit_v
+sgossner/VCSL | perc_low | Tom [12]/Mallet/.*HitM_v[34]_rr1
+sgossner/VCSL | brass_low | Didgeridoo/.*(Sus|Bark)
+sgossner/VSCO-2-CE | impact | Misc 1/metal_hit
+sgossner/VSCO-2-CE | glass | Misc 1/glass_break
+sgossner/VSCO-2-CE | chain | Misc 1/chain
+sgossner/VSCO-2-CE | scrape | Misc 1/brick_scrape
+sgossner/VSCO-2-CE | impact | varMetal/various/brake_
+sgossner/VSCO-2-CE | scrape | varMetal/various/bell_tree_metalscrape1
+sgossner/VSCO-2-CE | bell | varMetal/Gong/gong_(hit_ff|hit_fff|hit_mp|roll_medium_ff|scrape_[123]|smack_[123]|smack_low_1)\.wav
+sgossner/VSCO-2-CE | perc_low | ethnic/giant/(mallet/|sticks/|hand/.*hit_(ff|f)_)
+sgossner/VSCO-2-CE | brass_low | Brass/Tuba/sus/.*_(A#0|D#1|F1|A#1)_v[23]
+sgossner/VSCO-2-CE | brass_low | Brass/Tuba/stac/.*_(F0|A#0|D#1|F1|A#1)_v2_rr[12]
+sgossner/VSCO-2-CE | brass_low | Brass/Tenor Trombone/stac/.*_v4_rr[12]
+sgossner/VSCO-2-CE | brass_low | Brass/Tenor Trombone/sus/.*_(A#0|A#1|D#1|F1|F2)_v3
+sgossner/VSCO-2-CE | brass_low | Brass/F Horn/stac/.*_(C1|D#1|A#1|D2|C3)_v[23]_rr1
+sgossner/VSCO-2-CE | strings_low | Cello Section/spic/spic_.[12]_v2
+sgossner/VSCO-2-CE | strings_low | Cello Section/trem/trem_(C1|E1|G1|D2)_v2
+sgossner/VSCO-2-CE | strings_low | Cello Section/susvib/susvib_(C1|E1|G1|D2)_v3
+sgossner/VSCO-2-CE | strings_low | Solo Contrabass/Spic/.*_v3_rr[12]
+sgossner/VSCO-2-CE | strings_low | Solo Contrabass/(SusNV|Trem)/.*_(C1|E0|E1|G0|A#0)_v3
+sfzinstruments/karoryfer.meatbass | strings_low | Samples/arco/(c1|a0|e1|g0|f0|d1)_vl[45]_(up|down)
+sfzinstruments/karoryfer.war-tuba | brass_low | Samples/(f0|g0|bb0|c1|f1)_sus_dyn
+sfzinstruments/karoryfer.war-tuba | brass_low | Samples/(f0|a0|c1|e1)_s_vl4_rr[12]_dyn
+sfzinstruments/karoryfer.war-tuba | mechanism | Samples/valve_(open|close)_rr[1-4]_cnd
+sfzinstruments/karoryfer.big-rusty-drums | perc_low | Samples/kick_24_nodamp/kick/kick/.*vl(8|7|6|5)_rr[12]
+sfzinstruments/karoryfer.big-rusty-drums | perc_low | Samples/tom_(18|22)/(center|mallet)/cl/.*vl[45]_rr[12]
+sfzinstruments/karoryfer.big-rusty-drums | perc_metal | Samples/(stack_3_layer|china_18)/(ed|cn)/cl/.*vl[45]_rr1

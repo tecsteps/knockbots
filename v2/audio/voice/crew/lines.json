@@ -1,0 +1,822 @@
+{
+ "note": "What the other robots say in a fight (docs/CHARACTERS.md, \"Speaks\"). event: when. vs: only against this robot. move: only in this victory move. words: where the spoken part comes from (sound: OpenAI audio generation with a catalogue voice; model: Qwen3-TTS VoiceDesign; none: no speech). delivery: the note for the actor.",
+ "robots": {
+  "brass": {
+   "machine": "An old steam boiler: a roaring burner and a brass horn, steam between the words",
+   "words": "sound",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "They stopped making the parts. Didn't need any.",
+     "delivery": "proud, jolly"
+    },
+    {
+     "id": "start_2",
+     "event": "fightStart",
+     "text": "Come on, closer! It's warm here!",
+     "delivery": "loud invitation"
+    },
+    {
+     "id": "vs_halo",
+     "event": "fightStart",
+     "text": "Forty tries! This time you laugh!",
+     "delivery": "loud, delighted",
+     "vs": "halo"
+    },
+    {
+     "id": "vs_titan",
+     "event": "fightStart",
+     "text": "The best wall I ever ran into!",
+     "delivery": "loud, fond",
+     "vs": "titan"
+    },
+    {
+     "id": "vs_frost",
+     "event": "fightStart",
+     "text": "You look cold, friend. Stand here.",
+     "delivery": "medium, kind",
+     "vs": "frost"
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "Ha! Good one! My turn!",
+     "delivery": "a hard blow has landed on him, he loves it, laughing"
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "Hear that? It whistles!",
+     "delivery": "delighted by his own damage"
+    },
+    {
+     "id": "low_1",
+     "event": "fightLow",
+     "text": "Don't let it go out.",
+     "delivery": "quiet, small, afraid"
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "That's not smoke, friend, that's character!",
+     "delivery": "at full pressure, triumphant",
+     "move": "whistle"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "Can't hear you. That's me, that is.",
+     "delivery": "cupping his ear, pleased",
+     "move": "cantear"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "She's earned that.",
+     "delivery": "patting his own arm, tender pride",
+     "move": "crank"
+    },
+    {
+     "id": "won_4",
+     "event": "fightWon",
+     "text": "Is somebody there?",
+     "delivery": "quiet, lonely, into the dark",
+     "move": "quietfire"
+    },
+    {
+     "id": "won_5",
+     "event": "fightWon",
+     "text": "They stopped making the parts!",
+     "delivery": "a big belly laugh, then the words, still laughing"
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "Bah! Warm me up and do it again!",
+     "delivery": "on the floor, not beaten at all"
+    }
+   ]
+  },
+  "halo": {
+   "machine": "Glass and a small turbine",
+   "words": "sound",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "Someone was proud of that weld.",
+     "delivery": "she has looked once"
+    },
+    {
+     "id": "start_2",
+     "event": "fightStart",
+     "text": "Your left knee is a rumour.",
+     "delivery": "dry verdict"
+    },
+    {
+     "id": "vs_brass",
+     "event": "fightStart",
+     "text": "So much smoke. So little to see.",
+     "delivery": "level disdain",
+     "vs": "brass"
+    },
+    {
+     "id": "vs_titan",
+     "event": "fightStart",
+     "text": "Put it down. That was thrown away.",
+     "delivery": "cool",
+     "vs": "titan"
+    },
+    {
+     "id": "vs_echo",
+     "event": "fightStart",
+     "text": "You land wrong. Stop it being beautiful.",
+     "delivery": "a hair of envy, hidden",
+     "vs": "echo"
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "That was not needed.",
+     "delivery": "looks at the scratch, not at you"
+    },
+    {
+     "id": "hurt_2",
+     "event": "fightHurt",
+     "text": "Rude.",
+     "delivery": "one word, final"
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "This was one too many.",
+     "delivery": "about her own lost part, pretending"
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "Less.",
+     "delivery": "from above, content",
+     "move": "ascend"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "Correct.",
+     "delivery": "to herself",
+     "move": "halospin"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "I would have left that out.",
+     "delivery": "dropping something bent",
+     "move": "featheraway"
+    },
+    {
+     "id": "won_4",
+     "event": "fightWon",
+     "text": "Better.",
+     "delivery": "at an empty place",
+     "move": "twofingers"
+    },
+    {
+     "id": "won_5",
+     "event": "fightWon",
+     "text": "Do not help.",
+     "delivery": "quick, covering a stumble",
+     "move": "onefoot"
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "Unfinished.",
+     "delivery": "about herself, very quiet"
+    }
+   ]
+  },
+  "viper": {
+   "machine": "Small servos under a near whisper",
+   "words": "sound",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "Sit. It's quicker.",
+     "delivery": "kind, practical"
+    },
+    {
+     "id": "start_2",
+     "event": "fightStart",
+     "text": "There you are. Let me see the knee.",
+     "delivery": "attentive"
+    },
+    {
+     "id": "vs_titan",
+     "event": "fightStart",
+     "text": "You still reach out. That will be the hand, then.",
+     "delivery": "gentle, matter of fact",
+     "vs": "titan"
+    },
+    {
+     "id": "vs_ronin",
+     "event": "fightStart",
+     "text": "You wait very well. We'll begin with that.",
+     "delivery": "respectful",
+     "vs": "ronin"
+    },
+    {
+     "id": "vs_onyx",
+     "event": "fightStart",
+     "text": "There is nothing here to look after.",
+     "delivery": "keeping away, for once uneasy",
+     "vs": "onyx"
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "That's all right. Come closer.",
+     "delivery": "she has been hit, calm as before"
+    },
+    {
+     "id": "hurt_2",
+     "event": "fightHurt",
+     "text": "Good. Now we know where it hurts.",
+     "delivery": "practical"
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "We can do without that one.",
+     "delivery": "about her own arm, professionally"
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "Shh. We've only started.",
+     "delivery": "soothing",
+     "move": "listen"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "There.",
+     "delivery": "work finished",
+     "move": "signature"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "It's quicker if you sit.",
+     "delivery": "cleaning up",
+     "move": "cleanclaw"
+    },
+    {
+     "id": "won_4",
+     "event": "fightWon",
+     "text": "Don't look at it.",
+     "delivery": "tucking someone in",
+     "move": "tuckin"
+    },
+    {
+     "id": "won_5",
+     "event": "fightWon",
+     "text": "That one was already loose.",
+     "delivery": "reassuring",
+     "move": "pointnext"
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "I know your steps now.",
+     "delivery": "on the floor, softly, patient"
+    }
+   ]
+  },
+  "titan": {
+   "machine": "A diesel idling far down, a winch, brakes",
+   "words": "model",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "Hold on to something.",
+     "delivery": "friendly warning"
+    },
+    {
+     "id": "start_2",
+     "event": "fightStart",
+     "text": "You weigh nothing.",
+     "delivery": "worried about you"
+    },
+    {
+     "id": "vs_volt",
+     "event": "fightStart",
+     "text": "Careful. The glass behind you is new.",
+     "delivery": "worried about the glass",
+     "vs": "volt"
+    },
+    {
+     "id": "vs_viper",
+     "event": "fightStart",
+     "text": "Not my fingers, please.",
+     "delivery": "shy, uneasy",
+     "vs": "viper"
+    },
+    {
+     "id": "vs_echo",
+     "event": "fightStart",
+     "text": "Stand still. I might step on you.",
+     "delivery": "worried",
+     "vs": "echo"
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "Oh. That was a good one.",
+     "delivery": "honest praise"
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "Is this yours? No. Mine.",
+     "delivery": "puzzled, then sad"
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "Sorry. Force of habit.",
+     "delivery": "embarrassed",
+     "move": "halfcheer"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "Keep moving, please.",
+     "delivery": "like on a building site",
+     "move": "hazard"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "Oh.",
+     "delivery": "something broke off in his hand, small voice",
+     "move": "snapped"
+    },
+    {
+     "id": "won_4",
+     "event": "fightWon",
+     "text": "I'll stand over here.",
+     "delivery": "backing away, careful",
+     "move": "backaway"
+    },
+    {
+     "id": "won_5",
+     "event": "fightWon",
+     "text": "That lifted easier than planned.",
+     "delivery": "surprised",
+     "move": "measure"
+    },
+    {
+     "id": "won_6",
+     "event": "fightWon",
+     "text": "Thanks.",
+     "delivery": "one nod, warm",
+     "move": "nodthanks"
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "Down. That was gentle. Thanks.",
+     "delivery": "lying on the floor, relieved"
+    }
+   ]
+  },
+  "echo": {
+   "machine": "Springs, a fast small motor",
+   "words": "sound",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "One. Two. Ha!",
+     "delivery": "counting a rhythm, bursting out too early"
+    },
+    {
+     "id": "start_2",
+     "event": "fightStart",
+     "text": "Say something. Or hit me!",
+     "delivery": "impatient, happy"
+    },
+    {
+     "id": "vs_frost",
+     "event": "fightStart",
+     "text": "Come on! Smile! Just once!",
+     "delivery": "teasing, friendly",
+     "vs": "frost"
+    },
+    {
+     "id": "vs_volt",
+     "event": "fightStart",
+     "text": "You hum! Do it again!",
+     "delivery": "delighted",
+     "vs": "volt"
+    },
+    {
+     "id": "vs_viper",
+     "event": "fightStart",
+     "text": "You're too quiet.",
+     "delivery": "for once not joking, uneasy",
+     "vs": "viper"
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "Ooh! Good one!",
+     "delivery": "flying through the air, thrilled"
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "Did you hear how that sounded?",
+     "delivery": "amazed"
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "One. Two. Ha!",
+     "delivery": "three landings, the last too early",
+     "move": "threehops"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "Did you see that? Wait!",
+     "delivery": "out of breath, about to do it again",
+     "move": "flip"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "Again! Please?",
+     "delivery": "loud, then small",
+     "move": "again"
+    },
+    {
+     "id": "won_4",
+     "event": "fightWon",
+     "text": "I'm finished. I'm art.",
+     "delivery": "holding a pose, very serious, almost laughing",
+     "move": "copycat"
+    },
+    {
+     "id": "won_5",
+     "event": "fightWon",
+     "text": "Why is it so quiet?",
+     "delivery": "listening into an empty hall",
+     "move": "listenout"
+    },
+    {
+     "id": "won_6",
+     "event": "fightWon",
+     "text": "Two and a half.",
+     "delivery": "counting a bad landing honestly",
+     "move": "halfhop"
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "Again! Please?",
+     "delivery": "on the floor, loud, then small"
+    }
+   ]
+  },
+  "ronin": {
+   "machine": "A dry blade and little else",
+   "words": "sound",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "The hat stays on.",
+     "delivery": "plain statement"
+    },
+    {
+     "id": "start_2",
+     "event": "fightStart",
+     "text": "You breathed in.",
+     "delivery": "has already seen everything"
+    },
+    {
+     "id": "vs_viper",
+     "event": "fightStart",
+     "text": "Patient. Good.",
+     "delivery": "rare approval",
+     "vs": "viper"
+    },
+    {
+     "id": "vs_volt",
+     "event": "fightStart",
+     "text": "Too much light.",
+     "delivery": "dry",
+     "vs": "volt"
+    },
+    {
+     "id": "vs_echo",
+     "event": "fightStart",
+     "text": "Stand still once.",
+     "delivery": "dry, almost fond",
+     "vs": "echo"
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "Late.",
+     "delivery": "about his own guard, one word"
+    },
+    {
+     "id": "hurt_2",
+     "event": "fightHurt",
+     "text": "Again.",
+     "delivery": "one word"
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "One is enough.",
+     "delivery": "about his arm, no regret"
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "Close.",
+     "delivery": "the hat fell and landed right",
+     "move": "hatfall"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "Well? Well?",
+     "delivery": "waiting for an answer, a long gap between the two words",
+     "move": "lastbow"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "Again. Slower.",
+     "delivery": "a teacher",
+     "move": "drawline"
+    },
+    {
+     "id": "won_4",
+     "event": "fightWon",
+     "text": "Early.",
+     "delivery": "criticising his own cut",
+     "move": "rethink"
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "You waited.",
+     "delivery": "respect"
+    }
+   ]
+  },
+  "frost": {
+   "machine": "A compressor behind a grille",
+   "words": "sound",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "Your guard has been noted.",
+     "delivery": "official"
+    },
+    {
+     "id": "start_2",
+     "event": "fightStart",
+     "text": "A second warning will not be issued twice.",
+     "delivery": "official"
+    },
+    {
+     "id": "vs_echo",
+     "event": "fightStart",
+     "text": "Hopping is not permitted here.",
+     "delivery": "official",
+     "vs": "echo"
+    },
+    {
+     "id": "vs_brass",
+     "event": "fightStart",
+     "text": "Smoking is not permitted here.",
+     "delivery": "official",
+     "vs": "brass"
+    },
+    {
+     "id": "vs_onyx",
+     "event": "fightStart",
+     "text": "No open fire in this area.",
+     "delivery": "official, slightly nervous",
+     "vs": "onyx"
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "That was outside the marked area.",
+     "delivery": "official, offended"
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "This arm is not approved.",
+     "delivery": "official, about his own arm on the floor"
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "The matter is closed.",
+     "delivery": "file shut",
+     "move": "fileclosed"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "Please do not touch the exhibit.",
+     "delivery": "museum guard",
+     "move": "cordon"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "Approved.",
+     "delivery": "one stamp",
+     "move": "approved"
+    },
+    {
+     "id": "won_4",
+     "event": "fightWon",
+     "text": "Condensation.",
+     "delivery": "explaining a drop under his eye, too quickly",
+     "move": "drop"
+    },
+    {
+     "id": "won_5",
+     "event": "fightWon",
+     "text": "Please leak in one direction.",
+     "delivery": "to the loser",
+     "move": "coldbreath"
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "The result will be appealed.",
+     "delivery": "from the floor, unchanged tone"
+    }
+   ]
+  },
+  "anubis": {
+   "machine": "Something very large and slow",
+   "words": "model",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "Step forward.",
+     "delivery": "invitation, no threat"
+    },
+    {
+     "id": "start_2",
+     "event": "fightStart",
+     "text": "The answer was no before you moved.",
+     "delivery": "fact"
+    },
+    {
+     "id": "vs_onyx",
+     "event": "fightStart",
+     "text": "No weight. Only heat.",
+     "delivery": "the one thing that cannot be weighed",
+     "vs": "onyx"
+    },
+    {
+     "id": "vs_ronin",
+     "event": "fightStart",
+     "text": "An even scale. Rare.",
+     "delivery": "respect",
+     "vs": "ronin"
+    },
+    {
+     "id": "vs_brass",
+     "event": "fightStart",
+     "text": "So much noise. So little weight.",
+     "delivery": "fact",
+     "vs": "brass"
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "Heavier than it looked.",
+     "delivery": "corrects a measurement"
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "Lighter now.",
+     "delivery": "about the lost part, unmoved"
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "It has been weighed.",
+     "delivery": "final",
+     "move": "weighing"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "Wait. Now.",
+     "delivery": "a very long gap between the two words",
+     "move": "lights"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "Lighter than you sounded.",
+     "delivery": "fact",
+     "move": "handfuls"
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "It has been weighed. Small.",
+     "delivery": "about himself"
+    }
+   ]
+  },
+  "onyx": {
+   "machine": "Does not speak: fire, forged plate, claws on concrete",
+   "words": "none",
+   "lines": [
+    {
+     "id": "start_1",
+     "event": "fightStart",
+     "text": "(The fire stops.)",
+     "kind": "sound",
+     "offset": 0
+    },
+    {
+     "id": "hurt_1",
+     "event": "fightHurt",
+     "text": "(Forged plate. The fire flares.)",
+     "kind": "sound",
+     "offset": 0.05
+    },
+    {
+     "id": "part_1",
+     "event": "fightPart",
+     "text": "(Metal tears.)",
+     "kind": "sound",
+     "offset": 0.1
+    },
+    {
+     "id": "low_1",
+     "event": "fightLow",
+     "text": "(A thin gas flame.)",
+     "kind": "sound",
+     "offset": 0.2
+    },
+    {
+     "id": "won_1",
+     "event": "fightWon",
+     "text": "(Claws, coming nearer.)",
+     "kind": "sound",
+     "move": "tearfloor"
+    },
+    {
+     "id": "won_3",
+     "event": "fightWon",
+     "text": "(The fire stops.)",
+     "kind": "sound",
+     "move": "stillhungry"
+    },
+    {
+     "id": "won_2",
+     "event": "fightWon",
+     "text": "(The furnace door, half shut.)",
+     "kind": "sound",
+     "move": [
+      "halves",
+      "quench",
+      "circle"
+     ]
+    },
+    {
+     "id": "lost_1",
+     "event": "fightLost",
+     "text": "(The fire sinks to coal.)",
+     "kind": "sound"
+    }
+   ]
+  }
+ }
+}

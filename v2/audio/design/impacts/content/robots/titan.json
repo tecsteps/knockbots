@@ -1,0 +1,5 @@
+{
+  "mass": 900,
+  "materials": {"head": "plate", "body": "plate", "legs": "plate", "fist": "steel", "foot": "steel", "bare": "frame"},
+  "slots": {"armour": "armour.titan", "armour_block": "armour.titan.block", "body": "body.titan", "loose": "loose.titan", "signature_charge": "signature.titan.charge", "signature_release": "signature.titan.release", "signature_hit": "signature.titan.hit", "signature_block": "signature.titan.block", "signature_wave": "signature.titan.wave"}
+}

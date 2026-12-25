@@ -1,0 +1,149 @@
+{
+ "note": "Recordings used by track.py, copied from ../../library/library.json",
+ "samples": [
+  {
+   "sample": "anvil/orchestral_02",
+   "source": "ghee959acd1c",
+   "title": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v3_rr1_Mid.wav",
+   "author": "sgossner",
+   "license": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Anvil/Anvil_Hit2_v3_rr1_Mid.wav"
+  },
+  {
+   "sample": "hum/fridge_01",
+   "source": "fs200978",
+   "title": "Freezer hum.wav",
+   "author": "NHumphrey",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/200978/"
+  },
+  {
+   "sample": "impact/brake_drum_03",
+   "source": "ghc7f019c70d",
+   "title": "Idiophones/Struck Idiophones/Brake Drum/BrakeDrum2_Hammer1_v2_rr1_Mid.wav",
+   "author": "sgossner",
+   "license": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Brake%20Drum/BrakeDrum2_Hammer1_v2_rr1_Mid.wav"
+  },
+  {
+   "sample": "impact/concrete_slam_01",
+   "source": "fs369075",
+   "title": "VSH-02-fist-slam-concrete wall-long.wav",
+   "author": "newagesoup",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/369075/"
+  },
+  {
+   "sample": "impact/crane_bang_01",
+   "source": "fs340632",
+   "title": "Factory_Crane_Bang.wav",
+   "author": "mickyman5000",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/340632/"
+  },
+  {
+   "sample": "impact/gate_close_02",
+   "source": "fs401041",
+   "title": "GateShutThumps.wav",
+   "author": "eardeer",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/401041/"
+  },
+  {
+   "sample": "impact/hung_metal_03",
+   "source": "gh4a63ab2c70",
+   "title": "Miscellania Raw/Misc 1/metal_hit11.wav",
+   "author": "sgossner",
+   "license": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit11.wav"
+  },
+  {
+   "sample": "impact/hung_metal_05",
+   "source": "gh3025cc5cb1",
+   "title": "Miscellania Raw/Misc 1/metal_hit14.wav",
+   "author": "sgossner",
+   "license": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Miscellania%20Raw/Misc%201/metal_hit14.wav"
+  },
+  {
+   "sample": "impact/metal_boom_01",
+   "source": "fs209772",
+   "title": "Metal Boom",
+   "author": "Johnnyfarmer",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/209772/"
+  },
+  {
+   "sample": "impact/pile_driver_03",
+   "source": "fs412401",
+   "title": "6AM Pile Driver",
+   "author": "Locopomo",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/412401/"
+  },
+  {
+   "sample": "impact/sheet_change_02",
+   "source": "fs340642",
+   "title": "Laser_Machine_Sheet_Change.wav",
+   "author": "mickyman5000",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/340642/"
+  },
+  {
+   "sample": "impact/steel_on_steel_02",
+   "source": "fs340493",
+   "title": "Steel_On_Steel_Impacts_Many.wav",
+   "author": "mickyman5000",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/340493/"
+  },
+  {
+   "sample": "impact/steel_on_steel_04",
+   "source": "fs340493",
+   "title": "Steel_On_Steel_Impacts_Many.wav",
+   "author": "mickyman5000",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/340493/"
+  },
+  {
+   "sample": "impact/tank_machine_04",
+   "source": "iaa95ae75363",
+   "title": "Hitting metal railings and tank with the hand, exSoviet military base of Vogelsang, 3949+X7 Zehdenick, Germany - Hitting railings and metal side of a mysterious tank-like machine",
+   "author": "Peter Cusack",
+   "license": "PDM-1.0",
+   "url": "https://archive.org/details/aporee_64496_74437"
+  },
+  {
+   "sample": "impact/tank_machine_07",
+   "source": "iaa95ae75363",
+   "title": "Hitting metal railings and tank with the hand, exSoviet military base of Vogelsang, 3949+X7 Zehdenick, Germany - Hitting railings and metal side of a mysterious tank-like machine",
+   "author": "Peter Cusack",
+   "license": "PDM-1.0",
+   "url": "https://archive.org/details/aporee_64496_74437"
+  },
+  {
+   "sample": "percussion/suscymb1_hit_fff1_01",
+   "source": "gh71fc08ca32",
+   "title": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_fff1.wav",
+   "author": "sgossner",
+   "license": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%201/susCymb1_hit_fff1.wav"
+  },
+  {
+   "sample": "pneumatic/exhaust_vent_03",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/386365/"
+  },
+  {
+   "sample": "pneumatic/exhaust_vent_05",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "license": "CC0-1.0",
+   "url": "https://freesound.org/s/386365/"
+  }
+ ]
+}

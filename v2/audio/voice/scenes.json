@@ -1,0 +1,349 @@
+{
+ "format": 1,
+ "speaker": "volt",
+ "source": "lines.json",
+ "note": "All times in seconds from the start of the scene. start = first sample of voice, max = longest allowed length; if a take is shorter, the silence after it grows, the next start does not move. \"effect\" entries are placeholders for the machine sounds.",
+ "scenes": [
+  {
+   "id": "scene_1",
+   "title": "Puzzled to annoyed",
+   "shows": "Five steps of temper without ever getting louder. He gets quieter and more polite.",
+   "duration": 24.2,
+   "items": [
+    {
+     "start": 0.8,
+     "max": 0.4,
+     "pauseBefore": 0.8,
+     "line": "grunt_chest",
+     "text": "Hoff.",
+     "mood": "any",
+     "delivery": "Air out through the chest vents, big barrel."
+    },
+    {
+     "start": 2.1,
+     "max": 0.5,
+     "pauseBefore": 0.9,
+     "line": "tilt_1",
+     "text": "Hm?",
+     "mood": "puzzled",
+     "delivery": "Rises like the head goes over."
+    },
+    {
+     "start": 3.4,
+     "max": 1.1,
+     "pauseBefore": 0.8,
+     "line": "tilt_2",
+     "text": "...Was that you?",
+     "mood": "puzzled",
+     "delivery": "Innocent. He hopes for a no."
+    },
+    {
+     "start": 5.4,
+     "max": 0.3,
+     "pauseBefore": 0.9,
+     "line": "grunt_shoulder",
+     "text": "Tch.",
+     "mood": "any",
+     "delivery": "More disapproval than pain."
+    },
+    {
+     "start": 6.25,
+     "max": 2.5,
+     "pauseBefore": 0.55,
+     "line": "shoulder_1",
+     "text": "Careful. That's my good shoulder.",
+     "mood": "warning",
+     "delivery": "Real concern for the shoulder."
+    },
+    {
+     "start": 9.5,
+     "max": 0.3,
+     "pauseBefore": 0.75,
+     "line": "grunt_shoulder",
+     "text": "Tch.",
+     "mood": "any",
+     "delivery": "Another take, the other side."
+    },
+    {
+     "start": 10.35,
+     "max": 2,
+     "pauseBefore": 0.55,
+     "line": "shoulder_2",
+     "text": "That's my other good shoulder.",
+     "mood": "warning",
+     "delivery": "Exactly the same tone as the first time."
+    },
+    {
+     "start": 13.3,
+     "max": 0.45,
+     "pauseBefore": 0.95,
+     "line": "grunt_belly",
+     "text": "Hoo.",
+     "mood": "any",
+     "delivery": "Round, surprised, undignified."
+    },
+    {
+     "start": 14.2,
+     "max": 1,
+     "pauseBefore": 0.45,
+     "line": "dust_1",
+     "text": "Fingerprints.",
+     "mood": "disgusted",
+     "delivery": "Muttered into his own shoulder."
+    },
+    {
+     "start": 16.1,
+     "max": 1.7,
+     "pauseBefore": 0.9,
+     "line": "tap_1",
+     "text": "[sigh] ...Lovely.",
+     "mood": "annoyed",
+     "delivery": "The sigh lifts the shoulders. The word goes to the ceiling."
+    },
+    {
+     "start": 18.7,
+     "max": 2.2,
+     "pauseBefore": 0.9,
+     "line": "knuck_1",
+     "text": "Hear that? That's my patience.",
+     "mood": "annoyed",
+     "delivery": "Soft. Metal knuckles creak under it at 18.55 and 19.27 s if effects are added."
+    },
+    {
+     "start": 21.8,
+     "max": 1.6,
+     "pauseBefore": 0.9,
+     "line": "knuck_2",
+     "text": "I'm still asking nicely.",
+     "mood": "annoyed",
+     "delivery": "The most polite sentence of the scene. Leave 0.8 s of silence after it."
+    }
+   ]
+  },
+  {
+   "id": "scene_2",
+   "title": "Deep breath, walk and stare",
+   "shows": "Size and stillness: from one quiet sentence over a comic breath and stamping to a whisper right at the glass.",
+   "duration": 24.8,
+   "items": [
+    {
+     "start": 0.4,
+     "max": 0.4,
+     "pauseBefore": 0.4,
+     "line": "grunt_chest",
+     "text": "Hoff.",
+     "mood": "any",
+     "delivery": "The one shove too many."
+    },
+    {
+     "start": 1.55,
+     "max": 1.2,
+     "pauseBefore": 0.75,
+     "line": "last_1",
+     "text": "That was the one.",
+     "mood": "icy",
+     "delivery": "While the head comes round far too slowly. The quietest line in the game."
+    },
+    {
+     "start": 3.4,
+     "max": 2.6,
+     "pauseBefore": 0.65,
+     "line": "inhale_fx",
+     "text": "[an enormous slow breath in: vents, bellows, plates lifting one after another, and just when it must be full, a bit more]",
+     "mood": "icy",
+     "delivery": "Fit to the duration in the event. The extra gulp is the joke."
+    },
+    {
+     "start": 6,
+     "max": 0.95,
+     "pauseBefore": 0,
+     "effect": "silence",
+     "note": "The held breath. Nothing at all."
+    },
+    {
+     "start": 6.95,
+     "max": 2,
+     "pauseBefore": 0,
+     "line": "exhale_fx",
+     "text": "[a long even hiss, getting thinner, a last little puff]",
+     "mood": "icy",
+     "delivery": "Fit to the duration in the event."
+    },
+    {
+     "start": 9.05,
+     "max": 0.9,
+     "pauseBefore": 0.1,
+     "line": "exhale_1",
+     "text": "...Right.",
+     "mood": "icy",
+     "delivery": "Out of the last of the air. A man picking up his hat."
+    },
+    {
+     "start": 10.4,
+     "max": 0.3,
+     "pauseBefore": 0.45,
+     "effect": "step",
+     "note": "Seven steps, one every 0.62 s from 10.40 to 14.12 s; only the first is listed. Voice test without effects: keep the time."
+    },
+    {
+     "start": 10.75,
+     "max": 2.7,
+     "pauseBefore": 0.05,
+     "line": "walk_1",
+     "text": "No, no. Stay there. I'll come to you.",
+     "mood": "icy",
+     "delivery": "Terribly considerate. Words ride on the steps, 0.6 s each.",
+     "beats": [
+      0,
+      0.6,
+      1.5
+     ]
+    },
+    {
+     "start": 14.12,
+     "max": 0.3,
+     "pauseBefore": 0.67,
+     "effect": "step",
+     "note": "Last step."
+    },
+    {
+     "start": 14.7,
+     "max": 0.6,
+     "pauseBefore": 0.28,
+     "effect": "lens focusing",
+     "note": "Small motor, once forward, once back."
+    },
+    {
+     "start": 15.9,
+     "max": 0.7,
+     "pauseBefore": 0.6,
+     "line": "stare_1",
+     "text": "Hello.",
+     "mood": "icy",
+     "delivery": "Whisper distance. After it he waits for an answer."
+    },
+    {
+     "start": 18.9,
+     "max": 1.1,
+     "pauseBefore": 2.3,
+     "line": "stare_4",
+     "text": "I don't blink.",
+     "mood": "proud",
+     "delivery": "Plain statement, 2.6 s into a contest nobody announced."
+    },
+    {
+     "start": 21.2,
+     "max": 2.4,
+     "pauseBefore": 1.2,
+     "line": "strain_fx",
+     "text": "[a thin high whine from one tiny motor, trembling]",
+     "mood": "suffering",
+     "delivery": "Begins almost inaudible. It is still going when the scene ends."
+    }
+   ]
+  },
+  {
+   "id": "scene_3",
+   "title": "Head-butt, crack, regret and a sulky goodbye",
+   "shows": "Threat, pain, dry wit, a bad lie, nobility and hurt pride within twenty seconds.",
+   "duration": 22.4,
+   "items": [
+    {
+     "start": 0.5,
+     "max": 0.95,
+     "pauseBefore": 0.5,
+     "line": "wind_1",
+     "text": "This will hurt.",
+     "mood": "icy",
+     "delivery": "Head already going back, lens red. Must be over before the impact."
+    },
+    {
+     "start": 1.64,
+     "max": 0.02,
+     "pauseBefore": 0.19,
+     "effect": "glass impact",
+     "note": "The screen cracks. 1.14 s after he starts to wind up."
+    },
+    {
+     "start": 1.66,
+     "max": 0.25,
+     "pauseBefore": 0,
+     "line": "bonk_fx",
+     "text": "Nk.",
+     "mood": "pain",
+     "delivery": "What is left of a battle cry when a window ends it."
+    },
+    {
+     "start": 3.1,
+     "max": 1.1,
+     "pauseBefore": 1.19,
+     "line": "regret_1",
+     "text": "...I was right.",
+     "mood": "pain",
+     "delivery": "After a full second of dizziness."
+    },
+    {
+     "start": 4.45,
+     "max": 1.5,
+     "pauseBefore": 0.25,
+     "line": "crack_1",
+     "text": "That was there before.",
+     "mood": "innocent",
+     "delivery": "He has only now seen it."
+    },
+    {
+     "start": 7.1,
+     "max": 0.4,
+     "pauseBefore": 1.15,
+     "effect": "sigh through the shoulders",
+     "note": "Air only."
+    },
+    {
+     "start": 7.55,
+     "max": 2.4,
+     "pauseBefore": 0.05,
+     "line": "enough_1",
+     "text": "One of us has to be the bigger one.",
+     "mood": "noble",
+     "delivery": "Turning away on \"bigger\"."
+    },
+    {
+     "start": 10.8,
+     "max": 2.6,
+     "pauseBefore": 0.85,
+     "line": "home_1",
+     "text": "All the way out. All the way back.",
+     "mood": "weary",
+     "delivery": "From behind and getting smaller, one half per pair of steps."
+    },
+    {
+     "start": 15.1,
+     "max": 0.6,
+     "pauseBefore": 1.7,
+     "line": "sulk_fx",
+     "text": "Hmpf.",
+     "mood": "offended",
+     "delivery": "With his back to the player and meant for the player."
+    },
+    {
+     "start": 15.9,
+     "max": 1.6,
+     "pauseBefore": 0.2,
+     "line": "sulk_1",
+     "text": "It's fine. I'm fine.",
+     "mood": "offended",
+     "delivery": "To the wall. Nothing is fine."
+    },
+    {
+     "start": 19.2,
+     "max": 1.1,
+     "pauseBefore": 1.7,
+     "line": "sulk_2",
+     "text": "...I'm not looking.",
+     "mood": "offended",
+     "delivery": "After a long pause in which he has looked. Leave 2 s of silence at the end."
+    }
+   ]
+  }
+ ]
+}

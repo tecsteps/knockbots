@@ -1,0 +1,5 @@
+{
+  "mass": 540,
+  "materials": {"head": "forged", "body": "forged", "legs": "forged", "fist": "steel", "foot": "steel", "bare": "frame"},
+  "slots": {"armour": "armour.onyx", "armour_block": "armour.onyx.block", "body": "body.onyx", "loose": "loose.onyx", "signature_charge": "signature.onyx.charge", "signature_release": "signature.onyx.release", "signature_hit": "signature.onyx.hit", "signature_block": "signature.onyx.block"}
+}

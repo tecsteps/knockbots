@@ -1,0 +1,334 @@
+{
+ "fist_light": [
+  "design/impacts/content/clips/impacts/contact/light_01.flac",
+  "design/impacts/content/clips/impacts/contact/light_02.flac",
+  "design/impacts/content/clips/impacts/contact/light_03.flac",
+  "design/impacts/content/clips/impacts/contact/light_04.flac",
+  "design/impacts/content/clips/impacts/contact/light_06.flac",
+  "design/impacts/content/clips/impacts/contact/light_07.flac",
+  "design/impacts/content/clips/impacts/contact/light_08.flac"
+ ],
+ "fist_hard": [
+  "design/impacts/content/clips/impacts/contact/hard_01.flac",
+  "design/impacts/content/clips/impacts/contact/hard_02.flac",
+  "design/impacts/content/clips/impacts/contact/hard_03.flac",
+  "design/impacts/content/clips/impacts/contact/hard_04.flac",
+  "design/impacts/content/clips/impacts/contact/hard_06.flac",
+  "design/impacts/content/clips/impacts/contact/hard_07.flac",
+  "design/impacts/content/clips/impacts/contact/hard_08.flac"
+ ],
+ "sole": [
+  "design/impacts/content/clips/impacts/contact/sole_01.flac",
+  "design/impacts/content/clips/impacts/contact/sole_02.flac",
+  "design/impacts/content/clips/impacts/contact/sole_03.flac",
+  "design/impacts/content/clips/impacts/contact/sole_04.flac",
+  "design/impacts/content/clips/impacts/contact/sole_05.flac",
+  "design/impacts/content/clips/impacts/contact/sole_06.flac",
+  "design/impacts/content/clips/impacts/contact/sole_07.flac"
+ ],
+ "weight": [
+  "design/impacts/content/clips/impacts/weight_01.flac",
+  "design/impacts/content/clips/impacts/weight_02.flac",
+  "design/impacts/content/clips/impacts/weight_03.flac",
+  "design/impacts/content/clips/impacts/weight_05.flac",
+  "design/impacts/content/clips/impacts/weight_06.flac",
+  "design/impacts/content/clips/impacts/weight_08.flac",
+  "design/impacts/content/clips/impacts/weight_09.flac"
+ ],
+ "tin": [
+  "library/impact/oil_tank_parts_01.flac",
+  "library/impact/oil_tank_parts_02.flac",
+  "library/impact/oil_tank_parts_03.flac",
+  "library/impact/oil_tank_parts_04.flac",
+  "library/impact/oil_tank_parts_05.flac",
+  "library/impact/oil_tank_parts_06.flac",
+  "library/impact/oil_tank_parts_07.flac",
+  "library/impact/oil_tank_parts_08.flac"
+ ],
+ "tin_big": [
+  "library/impact/barrel_hit_01.flac",
+  "library/impact/barrel_hit_02.flac",
+  "library/impact/barrel_hit_04.flac",
+  "library/impact/barrel_hit_06.flac",
+  "library/impact/barrel_hit_08.flac",
+  "library/impact/barrel_hit_09.flac",
+  "library/impact/barrel_hit_11.flac",
+  "library/impact/barrel_hit_13.flac"
+ ],
+ "head": [
+  "library/impact/box_hit_01.flac",
+  "library/impact/box_hit_02.flac",
+  "library/impact/box_hit_03.flac",
+  "library/impact/box_hit_04.flac",
+  "library/impact/pan_01.flac",
+  "library/impact/pan_02.flac",
+  "library/impact/pot_dull_01.flac"
+ ],
+ "boom": [
+  "library/impact/thump_low_01.flac",
+  "library/impact/thump_low_02.flac",
+  "library/impact/thump_low_04.flac",
+  "library/impact/thump_low_05.flac",
+  "library/impact/thump_low_07.flac",
+  "library/impact/thump_low_09.flac",
+  "library/impact/thump_low_10.flac",
+  "library/impact/thump_low_12.flac",
+  "library/impact/thump_low_13.flac",
+  "library/impact/thump_low_15.flac"
+ ],
+ "car": [
+  "library/impact/car_door_01.flac",
+  "library/impact/car_door_02.flac",
+  "library/impact/car_door_04.flac",
+  "library/impact/tank_machine_02.flac",
+  "library/impact/tank_machine_04.flac",
+  "library/impact/tank_machine_05.flac",
+  "library/impact/tank_machine_07.flac",
+  "library/impact/tank_machine_09.flac"
+ ],
+ "ring": [
+  "library/impact/lid_ring_01.flac",
+  "library/impact/lid_ring_02.flac",
+  "library/impact/lid_ring_03.flac",
+  "library/impact/lid_ring_04.flac"
+ ],
+ "crunch": [
+  "library/tear/can_crunch_01.flac",
+  "library/tear/can_crunch_02.flac",
+  "library/tear/can_crunch_03.flac",
+  "library/tear/can_crunch_04.flac",
+  "library/tear/can_crunch_05.flac",
+  "library/tear/can_crunch_06.flac",
+  "library/tear/can_crunch_07.flac",
+  "library/tear/can_crunch_08.flac",
+  "library/tear/can_crunch_09.flac"
+ ],
+ "floor": [
+  "library/impact/on_concrete_01.flac",
+  "library/impact/on_concrete_02.flac",
+  "library/impact/on_concrete_03.flac",
+  "library/impact/on_concrete_04.flac",
+  "library/impact/on_concrete_05.flac",
+  "library/impact/on_concrete_06.flac",
+  "library/impact/on_concrete_07.flac",
+  "library/impact/on_concrete_08.flac"
+ ],
+ "slam": [
+  "design/impacts/content/clips/floors/ironworks/slam_01.flac",
+  "design/impacts/content/clips/floors/ironworks/slam_02.flac",
+  "design/impacts/content/clips/floors/ironworks/slam_03.flac",
+  "design/impacts/content/clips/floors/ironworks/slam_04.flac",
+  "design/impacts/content/clips/floors/ironworks/slam_05.flac"
+ ],
+ "thud": [
+  "library/impact/hollow_thud_01.flac",
+  "library/impact/hollow_thud_02.flac",
+  "library/impact/hollow_thud_03.flac",
+  "library/impact/hollow_thud_04.flac"
+ ],
+ "bits": [
+  "library/debris/light_rattle_01.flac",
+  "library/debris/light_rattle_02.flac",
+  "library/debris/light_rattle_03.flac",
+  "library/debris/machine_rattle_01.flac",
+  "library/debris/toolbox_01.flac",
+  "library/debris/toolbox_02.flac"
+ ],
+ "part": [
+  "library/debris/part_fall_01.flac",
+  "library/impact/box_hit_01.flac",
+  "library/impact/box_hit_02.flac",
+  "library/impact/box_hit_04.flac",
+  "library/impact/clank_01.flac",
+  "library/impact/clank_03.flac",
+  "library/impact/clank_04.flac",
+  "library/impact/clank_05.flac",
+  "library/impact/clank_07.flac",
+  "library/impact/clank_08.flac",
+  "library/impact/hollow_thud_02.flac",
+  "library/impact/hollow_thud_03.flac"
+ ],
+ "shear": [
+  "design/impacts/content/clips/impacts/shear/small_01.flac",
+  "design/impacts/content/clips/impacts/shear/small_02.flac",
+  "design/impacts/content/clips/impacts/shear/small_03.flac",
+  "design/impacts/content/clips/impacts/shear/small_04.flac",
+  "design/impacts/content/clips/impacts/shear/small_05.flac"
+ ],
+ "scrap": [
+  "library/debris/scrap_rattle_01.flac",
+  "library/debris/scrap_rattle_02.flac",
+  "library/debris/scrap_rattle_03.flac",
+  "library/debris/scrap_rummage_01.flac"
+ ],
+ "snap": [
+  "design/machines/content/clips/volt/latch_1.flac",
+  "design/machines/content/clips/volt/latch_2.flac",
+  "design/machines/content/clips/volt/latch_3.flac",
+  "design/machines/content/clips/volt/latch_4.flac",
+  "design/machines/content/clips/volt/latch_5.flac"
+ ],
+ "lock": [
+  "library/mechanism/lock_01.flac",
+  "library/mechanism/lock_02.flac",
+  "library/mechanism/lock_03.flac",
+  "library/mechanism/lock_04.flac",
+  "library/mechanism/lock_05.flac",
+  "library/mechanism/lock_06.flac",
+  "library/mechanism/lock_07.flac",
+  "library/mechanism/lock_08.flac"
+ ],
+ "pop": [
+  "library/impact/sheet_hit_01.flac",
+  "library/impact/sheet_hit_02.flac",
+  "library/impact/sheet_hit_03.flac",
+  "library/impact/sheet_hit_04.flac",
+  "library/impact/sheet_hit_05.flac",
+  "library/impact/sheet_hit_06.flac",
+  "library/impact/sheet_hit_07.flac"
+ ],
+ "spring": [
+  "library/spring/scissor_spring_01.flac",
+  "library/spring/scissor_spring_02.flac",
+  "library/spring/scissor_spring_03.flac",
+  "library/spring/scissor_spring_04.flac",
+  "library/spring/scissor_spring_05.flac"
+ ],
+ "bell": [
+  "library/spring/bell_rattle_01.flac"
+ ],
+ "anvil": [
+  "library/anvil/back_01.flac",
+  "library/anvil/back_02.flac",
+  "library/anvil/horn_01.flac",
+  "library/anvil/plate_16mm_01.flac"
+ ],
+ "pot": [
+  "library/debris/pots_01.flac",
+  "library/debris/pots_02.flac",
+  "library/debris/pots_03.flac",
+  "library/debris/pots_04.flac",
+  "library/debris/pots_05.flac"
+ ],
+ "click": [
+  "library/ratchet/wrench_click_01.flac",
+  "library/ratchet/wrench_click_02.flac",
+  "library/ratchet/wrench_click_03.flac",
+  "library/ratchet/wrench_click_05.flac",
+  "library/ratchet/wrench_click_06.flac",
+  "library/ratchet/wrench_click_08.flac",
+  "library/ratchet/wrench_click_09.flac",
+  "library/ratchet/wrench_click_11.flac",
+  "library/ratchet/wrench_click_12.flac"
+ ],
+ "wobble": [
+  "library/stress/flexatone_02.flac",
+  "library/stress/flexatone_03.flac"
+ ],
+ "squeak": [
+  "library/stress/metal_squeak_01.flac",
+  "library/stress/rusty_squeak_01.flac"
+ ],
+ "spark": [
+  "library/electric/crackle_01.flac",
+  "library/electric/spark_ignition_01.flac",
+  "library/electric/spark_ignition_03.flac",
+  "library/electric/spark_ignition_05.flac",
+  "library/electric/spark_ignition_06.flac",
+  "library/electric/spark_ignition_08.flac"
+ ],
+ "servo": [
+  "library/servo/lens_focus_01.flac",
+  "library/servo/lens_focus_02.flac",
+  "library/servo/lens_focus_03.flac",
+  "library/servo/lens_focus_05.flac",
+  "library/servo/lens_focus_06.flac",
+  "library/servo/lens_focus_08.flac",
+  "library/servo/lens_focus_09.flac",
+  "library/servo/lens_focus_10.flac",
+  "library/servo/lens_focus_12.flac",
+  "library/servo/lens_focus_13.flac"
+ ],
+ "toy": [
+  "library/servo/toy_drill_01.flac"
+ ],
+ "wall": [
+  "library/impact/car_hood_01.flac",
+  "library/impact/sheet_hit_01.flac",
+  "library/impact/sheet_hit_02.flac",
+  "library/impact/sheet_hit_04.flac",
+  "library/impact/sheet_hit_05.flac",
+  "library/impact/sheet_hit_06.flac"
+ ],
+ "v_arm": [
+  "design/machines/content/clips/volt/effort_1.flac",
+  "design/machines/content/clips/volt/effort_2.flac",
+  "design/machines/content/clips/volt/effort_3.flac",
+  "design/machines/content/clips/volt/effort_4.flac",
+  "design/machines/content/clips/volt/effort_5.flac"
+ ],
+ "v_swing": [
+  "design/machines/content/clips/volt/air_1.flac",
+  "design/machines/content/clips/volt/air_2.flac",
+  "design/machines/content/clips/volt/air_3.flac",
+  "design/machines/content/clips/volt/air_4.flac"
+ ],
+ "v_leg": [
+  "design/machines/content/clips/volt/air_leg_1.flac",
+  "design/machines/content/clips/volt/air_leg_2.flac",
+  "design/machines/content/clips/volt/air_leg_3.flac"
+ ],
+ "v_step": [
+  "design/machines/content/clips/volt/step_1.flac",
+  "design/machines/content/clips/volt/step_2.flac",
+  "design/machines/content/clips/volt/step_3.flac",
+  "design/machines/content/clips/volt/step_4.flac",
+  "design/machines/content/clips/volt/step_5.flac"
+ ],
+ "v_jump": [
+  "design/machines/content/clips/volt/jump_1.flac",
+  "design/machines/content/clips/volt/jump_2.flac",
+  "design/machines/content/clips/volt/jump_3.flac"
+ ],
+ "v_land": [
+  "design/machines/content/clips/volt/land_1.flac",
+  "design/machines/content/clips/volt/land_2.flac",
+  "design/machines/content/clips/volt/land_3.flac"
+ ],
+ "v_joint": [
+  "design/machines/content/clips/volt/joint_1.flac",
+  "design/machines/content/clips/volt/joint_2.flac",
+  "design/machines/content/clips/volt/joint_3.flac",
+  "design/machines/content/clips/volt/joint_4.flac"
+ ],
+ "v_heavy": [
+  "design/machines/content/clips/volt/heave_1.flac",
+  "design/machines/content/clips/volt/heave_2.flac",
+  "design/machines/content/clips/volt/heave_3.flac"
+ ],
+ "grab": [
+  "design/impacts/content/clips/impacts/grab_01.flac",
+  "design/impacts/content/clips/impacts/grab_02.flac",
+  "design/impacts/content/clips/impacts/grab_03.flac",
+  "design/impacts/content/clips/impacts/grab_04.flac"
+ ],
+ "guard": [
+  "design/impacts/content/clips/impacts/guard_01.flac",
+  "design/impacts/content/clips/impacts/guard_02.flac",
+  "design/impacts/content/clips/impacts/guard_04.flac",
+  "design/impacts/content/clips/impacts/guard_06.flac",
+  "design/impacts/content/clips/impacts/guard_08.flac"
+ ],
+ "charge": [
+  "design/impacts/content/clips/robots/volt/charge_01.flac",
+  "design/impacts/content/clips/robots/volt/charge_02.flac",
+  "design/impacts/content/clips/robots/volt/charge_03.flac"
+ ],
+ "arcs": [
+  "design/impacts/content/clips/impacts/arcs_01.flac",
+  "design/impacts/content/clips/impacts/arcs_02.flac",
+  "design/impacts/content/clips/impacts/arcs_04.flac",
+  "design/impacts/content/clips/impacts/arcs_06.flac",
+  "design/impacts/content/clips/impacts/arcs_08.flac"
+ ]
+}

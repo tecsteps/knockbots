@@ -1,0 +1,57 @@
+{
+ "ui.move": {"bus": "ui", "priority": 40, "max": 3, "cooldown": 0.03, "layers": [
+   {"clips": ["world/ui/detent_1", "world/ui/detent_2", "world/ui/detent_3", "world/ui/detent_4", "world/ui/detent_5", "world/ui/detent_6"], "gain": -2, "pitchRange": [-0.8, 0.8], "gainRange": [-1.5, 0]},
+   {"clips": ["world/ui/body_1", "world/ui/body_2", "world/ui/body_3", "world/ui/body_4"], "gain": -15, "pitch": 4, "pitchRange": [-1, 1]}
+ ] },
+ "ui.slider": {"bus": "ui", "priority": 30, "max": 3, "cooldown": 0.035, "layers": [
+   {"clips": ["world/ui/pawl_1", "world/ui/pawl_2", "world/ui/pawl_3", "world/ui/pawl_4", "world/ui/pawl_5", "world/ui/pawl_6"], "gain": -7, "pitchRange": [-0.6, 0.6], "gainRange": [-2, 0]},
+   {"clips": ["world/ui/body_1", "world/ui/body_2", "world/ui/body_3", "world/ui/body_4"], "gain": -17, "pitch": 6, "pitchRange": [-1, 1]}
+ ] },
+ "ui.tab": {"bus": "ui", "priority": 45, "max": 2, "layers": [
+   {"clips": ["world/ui/selector_1", "world/ui/selector_2", "world/ui/selector_3", "world/ui/selector_4"], "gain": -1, "pitchRange": [-0.6, 0.6], "gainRange": [-1, 0]},
+   {"clips": ["world/ui/body_1", "world/ui/body_2", "world/ui/body_3", "world/ui/body_4"], "gain": -12, "pitch": 1, "pitchRange": [-1, 1]}
+ ] },
+ "ui.confirm": {"bus": "ui", "priority": 70, "max": 2, "duck": [{"bus": "music", "db": -2, "attack": 0.01, "hold": 0.08, "release": 0.25}], "layers": [
+   {"clips": ["world/ui/latch_1", "world/ui/latch_2", "world/ui/latch_3", "world/ui/latch_4"], "gain": -4, "pitchRange": [-0.6, 0.6]},
+   {"clips": ["world/ui/body_1", "world/ui/body_2", "world/ui/body_3", "world/ui/body_4"], "gain": -7, "pitch": 0, "pitchRange": [-1, 1]}
+ ] },
+ "ui.back": {"bus": "ui", "priority": 65, "max": 2, "note": "The opposite of confirm: a slide is let go and ends in felt. Shares no clip with confirm or select.", "layers": [
+   {"clips": ["world/ui/release_1", "world/ui/release_2", "world/ui/release_3", "world/ui/release_4"], "gain": 1, "pitchRange": [-0.6, 0.6]}
+ ] },
+ "ui.select": {"bus": "ui", "priority": 72, "max": 2, "duck": [{"bus": "music", "db": -2, "attack": 0.01, "hold": 0.12, "release": 0.3}], "layers": [
+   {"clips": ["world/ui/choose_1", "world/ui/choose_2", "world/ui/choose_3", "world/ui/choose_4"], "gain": 2, "pitchRange": [-0.6, 0.6]},
+   {"clips": ["world/ui/valve_1", "world/ui/valve_2", "world/ui/valve_3"], "gain": -19, "delay": 0.12, "pitch": -3, "pitchRange": [-1, 1]}
+ ] },
+ "ui.on": {"bus": "ui", "priority": 55, "max": 2, "layers": [
+   {"clips": ["world/ui/switch_on_1", "world/ui/switch_on_2"], "gain": -2, "pitchRange": [-0.5, 0.5]},
+   {"clips": ["world/ui/body_1", "world/ui/body_2", "world/ui/body_3", "world/ui/body_4"], "gain": -12, "pitch": 5, "pitchRange": [-1, 1]}
+ ] },
+ "ui.off": {"bus": "ui", "priority": 55, "max": 2, "layers": [
+   {"clips": ["world/ui/switch_off_1", "world/ui/switch_off_2"], "gain": 0, "pitchRange": [-0.5, 0.5]},
+   {"clips": ["world/ui/body_1", "world/ui/body_2", "world/ui/body_3", "world/ui/body_4"], "gain": -10, "pitch": 1, "pitchRange": [-1, 1]}
+ ] },
+ "ui.error": {"bus": "ui", "priority": 70, "max": 1, "layers": [
+   {"clips": ["world/ui/blocked_1", "world/ui/blocked_2", "world/ui/blocked_3"], "gain": 1, "pitchRange": [-0.4, 0.4]}
+ ] },
+ "ui.open": {"bus": "ui", "priority": 50, "max": 2, "layers": [
+   {"clips": ["world/ui/drawer_out_1", "world/ui/drawer_out_2", "world/ui/drawer_out_3"], "gain": -1, "pitchRange": [-0.5, 0.5]}
+ ] },
+ "ui.close": {"bus": "ui", "priority": 50, "max": 2, "layers": [
+   {"clips": ["world/ui/drawer_in_1", "world/ui/drawer_in_2", "world/ui/drawer_in_3"], "gain": -1, "pitchRange": [-0.5, 0.5]}
+ ] },
+ "ui.pause": {"bus": "ui", "priority": 80, "max": 1, "layers": [
+   {"clips": ["world/ui/power_off_1", "world/ui/power_off_2", "world/ui/power_off_3"], "gain": 0, "pitchRange": [-0.3, 0.3]}
+ ] },
+ "ui.resume": {"bus": "ui", "priority": 80, "max": 1, "layers": [
+   {"clips": ["world/ui/power_on_1", "world/ui/power_on_2", "world/ui/power_on_3"], "gain": 0, "pitchRange": [-0.3, 0.3]}
+ ] },
+ "ui.match": {"bus": "ui", "priority": 80, "max": 1, "layers": [
+   {"clips": ["world/round/pawl_1", "world/round/pawl_2", "world/round/pawl_3"], "gain": -6},
+   {"clips": ["world/ui/clamp_1", "world/ui/clamp_2", "world/ui/clamp_3"], "gain": -1, "delay": 0.4}
+ ] },
+ "ui.start": {"bus": "ui", "priority": 85, "max": 1, "duck": [{"bus": "music", "db": -6, "attack": 0.01, "hold": 0.4, "release": 0.8}], "layers": [
+   {"clips": ["world/ui/clamp_1", "world/ui/clamp_2", "world/ui/clamp_3"], "gain": 0},
+   {"clips": ["world/round/barrier_1", "world/round/barrier_2", "world/round/barrier_3", "world/round/barrier_4"], "gain": -3, "delay": 0.13, "align": "hit"},
+   {"clips": ["world/round/air_dump_1", "world/round/air_dump_2", "world/round/air_dump_3"], "gain": -20, "delay": 0.16, "length": 0.42, "fadeOut": 0.3}
+ ] }
+}

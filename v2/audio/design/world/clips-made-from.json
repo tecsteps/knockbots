@@ -1,0 +1,1563 @@
+{
+ "earth/air": [
+  "ambience/broadcast_racks_01",
+  "fan/ventilation_03"
+ ],
+ "earth/airlock_1": [
+  "impact/oil_tank_parts_04",
+  "ir:earthrise",
+  "src/bridge_door"
+ ],
+ "earth/airlock_2": [
+  "impact/oil_tank_parts_04",
+  "ir:earthrise",
+  "src/bridge_door"
+ ],
+ "earth/airlock_3": [
+  "impact/oil_tank_parts_04",
+  "ir:earthrise",
+  "src/bridge_door"
+ ],
+ "earth/clamps_1": [
+  "impact/steel_on_steel_04",
+  "impact/steel_on_steel_08",
+  "impact/tank_machine_02",
+  "impact/thump_low_05",
+  "pneumatic/air_brake_04"
+ ],
+ "earth/clamps_2": [
+  "impact/door_slam_02",
+  "impact/steel_on_steel_06",
+  "impact/steel_on_steel_07",
+  "impact/thump_low_01",
+  "pneumatic/air_brake_04"
+ ],
+ "earth/clamps_3": [
+  "impact/steel_on_steel_02",
+  "impact/steel_on_steel_05",
+  "impact/tank_machine_10",
+  "impact/thump_low_13",
+  "pneumatic/air_brake_04"
+ ],
+ "earth/clamps_4": [
+  "impact/car_door_02",
+  "impact/pipe_fist_04",
+  "impact/steel_on_steel_01",
+  "impact/steel_on_steel_03",
+  "pneumatic/air_brake_04"
+ ],
+ "earth/close_1": [
+  "impact/tank_machine_04",
+  "impact/thump_low_08",
+  "mechanism/lock_12",
+  "mechanism/toolcase_02"
+ ],
+ "earth/close_2": [
+  "impact/metal_boom_01",
+  "impact/thump_low_08",
+  "mechanism/lock_12",
+  "mechanism/toolcase_02"
+ ],
+ "earth/close_3": [
+  "impact/oil_tank_parts_05",
+  "impact/thump_low_08",
+  "mechanism/lock_12",
+  "mechanism/toolcase_02"
+ ],
+ "earth/door_1": [
+  "impact/gate_close_01",
+  "impact/metal_boom_01",
+  "impact/oil_tank_parts_04",
+  "ir:earthrise"
+ ],
+ "earth/door_2": [
+  "impact/gate_close_01",
+  "impact/gate_close_03",
+  "impact/oil_tank_parts_04",
+  "ir:earthrise"
+ ],
+ "earth/door_3": [
+  "impact/gate_close_01",
+  "impact/oil_tank_parts_04",
+  "impact/tank_machine_01",
+  "ir:earthrise"
+ ],
+ "earth/door_4": [
+  "impact/gate_close_01",
+  "impact/oil_tank_parts_04",
+  "ir:earthrise",
+  "src/bridge_door"
+ ],
+ "earth/hull": [
+  "src/boat_hull",
+  "src/steel_geophone"
+ ],
+ "earth/hull_hit_1": [
+  "impact/concrete_slam_01",
+  "impact/metal_boom_01",
+  "impact/oil_tank_parts_04"
+ ],
+ "earth/hull_hit_2": [
+  "impact/concrete_slam_02",
+  "impact/gate_close_03",
+  "impact/tank_machine_06"
+ ],
+ "earth/hull_hit_3": [
+  "impact/metal_bang_02",
+  "impact/thump_low_14",
+  "src/bridge_door"
+ ],
+ "earth/hull_hit_4": [
+  "impact/metal_bang_04",
+  "impact/tank_machine_10",
+  "impact/thump_low_12"
+ ],
+ "earth/knock_1": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "earth/knock_10": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/knock_2": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "earth/knock_3": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/knock_4": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "earth/knock_5": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "earth/knock_6": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "earth/knock_7": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/knock_8": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/knock_9": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "earth/pump_1": [
+  "ambience/vacuum_pumps_01",
+  "gear/column_shift_02",
+  "impact/oil_tank_parts_04",
+  "ir:earthrise"
+ ],
+ "earth/pump_2": [
+  "ambience/vacuum_pumps_01",
+  "gear/column_shift_02",
+  "impact/oil_tank_parts_04",
+  "ir:earthrise"
+ ],
+ "earth/pump_3": [
+  "ambience/vacuum_pumps_01",
+  "gear/column_shift_02",
+  "impact/oil_tank_parts_04",
+  "ir:earthrise"
+ ],
+ "earth/pump_4": [
+  "gear/column_shift_02",
+  "hum/fridge_01",
+  "impact/oil_tank_parts_04",
+  "ir:earthrise"
+ ],
+ "earth/relay_1": [
+  "ir:earthrise",
+  "mechanism/shutter_02",
+  "mechanism/shutter_03"
+ ],
+ "earth/relay_2": [
+  "ir:earthrise",
+  "mechanism/lock_09",
+  "mechanism/shutter_02",
+  "mechanism/shutter_03",
+  "mechanism/shutter_04"
+ ],
+ "earth/relay_3": [
+  "ir:earthrise",
+  "mechanism/lock_09",
+  "ratchet/drill_click_01"
+ ],
+ "earth/relay_4": [
+  "ir:earthrise",
+  "mechanism/lock_09",
+  "mechanism/shutter_02",
+  "ratchet/drill_click_05"
+ ],
+ "earth/relay_5": [
+  "ir:earthrise",
+  "mechanism/shutter_02",
+  "mechanism/shutter_03",
+  "mechanism/shutter_04",
+  "ratchet/drill_click_05"
+ ],
+ "earth/strain_1": [
+  "impact/oil_tank_parts_04",
+  "ir:earthrise",
+  "src/boat_hull"
+ ],
+ "earth/strain_2": [
+  "impact/oil_tank_parts_04",
+  "ir:earthrise",
+  "src/boat_hull"
+ ],
+ "earth/strain_3": [
+  "impact/oil_tank_parts_04",
+  "ir:earthrise",
+  "src/boat_hull"
+ ],
+ "earth/strain_4": [
+  "impact/oil_tank_parts_04",
+  "ir:earthrise",
+  "src/boat_hull"
+ ],
+ "earth/tick_1": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/tick_2": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/tick_3": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/tick_4": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/tick_5": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/tick_6": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "earth/valve_1": [
+  "ir:earthrise",
+  "pneumatic/exhaust_vent_09"
+ ],
+ "earth/valve_2": [
+  "ir:earthrise",
+  "pneumatic/hose_coupler_01"
+ ],
+ "earth/valve_3": [
+  "ir:earthrise",
+  "pneumatic/exhaust_vent_06"
+ ],
+ "ir/earthrise": [
+  "impact/metal_bang_04",
+  "ir:earthrise"
+ ],
+ "ir/ironworks": [
+  "impact/metal_bang_03",
+  "ir:ironworks",
+  "space/tunnel_clap_01"
+ ],
+ "ir/lost_circuit": [
+  "ir:lost_circuit",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "ir/neon_heights": [
+  "ir:neon_heights",
+  "src/estate_echo"
+ ],
+ "ir/sunset_shrine": [
+  "ir:sunset_shrine",
+  "src/field_bang"
+ ],
+ "iron/clang_1": [
+  "ir:ironworks",
+  "src/rail_yard_b"
+ ],
+ "iron/clang_2": [
+  "ir:ironworks",
+  "src/rail_yard_b"
+ ],
+ "iron/clang_3": [
+  "ir:ironworks",
+  "src/rail_yard_c"
+ ],
+ "iron/clang_4": [
+  "ir:ironworks",
+  "src/rail_yard_c"
+ ],
+ "iron/clang_5": [
+  "ir:ironworks",
+  "src/rail_yard_c"
+ ],
+ "iron/clang_6": [
+  "ir:ironworks",
+  "src/rail_yard_c"
+ ],
+ "iron/clang_7": [
+  "ir:ironworks",
+  "src/rail_yard_d"
+ ],
+ "iron/clang_8": [
+  "ir:ironworks",
+  "src/rail_yard_b"
+ ],
+ "iron/clang_9": [
+  "ir:ironworks",
+  "src/rail_yard_b"
+ ],
+ "iron/close_1": [
+  "anvil/plate_16mm_01",
+  "impact/pipe_fist_03"
+ ],
+ "iron/close_2": [
+  "anvil/horn_01",
+  "impact/pipe_fist_03"
+ ],
+ "iron/close_3": [
+  "anvil/plate_3mm_01",
+  "impact/pipe_fist_03"
+ ],
+ "iron/crane_1": [
+  "ir:ironworks",
+  "src/rail_yard_a"
+ ],
+ "iron/crane_2": [
+  "ir:ironworks",
+  "src/rail_yard_a"
+ ],
+ "iron/crane_3": [
+  "ir:ironworks",
+  "motor/crane_travel_01"
+ ],
+ "iron/furnace": [
+  "fire/furnace_roar_01",
+  "jet/rocket_texture_01",
+  "steam/hiss_01"
+ ],
+ "iron/hall": [
+  "fan/ventilation_01",
+  "fire/furnace_roar_01",
+  "hum/turbine_hall_01",
+  "ir:ironworks"
+ ],
+ "iron/hammer_1": [
+  "anvil/hot_steel_01",
+  "impact/on_concrete_01",
+  "impact/pipe_fist_01",
+  "ir:ironworks"
+ ],
+ "iron/hammer_2": [
+  "anvil/hot_steel_02",
+  "impact/on_concrete_02",
+  "impact/thump_low_01",
+  "ir:ironworks"
+ ],
+ "iron/hammer_3": [
+  "anvil/hot_steel_03",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_03",
+  "ir:ironworks"
+ ],
+ "iron/hammer_4": [
+  "anvil/plate_16mm_01",
+  "impact/on_concrete_04",
+  "impact/thump_low_05",
+  "ir:ironworks"
+ ],
+ "iron/hammer_5": [
+  "anvil/horn_01",
+  "impact/on_concrete_05",
+  "impact/pipe_fist_03",
+  "ir:ironworks"
+ ],
+ "iron/hammer_6": [
+  "impact/on_concrete_06",
+  "impact/thump_low_02",
+  "impact/workshop_hammer_04",
+  "ir:ironworks"
+ ],
+ "iron/hammer_7": [
+  "anvil/orchestral_03",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_07",
+  "ir:ironworks"
+ ],
+ "iron/hammer_8": [
+  "anvil/plate_3mm_02",
+  "impact/on_concrete_01",
+  "impact/pipe_fist_04",
+  "ir:ironworks"
+ ],
+ "iron/ingot_1": [
+  "anvil/hot_steel_01",
+  "impact/concrete_slam_01",
+  "impact/crane_bang_01",
+  "impact/thump_low_01"
+ ],
+ "iron/ingot_2": [
+  "anvil/hot_steel_02",
+  "impact/concrete_slam_02",
+  "impact/thump_low_03",
+  "src/rail_yard_c"
+ ],
+ "iron/ingot_3": [
+  "anvil/hot_steel_03",
+  "impact/barrel_boom_01",
+  "impact/thump_low_05",
+  "impact/thump_low_13"
+ ],
+ "iron/ingot_4": [
+  "anvil/hot_steel_01",
+  "impact/pipe_fist_02",
+  "impact/thump_low_14",
+  "src/rail_yard_d"
+ ],
+ "iron/plates_1": [
+  "ir:ironworks",
+  "src/shipyard_far"
+ ],
+ "iron/plates_2": [
+  "ir:ironworks",
+  "src/shipyard_far"
+ ],
+ "iron/plates_3": [
+  "ir:ironworks",
+  "src/shipyard_far"
+ ],
+ "iron/plates_4": [
+  "ir:ironworks",
+  "src/shipyard_far"
+ ],
+ "iron/pour_1": [
+  "fire/furnace_roar_01",
+  "fire/torch_ignition_01",
+  "ir:ironworks",
+  "steam/hiss_04",
+  "water/mud_pool_01"
+ ],
+ "iron/pour_2": [
+  "fire/furnace_roar_01",
+  "fire/torch_ignition_01",
+  "ir:ironworks",
+  "steam/hiss_04",
+  "water/mud_pool_01"
+ ],
+ "iron/pour_3": [
+  "fire/furnace_roar_01",
+  "fire/torch_ignition_01",
+  "ir:ironworks",
+  "steam/hiss_04",
+  "water/mud_pool_01"
+ ],
+ "iron/smith_1": [
+  "anvil/hot_steel_01",
+  "anvil/plate_16mm_01",
+  "impact/on_concrete_01",
+  "impact/on_concrete_04",
+  "impact/pipe_fist_01",
+  "impact/thump_low_05",
+  "ir:ironworks"
+ ],
+ "iron/smith_2": [
+  "anvil/hot_steel_03",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_03",
+  "impact/on_concrete_06",
+  "impact/thump_low_02",
+  "impact/workshop_hammer_04",
+  "ir:ironworks"
+ ],
+ "iron/smith_3": [
+  "anvil/horn_01",
+  "anvil/hot_steel_02",
+  "impact/on_concrete_02",
+  "impact/on_concrete_05",
+  "impact/pipe_fist_03",
+  "impact/thump_low_01",
+  "ir:ironworks"
+ ],
+ "iron/smith_4": [
+  "anvil/horn_01",
+  "anvil/plate_3mm_02",
+  "impact/on_concrete_01",
+  "impact/on_concrete_05",
+  "impact/pipe_fist_03",
+  "impact/pipe_fist_04",
+  "ir:ironworks"
+ ],
+ "iron/sparks_1": [
+  "electric/weld_sparks_01",
+  "ir:ironworks"
+ ],
+ "iron/sparks_2": [
+  "electric/weld_sparks_01",
+  "ir:ironworks"
+ ],
+ "iron/sparks_3": [
+  "electric/weld_sparks_01",
+  "ir:ironworks"
+ ],
+ "iron/steam_1": [
+  "ir:ironworks",
+  "steam/burst_06"
+ ],
+ "iron/steam_2": [
+  "ir:ironworks",
+  "steam/burst_08"
+ ],
+ "iron/steam_3": [
+  "ir:ironworks",
+  "steam/burst_04"
+ ],
+ "iron/steam_4": [
+  "ir:ironworks",
+  "steam/silo_release_03"
+ ],
+ "iron/whistle_1": [
+  "steam/burst_08",
+  "steam/loco_close_01"
+ ],
+ "iron/whistle_2": [
+  "steam/burst_04",
+  "steam/loco_close_01"
+ ],
+ "iron/whistle_3": [
+  "steam/burst_06",
+  "steam/loco_close_01"
+ ],
+ "iron/works": [
+  "ir:ironworks",
+  "src/steelworks"
+ ],
+ "jungle/bird_1": [
+  "ir:lost_circuit",
+  "src/jungle_fiji"
+ ],
+ "jungle/bird_10": [
+  "ir:lost_circuit",
+  "src/jungle_day"
+ ],
+ "jungle/bird_11": [
+  "ir:lost_circuit",
+  "src/jungle_day"
+ ],
+ "jungle/bird_2": [
+  "ir:lost_circuit",
+  "src/jungle_fiji"
+ ],
+ "jungle/bird_3": [
+  "ir:lost_circuit",
+  "src/jungle_fiji"
+ ],
+ "jungle/bird_4": [
+  "ir:lost_circuit",
+  "src/jungle_fiji"
+ ],
+ "jungle/bird_5": [
+  "ir:lost_circuit",
+  "src/jungle_fiji"
+ ],
+ "jungle/bird_6": [
+  "ir:lost_circuit",
+  "src/jungle_fiji_b"
+ ],
+ "jungle/bird_7": [
+  "ir:lost_circuit",
+  "src/jungle_fiji_b"
+ ],
+ "jungle/bird_8": [
+  "ir:lost_circuit",
+  "src/jungle_fiji_b"
+ ],
+ "jungle/bird_9": [
+  "ir:lost_circuit",
+  "src/jungle_fiji_b"
+ ],
+ "jungle/bubble_1": [
+  "ir:lost_circuit",
+  "water/mud_pool_01"
+ ],
+ "jungle/bubble_2": [
+  "ir:lost_circuit",
+  "water/mud_pool_01"
+ ],
+ "jungle/bubble_3": [
+  "ir:lost_circuit",
+  "water/mud_pool_01"
+ ],
+ "jungle/circuit": [
+  "hum/transformer_house_01",
+  "ir:lost_circuit",
+  "stress/resonant_fence_01"
+ ],
+ "jungle/close_1": [
+  "impact/on_concrete_02",
+  "impact/thump_low_07",
+  "src/cave_stones"
+ ],
+ "jungle/close_2": [
+  "impact/on_concrete_05",
+  "impact/thump_low_10",
+  "src/cave_stones"
+ ],
+ "jungle/close_3": [
+  "impact/on_concrete_07",
+  "impact/thump_low_13",
+  "src/cave_stones"
+ ],
+ "jungle/collapse_1": [
+  "debris/rocks_bag_01",
+  "debris/rocks_bucket_01",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_02",
+  "impact/pipe_fist_01",
+  "src/cave_stones"
+ ],
+ "jungle/collapse_2": [
+  "debris/rocks_bag_01",
+  "debris/rocks_bucket_01",
+  "impact/on_concrete_05",
+  "impact/thump_low_07",
+  "impact/thump_low_14",
+  "src/cave_stones"
+ ],
+ "jungle/collapse_3": [
+  "debris/rocks_bag_01",
+  "debris/rocks_bucket_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_04",
+  "impact/pipe_fist_04",
+  "src/cave_stones"
+ ],
+ "jungle/collapse_4": [
+  "debris/rocks_bag_01",
+  "debris/rocks_bucket_01",
+  "impact/metal_bang_02",
+  "impact/thump_low_12",
+  "src/cave_stones"
+ ],
+ "jungle/day": [
+  "src/jungle_fiji",
+  "src/jungle_fiji_b"
+ ],
+ "jungle/drop_1": [
+  "ambience/hangar_rain_drips_01",
+  "ir:lost_circuit"
+ ],
+ "jungle/drop_2": [
+  "ambience/hangar_rain_drips_01",
+  "ir:lost_circuit"
+ ],
+ "jungle/drop_3": [
+  "ambience/hangar_rain_drips_01",
+  "ir:lost_circuit"
+ ],
+ "jungle/drop_4": [
+  "ir:lost_circuit",
+  "rain/gutter_01"
+ ],
+ "jungle/drop_5": [
+  "ir:lost_circuit",
+  "rain/gutter_01"
+ ],
+ "jungle/drop_6": [
+  "ir:lost_circuit",
+  "rain/gutter_01"
+ ],
+ "jungle/drop_7": [
+  "ir:lost_circuit",
+  "rain/gutter_01"
+ ],
+ "jungle/fall": [
+  "ambience/mine_waterfall_01",
+  "ir:lost_circuit",
+  "water/waterfall_01"
+ ],
+ "jungle/gate_1": [
+  "bell/gong_04",
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_01",
+  "impact/on_concrete_04",
+  "scrape/rock_01"
+ ],
+ "jungle/gate_2": [
+  "bell/gong_02",
+  "debris/rocks_bucket_01",
+  "impact/on_concrete_02",
+  "impact/on_concrete_05",
+  "impact/pipe_fist_02",
+  "impact/thump_low_12"
+ ],
+ "jungle/gate_3": [
+  "bell/gong_sabi_01",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_03",
+  "impact/on_concrete_07",
+  "impact/thump_low_14",
+  "scrape/rock_01"
+ ],
+ "jungle/gate_4": [
+  "bell/gong_01",
+  "debris/rocks_bucket_01",
+  "impact/on_concrete_06",
+  "impact/pipe_fist_03",
+  "impact/thump_low_13",
+  "src/cave_stones"
+ ],
+ "jungle/pool_1": [
+  "ir:lost_circuit",
+  "src/cave_stones"
+ ],
+ "jungle/pool_2": [
+  "ir:lost_circuit",
+  "src/cave_stones"
+ ],
+ "jungle/pool_3": [
+  "ir:lost_circuit",
+  "src/cave_stones"
+ ],
+ "jungle/pool_4": [
+  "ir:lost_circuit",
+  "src/cave_stones"
+ ],
+ "jungle/ruinbird_1": [
+  "ir:lost_circuit",
+  "src/bunker_birds"
+ ],
+ "jungle/ruinbird_2": [
+  "ir:lost_circuit",
+  "src/bunker_birds"
+ ],
+ "jungle/ruinbird_3": [
+  "ir:lost_circuit",
+  "src/bunker_birds"
+ ],
+ "jungle/ruinbird_4": [
+  "ir:lost_circuit",
+  "src/bunker_birds"
+ ],
+ "jungle/stone_1": [
+  "ir:lost_circuit",
+  "scrape/rock_01"
+ ],
+ "jungle/stone_2": [
+  "debris/rocks_bucket_01",
+  "ir:lost_circuit"
+ ],
+ "jungle/stone_3": [
+  "ir:lost_circuit",
+  "scrape/rock_01"
+ ],
+ "jungle/stone_4": [
+  "debris/rocks_bucket_01",
+  "ir:lost_circuit"
+ ],
+ "jungle/water": [
+  "ir:lost_circuit",
+  "src/sub_base_rain"
+ ],
+ "neon/blackout_1": [
+  "electric/lamps_power_up_01",
+  "impact/barrel_boom_01",
+  "impact/dumpster_01",
+  "impact/thump_low_01",
+  "mechanism/lock_10"
+ ],
+ "neon/blackout_2": [
+  "electric/lamps_power_up_01",
+  "impact/barrel_boom_02",
+  "impact/car_crash_01",
+  "impact/thump_low_05",
+  "mechanism/lock_12"
+ ],
+ "neon/blackout_3": [
+  "electric/lamps_power_up_01",
+  "impact/car_hood_01",
+  "impact/tank_machine_06",
+  "impact/thump_low_12",
+  "mechanism/toolcase_01"
+ ],
+ "neon/blackout_4": [
+  "electric/lamps_power_up_01",
+  "impact/metal_bang_04",
+  "impact/sheet_change_02",
+  "impact/thump_low_14",
+  "mechanism/lock_07"
+ ],
+ "neon/city": [
+  "ambience/roof_city_night_01",
+  "city/night_street_02"
+ ],
+ "neon/close_1": [
+  "electric/lamps_power_up_01",
+  "impact/car_hood_01",
+  "impact/thump_low_08"
+ ],
+ "neon/close_2": [
+  "impact/door_slam_01",
+  "impact/thump_low_08",
+  "mechanism/toggle_switch_01"
+ ],
+ "neon/close_3": [
+  "impact/box_hit_04",
+  "impact/thump_low_08",
+  "mechanism/lock_08"
+ ],
+ "neon/drip_1": [
+  "ambience/tokyo_rain_pipe_01",
+  "ir:neon_heights"
+ ],
+ "neon/drip_2": [
+  "ambience/tokyo_rain_pipe_01",
+  "ir:neon_heights"
+ ],
+ "neon/drip_3": [
+  "ambience/tokyo_rain_pipe_01",
+  "ir:neon_heights"
+ ],
+ "neon/drip_4": [
+  "ambience/tokyo_rain_pipe_01",
+  "ir:neon_heights"
+ ],
+ "neon/drip_5": [
+  "ambience/tokyo_rain_pipe_01",
+  "ir:neon_heights"
+ ],
+ "neon/flicker_1": [
+  "electric/crackle_01",
+  "electric/hum_buzz_01",
+  "ir:neon_heights",
+  "mechanism/lock_09",
+  "ratchet/drill_click_02"
+ ],
+ "neon/flicker_2": [
+  "electric/crackle_01",
+  "electric/hum_buzz_01",
+  "ir:neon_heights",
+  "mechanism/lock_09",
+  "ratchet/drill_click_02"
+ ],
+ "neon/flicker_3": [
+  "electric/crackle_01",
+  "electric/hum_buzz_01",
+  "ir:neon_heights",
+  "mechanism/lock_09",
+  "ratchet/drill_click_02"
+ ],
+ "neon/flicker_4": [
+  "electric/crackle_01",
+  "electric/hum_buzz_01",
+  "ir:neon_heights",
+  "mechanism/lock_09",
+  "ratchet/drill_click_02"
+ ],
+ "neon/gong_1": [
+  "impact/clank_01",
+  "impact/clank_03",
+  "impact/steel_on_steel_05",
+  "impact/tank_machine_02",
+  "impact/tank_machine_03"
+ ],
+ "neon/gong_2": [
+  "impact/barrel_drum_02",
+  "impact/clank_02",
+  "impact/clank_04",
+  "impact/steel_on_steel_06",
+  "impact/tank_machine_06"
+ ],
+ "neon/gong_3": [
+  "impact/clank_06",
+  "impact/clank_08",
+  "impact/steel_on_steel_07",
+  "impact/tank_machine_04",
+  "impact/tank_machine_08"
+ ],
+ "neon/gong_4": [
+  "impact/barrel_drum_05",
+  "impact/brake_drum_05",
+  "impact/clank_07",
+  "impact/lid_ring_04",
+  "impact/steel_on_steel_08"
+ ],
+ "neon/pass_1": [
+  "city/wet_road_01"
+ ],
+ "neon/pass_2": [
+  "city/wet_road_01"
+ ],
+ "neon/pass_3": [
+  "city/wet_road_01"
+ ],
+ "neon/rain": [
+  "ambience/rain_tin_roof_01",
+  "ambience/tokyo_rain_drain_01",
+  "rain/loop_01",
+  "rain/steady_01"
+ ],
+ "neon/scaffold_1": [
+  "impact/hung_metal_09",
+  "ir:neon_heights"
+ ],
+ "neon/scaffold_2": [
+  "impact/oil_tank_parts_04",
+  "ir:neon_heights"
+ ],
+ "neon/scaffold_3": [
+  "impact/pipe_slap_01",
+  "ir:neon_heights"
+ ],
+ "neon/scaffold_4": [
+  "impact/hung_metal_07",
+  "ir:neon_heights"
+ ],
+ "neon/scaffold_5": [
+  "impact/lid_ring_01",
+  "ir:neon_heights"
+ ],
+ "neon/scaffold_6": [
+  "impact/cemetery_gate_02",
+  "ir:neon_heights"
+ ],
+ "neon/sign": [
+  "electric/hum_buzz_01",
+  "src/transformer"
+ ],
+ "neon/thunder_1": [
+  "thunder/roll_02"
+ ],
+ "neon/thunder_2": [
+  "thunder/roll_03"
+ ],
+ "neon/thunder_3": [
+  "thunder/roll_02"
+ ],
+ "neon/train_1": [
+  "city/tokyo_train_01",
+  "ir:neon_heights"
+ ],
+ "neon/train_2": [
+  "city/tokyo_train_01",
+  "ir:neon_heights"
+ ],
+ "neon/vent": [
+  "src/roof_vent"
+ ],
+ "round/air_dump_1": [
+  "pneumatic/air_brake_01"
+ ],
+ "round/air_dump_2": [
+  "pneumatic/air_brake_04"
+ ],
+ "round/air_dump_3": [
+  "pneumatic/air_brake_01"
+ ],
+ "round/barrier_1": [
+  "impact/gate_close_02",
+  "impact/metal_boom_01",
+  "impact/steel_bundle_01",
+  "impact/steel_on_steel_04",
+  "impact/thump_low_01"
+ ],
+ "round/barrier_2": [
+  "impact/angle_iron_01",
+  "impact/gate_close_03",
+  "impact/metal_boom_01",
+  "impact/steel_on_steel_06",
+  "impact/thump_low_03"
+ ],
+ "round/barrier_3": [
+  "impact/steel_bundle_01",
+  "impact/steel_on_steel_03",
+  "impact/tank_machine_05",
+  "impact/thump_low_05",
+  "src/bridge_door"
+ ],
+ "round/barrier_4": [
+  "impact/angle_iron_01",
+  "impact/pipe_fist_02",
+  "impact/steel_on_steel_08",
+  "impact/tank_machine_05",
+  "src/bridge_door"
+ ],
+ "round/contactor_1": [
+  "electric/lamps_power_up_01",
+  "gear/column_shift_01"
+ ],
+ "round/contactor_2": [
+  "mechanism/lead_screw_vise_02",
+  "src/bridge_door"
+ ],
+ "round/contactor_3": [
+  "impact/thud_metallic_01",
+  "mechanism/lock_11"
+ ],
+ "round/contactor_4": [
+  "gear/column_shift_02",
+  "mechanism/toolcase_02"
+ ],
+ "round/ko_body_1": [
+  "blast/howitzer_03",
+  "impact/concrete_slam_01",
+  "impact/pipe_fist_01"
+ ],
+ "round/ko_body_2": [
+  "blast/tank_cannon_02",
+  "impact/concrete_slam_02",
+  "impact/thump_low_12"
+ ],
+ "round/ko_body_3": [
+  "blast/sonic_boom_01",
+  "impact/car_crash_01",
+  "impact/thump_low_13"
+ ],
+ "round/ko_body_4": [
+  "impact/crane_bang_01",
+  "impact/pipe_fist_03",
+  "impact/thump_low_14"
+ ],
+ "round/ko_far_1": [
+  "blast/tank_cannon_02"
+ ],
+ "round/ko_far_2": [
+  "thunder/roll_02"
+ ],
+ "round/ko_far_3": [
+  "blast/sonic_boom_01"
+ ],
+ "round/ko_far_4": [
+  "thunder/roll_03"
+ ],
+ "round/lamps_hum": [
+  "electric/lamps_power_up_01"
+ ],
+ "round/pawl_1": [
+  "ratchet/hoist_pawl_02"
+ ],
+ "round/pawl_2": [
+  "ratchet/hoist_pawl_01"
+ ],
+ "round/pawl_3": [
+  "ratchet/wrench_click_12"
+ ],
+ "round/power_down_1": [
+  "fan/ventilation_stop_01"
+ ],
+ "round/power_down_2": [
+  "fan/ventilation_stop_01"
+ ],
+ "round/tick_1": [
+  "gear/tower_clock_01"
+ ],
+ "round/tick_2": [
+  "gear/tower_clock_01"
+ ],
+ "round/tick_3": [
+  "gear/tower_clock_01"
+ ],
+ "round/tick_4": [
+  "gear/tower_clock_01"
+ ],
+ "round/tick_5": [
+  "gear/tower_clock_01"
+ ],
+ "round/tick_6": [
+  "gear/tower_clock_01"
+ ],
+ "round/winch_1": [
+  "impact/hollow_thud_02",
+  "motor/crane_travel_02",
+  "ratchet/hoist_pawl_02"
+ ],
+ "round/winch_2": [
+  "impact/hollow_thud_03",
+  "motor/gantry_move_04",
+  "ratchet/wrench_click_09",
+  "ratchet/wrench_click_10",
+  "ratchet/wrench_click_12"
+ ],
+ "round/winch_3": [
+  "gear/column_shift_01",
+  "impact/hollow_thud_04",
+  "motor/crane_travel_01",
+  "ratchet/hoist_pawl_01"
+ ],
+ "shrine/bell_1": [
+  "ir:sunset_shrine",
+  "src/miidera"
+ ],
+ "shrine/bell_2": [
+  "ir:sunset_shrine",
+  "src/miidera"
+ ],
+ "shrine/close_1": [
+  "impact/steel_on_wood_01",
+  "src/tachiki_gongs"
+ ],
+ "shrine/close_2": [
+  "impact/steel_on_wood_01",
+  "src/tachiki_gongs"
+ ],
+ "shrine/close_3": [
+  "impact/steel_on_wood_01",
+  "src/tachiki_gongs"
+ ],
+ "shrine/crickets": [
+  "src/crickets_aso"
+ ],
+ "shrine/drum_1": [
+  "impact/pipe_fist_01",
+  "impact/thump_low_07",
+  "impact/thump_low_12",
+  "percussion/ethniclargemallet_hit_ff_1_01",
+  "percussion/ethniclargesticks_hit_fff_1_01",
+  "src/tachiki_gongs"
+ ],
+ "shrine/drum_2": [
+  "impact/pipe_fist_02",
+  "impact/thump_low_01",
+  "impact/thump_low_09",
+  "percussion/ethniclargemallet_hit_f_1_01",
+  "percussion/ethniclargemallet_hit_ff_2_01",
+  "src/tachiki_gongs"
+ ],
+ "shrine/drum_3": [
+  "impact/pipe_fist_03",
+  "impact/thump_low_11",
+  "impact/thump_low_14",
+  "percussion/ethniclargemallet_hit_f_1_01",
+  "percussion/ethniclargesticks_hit_fff_1_01",
+  "src/tachiki_gongs"
+ ],
+ "shrine/drum_4": [
+  "impact/pipe_fist_04",
+  "impact/thump_low_03",
+  "impact/thump_low_15",
+  "percussion/bassdrum_hit_ff_01",
+  "percussion/ethniclargemallet_hit_ff_1_01",
+  "src/tachiki_gongs"
+ ],
+ "shrine/earth_1": [
+  "debris/rocks_bucket_01",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_01",
+  "impact/pipe_fist_01",
+  "percussion/ethniclargemallet_hit_ff_2_01"
+ ],
+ "shrine/earth_2": [
+  "debris/rocks_bucket_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_04",
+  "impact/thump_low_09",
+  "percussion/bassdrum_hit_ff_01"
+ ],
+ "shrine/earth_3": [
+  "debris/rocks_bucket_01",
+  "impact/on_concrete_02",
+  "impact/on_concrete_06",
+  "impact/thump_low_11",
+  "percussion/ethniclargesticks_hit_fff_1_01"
+ ],
+ "shrine/earth_4": [
+  "debris/rocks_bucket_01",
+  "impact/on_concrete_07",
+  "impact/pipe_fist_03",
+  "impact/thump_low_15",
+  "percussion/ethniclargemallet_hit_ff_1_01"
+ ],
+ "shrine/garden": [
+  "src/shrine_meiji"
+ ],
+ "shrine/great_bell_1": [
+  "src/miidera"
+ ],
+ "shrine/great_bell_2": [
+  "src/miidera"
+ ],
+ "shrine/great_bell_3": [
+  "src/miidera"
+ ],
+ "shrine/great_bell_4": [
+  "src/miidera"
+ ],
+ "shrine/gust_1": [
+  "src/leaves_oak"
+ ],
+ "shrine/gust_2": [
+  "src/leaves_oak"
+ ],
+ "shrine/gust_3": [
+  "src/leaves_oak"
+ ],
+ "shrine/gust_4": [
+  "src/banners"
+ ],
+ "shrine/gust_5": [
+  "src/banners"
+ ],
+ "shrine/insect_1": [
+  "ir:sunset_shrine",
+  "src/shrine_meiji"
+ ],
+ "shrine/insect_2": [
+  "ir:sunset_shrine",
+  "src/shrine_meiji"
+ ],
+ "shrine/insect_3": [
+  "ir:sunset_shrine",
+  "src/shrine_meiji"
+ ],
+ "shrine/plaques_1": [
+  "ir:sunset_shrine",
+  "src/ema_plaques"
+ ],
+ "shrine/plaques_2": [
+  "ir:sunset_shrine",
+  "src/ema_plaques"
+ ],
+ "shrine/timber_1": [
+  "ir:sunset_shrine",
+  "stress/closet_door_01"
+ ],
+ "shrine/timber_2": [
+  "ir:sunset_shrine",
+  "stress/rusty_gate_01"
+ ],
+ "shrine/timber_3": [
+  "ir:sunset_shrine",
+  "stress/closet_door_01"
+ ],
+ "shrine/timber_4": [
+  "ir:sunset_shrine",
+  "stress/ship_hinge_01"
+ ],
+ "shrine/visitor_1": [
+  "ir:sunset_shrine",
+  "src/shitennoji"
+ ],
+ "shrine/visitor_2": [
+  "ir:sunset_shrine",
+  "src/shitennoji"
+ ],
+ "shrine/visitor_3": [
+  "ir:sunset_shrine",
+  "src/shitennoji"
+ ],
+ "shrine/visitor_4": [
+  "ir:sunset_shrine",
+  "src/shitennoji"
+ ],
+ "shrine/water": [
+  "src/stream_ito"
+ ],
+ "shrine/wood_1": [
+  "ir:sunset_shrine",
+  "src/tachiki_gongs"
+ ],
+ "shrine/wood_2": [
+  "ir:sunset_shrine",
+  "src/tachiki_gongs"
+ ],
+ "shrine/wood_3": [
+  "ir:sunset_shrine",
+  "src/tachiki_gongs"
+ ],
+ "shrine/wood_4": [
+  "ir:sunset_shrine",
+  "src/tachiki_gongs"
+ ],
+ "ui/blocked_1": [
+  "mechanism/lock_07",
+  "space/tunnel_clap_04"
+ ],
+ "ui/blocked_2": [
+  "mechanism/lock_10",
+  "space/tunnel_clap_04"
+ ],
+ "ui/blocked_3": [
+  "impact/thud_metallic_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/body_1": [
+  "impact/hollow_thud_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/body_2": [
+  "impact/hollow_thud_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/body_3": [
+  "impact/hollow_thud_03",
+  "space/tunnel_clap_04"
+ ],
+ "ui/body_4": [
+  "impact/hollow_thud_04",
+  "space/tunnel_clap_04"
+ ],
+ "ui/choose_1": [
+  "gear/column_shift_02",
+  "impact/hollow_thud_01",
+  "impact/thump_low_07",
+  "space/tunnel_clap_04"
+ ],
+ "ui/choose_2": [
+  "gear/column_shift_01",
+  "impact/hollow_thud_02",
+  "impact/thump_low_09",
+  "space/tunnel_clap_04"
+ ],
+ "ui/choose_3": [
+  "impact/hollow_thud_03",
+  "impact/thud_metallic_01",
+  "impact/thump_low_08",
+  "space/tunnel_clap_04"
+ ],
+ "ui/choose_4": [
+  "impact/hollow_thud_04",
+  "impact/thump_low_06",
+  "mechanism/toolcase_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/clamp_1": [
+  "impact/gate_close_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/clamp_2": [
+  "impact/gate_close_01",
+  "mechanism/toolcase_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/clamp_3": [
+  "impact/door_slam_02",
+  "impact/gate_close_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/detent_1": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_07",
+  "space/tunnel_clap_04"
+ ],
+ "ui/detent_2": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_08",
+  "space/tunnel_clap_04"
+ ],
+ "ui/detent_3": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_09",
+  "space/tunnel_clap_04"
+ ],
+ "ui/detent_4": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_10",
+  "space/tunnel_clap_04"
+ ],
+ "ui/detent_5": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_11",
+  "space/tunnel_clap_04"
+ ],
+ "ui/detent_6": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_12",
+  "space/tunnel_clap_04"
+ ],
+ "ui/drawer_in_1": [
+  "impact/hollow_thud_02",
+  "mechanism/drawer_01",
+  "mechanism/lock_12",
+  "space/tunnel_clap_04"
+ ],
+ "ui/drawer_in_2": [
+  "impact/hollow_thud_04",
+  "mechanism/drawer_01",
+  "mechanism/lock_10",
+  "space/tunnel_clap_04"
+ ],
+ "ui/drawer_in_3": [
+  "debris/toolbox_02",
+  "impact/hollow_thud_03",
+  "mechanism/drawer_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/drawer_out_1": [
+  "mechanism/drawer_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/drawer_out_2": [
+  "debris/toolbox_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/drawer_out_3": [
+  "debris/toolbox_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/latch_1": [
+  "mechanism/lock_12",
+  "space/tunnel_clap_04"
+ ],
+ "ui/latch_2": [
+  "mechanism/lock_10",
+  "space/tunnel_clap_04"
+ ],
+ "ui/latch_3": [
+  "mechanism/lock_07",
+  "space/tunnel_clap_04"
+ ],
+ "ui/latch_4": [
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/pawl_1": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/pawl_2": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/pawl_3": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_03",
+  "space/tunnel_clap_04"
+ ],
+ "ui/pawl_4": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_04",
+  "space/tunnel_clap_04"
+ ],
+ "ui/pawl_5": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_05",
+  "space/tunnel_clap_04"
+ ],
+ "ui/pawl_6": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_06",
+  "space/tunnel_clap_04"
+ ],
+ "ui/power_off_1": [
+  "electric/lamps_power_up_01",
+  "impact/thump_low_07",
+  "pneumatic/exhaust_vent_09",
+  "space/tunnel_clap_04"
+ ],
+ "ui/power_off_2": [
+  "impact/thud_metallic_01",
+  "impact/thump_low_08",
+  "pneumatic/air_burst_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/power_off_3": [
+  "impact/thump_low_09",
+  "mechanism/toolcase_02",
+  "pneumatic/exhaust_vent_07",
+  "space/tunnel_clap_04"
+ ],
+ "ui/power_on_1": [
+  "gear/column_shift_02",
+  "motor/crane_travel_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/power_on_2": [
+  "gear/column_shift_01",
+  "motor/gantry_move_04",
+  "space/tunnel_clap_04"
+ ],
+ "ui/power_on_3": [
+  "mechanism/drill_mode_lever_01",
+  "motor/gantry_move_03",
+  "space/tunnel_clap_04"
+ ],
+ "ui/release_1": [
+  "impact/hollow_thud_04",
+  "mechanism/drawer_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/release_2": [
+  "debris/toolbox_02",
+  "impact/hollow_thud_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/release_3": [
+  "impact/hollow_thud_03",
+  "mechanism/drawer_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/release_4": [
+  "debris/toolbox_02",
+  "impact/hollow_thud_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/selector_1": [
+  "impact/hollow_thud_01",
+  "mechanism/lock_08",
+  "mechanism/shutter_02",
+  "space/tunnel_clap_04"
+ ],
+ "ui/selector_2": [
+  "impact/hollow_thud_02",
+  "mechanism/lock_09",
+  "mechanism/lock_11",
+  "space/tunnel_clap_04"
+ ],
+ "ui/selector_3": [
+  "impact/hollow_thud_03",
+  "mechanism/lead_screw_vise_02",
+  "mechanism/shutter_04",
+  "space/tunnel_clap_04"
+ ],
+ "ui/selector_4": [
+  "impact/hollow_thud_04",
+  "mechanism/drill_mode_lever_01",
+  "mechanism/shutter_06",
+  "space/tunnel_clap_04"
+ ],
+ "ui/switch_off_1": [
+  "mechanism/toggle_switch_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/switch_off_2": [
+  "mechanism/toggle_switch_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/switch_on_1": [
+  "mechanism/toggle_switch_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/switch_on_2": [
+  "mechanism/toggle_switch_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "ui/valve_1": [
+  "pneumatic/exhaust_vent_09"
+ ],
+ "ui/valve_2": [
+  "pneumatic/hose_coupler_01"
+ ],
+ "ui/valve_3": [
+  "pneumatic/exhaust_vent_05"
+ ]
+}

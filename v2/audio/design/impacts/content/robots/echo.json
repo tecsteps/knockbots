@@ -1,0 +1,5 @@
+{
+  "mass": 190,
+  "materials": {"head": "polymer", "body": "polymer", "legs": "polymer", "fist": "steel", "foot": "rubber", "bare": "frame"},
+  "slots": {"armour": "armour.echo", "armour_block": "armour.echo.block", "body": "body.echo", "loose": "loose.echo", "signature_charge": "signature.echo.charge", "signature_release": "signature.echo.release", "signature_hit": "signature.echo.hit", "signature_block": "signature.echo.block"}
+}

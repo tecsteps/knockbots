@@ -1,0 +1,13 @@
+{
+ "note": "Both sides mix all moves until the knock-out. The seed was chosen by tools/find-fights.mjs.",
+ "fighters": [
+  "frost",
+  "brass"
+ ],
+ "arena": "lost_circuit",
+ "seed": 392,
+ "players": [
+  "brawl",
+  "brawl"
+ ]
+}

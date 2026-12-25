@@ -1,0 +1,7 @@
+{
+ "floor": "stone",
+ "reverb": {
+  "level": -19,
+  "rt60": 0.9
+ }
+}

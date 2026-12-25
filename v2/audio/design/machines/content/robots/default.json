@@ -1,0 +1,14 @@
+{
+ "note": "Fallback; every robot fills all slots itself.",
+ "mass": 420,
+ "materials": {
+  "head": "steel",
+  "body": "steel",
+  "legs": "steel",
+  "fist": "steel",
+  "foot": "rubber",
+  "bare": "frame"
+ },
+ "slots": {},
+ "loops": []
+}

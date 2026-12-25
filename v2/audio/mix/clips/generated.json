@@ -1,0 +1,728 @@
+{
+ "mix/gen/fist_1": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_2": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_3": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_4": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_5": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_6": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_7": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_8": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_9": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_10": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_11": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/fist_12": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_1": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_2": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_3": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_4": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_5": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_6": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_7": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_8": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_9": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/hard_10": [
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/sole_1": [
+  "generated/kick_fall_block",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/sole_2": [
+  "generated/kick_fall_block",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/sole_3": [
+  "generated/kick_fall_block",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/sole_4": [
+  "generated/kick_fall_block",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/sole_5": [
+  "generated/kick_fall_block",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/sole_6": [
+  "generated/kick_fall_block",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/sole_7": [
+  "generated/kick_fall_block",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/sole_8": [
+  "generated/kick_fall_block",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/mass_1": [
+  "generated/steel_low"
+ ],
+ "mix/gen/mass_2": [
+  "generated/steel_low"
+ ],
+ "mix/gen/mass_3": [
+  "generated/steel_low"
+ ],
+ "mix/gen/mass_4": [
+  "generated/steel_low"
+ ],
+ "mix/gen/mass_5": [
+  "generated/steel_low"
+ ],
+ "mix/gen/mass_6": [
+  "generated/steel_low"
+ ],
+ "mix/gen/mass_7": [
+  "generated/steel_low"
+ ],
+ "mix/gen/mass_8": [
+  "generated/steel_low"
+ ],
+ "mix/gen/mass_9": [
+  "generated/steel_low"
+ ],
+ "mix/gen/guard_1": [
+  "generated/steel_low",
+  "generated/steel_strikes",
+  "impact/car_door_02",
+  "impact/disk_bang_04"
+ ],
+ "mix/gen/guard_2": [
+  "generated/steel_low",
+  "generated/steel_strikes",
+  "impact/disk_bang_05",
+  "impact/gate_close_02"
+ ],
+ "mix/gen/guard_3": [
+  "generated/steel_low",
+  "generated/steel_strikes",
+  "impact/disk_bang_01",
+  "impact/dumpster_01"
+ ],
+ "mix/gen/guard_4": [
+  "generated/steel_low",
+  "generated/steel_strikes",
+  "impact/car_door_03",
+  "impact/steel_on_steel_01"
+ ],
+ "mix/gen/guard_5": [
+  "generated/steel_low",
+  "generated/steel_strikes",
+  "impact/crane_bang_01",
+  "impact/steel_on_steel_02"
+ ],
+ "mix/gen/guard_6": [
+  "generated/steel_low",
+  "generated/steel_strikes",
+  "impact/box_hit_01",
+  "impact/steel_on_steel_03"
+ ],
+ "mix/gen/guard_7": [
+  "generated/steel_low",
+  "generated/steel_strikes",
+  "impact/metal_bang_01",
+  "impact/steel_on_steel_04"
+ ],
+ "mix/gen/guard_8": [
+  "generated/steel_low",
+  "generated/steel_strikes",
+  "impact/car_door_02",
+  "impact/steel_on_steel_05"
+ ],
+ "mix/gen/parry_1": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/parry_2": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/parry_3": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/parry_4": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/parry_5": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/parry_6": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/parry_7": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/parry_8": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "generated/steel_strikes"
+ ],
+ "mix/gen/tear_1": [
+  "generated/parry_tear_final"
+ ],
+ "mix/gen/tear_2": [
+  "generated/parry_tear_final"
+ ],
+ "mix/gen/tear_3": [
+  "generated/parry_tear_final"
+ ],
+ "mix/gen/tear_4": [
+  "generated/parry_tear_final"
+ ],
+ "mix/gen/tear_5": [
+  "generated/parry_tear_final"
+ ],
+ "mix/gen/tear_6": [
+  "generated/parry_tear_final"
+ ],
+ "mix/gen/ko_1": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "hydraulic/loader_shake_02",
+  "impact/box_hit_01",
+  "impact/door_slam_01",
+  "impact/metal_bang_02",
+  "impact/metal_bang_04",
+  "impact/sheet_change_02",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_05",
+  "impact/sheet_hit_06",
+  "impact/sheet_hit_07",
+  "stress/ship_hinge_01"
+ ],
+ "mix/gen/ko_2": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "hydraulic/loader_shake_02",
+  "impact/barrel_drum_01",
+  "impact/car_crash_01",
+  "impact/metal_bang_02",
+  "impact/metal_bang_03",
+  "impact/metal_bang_04",
+  "impact/sheet_change_02",
+  "impact/sheet_hit_04",
+  "impact/sheet_hit_05",
+  "impact/thump_low_01",
+  "impact/thump_low_04",
+  "stress/train_brake_02"
+ ],
+ "mix/gen/ko_3": [
+  "generated/parry_tear_final",
+  "generated/steel_low",
+  "hydraulic/loader_shake_02",
+  "impact/barrel_drum_01",
+  "impact/hung_metal_07",
+  "impact/metal_bang_02",
+  "impact/metal_bang_04",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_06",
+  "impact/sheet_hit_07",
+  "impact/smash_01",
+  "impact/thump_low_01",
+  "impact/thump_low_04",
+  "scrape/gong_01"
+ ],
+ "mix/gen/fall_1": [
+  "generated/kick_fall_block"
+ ],
+ "mix/gen/fall_2": [
+  "generated/kick_fall_block"
+ ],
+ "mix/gen/fall_3": [
+  "generated/kick_fall_block"
+ ],
+ "mix/gen/fall_4": [
+  "generated/kick_fall_block"
+ ],
+ "mix/gen/fall_5": [
+  "generated/kick_fall_block"
+ ],
+ "mix/gen/fall_6": [
+  "generated/kick_fall_block"
+ ],
+ "mix/gen/titan_hit_1": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_hit_2": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_hit_3": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_hit_4": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_hit_5": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_hit_6": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_hit_7": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_hit_8": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_step_1": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_step_2": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_step_3": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_step_4": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_step_5": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_step_6": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_step_7": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_effort_1": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_effort_2": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_effort_3": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_effort_4": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_winch_1": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_winch_2": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_winch_3": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_winch_4": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_winch_5": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/titan_winch_6": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_1": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_2": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_3": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_4": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_5": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_6": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_7": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_8": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_9": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_hit_10": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_step_1": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_step_2": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_step_3": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_step_4": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_step_5": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_step_6": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_step_7": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_step_8": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_spring_1": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_spring_2": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_spring_3": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_spring_4": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_spring_5": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_spring_6": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/echo_spring_7": [
+  "generated/titan_echo"
+ ],
+ "mix/gen/volt_hit_1": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_2": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_3": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_4": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_5": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_6": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_7": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_8": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_9": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_hit_10": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_1": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_2": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_3": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_4": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_5": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_6": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_7": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_8": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_step_9": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_effort_1": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_effort_2": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_effort_3": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_effort_4": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_effort_5": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/volt_effort_6": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_1": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_2": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_3": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_4": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_5": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_6": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_7": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_8": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_9": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_hit_10": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_1": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_2": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_3": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_4": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_5": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_6": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_7": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_8": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_9": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_step_10": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_1": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_2": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_3": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_4": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_5": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_6": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_7": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_8": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/brass_effort_9": [
+  "generated/volt_brass"
+ ],
+ "mix/gen/frost_hit_1": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_hit_2": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_hit_3": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_hit_4": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_hit_5": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_hit_6": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_effort_1": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_effort_2": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_effort_3": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_effort_4": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_effort_5": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/frost_effort_6": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_hit_1": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_hit_2": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_hit_3": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_hit_4": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_hit_5": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_effort_1": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_effort_2": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_effort_3": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_effort_4": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/anubis_effort_5": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_hit_1": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_hit_2": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_hit_3": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_hit_4": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_hit_5": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_hit_6": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_effort_1": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_effort_2": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_effort_3": [
+  "generated/ronin_frost_anubis_onyx"
+ ],
+ "mix/gen/onyx_effort_4": [
+  "generated/ronin_frost_anubis_onyx"
+ ]
+}

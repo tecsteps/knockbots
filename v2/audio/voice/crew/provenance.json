@@ -1,0 +1,70 @@
+{
+ "brass": {
+  "made": "2026-12-24",
+  "by": "AI-generated speech",
+  "tool": "OpenAI audio generation (Codex plugin Sound), voice from its catalogue",
+  "voice": "one of the maker's catalogue voices",
+  "prompt": "Theatrical game performance: a huge, jolly, stubborn old fighter, hoarse and rolling, shouting happily over his own noise, big belly laughs. Most lines loud. Where a line is marked quiet, suddenly small and lonely. Close dry microphone, no room, no music, no effects. Speak only the script, line by line, nothing else.",
+  "seed": 11
+ },
+ "halo": {
+  "made": "2026-12-24",
+  "by": "AI-generated speech",
+  "tool": "OpenAI audio generation (Codex plugin Sound), voice from its catalogue",
+  "voice": "one of the maker's catalogue voices",
+  "prompt": "Game performance: aloof, elegant, final. Clear and high, very little effort, very level. Judgements of taste. Never angry, never amused, no smile, each line ends as if the matter is closed. Close dry microphone, no room, no music, no effects. Speak only the script, line by line, nothing else.",
+  "seed": 11
+ },
+ "viper": {
+  "made": "2026-12-24",
+  "by": "AI-generated speech",
+  "tool": "OpenAI audio generation (Codex plugin Sound), voice from its catalogue",
+  "voice": "one of the maker's catalogue voices",
+  "prompt": "Game performance: a warm, matter-of-fact near-whisper, like a nurse at a sickbed at night. Practical, attentive, patient, never flirting, never hissing, no menace shown. Very close dry microphone, no room, no music, no effects. Speak only the script, line by line, nothing else.",
+  "seed": 31
+ },
+ "titan": {
+  "made": "2026-12-24",
+  "by": "AI-generated speech",
+  "tool": "Qwen3-TTS-12Hz-1.7B-VoiceDesign, run on this machine",
+  "license": "Apache-2.0",
+  "prompt": "A gigantic gentle male bass, extremely deep and slow, heavy chest, calm and soft-hearted, big gaps between words, careful and a little shy. Close microphone, dry studio, no background.",
+  "reference": "I am sorry. I did not see you down there. Please hold on to something, and I will be careful."
+ },
+ "anubis": {
+  "made": "2026-12-24",
+  "by": "AI-generated speech",
+  "tool": "Qwen3-TTS-12Hz-1.7B-VoiceDesign, run on this machine",
+  "license": "Apache-2.0",
+  "prompt": "An ancient, vast male bass, extremely deep, slow and even, no emotion, every word set down like a heavy stone, long silences between the words. Close microphone, dry studio, no background.",
+  "reference": "Step forward. It has been weighed. The answer was no, before you moved."
+ },
+ "echo": {
+  "made": "2026-12-24",
+  "by": "AI-generated speech",
+  "tool": "OpenAI audio generation (Codex plugin Sound), voice from its catalogue",
+  "voice": "one of the maker's catalogue voices",
+  "prompt": "Game performance: youngest of the group, bright, quick, playful, bouncing on the words, easily distracted, delighted by everything, laughs too early. Close dry microphone, no room, no music, no effects. Speak only the script, line by line, nothing else.",
+  "seed": 31
+ },
+ "ronin": {
+  "made": "2026-12-24",
+  "by": "AI-generated speech",
+  "tool": "OpenAI audio generation (Codex plugin Sound), voice from its catalogue",
+  "voice": "one of the maker's catalogue voices",
+  "prompt": "Game performance: an old master, low, plain, dry, very few words, no weight put on anything, unhurried, a hint of disappointment, no show at all. Close dry microphone, no room, no music, no effects. Speak only the script, line by line, nothing else.",
+  "seed": 31
+ },
+ "frost": {
+  "made": "2026-12-24",
+  "by": "AI-generated speech",
+  "tool": "OpenAI audio generation (Codex plugin Sound), voice from its catalogue",
+  "voice": "one of the maker's catalogue voices",
+  "prompt": "Game performance: an official at a counter, flat, correct, slightly nasal, tired, every word the same weight, no feeling, unintentionally funny. Never shouting, never joking. Close dry microphone, no room, no music, no effects. Speak only the script, line by line, nothing else.",
+  "seed": 31
+ },
+ "onyx": {
+  "made": "2026-12-24",
+  "by": "recordings only, no speech"
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "neon.drip": {"bus": "ambience", "priority": 15, "max": 3, "layers": [
+   {"clips": ["world/neon/drip_1", "world/neon/drip_2", "world/neon/drip_3", "world/neon/drip_4", "world/neon/drip_5"], "gain": -4, "gainRange": [-9, 0], "pitchRange": [-3, 3]}
+ ] },
+ "neon.flicker": {"bus": "ambience", "priority": 18, "max": 1, "layers": [
+   {"clips": ["world/neon/flicker_1", "world/neon/flicker_2", "world/neon/flicker_3", "world/neon/flicker_4"], "gain": -10, "gainRange": [-4, 0], "pitchRange": [-1, 1]}
+ ] },
+ "neon.scaffold": {"bus": "ambience", "priority": 20, "max": 2, "layers": [
+   {"clips": ["world/neon/scaffold_1", "world/neon/scaffold_2", "world/neon/scaffold_3", "world/neon/scaffold_4", "world/neon/scaffold_5", "world/neon/scaffold_6"], "gain": 1, "gainRange": [-6, 0], "pitchRange": [-3, 2]}
+ ] },
+ "neon.pass": {"bus": "ambience", "priority": 18, "max": 2, "layers": [
+   {"clips": ["world/neon/pass_1", "world/neon/pass_2", "world/neon/pass_3"], "gain": 4, "gainRange": [-5, 0], "pitchRange": [-2, 2]}
+ ] },
+ "neon.train": {"bus": "ambience", "priority": 18, "max": 1, "layers": [
+   {"clips": ["world/neon/train_1", "world/neon/train_2"], "gain": 2, "gainRange": [-3, 0], "pitchRange": [-1.5, 0.5]}
+ ] },
+ "neon.thunder": {"bus": "ambience", "priority": 25, "max": 1, "layers": [
+   {"clips": ["world/neon/thunder_1", "world/neon/thunder_2", "world/neon/thunder_3"], "gain": 9, "gainRange": [-7, 0], "pitchRange": [-3, 0]}
+ ] },
+ "iron.plates": {"bus": "ambience", "priority": 21, "max": 1, "layers": [
+   {"clips": ["world/iron/plates_1", "world/iron/plates_2", "world/iron/plates_3", "world/iron/plates_4"], "gain": 2, "gainRange": [-5, 0], "pitchRange": [-1.5, 1]}
+ ] },
+ "iron.hammer": {"bus": "ambience", "priority": 23, "max": 2, "layers": [
+   {"clips": ["world/iron/hammer_1", "world/iron/hammer_2", "world/iron/hammer_3", "world/iron/hammer_4", "world/iron/hammer_5", "world/iron/hammer_6", "world/iron/hammer_7", "world/iron/hammer_8"], "gain": 3, "gainRange": [-9, 0], "pitchRange": [-1.6, 1.2]}
+ ] },
+ "iron.smith": {"bus": "ambience", "priority": 20, "max": 1, "layers": [
+   {"clips": ["world/iron/smith_1", "world/iron/smith_2", "world/iron/smith_3", "world/iron/smith_4"], "gain": 1, "gainRange": [-4, 0], "pitchRange": [-1.5, 1.5]}
+ ] },
+ "iron.clang": {"bus": "ambience", "priority": 20, "max": 2, "layers": [
+   {"clips": ["world/iron/clang_1", "world/iron/clang_2", "world/iron/clang_3", "world/iron/clang_4", "world/iron/clang_5", "world/iron/clang_6", "world/iron/clang_7", "world/iron/clang_8", "world/iron/clang_9"], "gain": 5, "gainRange": [-8, 0], "pitchRange": [-2, 1.5]}
+ ] },
+ "iron.pour": {"bus": "ambience", "priority": 22, "max": 1, "layers": [
+   {"clips": ["world/iron/pour_1", "world/iron/pour_2", "world/iron/pour_3"], "gain": 3, "gainRange": [-2, 0], "pitchRange": [-1, 1]}
+ ] },
+ "iron.crane": {"bus": "ambience", "priority": 17, "max": 1, "layers": [
+   {"clips": ["world/iron/crane_1", "world/iron/crane_2", "world/iron/crane_3"], "gain": -1, "gainRange": [-3, 0], "pitchRange": [-1.5, 1.5]}
+ ] },
+ "iron.steam": {"bus": "ambience", "priority": 19, "max": 1, "layers": [
+   {"clips": ["world/iron/steam_1", "world/iron/steam_2", "world/iron/steam_3", "world/iron/steam_4"], "gain": -9, "gainRange": [-6, 0], "pitchRange": [-2, 2]}
+ ] },
+ "iron.sparks": {"bus": "ambience", "priority": 14, "max": 2, "layers": [
+   {"clips": ["world/iron/sparks_1", "world/iron/sparks_2", "world/iron/sparks_3"], "gain": -15, "gainRange": [-6, 0], "pitchRange": [-2, 2]}
+ ] },
+ "earth.pump": {"bus": "ambience", "priority": 19, "max": 1, "layers": [
+   {"clips": ["world/earth/pump_1", "world/earth/pump_2", "world/earth/pump_3", "world/earth/pump_4"], "gain": 0, "gainRange": [-3, 0], "pitchRange": [-1.6, 1.6]}
+ ] },
+ "earth.knock": {"bus": "ambience", "priority": 20, "max": 2, "layers": [
+   {"clips": ["world/earth/knock_1", "world/earth/knock_2", "world/earth/knock_3", "world/earth/knock_4", "world/earth/knock_5", "world/earth/knock_6", "world/earth/knock_7", "world/earth/knock_8", "world/earth/knock_9", "world/earth/knock_10"], "gain": 5, "gainRange": [-7, 0], "pitchRange": [-4, 2]}
+ ] },
+ "earth.strain": {"bus": "ambience", "priority": 18, "max": 1, "layers": [
+   {"clips": ["world/earth/strain_1", "world/earth/strain_2", "world/earth/strain_3", "world/earth/strain_4"], "gain": -1, "gainRange": [-4, 0], "pitchRange": [-3, 1]}
+ ] },
+ "earth.door": {"bus": "ambience", "priority": 22, "max": 1, "layers": [
+   {"clips": ["world/earth/door_1", "world/earth/door_2", "world/earth/door_3", "world/earth/door_4"], "gain": 9, "gainRange": [-5, 0], "pitchRange": [-2, 1]}
+ ] },
+ "earth.airlock": {"bus": "ambience", "priority": 21, "max": 1, "layers": [
+   {"clips": ["world/earth/airlock_1", "world/earth/airlock_2", "world/earth/airlock_3"], "gain": 4, "gainRange": [-2, 0], "pitchRange": [-1.5, 0.5]}
+ ] },
+ "earth.valve": {"bus": "ambience", "priority": 15, "max": 1, "layers": [
+   {"clips": ["world/earth/valve_1", "world/earth/valve_2", "world/earth/valve_3"], "gain": -6, "gainRange": [-5, 0], "pitchRange": [-2, 1]}
+ ] },
+ "earth.tick": {"bus": "ambience", "priority": 12, "max": 2, "layers": [
+   {"clips": ["world/earth/tick_1", "world/earth/tick_2", "world/earth/tick_3", "world/earth/tick_4", "world/earth/tick_5", "world/earth/tick_6"], "gain": -3, "gainRange": [-7, 0], "pitchRange": [-4, 2]}
+ ] },
+ "earth.relay": {"bus": "ambience", "priority": 16, "max": 1, "layers": [
+   {"clips": ["world/earth/relay_1", "world/earth/relay_2", "world/earth/relay_3", "world/earth/relay_4", "world/earth/relay_5"], "gain": -3, "gainRange": [-5, 0], "pitchRange": [-2, 1]}
+ ] },
+ "neon.ready": {"bus": "impacts", "at": "center", "priority": 50, "max": 1, "layers": [
+   {"clips": ["world/neon/flicker_1", "world/neon/flicker_2", "world/neon/flicker_3", "world/neon/flicker_4"], "gain": -18, "delay": 0.2},
+   {"clips": ["world/round/contactor_1", "world/round/contactor_2", "world/round/contactor_3", "world/round/contactor_4"], "gain": -11, "delay": 0.34, "pitch": 1, "pan": -0.4},
+   {"clips": ["world/round/contactor_1", "world/round/contactor_2", "world/round/contactor_3", "world/round/contactor_4"], "gain": -11, "delay": 0.62, "pitch": 2, "pan": 0.4}
+ ] },
+ "neon.start": {"bus": "impacts", "at": "center", "priority": 80, "max": 1, "layers": [
+   {"clips": ["world/round/barrier_1", "world/round/barrier_2", "world/round/barrier_3", "world/round/barrier_4"], "gain": -1, "align": "hit", "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/neon/gong_1", "world/neon/gong_2", "world/neon/gong_3", "world/neon/gong_4"], "gain": -3, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]}
+ ] },
+ "neon.ko": {"bus": "impacts", "at": "center", "priority": 85, "max": 1, "layers": [
+   {"clips": ["world/neon/blackout_1", "world/neon/blackout_2", "world/neon/blackout_3", "world/neon/blackout_4"], "gain": 2, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/neon/thunder_1", "world/neon/thunder_2", "world/neon/thunder_3"], "gain": -12, "delay": 0.7, "wet": 0.3},
+   {"clips": ["world/neon/flicker_1", "world/neon/flicker_2", "world/neon/flicker_3", "world/neon/flicker_4"], "gain": -20, "delay": 0.5}
+ ] },
+ "iron.ready": {"bus": "impacts", "at": "center", "priority": 50, "max": 1, "layers": [
+   {"clips": ["world/iron/crane_1", "world/iron/crane_2", "world/iron/crane_3"], "gain": -18, "wet": 0},
+   {"clips": ["world/iron/smith_1", "world/iron/smith_2", "world/iron/smith_3", "world/iron/smith_4"], "gain": -24, "delay": 0.4, "wet": 0}
+ ] },
+ "iron.start": {"bus": "impacts", "at": "center", "priority": 80, "max": 1, "layers": [
+   {"clips": ["world/round/barrier_1", "world/round/barrier_2", "world/round/barrier_3", "world/round/barrier_4"], "gain": 0.5, "align": "hit", "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/iron/hammer_1", "world/iron/hammer_2", "world/iron/hammer_3", "world/iron/hammer_4", "world/iron/hammer_5", "world/iron/hammer_6", "world/iron/hammer_7", "world/iron/hammer_8"], "gain": -7, "delay": 0.12, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/iron/whistle_1", "world/iron/whistle_2", "world/iron/whistle_3"], "gain": -17, "delay": 0.14, "pitchRange": [-0.4, 0.4]}
+ ] },
+ "iron.ko": {"bus": "impacts", "at": "center", "priority": 85, "max": 1, "layers": [
+   {"clips": ["world/iron/ingot_1", "world/iron/ingot_2", "world/iron/ingot_3", "world/iron/ingot_4"], "gain": 2.5, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/iron/steam_1", "world/iron/steam_2", "world/iron/steam_3", "world/iron/steam_4"], "gain": -21, "delay": 0.7, "wet": 0}
+ ] },
+ "earth.ready": {"bus": "impacts", "at": "center", "priority": 50, "max": 1, "layers": [
+   {"clips": ["world/earth/pump_1", "world/earth/pump_2", "world/earth/pump_3", "world/earth/pump_4"], "gain": -18, "wet": 0},
+   {"clips": ["world/earth/relay_1", "world/earth/relay_2", "world/earth/relay_3", "world/earth/relay_4", "world/earth/relay_5"], "gain": -13, "delay": 0.5, "wet": 0}
+ ] },
+ "earth.start": {"bus": "impacts", "at": "center", "priority": 80, "max": 1, "layers": [
+   {"clips": ["world/round/barrier_1", "world/round/barrier_2", "world/round/barrier_3", "world/round/barrier_4"], "gain": -4, "align": "hit", "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/earth/clamps_1", "world/earth/clamps_2", "world/earth/clamps_3", "world/earth/clamps_4"], "gain": -2.5, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]}
+ ] },
+ "earth.ko": {"bus": "impacts", "at": "center", "priority": 85, "max": 1, "layers": [
+   {"clips": ["world/earth/hull_hit_1", "world/earth/hull_hit_2", "world/earth/hull_hit_3", "world/earth/hull_hit_4"], "gain": 3, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/earth/door_1", "world/earth/door_2", "world/earth/door_3", "world/earth/door_4"], "gain": -10, "delay": 1.1, "delayRange": [0, 0.3], "wet": 0}
+ ] },
+ "shrine.ready": {"bus": "impacts", "at": "center", "priority": 50, "max": 1, "layers": [
+   {"clips": ["world/shrine/timber_1", "world/shrine/timber_2", "world/shrine/timber_3", "world/shrine/timber_4"], "gain": -20, "wet": 0.6},
+   {"clips": ["world/shrine/wood_1", "world/shrine/wood_2", "world/shrine/wood_3"], "gain": -9, "delay": 0.75},
+   {"clips": ["world/shrine/wood_1", "world/shrine/wood_2", "world/shrine/wood_3"], "gain": -7, "delay": 1.55, "pitch": 0.4}
+ ] },
+ "shrine.start": {"bus": "impacts", "at": "center", "priority": 80, "max": 1, "layers": [
+   {"clips": ["world/shrine/drum_1", "world/shrine/drum_2", "world/shrine/drum_3", "world/shrine/drum_4"], "gain": 6.5, "wet": 0.8, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]}
+ ] },
+ "shrine.ko": {"bus": "impacts", "at": "center", "priority": 85, "max": 1, "note": "A body falls, then the evening bell of Mii-dera rings out over it for as long as it does in the recording.", "layers": [
+   {"clips": ["world/shrine/earth_1", "world/shrine/earth_2", "world/shrine/earth_3", "world/shrine/earth_4"], "gain": 4.5, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/shrine/great_bell_1", "world/shrine/great_bell_2", "world/shrine/great_bell_3", "world/shrine/great_bell_4"], "gain": -2, "delay": 0.45, "wet": 0.6}
+ ] },
+ "jungle.ready": {"bus": "impacts", "at": "center", "priority": 50, "max": 1, "layers": [
+   {"clips": ["world/jungle/stone_1", "world/jungle/stone_2", "world/jungle/stone_3", "world/jungle/stone_4"], "gain": -13, "wet": 0.5},
+   {"clips": ["world/jungle/pool_1", "world/jungle/pool_2", "world/jungle/pool_3", "world/jungle/pool_4"], "gain": -17, "delay": 1.1, "wet": 0.3}
+ ] },
+ "jungle.start": {"bus": "impacts", "at": "center", "priority": 80, "max": 1, "layers": [
+   {"clips": ["world/jungle/gate_1", "world/jungle/gate_2", "world/jungle/gate_3", "world/jungle/gate_4"], "gain": 3, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]}
+ ] },
+ "jungle.ko": {"bus": "impacts", "at": "center", "priority": 85, "max": 1, "layers": [
+   {"clips": ["world/jungle/collapse_1", "world/jungle/collapse_2", "world/jungle/collapse_3", "world/jungle/collapse_4"], "gain": 4, "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/jungle/pool_1", "world/jungle/pool_2", "world/jungle/pool_3", "world/jungle/pool_4"], "gain": -13, "delay": 1.0, "delayRange": [0, 0.3], "wet": 0.4}
+ ] },
+ "shrine.insect": {"bus": "ambience", "priority": 19, "max": 1, "layers": [
+   {"clips": ["world/shrine/insect_1", "world/shrine/insect_2", "world/shrine/insect_3"], "gain": -12, "gainRange": [-5, 0], "pitchRange": [-1.5, 0.5]}
+ ] },
+ "shrine.bell": {"bus": "ambience", "priority": 25, "max": 1, "layers": [
+   {"clips": ["world/shrine/bell_1", "world/shrine/bell_2"], "gain": 6, "gainRange": [-3, 0], "pitchRange": [-0.05, 0.05]}
+ ] },
+ "shrine.gust": {"bus": "ambience", "priority": 20, "max": 2, "layers": [
+   {"clips": ["world/shrine/gust_1", "world/shrine/gust_2", "world/shrine/gust_3", "world/shrine/gust_4", "world/shrine/gust_5"], "gain": -5, "gainRange": [-4, 0], "pitchRange": [-1.5, 1.5]}
+ ] },
+ "shrine.timber": {"bus": "ambience", "priority": 15, "max": 1, "layers": [
+   {"clips": ["world/shrine/timber_1", "world/shrine/timber_2", "world/shrine/timber_3", "world/shrine/timber_4"], "gain": -2, "gainRange": [-4, 0], "pitchRange": [-2, 1]}
+ ] },
+ "shrine.visitor": {"bus": "ambience", "priority": 18, "max": 1, "layers": [
+   {"clips": ["world/shrine/visitor_1", "world/shrine/visitor_2", "world/shrine/visitor_3", "world/shrine/visitor_4"], "gain": 5, "gainRange": [-3, 0], "pitchRange": [-0.4, 0.4]}
+ ] },
+ "shrine.plaques": {"bus": "ambience", "priority": 14, "max": 1, "layers": [
+   {"clips": ["world/shrine/plaques_1", "world/shrine/plaques_2"], "gain": -6, "gainRange": [-4, 0], "pitchRange": [-1, 1]}
+ ] },
+ "shrine.wood": {"bus": "ambience", "priority": 16, "max": 1, "layers": [
+   {"clips": ["world/shrine/wood_1", "world/shrine/wood_2", "world/shrine/wood_3", "world/shrine/wood_4"], "gain": 4, "gainRange": [-5, 0], "pitchRange": [-0.2, 0.2]}
+ ] },
+ "jungle.drop": {"bus": "ambience", "priority": 16, "max": 3, "layers": [
+   {"clips": ["world/jungle/drop_1", "world/jungle/drop_2", "world/jungle/drop_3", "world/jungle/drop_4", "world/jungle/drop_5", "world/jungle/drop_6", "world/jungle/drop_7"], "gain": -4, "gainRange": [-9, 0], "pitchRange": [-3, 3]}
+ ] },
+ "jungle.bird": {"bus": "ambience", "priority": 18, "max": 2, "layers": [
+   {"clips": ["world/jungle/bird_1", "world/jungle/bird_2", "world/jungle/bird_3", "world/jungle/bird_4", "world/jungle/bird_5", "world/jungle/bird_6", "world/jungle/bird_7", "world/jungle/bird_8", "world/jungle/bird_9", "world/jungle/bird_10", "world/jungle/bird_11"], "gain": -2, "gainRange": [-6, 0], "pitchRange": [-1, 1]}
+ ] },
+ "jungle.ruinbird": {"bus": "ambience", "priority": 20, "max": 1, "layers": [
+   {"clips": ["world/jungle/ruinbird_1", "world/jungle/ruinbird_2", "world/jungle/ruinbird_3", "world/jungle/ruinbird_4"], "gain": 0, "gainRange": [-4, 0], "pitchRange": [-1, 0.5]}
+ ] },
+ "jungle.bubble": {"bus": "ambience", "priority": 12, "max": 1, "layers": [
+   {"clips": ["world/jungle/bubble_1", "world/jungle/bubble_2", "world/jungle/bubble_3"], "gain": -11, "gainRange": [-5, 0], "pitchRange": [-3, 2]}
+ ] },
+ "jungle.stone": {"bus": "ambience", "priority": 19, "max": 1, "layers": [
+   {"clips": ["world/jungle/stone_1", "world/jungle/stone_2", "world/jungle/stone_3", "world/jungle/stone_4"], "gain": 0, "gainRange": [-4, 0], "pitchRange": [-3, 1]}
+ ] },
+ "jungle.pool": {"bus": "ambience", "priority": 20, "max": 1, "layers": [
+   {"clips": ["world/jungle/pool_1", "world/jungle/pool_2", "world/jungle/pool_3", "world/jungle/pool_4"], "gain": 5, "gainRange": [-6, 0], "pitchRange": [-2, 1]}
+ ] },
+ "neon.result": {"bus": "impacts", "at": "center", "priority": 55, "max": 1, "layers": [
+   {"clips": ["world/neon/close_1", "world/neon/close_2", "world/neon/close_3"], "gain": -7, "pitchRange": [-0.4, 0.4]}
+ ] },
+ "iron.result": {"bus": "impacts", "at": "center", "priority": 55, "max": 1, "layers": [
+   {"clips": ["world/iron/close_1", "world/iron/close_2", "world/iron/close_3"], "gain": -7, "pitchRange": [-0.4, 0.4]}
+ ] },
+ "earth.result": {"bus": "impacts", "at": "center", "priority": 55, "max": 1, "layers": [
+   {"clips": ["world/earth/close_1", "world/earth/close_2", "world/earth/close_3"], "gain": -6, "pitchRange": [-0.4, 0.4]}
+ ] },
+ "shrine.result": {"bus": "impacts", "at": "center", "priority": 55, "max": 1, "layers": [
+   {"clips": ["world/shrine/close_1", "world/shrine/close_2", "world/shrine/close_3"], "gain": -6, "pitchRange": [-0.4, 0.4]}
+ ] },
+ "jungle.result": {"bus": "impacts", "at": "center", "priority": 55, "max": 1, "layers": [
+   {"clips": ["world/jungle/close_1", "world/jungle/close_2", "world/jungle/close_3"], "gain": -5, "pitchRange": [-0.4, 0.4]}
+ ] }
+}

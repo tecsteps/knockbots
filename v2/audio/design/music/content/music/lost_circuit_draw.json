@@ -1,0 +1,33 @@
+{
+ "note": "draw: two bars and a chord that rings out; the calm layer fades in under its end, from the middle of the fifth bar",
+ "gain": 1,
+ "length": 9.6,
+ "loopFrom": 3,
+ "stems": {
+  "base": [
+   "music/lost_circuit/draw",
+   "music/lost_circuit/base_start",
+   "music/lost_circuit/base_01",
+   "music/lost_circuit/base_02",
+   "music/lost_circuit/base_03",
+   "music/lost_circuit/base_04",
+   "music/lost_circuit/base_05",
+   "music/lost_circuit/base_06",
+   "music/lost_circuit/base_07",
+   "music/lost_circuit/base_08",
+   "music/lost_circuit/base_09",
+   "music/lost_circuit/base_10",
+   "music/lost_circuit/base_11",
+   "music/lost_circuit/base_12",
+   "music/lost_circuit/base_13",
+   "music/lost_circuit/base_14",
+   "music/lost_circuit/base_15",
+   "music/lost_circuit/base_16",
+   "music/lost_circuit/base_again"
+  ]
+ },
+ "beat": 0.6,
+ "direct": true,
+ "first": 10.8,
+ "rise": 4.8
+}

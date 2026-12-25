@@ -1,0 +1,988 @@
+{
+ "mix/onyx_fault_1": [
+  "fire/hot_steel_on_wood_01",
+  "impact/metal_boom_01",
+  "steam/burst_04"
+ ],
+ "mix/onyx_fault_2": [
+  "fire/hot_steel_on_wood_01",
+  "impact/metal_bang_01",
+  "steam/burst_06"
+ ],
+ "mix/onyx_fault_3": [
+  "fire/hot_steel_on_wood_01",
+  "impact/crane_bang_01",
+  "steam/burst_08"
+ ],
+ "mix/onyx_fault_4": [
+  "fire/hot_steel_on_wood_01",
+  "impact/metal_bang_04",
+  "steam/silo_release_03"
+ ],
+ "mix/onyx_fault_5": [
+  "fire/hot_steel_on_wood_01",
+  "impact/crane_bang_01",
+  "steam/burst_04"
+ ],
+ "mix/tamed/impacts_ko_01": [
+  "hydraulic/loader_shake_02",
+  "impact/box_hit_01",
+  "impact/door_slam_01",
+  "impact/metal_bang_02",
+  "impact/metal_bang_04",
+  "impact/sheet_change_02",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_05",
+  "impact/sheet_hit_06",
+  "impact/sheet_hit_07",
+  "stress/ship_hinge_01"
+ ],
+ "mix/tamed/impacts_ko_02": [
+  "hydraulic/loader_shake_02",
+  "impact/barrel_drum_01",
+  "impact/car_crash_01",
+  "impact/metal_bang_02",
+  "impact/metal_bang_03",
+  "impact/metal_bang_04",
+  "impact/sheet_change_02",
+  "impact/sheet_hit_04",
+  "impact/sheet_hit_05",
+  "impact/thump_low_01",
+  "impact/thump_low_04",
+  "stress/train_brake_02"
+ ],
+ "mix/tamed/impacts_ko_03": [
+  "hydraulic/loader_shake_02",
+  "impact/barrel_drum_01",
+  "impact/hung_metal_07",
+  "impact/metal_bang_02",
+  "impact/metal_bang_04",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_06",
+  "impact/sheet_hit_07",
+  "impact/smash_01",
+  "impact/thump_low_01",
+  "impact/thump_low_04",
+  "scrape/gong_01"
+ ],
+ "mix/tamed/impacts_shear_big_01": [
+  "impact/angle_iron_01",
+  "impact/box_hit_01",
+  "impact/door_slam_01",
+  "impact/hung_metal_07",
+  "impact/metal_bang_04",
+  "impact/sheet_hit_02",
+  "impact/sheet_hit_04",
+  "impact/sheet_hit_06",
+  "impact/steel_on_steel_02",
+  "impact/steel_on_steel_03",
+  "impact/steel_on_steel_08",
+  "impact/thump_low_04",
+  "stress/train_brake_02"
+ ],
+ "mix/tamed/impacts_shear_big_02": [
+  "impact/car_crash_01",
+  "impact/door_slam_01",
+  "impact/metal_bang_03",
+  "impact/metal_bang_04",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_04",
+  "impact/steel_on_steel_02",
+  "impact/steel_on_steel_04",
+  "impact/steel_on_steel_06",
+  "impact/steel_on_steel_08",
+  "impact/thump_low_01",
+  "impact/thump_low_04",
+  "stress/ship_hinge_01"
+ ],
+ "mix/tamed/impacts_shear_big_03": [
+  "impact/barrel_drum_04",
+  "impact/hung_metal_07",
+  "impact/metal_bang_03",
+  "impact/sheet_hit_06",
+  "impact/smash_01",
+  "impact/steel_on_steel_01",
+  "impact/steel_on_steel_02",
+  "impact/steel_on_steel_06",
+  "impact/steel_on_steel_08",
+  "impact/thump_low_01",
+  "impact/thump_low_04",
+  "stress/closet_door_01"
+ ],
+ "mix/tamed/impacts_shear_big_04": [
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/barrel_drum_04",
+  "impact/door_slam_01",
+  "impact/metal_bang_03",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_03",
+  "impact/steel_on_steel_03",
+  "impact/steel_on_steel_07",
+  "impact/thump_low_02",
+  "impact/thump_low_03",
+  "stress/tram_squeal_02",
+  "tear/can_crunch_07"
+ ],
+ "mix/tamed/impacts_shear_big_05": [
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/disk_bang_01",
+  "impact/door_slam_01",
+  "impact/sheet_change_02",
+  "impact/sheet_hit_06",
+  "impact/sheet_hit_07",
+  "impact/steel_on_steel_06",
+  "impact/steel_on_steel_07",
+  "impact/thump_low_04",
+  "scrape/on_stone_06",
+  "tear/can_crunch_08"
+ ],
+ "mix/tamed/impacts_shear_big_06": [
+  "impact/box_hit_03",
+  "impact/hung_metal_07",
+  "impact/metal_bang_04",
+  "impact/sheet_hit_01",
+  "impact/steel_on_steel_04",
+  "impact/steel_on_steel_05",
+  "impact/steel_on_steel_06",
+  "impact/steel_on_steel_08",
+  "impact/thump_low_02",
+  "impact/thump_low_04",
+  "stress/rusty_gate_01"
+ ],
+ "mix/tamed/impacts_rising_01": [
+  "impact/steel_on_steel_01",
+  "scrape/metal_strokes_02"
+ ],
+ "mix/tamed/impacts_rising_02": [
+  "impact/steel_on_steel_02",
+  "scrape/metal_strokes_01"
+ ],
+ "mix/tamed/impacts_rising_03": [
+  "impact/steel_on_steel_03",
+  "scrape/metal_strokes_02"
+ ],
+ "mix/tamed/impacts_rising_04": [
+  "impact/steel_on_steel_04",
+  "scrape/fork_01"
+ ],
+ "mix/tamed/impacts_rising_05": [
+  "impact/steel_on_steel_05",
+  "scrape/metal_strokes_01"
+ ],
+ "mix/tamed/floors_ironworks_slam_01": [
+  "anvil/back_01",
+  "chain/smash_hall_01",
+  "impact/crane_bang_01",
+  "impact/disk_bang_03",
+  "impact/disk_bang_04",
+  "impact/disk_bang_05",
+  "impact/metal_bang_02",
+  "impact/metal_bang_03",
+  "impact/sheet_change_02",
+  "impact/thump_low_13"
+ ],
+ "mix/tamed/floors_ironworks_slam_02": [
+  "anvil/back_01",
+  "impact/disk_bang_04",
+  "impact/disk_bang_05",
+  "impact/metal_bang_01",
+  "impact/metal_bang_02",
+  "impact/metal_bang_03",
+  "impact/sheet_change_01",
+  "impact/sheet_change_02",
+  "impact/thump_low_06"
+ ],
+ "mix/tamed/floors_ironworks_slam_03": [
+  "anvil/back_01",
+  "impact/disk_bang_03",
+  "impact/disk_bang_04",
+  "impact/disk_bang_05",
+  "impact/metal_bang_01",
+  "impact/metal_bang_03",
+  "impact/sheet_change_01",
+  "impact/smash_01",
+  "impact/thump_low_01",
+  "percussion/bassdrum_hit_f_01"
+ ],
+ "mix/tamed/floors_ironworks_slam_04": [
+  "anvil/back_01",
+  "chain/smash_hall_01",
+  "impact/disk_bang_03",
+  "impact/disk_bang_04",
+  "impact/disk_bang_05",
+  "impact/metal_bang_03",
+  "impact/metal_boom_01",
+  "impact/sheet_change_01",
+  "impact/sheet_change_02",
+  "impact/thump_low_01",
+  "impact/thump_low_15"
+ ],
+ "mix/tamed/floors_ironworks_slam_05": [
+  "anvil/back_01",
+  "chain/smash_hall_01",
+  "impact/crane_bang_01",
+  "impact/disk_bang_03",
+  "impact/disk_bang_04",
+  "impact/disk_bang_05",
+  "impact/metal_bang_03",
+  "impact/metal_boom_01",
+  "impact/smash_01",
+  "impact/thump_low_11"
+ ],
+ "mix/tamed/floors_ironworks_fall_01": [
+  "anvil/back_01",
+  "chain/smash_hall_01",
+  "impact/disk_bang_03",
+  "impact/disk_bang_04",
+  "impact/metal_bang_01",
+  "impact/metal_bang_03",
+  "impact/sheet_change_02",
+  "impact/smash_01",
+  "impact/thump_low_01",
+  "percussion/bassdrum_hit_f_01"
+ ],
+ "mix/tamed/floors_ironworks_fall_02": [
+  "anvil/back_01",
+  "impact/disk_bang_03",
+  "impact/disk_bang_05",
+  "impact/metal_boom_01",
+  "impact/sheet_change_01",
+  "impact/sheet_change_02",
+  "impact/smash_01",
+  "impact/thump_low_01",
+  "impact/thump_low_15"
+ ],
+ "mix/tamed/floors_ironworks_fall_03": [
+  "anvil/back_01",
+  "chain/smash_hall_01",
+  "impact/crane_bang_01",
+  "impact/disk_bang_03",
+  "impact/disk_bang_04",
+  "impact/disk_bang_05",
+  "impact/metal_boom_01",
+  "impact/smash_01",
+  "impact/thump_low_11"
+ ],
+ "mix/tamed/floors_ironworks_fall_04": [
+  "anvil/back_01",
+  "impact/disk_bang_03",
+  "impact/disk_bang_04",
+  "impact/disk_bang_05",
+  "impact/metal_bang_02",
+  "impact/metal_bang_03",
+  "impact/sheet_change_01",
+  "impact/thump_low_01",
+  "impact/thump_low_13"
+ ],
+ "mix/tamed/robots_viper_heavy_01": [
+  "debris/pots_05",
+  "impact/hollow_thud_01",
+  "impact/pan_01",
+  "x/can_bottom_1"
+ ],
+ "mix/tamed/robots_viper_heavy_02": [
+  "impact/hollow_thud_04",
+  "tear/can_crunch_08",
+  "x/cookie_sheet"
+ ],
+ "mix/tamed/robots_viper_heavy_03": [
+  "debris/pots_02",
+  "debris/pots_03",
+  "impact/hollow_thud_01",
+  "x/can_bottom_2"
+ ],
+ "mix/tamed/robots_viper_heavy_04": [
+  "impact/hollow_thud_04",
+  "impact/pan_01",
+  "impact/pan_02",
+  "x/car_hood"
+ ],
+ "mix/tamed/robots_viper_heavy_05": [
+  "debris/pots_05",
+  "impact/hollow_thud_01",
+  "x/cookie_sheet"
+ ],
+ "mix/tamed/robots_viper_heavy_06": [
+  "debris/pots_03",
+  "impact/hollow_thud_04",
+  "x/can_bottom_1",
+  "x/cookie_sheet"
+ ],
+ "mix/tamed/robots_anubis_heavy_01": [
+  "bell/hiroshima_peace_01",
+  "impact/brake_disc_01",
+  "impact/brake_drum_hung_03",
+  "impact/hollow_thud_02"
+ ],
+ "mix/tamed/robots_anubis_heavy_02": [
+  "bell/gong_sabi_02",
+  "impact/brake_disc_02",
+  "impact/brake_drum_hung_03",
+  "impact/hollow_thud_03"
+ ],
+ "mix/tamed/robots_anubis_heavy_03": [
+  "bell/gong_sabi_02",
+  "bell/hiroshima_peace_01",
+  "impact/brake_disc_02",
+  "impact/brake_drum_hung_01",
+  "impact/hollow_thud_02"
+ ],
+ "mix/tamed/robots_anubis_heavy_04": [
+  "bell/gong_sabi_01",
+  "bell/hiroshima_peace_01",
+  "impact/brake_drum_hung_01",
+  "impact/brake_drum_hung_04",
+  "impact/hollow_thud_03"
+ ],
+ "mix/tamed/robots_anubis_heavy_05": [
+  "bell/gong_sabi_01",
+  "bell/hiroshima_peace_01",
+  "impact/brake_disc_01",
+  "impact/brake_drum_hung_04",
+  "impact/hollow_thud_02"
+ ],
+ "mix/tamed/robots_anubis_heavy_06": [
+  "bell/gong_sabi_02",
+  "bell/hiroshima_peace_01",
+  "impact/brake_drum_hung_01",
+  "impact/brake_drum_hung_03",
+  "impact/hollow_thud_03"
+ ],
+ "mix/tamed/robots_ronin_charge_01": [
+  "ratchet/wrench_click_07",
+  "ratchet/wrench_click_12",
+  "scrape/fork_01",
+  "scrape/knife_01",
+  "scrape/metal_strokes_02",
+  "scrape/on_stone_06"
+ ],
+ "mix/tamed/robots_ronin_charge_02": [
+  "ratchet/wrench_click_08",
+  "ratchet/wrench_click_12",
+  "scrape/fork_01",
+  "scrape/knife_01",
+  "scrape/metal_strokes_02",
+  "scrape/on_stone_06"
+ ],
+ "mix/tamed/robots_ronin_charge_03": [
+  "ratchet/wrench_click_09",
+  "ratchet/wrench_click_12",
+  "scrape/fork_01",
+  "scrape/knife_01",
+  "scrape/metal_strokes_02",
+  "scrape/on_stone_06"
+ ],
+ "mix/tamed/robots_ronin_release_01": [
+  "fire/torch_ignition_01",
+  "impact/brake_disc_01",
+  "impact/disk_bang_05",
+  "scrape/disk_01",
+  "sweep/blade_01"
+ ],
+ "mix/tamed/robots_ronin_release_02": [
+  "fire/torch_ignition_02",
+  "impact/clank_03",
+  "impact/disk_bang_04",
+  "scrape/disk_01",
+  "sweep/stick_03"
+ ],
+ "mix/tamed/robots_ronin_release_03": [
+  "fire/torch_ignition_03",
+  "impact/brake_disc_02",
+  "impact/steel_on_steel_08",
+  "scrape/disk_01",
+  "sweep/stick_02"
+ ],
+ "mix/tamed/robots_ronin_wave_01": [
+  "debris/pots_04",
+  "debris/scrap_rattle_03",
+  "fire/torch_ignition_01",
+  "grind/grinder_on_steel_01",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "steam/burst_06"
+ ],
+ "mix/tamed/robots_ronin_wave_02": [
+  "debris/pots_01",
+  "debris/scrap_rattle_03",
+  "fire/torch_ignition_02",
+  "grind/grinder_on_steel_01",
+  "impact/angle_iron_01",
+  "impact/clank_06",
+  "steam/burst_06"
+ ],
+ "mix/tamed/robots_ronin_wave_03": [
+  "debris/pots_04",
+  "debris/scrap_rattle_03",
+  "fire/torch_ignition_03",
+  "grind/grinder_on_steel_01",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "steam/burst_06"
+ ],
+ "mix/tamed/robots_ronin_hit_01": [
+  "debris/cutlery_01",
+  "debris/pots_04",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/brake_drum_02",
+  "impact/clank_01",
+  "impact/clank_02",
+  "impact/clank_04",
+  "impact/clank_06",
+  "impact/clank_08",
+  "impact/door_slam_01",
+  "impact/pipe_fist_01",
+  "impact/steel_bundle_01",
+  "impact/steel_on_steel_01",
+  "impact/steel_on_steel_06",
+  "scrape/disk_01",
+  "steam/burst_06"
+ ],
+ "mix/tamed/robots_ronin_hit_02": [
+  "debris/pots_04",
+  "debris/scrap_rattle_03",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/clank_01",
+  "impact/clank_02",
+  "impact/clank_04",
+  "impact/clank_06",
+  "impact/clank_08",
+  "impact/pipe_fist_02",
+  "impact/steel_bundle_01",
+  "impact/steel_on_steel_02",
+  "impact/steel_on_steel_07",
+  "impact/thump_low_04",
+  "scrape/disk_01",
+  "steam/burst_06"
+ ],
+ "mix/tamed/robots_ronin_hit_03": [
+  "debris/cutlery_01",
+  "debris/pots_04",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/brake_drum_05",
+  "impact/clank_01",
+  "impact/clank_02",
+  "impact/clank_04",
+  "impact/clank_06",
+  "impact/clank_08",
+  "impact/metal_bang_03",
+  "impact/pipe_fist_03",
+  "impact/steel_bundle_01",
+  "impact/steel_on_steel_03",
+  "impact/steel_on_steel_08",
+  "scrape/disk_01",
+  "steam/burst_06"
+ ],
+ "mix/tamed/robots_ronin_hit_04": [
+  "debris/cutlery_01",
+  "debris/pots_04",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/clank_01",
+  "impact/clank_02",
+  "impact/clank_04",
+  "impact/clank_06",
+  "impact/clank_08",
+  "impact/disk_bang_04",
+  "impact/pipe_fist_04",
+  "impact/steel_bundle_01",
+  "impact/steel_on_steel_04",
+  "impact/thump_low_02",
+  "scrape/disk_01",
+  "steam/burst_06"
+ ],
+ "mix/tamed/impacts_bolts_01": [
+  "debris/part_fall_01",
+  "impact/angle_iron_02",
+  "impact/clank_03",
+  "impact/steel_bundle_01"
+ ],
+ "mix/tamed/impacts_bolts_02": [
+  "debris/scrap_rummage_01",
+  "debris/toolbox_01",
+  "impact/angle_iron_01",
+  "impact/on_concrete_04"
+ ],
+ "mix/tamed/impacts_bolts_03": [
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/clank_03",
+  "impact/clank_05",
+  "impact/steel_bundle_01"
+ ],
+ "mix/tamed/impacts_bolts_04": [
+  "debris/part_fall_01",
+  "debris/scrap_rummage_01",
+  "debris/toolbox_01",
+  "impact/on_concrete_04"
+ ],
+ "mix/tamed/impacts_bolts_05": [
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/clank_05",
+  "impact/steel_bundle_01"
+ ],
+ "mix/tamed/impacts_bolts_06": [
+  "debris/part_fall_01",
+  "debris/scrap_rummage_01",
+  "debris/toolbox_01",
+  "impact/angle_iron_02",
+  "impact/clank_03",
+  "impact/steel_bundle_01"
+ ],
+ "mix/tamed/impacts_bolts_07": [
+  "impact/angle_iron_01",
+  "impact/clank_05",
+  "impact/on_concrete_04",
+  "impact/steel_bundle_01"
+ ],
+ "mix/tamed/impacts_fragments_01": [
+  "debris/part_fall_01",
+  "debris/scrap_rattle_01",
+  "x/shed_door"
+ ],
+ "mix/tamed/impacts_fragments_02": [
+  "debris/toolbox_01",
+  "impact/angle_iron_01"
+ ],
+ "mix/tamed/impacts_fragments_03": [
+  "impact/on_concrete_04"
+ ],
+ "mix/tamed/impacts_fragments_04": [
+  "x/shed_door"
+ ],
+ "mix/tamed/impacts_fragments_05": [
+  "debris/toolbox_01",
+  "impact/on_concrete_07"
+ ],
+ "mix/tamed/impacts_fragments_06": [
+  "impact/clank_03"
+ ],
+ "mix/tamed/impacts_fragments_07": [
+  "debris/scrap_rattle_01"
+ ],
+ "mix/tamed/impacts_fragments_08": [
+  "impact/angle_iron_01",
+  "impact/on_concrete_07"
+ ],
+ "mix/tamed/impacts_fragments_09": [
+  "impact/on_concrete_05"
+ ],
+ "mix/tamed/impacts_shear_small_01": [
+  "impact/box_hit_01",
+  "impact/clank_02",
+  "impact/sheet_hit_01",
+  "impact/steel_on_steel_01",
+  "impact/steel_on_steel_03",
+  "stress/ship_hinge_01"
+ ],
+ "mix/tamed/impacts_shear_small_02": [
+  "impact/car_crash_01",
+  "impact/clank_04",
+  "impact/sheet_hit_02",
+  "impact/steel_on_steel_03",
+  "impact/steel_on_steel_05",
+  "stress/closet_door_01"
+ ],
+ "mix/tamed/impacts_shear_small_03": [
+  "impact/clank_06",
+  "impact/sheet_hit_03",
+  "impact/smash_01",
+  "impact/steel_on_steel_05",
+  "impact/steel_on_steel_07",
+  "stress/tram_squeal_02"
+ ],
+ "mix/tamed/impacts_shear_small_04": [
+  "impact/clank_08",
+  "impact/sheet_hit_04",
+  "impact/steel_on_steel_01",
+  "impact/steel_on_steel_07",
+  "scrape/on_stone_06",
+  "tear/can_crunch_07"
+ ],
+ "mix/tamed/impacts_shear_small_05": [
+  "impact/clank_02",
+  "impact/sheet_hit_05",
+  "impact/steel_on_steel_01",
+  "impact/steel_on_steel_03",
+  "stress/rusty_gate_01",
+  "tear/can_crunch_08"
+ ],
+ "mix/tamed/impacts_guardbreak_01": [
+  "impact/metal_bang_04",
+  "steam/burst_05",
+  "stress/closet_door_01",
+  "tear/can_crunch_07",
+  "tear/can_crunch_08"
+ ],
+ "mix/tamed/impacts_guardbreak_02": [
+  "impact/box_hit_03",
+  "impact/sheet_change_02",
+  "pneumatic/air_burst_02",
+  "stress/spring_door_01",
+  "tear/can_crunch_08"
+ ],
+ "mix/tamed/impacts_guardbreak_03": [
+  "impact/box_hit_03",
+  "impact/thump_low_01",
+  "steam/burst_07",
+  "stress/spring_door_01",
+  "tear/can_crunch_09"
+ ],
+ "mix/tamed/robots_frost_light_01": [
+  "ice/smash_01",
+  "impact/barrel_hit_10",
+  "impact/brake_drum_01",
+  "impact/thump_low_13",
+  "x/cups_2",
+  "x/cups_7"
+ ],
+ "mix/tamed/robots_frost_light_02": [
+  "ice/crack_04",
+  "ice/crack_09",
+  "impact/barrel_hit_09",
+  "impact/barrel_hit_12",
+  "impact/thump_low_14",
+  "x/cups_3",
+  "x/cups_8"
+ ],
+ "mix/tamed/robots_frost_light_03": [
+  "ice/smash_01",
+  "ice/smash_05",
+  "impact/barrel_hit_14",
+  "impact/brake_drum_03",
+  "impact/thump_low_15",
+  "x/cups_4",
+  "x/cups_7"
+ ],
+ "mix/tamed/robots_frost_light_04": [
+  "ice/crack_03",
+  "ice/crack_04",
+  "impact/barrel_hit_10",
+  "impact/barrel_hit_11",
+  "impact/thump_low_13",
+  "x/cups_5",
+  "x/cups_8"
+ ],
+ "mix/tamed/robots_frost_light_05": [
+  "ice/break_01",
+  "ice/smash_04",
+  "impact/barrel_hit_12",
+  "impact/brake_drum_04",
+  "impact/thump_low_14",
+  "x/cups_4",
+  "x/cups_7"
+ ],
+ "mix/tamed/robots_frost_light_06": [
+  "ice/crack_04",
+  "ice/crack_06",
+  "impact/barrel_hit_13",
+  "impact/barrel_hit_14",
+  "impact/thump_low_15",
+  "x/cups_2",
+  "x/cups_5"
+ ],
+ "mix/tamed/robots_frost_light_07": [
+  "ice/break_01",
+  "ice/smash_03",
+  "impact/barrel_hit_10",
+  "impact/lid_ring_03",
+  "impact/thump_low_13",
+  "x/cups_3",
+  "x/cups_4"
+ ],
+ "mix/tamed/robots_frost_heavy_01": [
+  "ice/break_01",
+  "ice/smash_01",
+  "ice/smash_05",
+  "impact/barrel_hit_10",
+  "impact/brake_drum_01",
+  "impact/thump_low_13",
+  "x/cups_2",
+  "x/cups_3",
+  "x/cups_4",
+  "x/cups_7"
+ ],
+ "mix/tamed/robots_frost_heavy_02": [
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/smash_01",
+  "impact/barrel_hit_09",
+  "impact/barrel_hit_12",
+  "impact/thump_low_14",
+  "x/cups_2",
+  "x/cups_3",
+  "x/cups_5",
+  "x/cups_8"
+ ],
+ "mix/tamed/robots_frost_heavy_03": [
+  "ice/break_01",
+  "ice/smash_01",
+  "ice/smash_04",
+  "impact/barrel_hit_14",
+  "impact/brake_drum_03",
+  "impact/thump_low_15",
+  "x/cups_3",
+  "x/cups_4",
+  "x/cups_7",
+  "x/cups_8"
+ ],
+ "mix/tamed/robots_frost_heavy_04": [
+  "ice/crack_04",
+  "ice/crack_06",
+  "ice/smash_01",
+  "impact/barrel_hit_10",
+  "impact/barrel_hit_11",
+  "impact/thump_low_13",
+  "x/cups_2",
+  "x/cups_5",
+  "x/cups_7",
+  "x/cups_8"
+ ],
+ "mix/tamed/robots_frost_heavy_05": [
+  "ice/break_01",
+  "ice/crack_04",
+  "ice/smash_03",
+  "impact/barrel_hit_12",
+  "impact/brake_drum_04",
+  "impact/thump_low_14",
+  "x/cups_3",
+  "x/cups_4",
+  "x/cups_7",
+  "x/cups_8"
+ ],
+ "mix/tamed/robots_frost_heavy_06": [
+  "ice/crack_04",
+  "ice/smash_01",
+  "impact/barrel_hit_13",
+  "impact/barrel_hit_14",
+  "impact/thump_low_15",
+  "x/cups_2",
+  "x/cups_4",
+  "x/cups_5",
+  "x/cups_7"
+ ],
+ "mix/tamed/robots_frost_hit_01": [
+  "ice/break_01",
+  "ice/crack_04",
+  "ice/crack_09",
+  "ice/smash_01",
+  "ice/smash_05",
+  "impact/barrel_hit_10",
+  "impact/brake_drum_01",
+  "impact/metal_bang_04",
+  "impact/thump_low_01",
+  "impact/thump_low_02",
+  "impact/thump_low_13",
+  "x/cups_2",
+  "x/cups_3",
+  "x/cups_4",
+  "x/cups_5",
+  "x/cups_7",
+  "x/cups_8",
+  "x/vase_1"
+ ],
+ "mix/tamed/robots_frost_hit_02": [
+  "ice/break_01",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/smash_01",
+  "ice/smash_05",
+  "impact/barrel_hit_09",
+  "impact/barrel_hit_12",
+  "impact/concrete_slam_02",
+  "impact/thump_low_01",
+  "impact/thump_low_14",
+  "x/cups_2",
+  "x/cups_3",
+  "x/cups_4",
+  "x/cups_5",
+  "x/cups_7",
+  "x/cups_8",
+  "x/vase_1"
+ ],
+ "mix/tamed/robots_frost_hit_03": [
+  "ice/break_01",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/smash_01",
+  "ice/smash_04",
+  "impact/barrel_hit_14",
+  "impact/brake_drum_03",
+  "impact/hung_metal_07",
+  "impact/thump_low_03",
+  "impact/thump_low_04",
+  "impact/thump_low_15",
+  "x/cups_2",
+  "x/cups_3",
+  "x/cups_4",
+  "x/cups_5",
+  "x/cups_7",
+  "x/cups_8",
+  "x/vase_1"
+ ],
+ "mix/tamed/robots_frost_hit_04": [
+  "ice/break_01",
+  "ice/crack_04",
+  "ice/crack_06",
+  "ice/smash_01",
+  "ice/smash_03",
+  "ice/smash_04",
+  "impact/barrel_hit_10",
+  "impact/barrel_hit_11",
+  "impact/pipe_fist_04",
+  "impact/thump_low_03",
+  "impact/thump_low_05",
+  "impact/thump_low_13",
+  "x/cups_2",
+  "x/cups_3",
+  "x/cups_4",
+  "x/cups_5",
+  "x/cups_7",
+  "x/cups_8",
+  "x/vase_1"
+ ],
+ "mix/tamed/robots_viper_light_01": [
+  "debris/pots_05",
+  "impact/hollow_thud_01",
+  "impact/pan_01",
+  "x/car_hood"
+ ],
+ "mix/tamed/robots_viper_light_02": [
+  "impact/hollow_thud_04",
+  "x/cookie_sheet"
+ ],
+ "mix/tamed/robots_viper_light_03": [
+  "debris/pots_02",
+  "debris/pots_03",
+  "impact/hollow_thud_01",
+  "x/can_bottom_1"
+ ],
+ "mix/tamed/robots_viper_light_04": [
+  "impact/hollow_thud_04",
+  "impact/pan_01",
+  "impact/pan_02",
+  "tear/can_crunch_08"
+ ],
+ "mix/tamed/robots_viper_light_05": [
+  "debris/pots_05",
+  "impact/hollow_thud_01",
+  "x/can_bottom_2",
+  "x/cookie_sheet"
+ ],
+ "mix/tamed/robots_viper_light_06": [
+  "debris/pots_03",
+  "impact/hollow_thud_04",
+  "x/car_hood",
+  "x/cookie_sheet"
+ ],
+ "mix/tamed/robots_viper_light_07": [
+  "debris/pots_02",
+  "impact/hollow_thud_01",
+  "impact/pan_02",
+  "x/cookie_sheet"
+ ],
+ "mix/tamed/robots_ronin_loose_01": [
+  "impact/angle_iron_01",
+  "impact/angle_iron_02"
+ ],
+ "mix/tamed/robots_ronin_loose_02": [
+  "debris/pots_01",
+  "debris/pots_04",
+  "debris/scrap_rattle_03"
+ ],
+ "mix/tamed/robots_ronin_loose_03": [
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/clank_06"
+ ],
+ "mix/tamed/robots_ronin_loose_04": [
+  "debris/pots_01",
+  "debris/scrap_rattle_03"
+ ],
+ "mix/tamed/robots_ronin_loose_05": [
+  "impact/clank_06"
+ ],
+ "mix/tamed/robots_ronin_loose_06": [
+  "debris/pots_01"
+ ],
+ "mix/tamed/robots_ronin_loose_07": [
+  "impact/angle_iron_01"
+ ],
+ "mix/tamed/robots_ronin_loose_08": [
+  "debris/pots_04"
+ ],
+ "mix/tamed/robots_ronin_loose_09": [
+  "impact/angle_iron_02"
+ ],
+ "mix/tamed/robots_viper_loose_01": [
+  "debris/pots_02"
+ ],
+ "mix/tamed/robots_viper_loose_02": [
+  "debris/pots_03",
+  "debris/pots_05"
+ ],
+ "mix/tamed/robots_viper_loose_03": [
+  "debris/pots_02",
+  "impact/pan_02"
+ ],
+ "mix/tamed/robots_viper_loose_04": [
+  "debris/pots_03",
+  "debris/pots_05"
+ ],
+ "mix/tamed/robots_viper_loose_05": [
+  "debris/pots_02"
+ ],
+ "mix/tamed/robots_viper_loose_06": [
+  "debris/pots_03",
+  "debris/pots_05"
+ ],
+ "mix/tamed/robots_viper_loose_07": [
+  "debris/pots_02",
+  "impact/pan_02"
+ ],
+ "mix/tamed/robots_viper_loose_08": [
+  "debris/pots_03",
+  "debris/pots_05"
+ ],
+ "mix/tamed/robots_viper_loose_09": [
+  "debris/pots_02",
+  "impact/pan_02"
+ ],
+ "mix/tamed/robots_anubis_loose_01": [
+  "impact/brake_disc_01"
+ ],
+ "mix/tamed/robots_anubis_loose_02": [
+  "bell/hand_nepal_01",
+  "impact/brake_drum_hung_02"
+ ],
+ "mix/tamed/robots_anubis_loose_03": [
+  "impact/brake_disc_02"
+ ],
+ "mix/tamed/robots_anubis_loose_04": [
+  "bell/hand_nepal_01",
+  "impact/brake_disc_01"
+ ],
+ "mix/tamed/robots_anubis_loose_05": [
+  "impact/brake_drum_hung_04"
+ ],
+ "mix/tamed/robots_anubis_loose_06": [
+  "impact/brake_disc_01",
+  "impact/brake_disc_02"
+ ],
+ "mix/tamed/robots_anubis_loose_07": [
+  "impact/brake_drum_hung_02"
+ ],
+ "mix/tamed/robots_anubis_loose_08": [
+  "impact/brake_disc_02",
+  "impact/brake_drum_hung_04"
+ ],
+ "mix/tamed/robots_anubis_loose_09": [
+  "bell/hand_nepal_01"
+ ]
+}

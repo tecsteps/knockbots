@@ -1,0 +1,10 @@
+{
+  "impacts/*": {"kbps": 56},
+  "robots/*": {"kbps": 56},
+  "floors/*": {"kbps": 56},
+  "impacts/weight*": {"kbps": 32},
+  "impacts/contact/*": {"kbps": 64},
+  "robots/*/loose*": {"kbps": 48},
+  "impacts/arcs*": {"kbps": 72},
+  "impacts/settle*": {"kbps": 48}
+}

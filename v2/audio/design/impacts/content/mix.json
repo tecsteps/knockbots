@@ -1,0 +1,20 @@
+{
+  "master": { "gain": 0, "ceiling": -1.3, "limiter": { "lookahead": 0.002, "release": 0.09 } },
+  "target": { "lufs": -18, "tolerance": 2, "truePeak": -1 },
+  "buses": {
+    "machines": { "gain": -9, "send": -8 },
+    "impacts": { "gain": 0, "send": -4 },
+    "ambience": { "gain": -14, "send": -96 },
+    "music": { "gain": -10 },
+    "ui": { "gain": -8 }
+  },
+  "voices": { "total": 40, "impacts": 24, "machines": 14, "ambience": 8, "ui": 6, "music": 4 },
+  "space": { "distance": 7, "rolloff": 0.5, "lowpass": [[8, 20000], [16, 11000], [40, 3500]], "pan": 0.7 },
+  "timing": { "debris": 27, "koFall": 34, "koHold": 46 },
+  "states": {
+    "hitstop": { "attack": 0.01, "release": 0.12, "machines": { "db": -8 }, "ambience": { "db": -3 } },
+    "ko": { "attack": 0.03, "release": 1.4, "machines": { "db": -9, "lowpass": 900 }, "ambience": { "db": -8, "lowpass": 700 }, "music": { "db": -22, "lowpass": 400 } },
+    "result": { "attack": 0.4, "release": 0.6, "music": { "db": -4 } },
+    "pause": { "attack": 0.05, "release": 0.25, "music": { "db": -9, "lowpass": 900 } }
+  }
+}

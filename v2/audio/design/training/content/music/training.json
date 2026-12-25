@@ -1,0 +1,516 @@
+{
+ "note": "Zu Diensten. 112 bpm, 80 bars; the second time round has another order, other jokes and two sections of its own: 257 s before it repeats",
+ "gain": 0,
+ "length": 8.571429,
+ "loopFrom": 0,
+ "stems": {
+  "bass": [
+   "music/training/bass_00",
+   "music/training/bass_01",
+   "music/training/bass_02",
+   "music/training/bass_03",
+   "music/training/bass_04",
+   "music/training/bass_05",
+   "music/training/bass_06",
+   "music/training/bass_07",
+   "music/training/bass_08",
+   "music/training/bass_09",
+   "music/training/bass_10",
+   "music/training/bass_11",
+   "music/training/bass_12",
+   "music/training/bass_13",
+   "music/training/bass_14",
+   "music/training/bass_15",
+   "music/training/bass_16",
+   "music/training/bass_17",
+   "music/training/bass_18",
+   "music/training/bass_19"
+  ],
+  "kit": [
+   "music/training/kit_00",
+   "music/training/kit_01",
+   "music/training/kit_02",
+   "music/training/kit_03",
+   "music/training/kit_04",
+   "music/training/kit_05",
+   "music/training/kit_06",
+   "music/training/kit_07",
+   "music/training/kit_08",
+   "music/training/kit_09",
+   "music/training/kit_10",
+   "music/training/kit_11",
+   "music/training/kit_12",
+   "music/training/kit_13",
+   "music/training/kit_14",
+   "music/training/kit_15",
+   "music/training/kit_16",
+   "music/training/kit_17",
+   "music/training/kit_18",
+   "music/training/kit_19"
+  ],
+  "chords": [
+   "music/training/chords_00",
+   "music/training/chords_01",
+   "music/training/chords_02",
+   "music/training/chords_03",
+   "music/training/chords_04",
+   "music/training/chords_05",
+   "music/training/chords_06",
+   "music/training/chords_07",
+   "music/training/chords_08",
+   "music/training/chords_09",
+   "music/training/chords_10",
+   "music/training/chords_11",
+   "music/training/chords_12",
+   "music/training/chords_13",
+   "music/training/chords_14",
+   "music/training/chords_15",
+   "music/training/chords_16",
+   "music/training/chords_17",
+   "music/training/chords_18",
+   "music/training/chords_19"
+  ],
+  "tune": [
+   "music/training/tune_00",
+   "music/training/tune_01",
+   "music/training/tune_02",
+   "music/training/tune_03",
+   "music/training/tune_04",
+   "music/training/tune_05",
+   "music/training/tune_06",
+   "music/training/tune_07",
+   "music/training/tune_08",
+   "music/training/tune_09",
+   "music/training/tune_10",
+   "music/training/tune_11",
+   "music/training/tune_12",
+   "music/training/tune_13",
+   "music/training/tune_14",
+   "music/training/tune_15",
+   "music/training/tune_16",
+   "music/training/tune_17",
+   "music/training/tune_18",
+   "music/training/tune_19"
+  ],
+  "thrash": [
+   "music/training/thrash_00",
+   "music/training/thrash_01",
+   "music/training/thrash_02",
+   "music/training/thrash_03",
+   "music/training/thrash_04",
+   "music/training/thrash_05",
+   "music/training/thrash_06",
+   "music/training/thrash_07",
+   "music/training/thrash_08",
+   "music/training/thrash_09",
+   "music/training/thrash_10",
+   "music/training/thrash_11",
+   "music/training/thrash_12",
+   "music/training/thrash_13",
+   "music/training/thrash_14",
+   "music/training/thrash_15",
+   "music/training/thrash_16",
+   "music/training/thrash_17",
+   "music/training/thrash_18",
+   "music/training/thrash_19"
+  ]
+ },
+ "beat": 0.5357143,
+ "by": {
+  "bass": {
+   "param": "legs",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "kit": {
+   "param": "arm_R",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "chords": {
+   "param": "arm_L",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "tune": {
+   "param": "head",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "thrash": {
+   "param": "thrash",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ },
+ "switch": {
+  "bass": 1,
+  "kit": 1,
+  "chords": 1,
+  "tune": 1,
+  "thrash": 4
+ },
+ "pre": 0.04,
+ "enter": [
+  0,
+  2,
+  4,
+  6,
+  16,
+  12,
+  10,
+  14
+ ],
+ "repair": {
+  "length": 8.571429,
+  "loopFrom": 0,
+  "stems": {
+   "bass": [
+    "music/training/repair_bass"
+   ],
+   "kit": [
+    "music/training/repair_kit"
+   ],
+   "chords": [
+    "music/training/repair_chords"
+   ],
+   "tune": [
+    "music/training/repair_tune"
+   ],
+   "wrong": [
+    "music/training/repair_wrong"
+   ]
+  },
+  "by": {
+   "bass": [
+    {
+     "param": "legs",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "param": "hush",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "kit": [
+    {
+     "param": "arm_R",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "param": "hush",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "chords": [
+    {
+     "param": "arm_L",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "param": "hush",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "tune": [
+    {
+     "param": "head",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "param": "order",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "param": "hush",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "wrong": [
+    {
+     "param": "head",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "param": "order",
+     "curve": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       -60
+      ]
+     ]
+    },
+    {
+     "param": "hush",
+     "curve": [
+      [
+       0,
+       -60
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "orders": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  [
+   16,
+   17,
+   18,
+   19,
+   6,
+   7,
+   2,
+   3,
+   10,
+   11,
+   12,
+   13,
+   4,
+   5
+  ]
+ ],
+ "alt": {
+  "tune": {
+   "0": "music/training/alt_00",
+   "1": "music/training/alt_01",
+   "2": "music/training/alt_02",
+   "3": "music/training/alt_03",
+   "4": "music/training/alt_04",
+   "5": "music/training/alt_05",
+   "6": "music/training/alt_06",
+   "7": "music/training/alt_07",
+   "12": "music/training/alt_12",
+   "13": "music/training/alt_13",
+   "14": "music/training/alt_14",
+   "15": "music/training/alt_15"
+  },
+  "kit": {
+   "0": null,
+   "1": null,
+   "2": null,
+   "3": null,
+   "4": null,
+   "6": null,
+   "7": null,
+   "9": null,
+   "10": null,
+   "11": null,
+   "12": null,
+   "13": null,
+   "14": null,
+   "15": null
+  }
+ },
+ "cues": {
+  "lonely": [
+   {
+    "clip": "music/training/lonely_1",
+    "beats": 4
+   },
+   {
+    "clip": "music/training/lonely_2",
+    "beats": 4
+   },
+   {
+    "clip": "music/training/lonely_3",
+    "beats": 4,
+    "gain": -5
+   },
+   {
+    "clip": "music/training/lonely_4",
+    "beats": 4
+   }
+  ],
+  "oops": [
+   {
+    "clip": "music/training/oops_1",
+    "beats": 4
+   },
+   {
+    "clip": "music/training/oops_2",
+    "beats": 4
+   }
+  ],
+  "ready": [
+   {
+    "clip": "music/training/ready_1",
+    "beats": 4
+   },
+   {
+    "clip": "music/training/ready_2",
+    "beats": 4
+   },
+   {
+    "clip": "music/training/ready_3",
+    "beats": 4
+   }
+  ],
+  "small": [
+   {
+    "clip": "music/training/small_1",
+    "beats": 2
+   },
+   {
+    "clip": "music/training/small_2",
+    "beats": 2
+   }
+  ]
+ }
+}

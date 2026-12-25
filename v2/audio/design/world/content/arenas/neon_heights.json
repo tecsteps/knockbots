@@ -1,0 +1,19 @@
+{
+ "note": "Night, rain has almost stopped. Far: the city below. Middle: vent and sign. Near: drops on the pad. Rain grows with the fight.",
+ "floor": "concrete",
+ "slots": {"ready": "neon.ready", "start": "neon.start", "ko": "neon.ko", "end": "neon.start", "result": "neon.result"},
+ "loops": [
+   {"id": "cityL", "mode": "grain", "clip": "world/neon/city", "gain": 5, "position": {"param": "fight", "curve": [[0, 0.5], [1, 0.5]]}, "grain": {"size": 9, "overlap": 2, "jitter": 17, "ahead": 0.1}, "attack": 1, "release": 1, "pan": -0.7},
+   {"id": "cityR", "mode": "grain", "clip": "world/neon/city", "gain": 5, "position": {"param": "fight", "curve": [[0, 0.5], [1, 0.5]]}, "grain": {"size": 9, "overlap": 2, "jitter": 17, "ahead": 0.1}, "attack": 1, "release": 1, "pan": 0.7},
+   {"id": "rainL", "clip": "world/neon/rain", "gain": 3, "xfade": 1.5, "attack": 4, "release": 6, "by": {"gain": {"param": "intensity", "curve": [[0, -7], [0.5, -2], [1, 2]]}}, "pan": -0.7},
+   {"id": "rainR", "clip": "world/neon/rain", "gain": 3, "xfade": 1.5, "attack": 4, "release": 6, "by": {"gain": {"param": "intensity", "curve": [[0, -7], [0.5, -2], [1, 2]]}}, "pan": 0.7},
+   {"id": "vent", "clip": "world/neon/vent", "gain": -1, "xfade": 1.2, "attack": 1, "release": 1, "at": [-4.5, 1.4, -5], "by": {"gain": {"param": "over", "curve": [[0, 0], [1, -3]]}}},
+   {"id": "sign", "clip": "world/neon/sign", "gain": -6, "xfade": 0.6, "attack": 0.5, "release": 0.5, "at": [5, 3.5, -4]},
+   {"id": "drops", "mode": "scatter", "sound": "neon.drip", "every": 1.3, "gap": 0.2, "at": [0, 1, -2, 9]},
+   {"id": "flicker", "mode": "scatter", "sound": "neon.flicker", "every": {"param": "intensity", "curve": [[0, 0.06], [1, 0.16]]}, "gap": 3, "at": [5, 3.5, -4, 0]},
+   {"id": "scaffold", "mode": "scatter", "sound": "neon.scaffold", "every": 13, "gap": 5, "at": [3, 5, -9, 14]},
+   {"id": "road", "mode": "scatter", "sound": "neon.pass", "every": 9, "gap": 4, "at": [0, 1, -8, 18]},
+   {"id": "train", "mode": "scatter", "sound": "neon.train", "every": 40, "gap": 30, "at": [-6, 1, -10, 4]},
+   {"id": "thunder", "mode": "scatter", "sound": "neon.thunder", "every": {"param": "intensity", "curve": [[0, 0.008], [1, 0.035]]}, "gap": 14, "at": [0, 6, -12, 16]} ],
+ "reverb": {"note": "Predelay and early reflections are part of the recording.", "ir": "world/ir/neon_heights", "level": -14, "predelay": 0}
+}

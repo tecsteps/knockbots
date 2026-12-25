@@ -1,0 +1,8 @@
+{
+ "music/*": {
+  "level": false,
+  "trim": false,
+  "channels": 2,
+  "kbps": 62
+ }
+}

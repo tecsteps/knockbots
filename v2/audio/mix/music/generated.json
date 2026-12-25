@@ -1,0 +1,39 @@
+{
+ "neon_heights": {
+  "take": "neon_heights",
+  "bpm": 92,
+  "segment": 2,
+  "lead": 2,
+  "loop": 52,
+  "endings": 0
+ },
+ "sunset_shrine": {
+  "take": "sunset_shrine",
+  "bpm": 80,
+  "segment": 2,
+  "lead": 4,
+  "loop": 44,
+  "endings": 48
+ },
+ "ironworks": {
+  "take": "ironworks",
+  "bpm": 84,
+  "segment": 2,
+  "lead": 4,
+  "loop": 48
+ },
+ "lost_circuit": {
+  "take": "lost_circuit",
+  "bpm": 84,
+  "segment": 2,
+  "lead": 4,
+  "loop": 48
+ },
+ "earthrise": {
+  "take": "earthrise",
+  "bpm": 80,
+  "segment": 2,
+  "lead": 4,
+  "loop": 44
+ }
+}

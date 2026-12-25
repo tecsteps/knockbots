@@ -1,0 +1,9 @@
+# category | file title on Wikimedia Commons | start,end seconds to use (optional)
+bell | 25822 heigh-hoo peace-bell-hiroshima.wav
+insects | HyalessaFuscata KR.flac
+insects | 蝉鸣.ogg
+engine | M1A2 Abrams SEPV3 Engine Shutdown From Drivers Seat @0-41.webm
+engine | Staying on Track.ogv
+engine | US Army M1 Abrams exercise.ogv
+steam | South Australian Railways Garratt 406 starts off.ogg
+engine | Detroit62.ogg

@@ -1,0 +1,523 @@
+{
+ "note": "Recordings that can be heard in the finished files of Volt, from v2/audio/library/library.json (the page and the licence of each source were checked there).",
+ "recordings": [
+  {
+   "file": "airtool/drill_run_01",
+   "source": "fs386281",
+   "title": "Pneumatic drill - Pluto hb 25r - Run long",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386281/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386281",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "debris/ringing_clicks_05",
+   "source": "fs340523",
+   "title": "Metallic_Ringing_Clicks_Hits.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340523/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340523",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "fan/extractor_03",
+   "source": "fs415925",
+   "title": "Exhaust Fan.wav",
+   "author": "amy2018",
+   "url": "https://freesound.org/s/415925/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "415925",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "hydraulic/loader_relief_01",
+   "source": "fs340712",
+   "title": "JCB_Bucket_Maxed_Out_1.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340712/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340712",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "hydraulic/loader_relief_02",
+   "source": "fs340713",
+   "title": "JCB_Bucket_Maxed_Out_2.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340713/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340713",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "hydraulic/pump_start_02",
+   "source": "fs340718",
+   "title": "Power_Hose_Gen_Turn_On_Off.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340718/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340718",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "mechanism/lock_08",
+   "source": "fs345312",
+   "title": "Cottage Door Handles - Assorted Opening, Rattling and Closing",
+   "author": "EpicWizard",
+   "url": "https://freesound.org/s/345312/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "345312",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "mechanism/lock_09",
+   "source": "fs345312",
+   "title": "Cottage Door Handles - Assorted Opening, Rattling and Closing",
+   "author": "EpicWizard",
+   "url": "https://freesound.org/s/345312/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "345312",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "mechanism/shutter_02",
+   "source": "fs166747",
+   "title": "Shutter and Autofocus.wav",
+   "author": "Alvinwhatup2",
+   "url": "https://freesound.org/s/166747/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "166747",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "mechanism/shutter_03",
+   "source": "fs166747",
+   "title": "Shutter and Autofocus.wav",
+   "author": "Alvinwhatup2",
+   "url": "https://freesound.org/s/166747/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "166747",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "mechanism/shutter_04",
+   "source": "fs166747",
+   "title": "Shutter and Autofocus.wav",
+   "author": "Alvinwhatup2",
+   "url": "https://freesound.org/s/166747/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "166747",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "mechanism/toolcase_01",
+   "source": "fs386402",
+   "title": "Tool-case - Close",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386402/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386402",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "mechanism/toolcase_02",
+   "source": "fs386404",
+   "title": "Tool-case - Big Tool-case close",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386404/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386404",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "motor/contact_mic_razor_01",
+   "source": "fs418458",
+   "title": "Contact Microphone on an Electric Razor 1",
+   "author": "JavierZumer",
+   "url": "https://freesound.org/s/418458/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "418458",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/air_brake_01",
+   "source": "fs388568",
+   "title": "Train Air Brake 01.wav",
+   "author": "totalcult",
+   "url": "https://freesound.org/s/388568/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "388568",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/air_brake_02",
+   "source": "fs388565",
+   "title": "Train Air Brake 02.wav",
+   "author": "totalcult",
+   "url": "https://freesound.org/s/388565/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "388565",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/air_brake_04",
+   "source": "fs140036",
+   "title": "Depressurization of the brakes of a train.mp3",
+   "author": "Oscar de Ávila",
+   "url": "https://freesound.org/s/140036/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "140036",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/compressor_run_01",
+   "source": "fs340627",
+   "title": "Compressor_Running.wav",
+   "author": "mickyman5000",
+   "url": "https://freesound.org/s/340627/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "340627",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/exhaust_vent_02",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386365/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386365",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/exhaust_vent_03",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386365/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386365",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/exhaust_vent_04",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386365/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386365",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/exhaust_vent_06",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386365/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386365",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/exhaust_vent_07",
+   "source": "fs386365",
+   "title": "Power hammer - Billeter Klunz 50kg - Quantized exhaust vent 12 hit",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386365/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386365",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/exhaust_vent_09",
+   "source": "fs386356",
+   "title": "Power hammer - Billeter Klunz 50kg - Exhaust vent end short",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386356/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386356",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/hose_coupler_01",
+   "source": "fs386182",
+   "title": "Hose - Coupler remove",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386182/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386182",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/hose_coupler_02",
+   "source": "fs386185",
+   "title": "Hose - Coupler remove repeat 4",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386185/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386185",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "pneumatic/hose_coupler_03",
+   "source": "fs386185",
+   "title": "Hose - Coupler remove repeat 4",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386185/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386185",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "ratchet/drill_click_03",
+   "source": "fs386208",
+   "title": "Ratchet drill - Unbranded - Tighten",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386208/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386208",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "ratchet/hoist_pawl_02",
+   "source": "fs386173",
+   "title": "Chain pulley 750kg - Pulled down 1 short",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386173/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386173",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "ratchet/wrench_click_02",
+   "source": "fs386202",
+   "title": "Ratchet - Vlc - Tighten 4",
+   "author": "ldezem",
+   "url": "https://freesound.org/s/386202/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "386202",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "scrape/on_stone_06",
+   "source": "fs392055",
+   "title": "METAL SFX & FOLEY, Long light Screeching metal scrapes on stone.wav",
+   "author": "Alexbuk",
+   "url": "https://freesound.org/s/392055/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "392055",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/burst_01",
+   "source": "fs90143",
+   "title": "steam_burst.wav",
+   "author": "pengo_au",
+   "url": "https://freesound.org/s/90143/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "90143",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/hiss_01",
+   "source": "fs182359",
+   "title": "MrM_Gas_Steam_Escape.wav",
+   "author": "mrmccormack",
+   "url": "https://freesound.org/s/182359/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "182359",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/hiss_02",
+   "source": "fs174628",
+   "title": "Steam",
+   "author": "altfuture",
+   "url": "https://freesound.org/s/174628/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "174628",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/hiss_03",
+   "source": "fs50620",
+   "title": "metal_hissing.wav",
+   "author": "vibe_crc",
+   "url": "https://freesound.org/s/50620/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "50620",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "steam/hiss_04",
+   "source": "fs383368",
+   "title": "PressureCooker.wav",
+   "author": "eduardogon",
+   "url": "https://freesound.org/s/383368/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "383368",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "file": "stress/closet_door_01",
+   "source": "fs104367",
+   "title": "Squeaking Metal Closet Door in Basement 1.aif",
+   "author": "RutgerMuller",
+   "url": "https://freesound.org/s/104367/",
+   "license": "CC0-1.0",
+   "evidence": {
+    "file": "licences/fsd50k-clips.json",
+    "key": "104367",
+    "field": "license",
+    "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  }
+ ]
+}

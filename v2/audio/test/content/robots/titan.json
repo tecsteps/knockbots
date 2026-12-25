@@ -1,0 +1,11 @@
+{
+ "mass": 900,
+ "materials": {
+  "head": "steel",
+  "body": "steel",
+  "legs": "steel",
+  "fist": "steel",
+  "foot": "steel",
+  "bare": "frame"
+ }
+}

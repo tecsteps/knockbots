@@ -1,0 +1,802 @@
+{
+ "x/cups_1": {
+  "title": "ceramicCups2.wav",
+  "author": "kikuchiyo",
+  "url": "https://freesound.org/s/214186/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/214186.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "214186",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "247f0735d2abd0e55cb4ef49be06677217b39dfdf58b75ba75811fc845f03483",
+  "sha256": "3569cc2e450fd8cf58a8b576f5bd6c12ccc09261a85083bc5e88796ac13f7d96"
+ },
+ "x/cups_2": {
+  "title": "ceramicCups1.wav",
+  "author": "kikuchiyo",
+  "url": "https://freesound.org/s/214187/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/214187.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "214187",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "70a0a2d822869a65e76b0828380744e4130c75d3125c48659417ede7d9294899",
+  "sha256": "c7dbc64651af3be0f2b0efd4f9f21dbd5a8893aa1f2048de38dcd17235e1f0c0"
+ },
+ "x/cups_3": {
+  "title": "ceramicCups6.wav",
+  "author": "kikuchiyo",
+  "url": "https://freesound.org/s/214188/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/214188.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "214188",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "ac1edeefb9d76dfa6dd9776ed8cf1041f8db954996be7f23a29c819b1cc34b8b",
+  "sha256": "98aca02a1d01d2a1543d260a1a33429297068004ac7b7257e038aca6ff12d984"
+ },
+ "x/cups_4": {
+  "title": "ceramicCups5.wav",
+  "author": "kikuchiyo",
+  "url": "https://freesound.org/s/214189/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/214189.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "214189",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "021c0206959acd4a24616e3ad0622036c1a1ab472a7753637e9fdd70530b16b6",
+  "sha256": "0368307aeec1e3431ab368e285c0f47a58fee101ab7618b99eebe2c58dc217b7"
+ },
+ "x/cups_5": {
+  "title": "ceramicCups4.wav",
+  "author": "kikuchiyo",
+  "url": "https://freesound.org/s/214190/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/214190.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "214190",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "9d98484b3a0716d2a80d0c43c92fa156bb4334f6f2dcc026b93ea831875b85d1",
+  "sha256": "2d261df70f944b40c00abd59b7cf46375dd7d8eea87d49040fee74194a370e77"
+ },
+ "x/cups_6": {
+  "title": "ceramicCups3.wav",
+  "author": "kikuchiyo",
+  "url": "https://freesound.org/s/214191/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/214191.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "214191",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "6db6491723907a2c1f5f5cda744e35b82a86ec1eff444eea6d6f8cd0b3b96f2f",
+  "sha256": "8ba7bb81b80fd7fa29c8003b8287c874484b433d941d523e1c1228601b173c31"
+ },
+ "x/cups_7": {
+  "title": "ceramicCups8.wav",
+  "author": "kikuchiyo",
+  "url": "https://freesound.org/s/214192/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/214192.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "214192",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "360decf39365b79a81e80c748dc9c3d0a31e2755ec9a40e1b8b36786446bd866",
+  "sha256": "ee06cae247f045aa823881169ea0303abddb3e5a17f885bab45ca8b6f63a48ae"
+ },
+ "x/cups_8": {
+  "title": "ceramicCups7.wav",
+  "author": "kikuchiyo",
+  "url": "https://freesound.org/s/214193/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/214193.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "214193",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "c18cff58e52d6f2d11c37ba94feb0dc29a2e246cdb144c654c859d26781fe12e",
+  "sha256": "8f4f816291304f127efdf5b1f1d4fe43a23652a978a32e703a5a90b3baddbb29"
+ },
+ "x/earthen_plate": {
+  "title": "Plate.wav",
+  "author": "RutgerMuller",
+  "url": "https://freesound.org/s/51161/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/51161.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "51161",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "ff532ed3d401c84d8c0b51d659682e864bf4fd20ca89c565c3875669ca3e63d5",
+  "sha256": "0a40216ef2509afde045d52f51524877301eed0c23309f0493ffb5b41855fd8b"
+ },
+ "x/saucers": {
+  "title": "Two Saucers 170504_1507.wav",
+  "author": "megashroom",
+  "url": "https://freesound.org/s/391496/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/391496.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/eval_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "391496",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "7ad81d25e6cd19d5619c6999d46789b171d37122ec6ed6f7ec763ef7f8a419e8",
+  "sha256": "5075e4aaa2e0e2438d8614956f07ce6af2e7739b2b12525856ae1896468f28c3"
+ },
+ "x/vase_1": {
+  "title": "47. Jarrón rompiendose.wav",
+  "author": "juanj105",
+  "url": "https://freesound.org/s/430702/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/430702.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "430702",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "30ab6a14d46514cf40a24c463e75d69cdaa3429ea05dbdf256d65adf7835d3d4",
+  "sha256": "26a6e9bb0c5f0368ccf52fd4ea558f3745d48f1ea0d0ca547468b74dedbc04e5"
+ },
+ "x/tile_shatter": {
+  "title": "shatter.wav",
+  "author": "letssfx",
+  "url": "https://freesound.org/s/147867/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/147867.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "147867",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "4f6c6525ec2715f794e1be0af4877c0cd94e062c052823629a6bd4c5e125ceb3",
+  "sha256": "1c7d49b6f0ec4e8d9ca94e754c381c029bab845eeb55accb0bef2c3c43b59534"
+ },
+ "x/clay_pot": {
+  "title": "bell clay pot.wav",
+  "author": "SnazzySFX",
+  "url": "https://freesound.org/s/380669/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/380669.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "380669",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "2d0d5ebaaadd1770df66ab5c72da15193681f09d3026c0590d8c44e81c9d0638",
+  "sha256": "902c22155bdb05c7254df75766778f3713c5062cd8053a8ed1326bebce5dab1e"
+ },
+ "x/plastic_slam_1": {
+  "title": "VSH-48-plastic-crack-bright-slam-short.wav",
+  "author": "newagesoup",
+  "url": "https://freesound.org/s/369092/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/369092.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "369092",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "194efaf563906e2dd38ef0c79c470c5aa50f1047fbe5b50f7a80fe37a74e0461",
+  "sha256": "379575a2ee2075ac7638be8473f8abeb59bc257ed748806eecfda7b0b15d8d77"
+ },
+ "x/plastic_slam_2": {
+  "title": "VSH-51-plastic-crack-bright-slam-short.wav",
+  "author": "newagesoup",
+  "url": "https://freesound.org/s/369103/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/369103.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "369103",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "01610f809fab53bd312af3ac45315180e6caf7352e4cdfb766106faadb0ce5fc",
+  "sha256": "249ad832e7f7d31a408647deb03c8d82da6d5d694baf5b11175b4fe0fa977850"
+ },
+ "x/plastic_slam_3": {
+  "title": "VSH-49-plastic-crack-bright-slam-med.wav",
+  "author": "newagesoup",
+  "url": "https://freesound.org/s/369106/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/369106.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "369106",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "74045354a5c80b6066c0b22c95dda3da333ee3e835fec143866528ed1e19f9d6",
+  "sha256": "03dc7df55ced4852f8e7af11761bb610390abc659a0169b8c6fbb01fcbadf64e"
+ },
+ "x/plastic_slam_4": {
+  "title": "VSH-50-thump-bright-plastic-slam-med.wav",
+  "author": "newagesoup",
+  "url": "https://freesound.org/s/369107/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/369107.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "369107",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "3568a3b4570b11c44e22a9dd9357840a0c6af639996fc6cdbb182d8979910227",
+  "sha256": "5eee2527831d5bc7606b4bca0d1e8f829cea5072408e166c13cf8e238ee81331"
+ },
+ "x/plastic_tap_2": {
+  "title": "Tapping Plastic1.wav",
+  "author": "18hiltc",
+  "url": "https://freesound.org/s/217390/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/217390.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "217390",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "63253a227d528584e97bf26f281f17911f435e113d119d56cd3f6ea42e7a9ebf",
+  "sha256": "23790580602c60f814d58bbdbc1191331e645a2418c842b393a0419fddae2d89"
+ },
+ "x/plastic_bin": {
+  "title": "Plastic Trash Can",
+  "author": "zembacraftworks",
+  "url": "https://freesound.org/s/427390/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/427390.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "427390",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "3fb6d256a6754eb1e2e2d03d476e1209200606d8ddfa967fc83135d64adb7d70",
+  "sha256": "35ce71f556b8f4bc0beb716f2e4d697f45e367758053bd21b58020ee56dacbf8"
+ },
+ "x/screen_door_spring": {
+  "title": "Screen Door Spring 4.wav",
+  "author": "ingudios",
+  "url": "https://freesound.org/s/119482/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/119482.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/eval_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "119482",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "e7ae7667a24937b29d349a1b50a6ee900d5b5441f5fd21dad32cd0834c14a89f",
+  "sha256": "85745c789f8e616ee6bf5e1d6427403e092b27b6756b1597134d0270130e38c2"
+ },
+ "x/jungle_mud_steps": {
+  "title": "mud of jungle footsteps by paul.wav",
+  "author": "aust_paul",
+  "url": "https://freesound.org/s/30934/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/30934.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "30934",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "126caa51966756946080c3dc46ecc042d5fe1c5eb078bdf6b150889809003344",
+  "sha256": "4c78342f74c03e87fca805722233f0d8f6e8483c427fd64279edf4fa46c7a515"
+ },
+ "x/squelch": {
+  "title": "Squelch_4.wav",
+  "author": "Adam_N",
+  "url": "https://freesound.org/s/148972/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/148972.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "148972",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "7c15ef50812a23ea773d93f4730cec092c81931409d1cf9a3e04ff780b7efca1",
+  "sha256": "5d68578b96a2ae61fc51ad55937f39fbb4ad9ddf879893d0a134089f1e3555e8"
+ },
+ "x/wet_grass_steps": {
+  "title": "footstepswetgrass.WAV",
+  "author": "stomachache",
+  "url": "https://freesound.org/s/48248/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/48248.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "48248",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "cb2ed4af176a85fc8a2203219de72604cc09b561025926f334656d2b68287dc6",
+  "sha256": "b5506ca82bf18683bab8c626ef6308508b1538e5d4f0d263ab11a391bbb671c7"
+ },
+ "x/dirt_steps": {
+  "title": "Footsteps_Dirt_02.wav",
+  "author": "IPaddeh",
+  "url": "https://freesound.org/s/422854/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/422854.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "422854",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "0e9497965dcfe88f1f27ca47351f469181403e93f2431f16564cdfdab92df0de",
+  "sha256": "c85f912d4e37d53cb831049edaa8138624c54e88c939e19268809afdd1ef7037"
+ },
+ "x/branches_1": {
+  "title": "Seven branches are breaking (short), close up, H6.wav",
+  "author": "Bini_trns",
+  "url": "https://freesound.org/s/354095/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/354095.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "354095",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "514e001c36ca1a89dcf5bd27d0c229c7fa895c2be243320c713096ec41581976",
+  "sha256": "7aef0c52c8e929802df758cbfd29c72d8fc1b16c10f525217f31d678a7b3d4d1"
+ },
+ "x/branches_2": {
+  "title": "pile of boughs and branches breaks, close up, H6.wav",
+  "author": "Bini_trns",
+  "url": "https://freesound.org/s/354099/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/354099.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "354099",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "1a9850dcb8bf33b52578c244edf576c8d5d45f242b9e01dac703e2494342e048",
+  "sha256": "5484679af08194f2f112cbcd45e4652f50e56fdf50225dc14ec2b3d73e104976"
+ },
+ "x/branch_crack_1": {
+  "title": "Crack_of_branch_2.wav",
+  "author": "Adam_N",
+  "url": "https://freesound.org/s/144945/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/144945.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "144945",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "5b5dd3a484dd347ba245e0b947dc0b33d22b484c24740fd6c315c72d4b037272",
+  "sha256": "c96d61da44a484ffff9a8e3a00d468f88806158ca41dab099b86a84215a66973"
+ },
+ "x/branch_crack_2": {
+  "title": "Crack of branch 3.wav",
+  "author": "Adam_N",
+  "url": "https://freesound.org/s/164472/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/164472.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "164472",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "307ae2e6993a487971edf27bddaede5802f4f666454a1aaef9efdef40fafe96c",
+  "sha256": "d6ae82b109848618fc239cee68403775aba39c64cf3b6d95506194c84e8a33d3"
+ },
+ "x/undergrowth": {
+  "title": "Footsteps Undergrowth 01",
+  "author": "aglinder",
+  "url": "https://freesound.org/s/264470/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/264470.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/eval_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "264470",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "39a2a7b75bcb702e29084d39bd48af85128fa4714bce12b98a310557150e5a13",
+  "sha256": "bab479ad70a2184c2c67097f366a439ad3511750c9971b27de12ad32e2eaf071"
+ },
+ "x/splash_cement": {
+  "title": "Water Splashes on cement FF235.aif",
+  "author": "martinimeniscus",
+  "url": "https://freesound.org/s/199452/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/199452.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "199452",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "efb2bb0e3d4047800c71f3bb7d3f8afc35edc26a5595fcf611877a1ce9c149d4",
+  "sha256": "3830e7a066a8c41f478b1523bf15bc86956650ddbbec31d6d092b0e81fc6235f"
+ },
+ "x/slap_water_1": {
+  "title": "Slap_003.wav",
+  "author": "jamesabels",
+  "url": "https://freesound.org/s/166971/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/166971.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "166971",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "29b6dbe79c69db866a2272359469b799775bb7e7a022da6d3702de15c653e611",
+  "sha256": "5994a83104914a13e211b0022dfac1056083657cccf2ff00bf3bf03e6e50b9f4"
+ },
+ "x/slap_water_2": {
+  "title": "Slap_002.wav",
+  "author": "jamesabels",
+  "url": "https://freesound.org/s/166972/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/166972.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "166972",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "440c37c84bf76ce3605e248962812a4ae8d81d1ef2bf6cd912394ff8dd528395",
+  "sha256": "415e8161b5a363d12e224aae6684e93ef9e5d4929d2f12d74066d9a99433970c"
+ },
+ "x/slap_water_3": {
+  "title": "Slap_006.wav",
+  "author": "jamesabels",
+  "url": "https://freesound.org/s/166976/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/166976.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "166976",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "78d34a04088497b5fcf748447fc806d0204b550c28d8e1ff4721dcda8efc39c2",
+  "sha256": "919e216f76439f7c2d7794ab97c0d2c0e3d9c79810694382023bf90814352786"
+ },
+ "x/slap_water_4": {
+  "title": "Slap_005.wav",
+  "author": "jamesabels",
+  "url": "https://freesound.org/s/166977/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/166977.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "166977",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "a10edfadffb89e9c9912d8f20740826b7917687cbb0d718fdc04d02d2b9425f0",
+  "sha256": "4b62fa12262b1b60a005b01a1a2a3f49c441a0060c061263e50ab9703c3d2c21"
+ },
+ "x/slap_water_5": {
+  "title": "Two_Slaps_001.wav",
+  "author": "jamesabels",
+  "url": "https://freesound.org/s/166985/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/166985.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "166985",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "928e23212e7d938324258d91c193ec3d0371e89e9ef48170209f51555212eada",
+  "sha256": "a02c12e13330db22e0945c9b575e1bfd90a35980ded333ce57062588edbb8530"
+ },
+ "x/splash_water": {
+  "title": "Splash_003.wav",
+  "author": "jamesabels",
+  "url": "https://freesound.org/s/166967/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/166967.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "166967",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "cc3f5d4efe9c313720592b8f8dd18ec432c4474bb29eed29a1a8ec4824fa800d",
+  "sha256": "1ba30b9ab6415c76117d80ea3dc937de41f2cd90c8848d8709cf7ea6a79a1715"
+ },
+ "x/hammer_stone": {
+  "title": "Tiny Hammer on Stone.wav",
+  "author": "meggiepie",
+  "url": "https://freesound.org/s/389692/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/389692.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "389692",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "0fabd818a251842e8f205443cf6aa2279adbd43e787f29c798e03838d90ef114",
+  "sha256": "dad394b8e6959c569ec061ba0ea608b69ae5ccb4dfc6fda6eaab3fbb803246d1"
+ },
+ "x/pebbles": {
+  "title": "Pebbles On The Beach 01.aif",
+  "author": "TicAshfield",
+  "url": "https://freesound.org/s/245674/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/245674.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "245674",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "2443b1218b5136c16c0a94910f081366d441c3ef185ca65e9ff70e29dbc2eb42",
+  "sha256": "f46ab681075fc708eb7acf133706d31201ab3fbbb0bf7bc36eaa61cab0a4cf92"
+ },
+ "x/stone_drop": {
+  "title": "Stone dropping to ground_northern87",
+  "author": "northern87",
+  "url": "https://freesound.org/s/369981/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/369981.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/eval_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "369981",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "e766b4f6e3e656b6ed5d383be0645f9c8e1c01ba31cc04b02f8b39949427d5f7",
+  "sha256": "de3df94f45482574acaa8732e982615ff535cdbdcbb891b67bd54ccfc8b1e70b"
+ },
+ "x/shed_door": {
+  "title": "Metal Shed Door Close 1",
+  "author": "Yoyodaman234",
+  "url": "https://freesound.org/s/334683/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/334683.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "334683",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "210e90fadcc8c987a3463ef86fe9e0926ebed2e707102ded64862f327d6b3474",
+  "sha256": "2134a326f0807e4376039f4257276a256c9e04898d58375d5329bd16bdca244a"
+ },
+ "x/car_hood": {
+  "title": "Car_Hood-Open_metalic-hollow-springy.aif",
+  "author": "nmscher",
+  "url": "https://freesound.org/s/86233/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/86233.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "86233",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "1ba0439e3776c0f2da0e5f19f54577006e45758e2bc3a988062110043cbf0756",
+  "sha256": "21cb2b7b59e9560d520bc2f5b0272641a6df43ddb7346c1e302b5d7f12065326"
+ },
+ "x/can_bottom_1": {
+  "title": "Coffee Can A - Bottom with Rubber 2.wav",
+  "author": "crashoverride61088",
+  "url": "https://freesound.org/s/348608/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/348608.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/eval_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "348608",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "b870c7e70dc0cd4903769d3fbe151636683063a24766334fee082b063a62d0d8",
+  "sha256": "2dfb360be0db006e1e6325c53d5c7ac8e5ee3f0ae5ee1c75979b0a48122b54cf"
+ },
+ "x/can_bottom_2": {
+  "title": "Coffee Can A - Bottom with Rubber 1.wav",
+  "author": "crashoverride61088",
+  "url": "https://freesound.org/s/348609/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/348609.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/eval_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "348609",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "66d3bb34a7d8e5b3895ae8bfa53bf8b8d73a9b0df3d08a339b10ceb138d89872",
+  "sha256": "8a16c7a9d0f701e90e60ff8cd109e6b5acac08e70ae54d4aace3535c41c5ae62"
+ },
+ "x/cookie_sheet": {
+  "title": "aluminum09.wav",
+  "author": "Necrosensual",
+  "url": "https://freesound.org/s/33913/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/33913.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "33913",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "67cc8a8f68b89dc0b8caeeded21eca768151f48a6caa6201b94a8db8da7f5cf7",
+  "sha256": "17796981307425a367382869badd17c7a2469872e0147945ec5a14d339a4207d"
+ },
+ "x/radiator_tap": {
+  "title": "Metal Radiator Tapped.aif",
+  "author": "RutgerMuller",
+  "url": "https://freesound.org/s/104370/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/104370.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "104370",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "47ac2eadfec8e0657f5059c25c2220e858a4f067c215671ea2e6e034b3b4c716",
+  "sha256": "2a9f0838008a8323ef9148cdf4ff80280c344549ef0768949b91228aae70ed68"
+ },
+ "x/radiator_spoons": {
+  "title": "spoons_along_radiator.aif",
+  "author": "7by7",
+  "url": "https://freesound.org/s/77168/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/77168.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "77168",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "3da00b770e53d95766a85fd165338dbb876e7c5903c6d190f34cefe31d474c96",
+  "sha256": "0315f971cd77d230f15b3f37d24c3b70c7451c486c87b27ab8d037396eeb2ff7"
+ },
+ "x/oven_door": {
+  "title": "Oven Door close 2 incheswav.wav",
+  "author": "Jbricker1997",
+  "url": "https://freesound.org/s/426389/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/426389.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "426389",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "7857571431eb8606d97c5a317379408ca894d0ed54d2126fdd0441f97d5f780b",
+  "sha256": "a0a7fd6ed0917b16ef7c0a7f554b32de43bac0eb2c137b20f4566a16b1ed4aa0"
+ },
+ "x/anvil_smith_1": {
+  "title": "Hammer and anvil",
+  "author": "Duasun",
+  "url": "https://freesound.org/s/321889/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/321889.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "321889",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "509158d736ae42ceca5dc86174068a37ecbd4ac02554b5b41f1eb1ca19e7b2bf",
+  "sha256": "11cca9b51c1e243cb55e538a7a445c9d2bc811b58b2ae31934f5c20684acfe55"
+ },
+ "x/hammer_blows_2": {
+  "title": "Hammer sound4.wav",
+  "author": "OldSchool_",
+  "url": "https://freesound.org/s/408763/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/dev/408763.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/dev_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "408763",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "ef6f0d6f0b772fe89dcb5a72ec779a2f2f1cb7427a8d39c73ef451e666fedf92",
+  "sha256": "f156caa77b9878b94605a1762cd8eeb0cb8cd65ad5f3391c2d2ddce678941851"
+ },
+ "x/short_circuit": {
+  "title": "Microwave Powers Up and Short-Circuits",
+  "author": "JakIsDead",
+  "url": "https://freesound.org/s/171378/",
+  "download": "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/main/clips/eval/171378.wav",
+  "license": "CC0-1.0",
+  "evidence": {
+   "file": "FSD50K.metadata/eval_clips_info_FSD50K.json (zenodo.org/records/4060432)",
+   "key": "171378",
+   "field": "license",
+   "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "retrieved": "2026-12-23",
+  "original_sha256": "de373addfddf27a3b3468937e2e5147d1d6473433860c5e62893214f08944cb6",
+  "sha256": "6ea57dfbae0de8b57419f24ea05c415180b6d14316fac147dea95007763a3794"
+ }
+}

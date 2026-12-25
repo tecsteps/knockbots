@@ -1,0 +1,33 @@
+{
+ "note": "draw: two bars and a chord that rings out; the calm layer fades in under its end, from the middle of the fifth bar",
+ "gain": 1,
+ "length": 10.0,
+ "loopFrom": 3,
+ "stems": {
+  "base": [
+   "music/sunset_shrine/draw",
+   "music/sunset_shrine/base_start",
+   "music/sunset_shrine/base_01",
+   "music/sunset_shrine/base_02",
+   "music/sunset_shrine/base_03",
+   "music/sunset_shrine/base_04",
+   "music/sunset_shrine/base_05",
+   "music/sunset_shrine/base_06",
+   "music/sunset_shrine/base_07",
+   "music/sunset_shrine/base_08",
+   "music/sunset_shrine/base_09",
+   "music/sunset_shrine/base_10",
+   "music/sunset_shrine/base_11",
+   "music/sunset_shrine/base_12",
+   "music/sunset_shrine/base_13",
+   "music/sunset_shrine/base_14",
+   "music/sunset_shrine/base_15",
+   "music/sunset_shrine/base_16",
+   "music/sunset_shrine/base_again"
+  ]
+ },
+ "beat": 0.625,
+ "direct": true,
+ "first": 11.25,
+ "rise": 5.0
+}

@@ -1,0 +1,9 @@
+{ "round.ready": ["round.ready", "@arena.ready"],
+  "round.fight": ["round.start", "@arena.start"],
+  "clock": ["round.clock"],
+  "ko": ["round.ko", "@arena.ko"],
+  "timeup": ["round.end", "@arena.end"],
+  "result": ["@arena.result"],
+  "ui": ["ui.move"], "ui.move": ["ui.move"], "ui.slider": ["ui.slider"], "ui.tab": ["ui.tab"], "ui.select": ["ui.select"], "ui.confirm": ["ui.confirm"], "ui.back": ["ui.back"],
+  "ui.on": ["ui.on"], "ui.off": ["ui.off"], "ui.error": ["ui.error"], "ui.open": ["ui.open"], "ui.close": ["ui.close"], "ui.pause": ["ui.pause"], "ui.resume": ["ui.resume"],
+  "ui.match": ["ui.match"], "ui.start": ["ui.start"] }

@@ -1,0 +1,688 @@
+{
+ "design": "A flat, level male baritone reading aloud one word at a time, equal length and equal pitch on every word, tiny exact gaps between words, very hard consonants, long steady vowels, no emotion at all, no breathing, no laughing. Close microphone, dry studio.",
+ "lead": 0.12,
+ "tail": 0.45,
+ "throat": {
+  "size": 1.19,
+  "f0": 83,
+  "mid": 105,
+  "follow": 0.2,
+  "range": 0.85,
+  "servo_hz": 5,
+  "servo_damp": 0.75,
+  "run_up": 2.0,
+  "run_out": 1.3,
+  "track": [
+   60,
+   400
+  ],
+  "load": 0.8,
+  "bend": 0.3
+ },
+ "machine": {
+  "motor": "airtool/drill_run_01",
+  "motor_hz": 125.75,
+  "air": "pneumatic/air_brake_01",
+  "air_at": [
+   0.6,
+   2.8
+  ],
+  "siren": 0.2,
+  "slot": 2.5,
+  "slot_loud": 4.5,
+  "breathy": 0.4,
+  "valves": 3.0,
+  "lift": 190,
+  "detent": 6,
+  "uneven": 0.05,
+  "tone": 0.5,
+  "air_from": 3000,
+  "level": 0.35,
+  "gear": 2.3,
+  "smooth": 1.6,
+  "root": 0,
+  "airs": [
+   [
+    "pneumatic/air_brake_01",
+    0.6,
+    2.8
+   ],
+   [
+    "steam/hiss_01",
+    1,
+    4
+   ],
+   [
+    "pneumatic/air_brake_02",
+    0.9,
+    2.6
+   ],
+   [
+    "steam/hiss_03",
+    0.2,
+    1.6
+   ]
+  ],
+  "soft": -17,
+  "dull": 0.4,
+  "ease": 0.04,
+  "open": 0.15,
+  "coast": 0.05,
+  "coast_level": 0.16,
+  "coast_hi": 480
+ },
+ "valve": {
+  "click": [
+   "mechanism/lock_09",
+   "ratchet/drill_click_03",
+   "mechanism/shutter_02"
+  ],
+  "click_db": -7,
+  "open": [
+   "pneumatic/hose_coupler_02",
+   "pneumatic/hose_coupler_03",
+   "pneumatic/hose_coupler_01"
+  ],
+  "open_db": -20,
+  "vent": [
+   "pneumatic/air_brake_04",
+   "steam/hiss_02",
+   "pneumatic/air_brake_01",
+   "steam/hiss_04"
+  ],
+  "vent_db": -21,
+  "idle": "steam/hiss_01",
+  "idle_at": [
+   1,
+   4
+  ],
+  "idle_db": -46,
+  "open_hi": 3500,
+  "vent_hi": 1700,
+  "vent_s": 0.5,
+  "open_chance": 0.1,
+  "vent_chance": 0,
+  "vent_from": 1.5
+ },
+ "chest": {
+  "box": [
+   1.0,
+   0.8,
+   0.55
+  ],
+  "t60": 0.11,
+  "port": 1.0,
+  "port_hz": 128,
+  "mix": 0.38,
+  "rattle": 0.03,
+  "plates": [
+   [
+    172,
+    0.8,
+    0.16
+   ],
+   [
+    263,
+    0.6,
+    0.14
+   ],
+   [
+    410,
+    0.3,
+    0.09
+   ],
+   [
+    655,
+    0.25,
+    0.07
+   ],
+   [
+    1090,
+    0.3,
+    0.07
+   ],
+   [
+    1780,
+    0.2,
+    0.05
+   ]
+  ]
+ },
+ "tone": {
+  "low": 38,
+  "eq": [
+   [
+    90,
+    1.2,
+    1.0
+   ],
+   [
+    190,
+    -1.3,
+    1.0
+   ],
+   [
+    380,
+    -2.0,
+    0.9
+   ],
+   [
+    1500,
+    0.8,
+    0.6
+   ],
+   [
+    3000,
+    0.8,
+    0.8
+   ]
+  ],
+  "thr": -26,
+  "ratio": 2.2
+ },
+ "emotions": {
+  "plain": {
+   "act": "Matter of fact, dry, a report with a full stop."
+  },
+  "flat": {
+   "act": "Completely flat discovery, deadpan, slightly insulted.",
+   "range": 0.9
+  },
+  "gentle": {
+   "act": "Soft, sincere and a little shy, quietly spoken.",
+   "lufs": -19.5,
+   "st": 0.3
+  },
+  "tender": {
+   "act": "He speaks very tenderly, as to a small dog or a shy colleague. Completely sincere, soft and warm.",
+   "lufs": -20.5,
+   "st": 0.6,
+   "range": 1.1,
+   "vent": -4
+  },
+  "lonely": {
+   "act": "Quietly, to himself, looking around, a little lonely.",
+   "lufs": -20,
+   "st": -0.3
+  },
+  "offended": {
+   "act": "He is personally offended and very dignified about it.",
+   "range": 1.1
+  },
+  "wounded": {
+   "act": "Hurt pride, quiet, falling melody. No anger, that is the terrible part.",
+   "lufs": -19,
+   "range": 1.05
+  },
+  "proud": {
+   "act": "Quietly proud, chin up, convinced, generous.",
+   "range": 1.1,
+   "st": 0.2
+  },
+  "smug": {
+   "act": "Smug, almost affectionate, slow and sure.",
+   "st": -0.5
+  },
+  "noble": {
+   "act": "Noble and generous, generously overlooking everything, with great dignity.",
+   "st": -0.3
+  },
+  "icy": {
+   "act": "Ice-cold politeness, very quiet, very close, slow. The most polite sentence of the day.",
+   "lufs": -19.5,
+   "st": -1,
+   "range": 0.85
+  },
+  "cold": {
+   "act": "Cold, short, final. The door is closed.",
+   "lufs": -19,
+   "st": -1,
+   "range": 0.8
+  },
+  "dark": {
+   "act": "Very low, heavy, every word separate. Not loud. Completely sure of himself.",
+   "st": -1.2,
+   "range": 0.85,
+   "lufs": -17.5
+  },
+  "dare": {
+   "act": "Quiet, slow, close and dangerous, every word separate. He is not loud. He is completely sure of himself.",
+   "st": -0.8,
+   "range": 0.9
+  },
+  "order": {
+   "act": "Loud and strict, short commands.",
+   "lufs": -16,
+   "st": -0.5,
+   "relay": 0
+  },
+  "clipped": {
+   "act": "Every syllable is spoken as its own word, all equally long and equally strict, holding back enormous anger, until the last one, which is tiny.",
+   "lufs": -16.5,
+   "range": 0.8,
+   "relay": 0
+  },
+  "covering": {
+   "act": "Too quickly and too casually, unasked, covering up a mishap. Slightly too high.",
+   "st": 0.8,
+   "range": 1.05
+  },
+  "caught": {
+   "act": "Caught in the act, stops short, small and dry.",
+   "st": 0.3,
+   "lufs": -19
+  },
+  "curious": {
+   "act": "Honestly puzzled and curious, quiet, head tilted.",
+   "range": 1.2,
+   "st": 0.4
+  },
+  "friendly": {
+   "act": "Friendly, light and casual, far too innocent.",
+   "st": 0.8,
+   "range": 1.15
+  },
+  "eager": {
+   "act": "Low, private, a promise.",
+   "lufs": -19.5
+  },
+  "patient": {
+   "act": "Patient and very clear, as to a slow reader, kindly.",
+   "range": 1.05
+  },
+  "politeq": {
+   "act": "Very well mannered, quiet, to somebody who has fallen asleep on duty.",
+   "lufs": -19.5
+  },
+  "protective": {
+   "act": "Protective and confidential, lowered voice.",
+   "lufs": -19.5,
+   "st": -0.5
+  },
+  "hiss": {
+   "act": "Pressed, low, hissed out of the side of the mouth, so that nobody else hears it.",
+   "lufs": -20.5,
+   "machine": {
+    "breathy": 0.8,
+    "air_from": 900,
+    "air_span": 2500
+   },
+   "low": 88,
+   "vent": null,
+   "motor": {
+    "own": 0.6,
+    "half": 0.7
+   }
+  },
+  "whisper": {
+   "act": "A real whisper, almost no voice, so that nobody wakes up. Every consonant clear.",
+   "lufs": -22.5,
+   "machine": {
+    "breathy": 0.75,
+    "air_from": 700,
+    "air_span": 2500,
+    "gear": 2.6
+   },
+   "relay": 0,
+   "low": 84,
+   "vent": null,
+   "motor": {
+    "own": 0.6,
+    "half": 0.6
+   },
+   "st": 0
+  },
+  "close": {
+   "act": "Very near the microphone, almost no voice, calm, slow.",
+   "lufs": -20,
+   "st": -1.5,
+   "machine": {
+    "breathy": 0.7,
+    "air_from": 1200,
+    "gear": 2.4
+   },
+   "low": 80,
+   "vent": null,
+   "motor": {
+    "own": 0.6,
+    "half": 0.75
+   }
+  },
+  "mutter": {
+   "act": "He mutters to himself, looking down, low and annoyed.",
+   "lufs": -20,
+   "st": -0.8,
+   "range": 0.9,
+   "vent": null
+  },
+  "hurt": {
+   "act": "In pain and slightly dizzy, hand on his head, states a fact flatly.",
+   "lufs": -19.5,
+   "range": 1.05
+  },
+  "dizzy": {
+   "act": "Dizzy, slow, grateful.",
+   "lufs": -19.5,
+   "vent": null
+  },
+  "worried": {
+   "act": "Suddenly honestly worried, soft and quick, then relieved.",
+   "lufs": -19,
+   "st": 0.5,
+   "range": 1.15
+  },
+  "timid": {
+   "act": "Small and careful, holding very still.",
+   "lufs": -21,
+   "st": 1.2,
+   "vent": null
+  },
+  "honest": {
+   "act": "Completely honest and plain, warm, no joke in the voice at all.",
+   "lufs": -18.5,
+   "st": -0.6
+  },
+  "delighted": {
+   "act": "Delighted, bright, higher, smiling.",
+   "st": 1.5,
+   "range": 1.25,
+   "lufs": -17
+  },
+  "spent": {
+   "act": "On the last bit of air, very low and dry, a man picking up his hat.",
+   "lufs": -20,
+   "st": -1.5,
+   "vent": 2
+  },
+  "panic": {
+   "act": "Pure panic.",
+   "st": 2,
+   "range": 1.3,
+   "lufs": -16.5,
+   "relay": 0,
+   "vent": null
+  },
+  "grunt": {
+   "act": "Only one short involuntary sound, no words.",
+   "relay": 0,
+   "lead": 0.004,
+   "tail": 0.4,
+   "lufs": -17.5,
+   "machine": {
+    "gear": 1.6,
+    "breathy": 0.7
+   },
+   "vent": null,
+   "plant": 5,
+   "range": 0.5,
+   "st": -2.5,
+   "motor": {
+    "half": 0.94,
+    "mix": 1.0,
+    "own": 0.25
+   },
+   "gasp": 0.6
+  },
+  "rage": {
+   "act": "Enormous rage from deep in the chest.",
+   "relay": 0,
+   "lead": 0.004,
+   "tail": 0.12,
+   "lufs": -14.5,
+   "machine": {
+    "uneven": 0.35
+   },
+   "range": 0.9,
+   "vent": null,
+   "plant": 3
+  }
+ },
+ "lines": {
+  "wait_2": {
+   "vent": null
+  },
+  "menu_settings": {
+   "parts": [
+    0,
+    -11
+   ]
+  },
+  "home_3": {
+   "parts": [
+    0,
+    -3
+   ]
+  },
+  "count_5": {
+   "parts": [
+    0,
+    -4
+   ],
+   "st": -1.2
+  },
+  "tri_2": {
+   "parts": [
+    0,
+    -6
+   ],
+   "st": -0.4
+  },
+  "regret_2": {
+   "parts": [
+    0,
+    -2
+   ],
+   "range": 1.35,
+   "st": 1.6,
+   "sigh": [
+    1
+   ],
+   "sigh_db": -22,
+   "inner": 0.08
+  },
+  "stare_1": {
+   "lufs": -23.5,
+   "low": 74,
+   "st": -2,
+   "range": 0.6
+  },
+  "last_1": {
+   "lufs": -24.5,
+   "st": -1.5,
+   "range": 0.7
+  },
+  "trust_1": {
+   "lufs": -21,
+   "range": 1.35,
+   "st": 1.0
+  },
+  "adm_2": {
+   "lufs": -20.5,
+   "range": 1.35,
+   "st": 1.0
+  },
+  "flex_1": {
+   "lufs": -20,
+   "range": 1.2
+  },
+  "hide_1": {
+   "lufs": -23.5,
+   "low": 80,
+   "parts": [
+    0,
+    -4
+   ]
+  },
+  "fin_dark2": {
+   "lufs": -22.5,
+   "range": 1.2,
+   "st": 1.0,
+   "inner": 0.3
+  },
+  "shut_1": {
+   "st": -0.5
+  },
+  "night_2": {
+   "st": -1
+  },
+  "regret_1": {},
+  "grunt_shoulder": {
+   "plant": 12,
+   "gasp": 0.8
+  },
+  "thr_9": {
+   "aside": 1000,
+   "lufs": -20
+  },
+  "stat_1": {
+   "lufs": -22.5
+  },
+  "gym_1": {
+   "relay": 0
+  },
+  "fin_5": {
+   "lufs": -19
+  },
+  "pow_off_1": {
+   "rundown": [
+    0.55,
+    0.3
+   ]
+  },
+  "pow_off_2": {
+   "rundown": [
+    0.66,
+    0.36
+   ]
+  },
+  "pow_off_3": {
+   "rundown": [
+    0.66,
+    0.36
+   ]
+  },
+  "pow_off_4": {
+   "rundown": [
+    0.6,
+    0.32
+   ]
+  },
+  "pow_off_5": {
+   "rundown": [
+    0.42,
+    0.3
+   ]
+  },
+  "pow_guard_3": {
+   "lead": 0.02,
+   "relay": 0
+  }
+ },
+ "inner": 0.24,
+ "drive": {
+  "motor": "motor/contact_mic_razor_01",
+  "motor_hz": 89,
+  "air": "pneumatic/air_brake_01",
+  "air_at": [
+   0.6,
+   2.8
+  ],
+  "siren": 0.6,
+  "slot": 2.5,
+  "mix": 0.93,
+  "cross": 2600,
+  "high": 0.26,
+  "strain": 0,
+  "own": 0.5,
+  "half": 0.82,
+  "half_motor": "hydraulic/pump_start_02",
+  "half_hz": 49.6,
+  "gear_down": 2,
+  "half_siren": 0.35,
+  "half_hi": 2000
+ },
+ "plant": {
+  "motors": [
+   [
+    "fan/extractor_03",
+    49.5,
+    40,
+    45,
+    1400,
+    1.0
+   ],
+   [
+    "pneumatic/compressor_run_01",
+    36.1,
+    31,
+    40,
+    600,
+    0.7
+   ]
+  ],
+  "db": -34,
+  "idle": 0.15,
+  "settle": 0.4,
+  "sag": -0.12,
+  "chest": 0.8,
+  "spend": 0.6
+ },
+ "hull": {
+  "modes": [
+   [
+    62,
+    0.8,
+    0.65
+   ],
+   [
+    78,
+    1.0,
+    0.6
+   ],
+   [
+    90,
+    1.0,
+    0.6
+   ],
+   [
+    121,
+    0.8,
+    0.42
+   ],
+   [
+    168,
+    0.7,
+    0.3
+   ],
+   [
+    236,
+    0.5,
+    0.2
+   ],
+   [
+    331,
+    0.3,
+    0.14
+   ]
+  ],
+  "mix": 0.5
+ },
+ "floor": {
+  "from": [
+   [
+    7.3,
+    0.2
+   ],
+   [
+    11.9,
+    0.12
+   ],
+   [
+    17.1,
+    0.07
+   ]
+  ],
+  "hi": 3200
+ },
+ "ess": -12
+}

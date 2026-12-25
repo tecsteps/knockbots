@@ -1,0 +1,286 @@
+{
+ "mix/overdrive/hall": [
+  "crowd/stadium_istanbul_01",
+  "crowd/stadium_sunderland_01",
+  "fan/ventilation_02"
+ ],
+ "mix/overdrive/cheer_1": [
+  "crowd/cheer_01",
+  "debris/light_rattle_01",
+  "debris/machine_rattle_01",
+  "debris/toolbox_01",
+  "servo/lens_focus_02",
+  "servo/lens_focus_05",
+  "servo/lens_focus_07"
+ ],
+ "mix/overdrive/cheer_2": [
+  "crowd/cheer_03",
+  "debris/light_rattle_01",
+  "debris/machine_rattle_01",
+  "debris/toolbox_01",
+  "servo/lens_focus_02",
+  "servo/lens_focus_05",
+  "servo/lens_focus_07"
+ ],
+ "mix/overdrive/cheer_3": [
+  "crowd/cheer_05",
+  "debris/light_rattle_01",
+  "debris/machine_rattle_01",
+  "debris/toolbox_01",
+  "servo/lens_focus_02",
+  "servo/lens_focus_05",
+  "servo/lens_focus_07"
+ ],
+ "mix/overdrive/truss_1": [
+  "chain/rattle_01",
+  "motor/crane_start_stop_01"
+ ],
+ "mix/overdrive/truss_2": [
+  "chain/rattle_01",
+  "motor/gantry_move_05"
+ ],
+ "mix/overdrive/truss_3": [
+  "chain/rattle_01",
+  "motor/gantry_move_06"
+ ],
+ "mix/overdrive/head_1": [
+  "servo/window_lift_01"
+ ],
+ "mix/overdrive/head_2": [
+  "servo/window_lift_01"
+ ],
+ "mix/overdrive/head_3": [
+  "servo/window_lift_01"
+ ],
+ "mix/overdrive/head_4": [
+  "servo/window_lift_01"
+ ],
+ "mix/overdrive/head_5": [
+  "servo/window_lift_01"
+ ],
+ "mix/overdrive/head_6": [
+  "servo/window_lift_01"
+ ],
+ "mix/overdrive/lamp_1": [
+  "mechanism/lock_01"
+ ],
+ "mix/overdrive/lamp_2": [
+  "mechanism/lock_05"
+ ],
+ "mix/overdrive/lamp_3": [
+  "mechanism/lock_06"
+ ],
+ "mix/overdrive/lamp_4": [
+  "mechanism/lock_09"
+ ],
+ "mix/overdrive/fog_1": [
+  "pneumatic/air_burst_02"
+ ],
+ "mix/overdrive/fog_2": [
+  "pneumatic/suction_vent_01"
+ ],
+ "mix/overdrive/fog_3": [
+  "hydraulic/loader_relief_01"
+ ],
+ "mix/overdrive/lamps": [
+  "electric/lamps_power_up_01"
+ ],
+ "mix/overdrive/ir": [
+  "impact/metal_bang_03",
+  "space/tunnel_clap_01"
+ ],
+ "mix/overdrive/floor_fall_01": [
+  "foot/concrete_heavy_02",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_02",
+  "impact/on_concrete_03",
+  "impact/pipe_slap_01",
+  "impact/thump_low_13",
+  "percussion/bassdrum_hit_f_01",
+  "x/slap_water_2",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_fall_02": [
+  "foot/concrete_heavy_02",
+  "foot/concrete_heavy_03",
+  "foot/concrete_heavy_04",
+  "impact/on_concrete_02",
+  "impact/on_concrete_03",
+  "impact/pipe_slap_01",
+  "impact/thump_low_15",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_2",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement"
+ ],
+ "mix/overdrive/floor_fall_03": [
+  "foot/concrete_heavy_04",
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_02",
+  "impact/pipe_fist_04",
+  "impact/pipe_slap_01",
+  "impact/thump_low_11",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_1",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_fall_04": [
+  "foot/concrete_heavy_02",
+  "foot/concrete_heavy_03",
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/pipe_slap_01",
+  "impact/thump_low_13",
+  "x/slap_water_1",
+  "x/slap_water_3",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_part_01": [
+  "impact/concrete_slam_02",
+  "impact/on_concrete_02",
+  "impact/on_concrete_05",
+  "impact/pipe_slap_01",
+  "impact/steel_on_steel_04",
+  "impact/thump_low_13",
+  "x/slap_water_1",
+  "x/slap_water_3"
+ ],
+ "mix/overdrive/floor_part_02": [
+  "foot/concrete_heavy_02",
+  "impact/concrete_slam_01",
+  "impact/disk_bang_04",
+  "impact/on_concrete_03",
+  "impact/on_concrete_05",
+  "impact/pipe_slap_01",
+  "x/slap_water_2",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_part_03": [
+  "foot/concrete_heavy_04",
+  "impact/disk_bang_04",
+  "impact/on_concrete_02",
+  "impact/on_concrete_08",
+  "impact/pipe_slap_01",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_3",
+  "x/slap_water_5"
+ ],
+ "mix/overdrive/floor_part_04": [
+  "foot/concrete_heavy_03",
+  "impact/on_concrete_03",
+  "impact/on_concrete_06",
+  "impact/on_concrete_08",
+  "impact/pipe_fist_04",
+  "impact/pipe_slap_01",
+  "x/slap_water_2",
+  "x/splash_cement"
+ ],
+ "mix/overdrive/floor_part_05": [
+  "foot/concrete_heavy_04",
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_06",
+  "impact/pipe_slap_01",
+  "impact/steel_on_steel_04",
+  "x/slap_water_1",
+  "x/slap_water_5"
+ ],
+ "mix/overdrive/floor_slam_01": [
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_03",
+  "impact/pipe_fist_04",
+  "impact/pipe_slap_01",
+  "impact/thump_low_13",
+  "x/slap_water_1",
+  "x/slap_water_2",
+  "x/slap_water_3",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_slam_02": [
+  "foot/concrete_heavy_03",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_02",
+  "impact/pipe_slap_01",
+  "impact/thump_low_06",
+  "impact/thump_low_13",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_slam_03": [
+  "foot/concrete_heavy_02",
+  "foot/concrete_heavy_04",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_02",
+  "impact/pipe_slap_01",
+  "impact/thump_low_13",
+  "percussion/bassdrum_hit_f_01",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_slam_04": [
+  "foot/concrete_heavy_02",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_03",
+  "impact/pipe_slap_01",
+  "impact/thump_low_15",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_2",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_slam_05": [
+  "foot/concrete_heavy_04",
+  "impact/concrete_slam_01",
+  "impact/pipe_fist_04",
+  "impact/pipe_slap_01",
+  "impact/thump_low_11",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_wall_01": [
+  "impact/car_door_02",
+  "x/radiator_spoons",
+  "x/slap_water_1"
+ ],
+ "mix/overdrive/floor_wall_02": [
+  "impact/door_slam_02",
+  "x/radiator_spoons",
+  "x/splash_water"
+ ],
+ "mix/overdrive/floor_wall_03": [
+  "impact/dumpster_01",
+  "x/radiator_spoons",
+  "x/slap_water_3"
+ ],
+ "mix/overdrive/floor_wall_04": [
+  "impact/car_hood_01",
+  "x/radiator_spoons",
+  "x/slap_water_2"
+ ]
+}

@@ -1,0 +1,5 @@
+{
+  "mass": 420,
+  "materials": {"head": "steel", "body": "steel", "legs": "steel", "fist": "steel", "foot": "rubber", "bare": "frame"},
+  "slots": {"armour": "armour.volt", "armour_block": "armour.volt.block", "body": "body.volt", "loose": "loose.volt", "signature_charge": "signature.volt.charge", "signature_release": "signature.volt.release", "signature_hit": "signature.volt.hit", "signature_block": "signature.volt.block"}
+}

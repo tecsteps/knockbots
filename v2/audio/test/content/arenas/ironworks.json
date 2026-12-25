@@ -1,0 +1,52 @@
+{
+ "floor": "steel",
+ "loops": [
+  {
+   "id": "air",
+   "clip": "neutral/loop_air",
+   "gain": -6,
+   "attack": 0.6,
+   "release": 0.6,
+   "xfade": 0.5
+  },
+  {
+   "id": "creaks",
+   "mode": "scatter",
+   "sound": "place.creak",
+   "every": 6,
+   "gap": 2,
+   "at": [
+    0,
+    6,
+    -12,
+    16
+   ]
+  }
+ ],
+ "reverb": {
+  "level": -9,
+  "rt60": 2.8,
+  "damping": 0.4,
+  "predelay": 25,
+  "early": [
+   {
+    "ms": 28,
+    "db": -6,
+    "pan": -0.7,
+    "lowpass": 4500
+   },
+   {
+    "ms": 41,
+    "db": -7,
+    "pan": 0.7,
+    "lowpass": 4000
+   },
+   {
+    "ms": 63,
+    "db": -9,
+    "pan": 0,
+    "lowpass": 3000
+   }
+  ]
+ }
+}

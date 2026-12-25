@@ -1,0 +1,1625 @@
+{
+ "mix/victory/anubis/ball": [
+  "impact/brake_drum_01",
+  "impact/on_concrete_01",
+  "impact/on_concrete_02",
+  "impact/on_concrete_03",
+  "impact/thump_low_13"
+ ],
+ "mix/victory/anubis/block": [
+  "foot/gravel_step_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_02",
+  "scrape/rock_01"
+ ],
+ "mix/victory/anubis/catch_1": [
+  "bell/temple_otagi_01",
+  "foot/gravel_step_01",
+  "impact/on_concrete_01"
+ ],
+ "mix/victory/anubis/catch_2": [
+  "bell/temple_otagi_02",
+  "foot/gravel_step_01",
+  "impact/on_concrete_02"
+ ],
+ "mix/victory/anubis/deep": [
+  "foot/gravel_step_01",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_01",
+  "impact/on_concrete_03"
+ ],
+ "mix/victory/anubis/draw": [
+  "foot/gravel_step_01",
+  "scrape/rock_01"
+ ],
+ "mix/victory/anubis/ear_1": [
+  "impact/angle_iron_01",
+  "impact/on_concrete_01",
+  "ratchet/wrench_click_04"
+ ],
+ "mix/victory/anubis/ear_2": [
+  "impact/angle_iron_02",
+  "impact/on_concrete_02",
+  "ratchet/wrench_click_05"
+ ],
+ "mix/victory/anubis/ear_3": [
+  "impact/angle_iron_01",
+  "impact/on_concrete_03",
+  "ratchet/wrench_click_06"
+ ],
+ "mix/victory/anubis/grain": [
+  "impact/jar_bang_02",
+  "impact/jar_bang_03"
+ ],
+ "mix/victory/anubis/leaf_1": [
+  "impact/angle_iron_01",
+  "impact/on_concrete_01"
+ ],
+ "mix/victory/anubis/leaf_2": [
+  "impact/angle_iron_02",
+  "impact/brake_disc_02",
+  "impact/on_concrete_02"
+ ],
+ "mix/victory/anubis/leaf_3": [
+  "impact/angle_iron_01",
+  "impact/angle_iron_02",
+  "impact/on_concrete_03"
+ ],
+ "mix/victory/anubis/leaf_4": [
+  "impact/angle_iron_02",
+  "impact/brake_disc_01",
+  "impact/on_concrete_01"
+ ],
+ "mix/victory/anubis/leaf_5": [
+  "impact/angle_iron_01",
+  "impact/on_concrete_02",
+  "impact/steel_bundle_01"
+ ],
+ "mix/victory/anubis/leaf_6": [
+  "impact/angle_iron_02",
+  "impact/brake_drum_05",
+  "impact/on_concrete_03"
+ ],
+ "mix/victory/anubis/leafring": [
+  "impact/brake_disc_01",
+  "impact/clank_02",
+  "impact/clank_06",
+  "impact/on_concrete_03"
+ ],
+ "mix/victory/anubis/lock": [
+  "impact/on_concrete_02",
+  "impact/thump_low_02",
+  "scrape/rock_01"
+ ],
+ "mix/victory/anubis/plates_1": [
+  "bell/temple_otagi_02",
+  "bell/temple_otagi_03",
+  "impact/on_concrete_01"
+ ],
+ "mix/victory/anubis/plates_2": [
+  "bell/temple_otagi_03",
+  "bell/temple_otagi_04",
+  "impact/on_concrete_02"
+ ],
+ "mix/victory/anubis/pour": [
+  "foot/gravel_step_01"
+ ],
+ "mix/victory/anubis/ring": [
+  "bell/temple_daedeoksa_01",
+  "bell/temple_daedeoksa_02",
+  "impact/on_concrete_02"
+ ],
+ "mix/victory/anubis/shut": [
+  "bell/temple_otagi_04",
+  "impact/on_concrete_01",
+  "impact/thump_low_05"
+ ],
+ "mix/victory/anubis/sink": [
+  "foot/gravel_step_01",
+  "impact/on_concrete_01",
+  "scrape/rock_01"
+ ],
+ "mix/victory/anubis/thinring": [
+  "bell/hand_nepal_01"
+ ],
+ "mix/victory/anubis/tremble": [
+  "bell/temple_coins_01"
+ ],
+ "mix/victory/anubis/trickle_1": [
+  "foot/gravel_step_01"
+ ],
+ "mix/victory/anubis/trickle_2": [
+  "foot/gravel_step_01"
+ ],
+ "mix/victory/brass/bell": [
+  "bell/hiroshima_peace_01",
+  "impact/barrel_boom_01",
+  "impact/steel_on_steel_04",
+  "impact/thump_low_02"
+ ],
+ "mix/victory/brass/belly_1": [
+  "impact/barrel_drum_01",
+  "impact/pot_dull_01",
+  "impact/thump_low_02"
+ ],
+ "mix/victory/brass/belly_2": [
+  "impact/barrel_hit_02",
+  "impact/pot_dull_01",
+  "impact/thump_low_05"
+ ],
+ "mix/victory/brass/belly_3": [
+  "impact/barrel_drum_04",
+  "impact/pot_dull_01",
+  "impact/thump_low_01"
+ ],
+ "mix/victory/brass/belly_4": [
+  "impact/barrel_hit_05",
+  "impact/pot_dull_01",
+  "impact/thump_low_09"
+ ],
+ "mix/victory/brass/belly_5": [
+  "impact/barrel_drum_06",
+  "impact/pot_dull_01",
+  "impact/thump_low_13"
+ ],
+ "mix/victory/brass/belly_6": [
+  "impact/barrel_hit_04",
+  "impact/pot_dull_01",
+  "impact/thump_low_02"
+ ],
+ "mix/victory/brass/belly_7": [
+  "impact/barrel_drum_05",
+  "impact/pot_dull_01",
+  "impact/thump_low_05"
+ ],
+ "mix/victory/brass/belly_8": [
+  "impact/barrel_hit_06",
+  "impact/pot_dull_01",
+  "impact/thump_low_01"
+ ],
+ "mix/victory/brass/boom": [
+  "blast/howitzer_02",
+  "impact/barrel_boom_02",
+  "impact/metal_boom_01",
+  "impact/thump_low_05",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04"
+ ],
+ "mix/victory/brass/chuff_1": [
+  "pneumatic/exhaust_vent_01",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_2": [
+  "pneumatic/exhaust_vent_04",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_3": [
+  "pneumatic/exhaust_vent_06",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_4": [
+  "pneumatic/exhaust_vent_08",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_5": [
+  "pneumatic/exhaust_vent_02",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_6": [
+  "pneumatic/exhaust_vent_09",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_7": [
+  "pneumatic/exhaust_vent_01",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_8": [
+  "pneumatic/exhaust_vent_04",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_9": [
+  "pneumatic/exhaust_vent_06",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_big_1": [
+  "pneumatic/exhaust_vent_01",
+  "pneumatic/exhaust_vent_08",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/chuff_big_2": [
+  "pneumatic/exhaust_vent_02",
+  "pneumatic/exhaust_vent_04",
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04",
+  "steam/loco_start_02"
+ ],
+ "mix/victory/brass/clank_1": [
+  "impact/barrel_hit_08",
+  "impact/clank_02",
+  "impact/thump_low_01"
+ ],
+ "mix/victory/brass/clank_2": [
+  "impact/barrel_hit_08",
+  "impact/clank_06",
+  "impact/thump_low_09"
+ ],
+ "mix/victory/brass/clap_1": [
+  "impact/barrel_drum_02",
+  "impact/brake_drum_01",
+  "impact/steel_on_steel_05"
+ ],
+ "mix/victory/brass/clap_2": [
+  "impact/barrel_drum_03",
+  "impact/brake_drum_02",
+  "impact/steel_on_steel_06"
+ ],
+ "mix/victory/brass/clap_3": [
+  "impact/barrel_drum_04",
+  "impact/brake_drum_03",
+  "impact/steel_on_steel_07"
+ ],
+ "mix/victory/brass/crackle": [
+  "fire/furnace_roar_01",
+  "fire/hot_steel_on_wood_01"
+ ],
+ "mix/victory/brass/crank_1": [
+  "impact/thump_low_02",
+  "motor/crank_machine_01",
+  "pneumatic/exhaust_vent_04",
+  "ratchet/hoist_pawl_01"
+ ],
+ "mix/victory/brass/crank_2": [
+  "impact/thump_low_05",
+  "motor/crank_machine_02",
+  "pneumatic/exhaust_vent_05",
+  "ratchet/hoist_pawl_01"
+ ],
+ "mix/victory/brass/crank_3": [
+  "impact/thump_low_01",
+  "motor/crank_machine_01",
+  "pneumatic/exhaust_vent_06",
+  "ratchet/hoist_pawl_01"
+ ],
+ "mix/victory/brass/exhale": [
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04"
+ ],
+ "mix/victory/brass/knock_1": [
+  "glass/clink_01",
+  "impact/pot_dull_01",
+  "impact/steel_on_steel_03"
+ ],
+ "mix/victory/brass/knock_2": [
+  "glass/clink_01",
+  "impact/pot_dull_01",
+  "impact/steel_on_steel_03"
+ ],
+ "mix/victory/brass/leak": [
+  "steam/burst_06"
+ ],
+ "mix/victory/brass/needle": [
+  "mechanism/lock_01",
+  "spring/scissor_spring_02",
+  "steam/burst_06"
+ ],
+ "mix/victory/brass/pat_1": [
+  "foot/concrete_heavy_03",
+  "impact/barrel_drum_01"
+ ],
+ "mix/victory/brass/pat_2": [
+  "foot/concrete_heavy_03",
+  "impact/barrel_drum_03"
+ ],
+ "mix/victory/brass/pat_3": [
+  "foot/concrete_heavy_03",
+  "impact/barrel_drum_05"
+ ],
+ "mix/victory/brass/pfff": [
+  "steam/burst_06",
+  "steam/burst_08",
+  "steam/hiss_04"
+ ],
+ "mix/victory/brass/plug": [
+  "impact/clank_04",
+  "impact/hollow_thud_02",
+  "pneumatic/hose_coupler_01",
+  "steam/silo_release_02"
+ ],
+ "mix/victory/brass/rivet": [
+  "debris/ringing_clicks_02",
+  "debris/ringing_clicks_03",
+  "debris/ringing_clicks_04",
+  "debris/ringing_clicks_05",
+  "impact/steel_on_steel_06",
+  "steam/silo_release_01"
+ ],
+ "mix/victory/brass/rub_1": [
+  "scrape/disk_on_concrete_02"
+ ],
+ "mix/victory/brass/rub_2": [
+  "scrape/disk_on_concrete_01"
+ ],
+ "mix/victory/brass/servo_1": [
+  "hydraulic/loader_bucket_01",
+  "impact/hollow_thud_02",
+  "pneumatic/exhaust_vent_03"
+ ],
+ "mix/victory/brass/servo_2": [
+  "hydraulic/loader_bucket_01",
+  "impact/hollow_thud_02",
+  "pneumatic/exhaust_vent_04"
+ ],
+ "mix/victory/brass/shriek_1": [
+  "steam/burst_06",
+  "steam/loco_close_01"
+ ],
+ "mix/victory/brass/shriek_2": [
+  "steam/burst_06",
+  "steam/loco_close_01"
+ ],
+ "mix/victory/brass/shriek_3": [
+  "steam/burst_06",
+  "steam/loco_close_01"
+ ],
+ "mix/victory/brass/tick_1": [
+  "debris/ringing_clicks_01"
+ ],
+ "mix/victory/brass/tick_2": [
+  "debris/ringing_clicks_06"
+ ],
+ "mix/victory/brass/tick_3": [
+  "debris/ringing_clicks_07"
+ ],
+ "mix/victory/brass/whistle_L": [
+  "steam/burst_06",
+  "steam/whistle_chime_01"
+ ],
+ "mix/victory/brass/whistle_R": [
+  "steam/burst_06",
+  "steam/whistle_chime_01"
+ ],
+ "mix/victory/brass/whistle_out": [
+  "steam/burst_06",
+  "steam/loco_close_01"
+ ],
+ "mix/victory/echo/air_out": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/bump": [
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "impact/thump_low_01",
+  "spring/scissor_spring_03"
+ ],
+ "mix/victory/echo/choke": [
+  "generated/titan_echo_moves",
+  "pneumatic/hose_coupler_02"
+ ],
+ "mix/victory/echo/clap_1": [
+  "generated/titan_echo_moves",
+  "impact/box_hit_01",
+  "impact/clank_04"
+ ],
+ "mix/victory/echo/clap_2": [
+  "generated/titan_echo_moves",
+  "impact/box_hit_04",
+  "impact/clank_05"
+ ],
+ "mix/victory/echo/clap_3": [
+  "generated/titan_echo_moves",
+  "impact/box_hit_01",
+  "impact/clank_06"
+ ],
+ "mix/victory/echo/creak_1": [
+  "spring/scissor_spring_05"
+ ],
+ "mix/victory/echo/creak_2": [
+  "spring/scissor_spring_05"
+ ],
+ "mix/victory/echo/flop_1": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/flop_2": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/pop": [
+  "generated/titan_echo_moves",
+  "pneumatic/hose_coupler_03"
+ ],
+ "mix/victory/echo/puff_1": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/puff_2": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/rubber_1": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/rubber_2": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/rubber_3": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/rubber_4": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/rubber_5": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/rubber_6": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/rubber_7": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/rubber_8": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/echo/spring_1": [
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "spring/scissor_spring_01"
+ ],
+ "mix/victory/echo/spring_2": [
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "spring/scissor_spring_02"
+ ],
+ "mix/victory/echo/spring_3": [
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "spring/scissor_spring_03"
+ ],
+ "mix/victory/echo/spring_4": [
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "spring/scissor_spring_04"
+ ],
+ "mix/victory/echo/spring_5": [
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "spring/scissor_spring_05"
+ ],
+ "mix/victory/echo/squeak_1": [
+  "stress/braking_metal_01"
+ ],
+ "mix/victory/echo/squeak_2": [
+  "stress/braking_metal_01"
+ ],
+ "mix/victory/echo/squeak_3": [
+  "stress/braking_metal_01"
+ ],
+ "mix/victory/echo/tss": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/frost/breath_1": [
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_05",
+  "ice/crack_08",
+  "steam/hiss_02"
+ ],
+ "mix/victory/frost/breath_2": [
+  "ice/crack_02",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/crack_09",
+  "steam/hiss_02"
+ ],
+ "mix/victory/frost/clap": [
+  "impact/hollow_thud_01",
+  "impact/steel_on_steel_03",
+  "steam/burst_08"
+ ],
+ "mix/victory/frost/crackle_1": [
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/crack_09"
+ ],
+ "mix/victory/frost/crackle_2": [
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/crack_05",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/crack_09"
+ ],
+ "mix/victory/frost/creak_1": [
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/crack_09"
+ ],
+ "mix/victory/frost/creak_2": [
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/crack_05",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/crack_09"
+ ],
+ "mix/victory/frost/creak_3": [
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_05",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/crack_09"
+ ],
+ "mix/victory/frost/door": [
+  "impact/angle_iron_02",
+  "impact/car_door_02"
+ ],
+ "mix/victory/frost/drip": [
+  "airtool/chisel_start_06",
+  "glass/clink_01"
+ ],
+ "mix/victory/frost/fog": [
+  "ice/crack_02",
+  "ice/crack_04",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/crack_09",
+  "impact/angle_iron_01",
+  "steam/burst_06"
+ ],
+ "mix/victory/frost/inhale": [
+  "pneumatic/suction_vent_01"
+ ],
+ "mix/victory/frost/knock_1": [
+  "airtool/chisel_start_08",
+  "ice/crack_05",
+  "impact/hollow_thud_01"
+ ],
+ "mix/victory/frost/knock_2": [
+  "airtool/chisel_start_06",
+  "ice/crack_06",
+  "impact/hollow_thud_02"
+ ],
+ "mix/victory/frost/knock_3": [
+  "airtool/chisel_start_05",
+  "ice/crack_07",
+  "impact/hollow_thud_03"
+ ],
+ "mix/victory/frost/line": [
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/crack_05",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/crack_09",
+  "steam/hiss_02"
+ ],
+ "mix/victory/frost/off": [
+  "ice/crack_03",
+  "ice/crack_05",
+  "ice/crack_08",
+  "ice/crack_09",
+  "impact/steel_on_steel_05",
+  "pneumatic/compressor_cycle_01",
+  "steam/burst_01"
+ ],
+ "mix/victory/frost/patter": [
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/crack_05",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_08",
+  "ice/smash_02"
+ ],
+ "mix/victory/frost/scratch_1": [
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_04",
+  "ice/crack_05",
+  "scrape/disk_on_concrete_01"
+ ],
+ "mix/victory/frost/scratch_2": [
+  "ice/crack_02",
+  "ice/crack_05",
+  "ice/crack_09",
+  "scrape/disk_on_concrete_02"
+ ],
+ "mix/victory/frost/scratch_3": [
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_06",
+  "ice/crack_09",
+  "scrape/disk_on_concrete_03"
+ ],
+ "mix/victory/frost/stamp": [
+  "airtool/chisel_start_08",
+  "ice/crack_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_05",
+  "ice/crack_06",
+  "ice/crack_07",
+  "ice/crack_09",
+  "impact/hollow_thud_02",
+  "impact/thump_low_05"
+ ],
+ "mix/victory/frost/stop": [
+  "impact/angle_iron_01",
+  "impact/hollow_thud_02",
+  "impact/steel_on_steel_04",
+  "steam/silo_release_02"
+ ],
+ "mix/victory/frost/tick_1": [
+  "ice/crack_01",
+  "impact/box_hit_03"
+ ],
+ "mix/victory/frost/tick_2": [
+  "ice/crack_02",
+  "impact/box_hit_03"
+ ],
+ "mix/victory/frost/tick_3": [
+  "ice/crack_03",
+  "impact/box_hit_03"
+ ],
+ "mix/victory/frost/tick_4": [
+  "ice/crack_04",
+  "impact/box_hit_03"
+ ],
+ "mix/victory/frost/ting_1": [
+  "glass/clink_01",
+  "ice/crack_02",
+  "ice/crack_03",
+  "ice/crack_09"
+ ],
+ "mix/victory/frost/ting_2": [
+  "debris/ringing_clicks_02",
+  "ice/crack_05",
+  "ice/crack_07"
+ ],
+ "mix/victory/frost/ting_3": [
+  "glass/clink_01",
+  "ice/crack_03",
+  "ice/crack_06"
+ ],
+ "mix/victory/frost/ting_4": [
+  "debris/ringing_clicks_05",
+  "ice/crack_01",
+  "ice/crack_09"
+ ],
+ "mix/victory/frost/wheel_1": [
+  "ice/crack_03",
+  "ice/crack_07",
+  "ice/crack_08",
+  "mechanism/lead_screw_vise_01"
+ ],
+ "mix/victory/frost/wheel_2": [
+  "ice/crack_02",
+  "ice/crack_05",
+  "ice/crack_06",
+  "ice/crack_09",
+  "mechanism/lead_screw_vise_02"
+ ],
+ "mix/victory/frost/wipe": [
+  "scrape/disk_02",
+  "scrape/disk_on_concrete_03"
+ ],
+ "mix/victory/halo/breath": [
+  "jet/idle_01",
+  "steam/hiss_04"
+ ],
+ "mix/victory/halo/brush": [
+  "jet/idle_01",
+  "steam/hiss_04"
+ ],
+ "mix/victory/halo/fan_open": [
+  "glass/bottles_rattle_04",
+  "glass/bottles_rattle_05",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02"
+ ],
+ "mix/victory/halo/fan_shut_1": [
+  "glass/bottles_rattle_01",
+  "glass/bottles_rattle_03",
+  "glass/bottles_rattle_04",
+  "glass/bottles_rattle_05",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02"
+ ],
+ "mix/victory/halo/fan_shut_2": [
+  "glass/bottles_rattle_01",
+  "glass/bottles_rattle_03",
+  "glass/bottles_rattle_04",
+  "glass/bottles_rattle_05",
+  "impact/angle_iron_01",
+  "impact/angle_iron_02"
+ ],
+ "mix/victory/halo/feathers": [
+  "glass/bottles_rattle_01",
+  "glass/bottles_rattle_02",
+  "glass/bottles_rattle_03",
+  "glass/bottles_rattle_04",
+  "glass/bottles_rattle_05",
+  "sweep/stick_01",
+  "sweep/stick_02",
+  "sweep/stick_03"
+ ],
+ "mix/victory/halo/ring_set": [
+  "glass/clink_01",
+  "impact/angle_iron_01"
+ ],
+ "mix/victory/halo/ring_spin": [
+  "bell/singing_bowl_02",
+  "jet/idle_01",
+  "steam/hiss_04"
+ ],
+ "mix/victory/halo/ring_tilt": [
+  "bell/singing_bowl_02",
+  "impact/angle_iron_02"
+ ],
+ "mix/victory/halo/snap": [
+  "glass/bottles_rattle_02",
+  "spring/scissor_spring_04"
+ ],
+ "mix/victory/halo/stop": [
+  "impact/angle_iron_02",
+  "servo/lens_focus_07"
+ ],
+ "mix/victory/halo/stutter": [
+  "fire/forge_ignition_01",
+  "fire/forge_ignition_02",
+  "fire/forge_ignition_03"
+ ],
+ "mix/victory/halo/thrust": [
+  "jet/idle_01",
+  "steam/hiss_04"
+ ],
+ "mix/victory/halo/tick_1": [
+  "glass/bottles_rattle_01",
+  "impact/angle_iron_01"
+ ],
+ "mix/victory/halo/tick_2": [
+  "glass/bottles_rattle_04",
+  "impact/angle_iron_02"
+ ],
+ "mix/victory/halo/tick_3": [
+  "glass/bottles_rattle_05",
+  "impact/angle_iron_01"
+ ],
+ "mix/victory/halo/toe": [
+  "foot/stone_step_01",
+  "glass/bottles_rattle_04"
+ ],
+ "mix/victory/onyx/bent_1": [
+  "impact/sheet_hit_04",
+  "stress/metal_enclosure_01"
+ ],
+ "mix/victory/onyx/bent_2": [
+  "impact/sheet_hit_04",
+  "stress/metal_enclosure_01"
+ ],
+ "mix/victory/onyx/chain_1": [
+  "chain/rattle_01",
+  "impact/metal_bang_01"
+ ],
+ "mix/victory/onyx/chain_2": [
+  "chain/rattle_02",
+  "impact/hung_metal_01"
+ ],
+ "mix/victory/onyx/claw_1": [
+  "foot/gravel_step_01",
+  "impact/steel_on_steel_02",
+  "scrape/metal_strokes_01",
+  "scrape/on_stone_06"
+ ],
+ "mix/victory/onyx/claw_2": [
+  "foot/gravel_step_02",
+  "impact/steel_on_steel_03",
+  "scrape/knife_01",
+  "scrape/metal_strokes_01"
+ ],
+ "mix/victory/onyx/claw_3": [
+  "foot/gravel_step_03",
+  "impact/steel_on_steel_04",
+  "scrape/metal_strokes_01",
+  "scrape/on_stone_03"
+ ],
+ "mix/victory/onyx/cutroar": [
+  "fire/forge_ignition_02",
+  "impact/brake_drum_01",
+  "impact/hung_metal_05",
+  "impact/metal_bang_03"
+ ],
+ "mix/victory/onyx/drive": [
+  "foot/gravel_step_02",
+  "impact/concrete_slam_01",
+  "impact/hung_metal_04",
+  "impact/workshop_hammer_03"
+ ],
+ "mix/victory/onyx/embers_1": [
+  "fire/coal_01"
+ ],
+ "mix/victory/onyx/embers_2": [
+  "fire/coal_01"
+ ],
+ "mix/victory/onyx/in": [
+  "chain/rattle_01",
+  "pneumatic/suction_vent_01",
+  "scrape/metal_strokes_02"
+ ],
+ "mix/victory/onyx/low": [
+  "fire/coal_01",
+  "impact/brake_drum_03",
+  "impact/hung_metal_06"
+ ],
+ "mix/victory/onyx/open": [
+  "fire/coal_01",
+  "fire/forge_ignition_03",
+  "impact/brake_drum_04",
+  "impact/hung_metal_03"
+ ],
+ "mix/victory/onyx/out": [
+  "fire/coal_01",
+  "impact/hung_metal_01",
+  "steam/torch_flow_01"
+ ],
+ "mix/victory/onyx/plate": [
+  "chain/rattle_01",
+  "impact/hung_metal_07",
+  "impact/sheet_hit_04"
+ ],
+ "mix/victory/onyx/quench": [
+  "anvil/hot_steel_03",
+  "fire/coal_01",
+  "steam/burst_02",
+  "steam/quench_04"
+ ],
+ "mix/victory/onyx/seam_1": [
+  "anvil/hot_steel_01",
+  "impact/workshop_hammer_01",
+  "steam/silo_release_01"
+ ],
+ "mix/victory/onyx/seam_2": [
+  "anvil/hot_steel_02",
+  "impact/workshop_hammer_04",
+  "steam/silo_release_02"
+ ],
+ "mix/victory/onyx/seam_3": [
+  "anvil/hot_steel_03",
+  "impact/workshop_hammer_02",
+  "steam/silo_release_03"
+ ],
+ "mix/victory/onyx/seam_4": [
+  "anvil/hot_steel_01",
+  "impact/workshop_hammer_06",
+  "steam/silo_release_04"
+ ],
+ "mix/victory/onyx/steam_1": [
+  "steam/burst_01"
+ ],
+ "mix/victory/onyx/steam_2": [
+  "steam/silo_release_03"
+ ],
+ "mix/victory/onyx/steam_3": [
+  "steam/burst_07"
+ ],
+ "mix/victory/onyx/tap_1": [
+  "impact/metal_bang_01",
+  "impact/steel_on_steel_02"
+ ],
+ "mix/victory/onyx/tap_2": [
+  "impact/hung_metal_01",
+  "impact/steel_on_steel_03"
+ ],
+ "mix/victory/onyx/tap_3": [
+  "impact/hung_metal_07",
+  "impact/steel_on_steel_05"
+ ],
+ "mix/victory/onyx/tap_4": [
+  "impact/metal_bang_04",
+  "impact/steel_on_steel_03"
+ ],
+ "mix/victory/onyx/taut": [
+  "chain/drop_01",
+  "chain/drop_02",
+  "chain/rattle_02",
+  "impact/hung_metal_07"
+ ],
+ "mix/victory/onyx/tread_1": [
+  "chain/drop_01",
+  "impact/steel_on_steel_01",
+  "scrape/on_stone_01"
+ ],
+ "mix/victory/onyx/tread_2": [
+  "chain/drop_02",
+  "impact/brake_drum_02",
+  "scrape/on_stone_04"
+ ],
+ "mix/victory/onyx/tread_3": [
+  "chain/rattle_01",
+  "impact/angle_iron_01",
+  "scrape/on_stone_02"
+ ],
+ "mix/victory/onyx/tread_4": [
+  "chain/rattle_02",
+  "impact/steel_on_steel_08",
+  "scrape/on_stone_05"
+ ],
+ "mix/victory/onyx/tread_5": [
+  "chain/drop_01",
+  "impact/brake_disc_02",
+  "scrape/on_stone_03"
+ ],
+ "mix/victory/onyx/tread_6": [
+  "chain/drop_02",
+  "impact/steel_on_steel_06",
+  "scrape/on_stone_01"
+ ],
+ "mix/victory/ronin/breath": [
+  "percussion/bassdrum_rub10_01",
+  "steam/burst_04"
+ ],
+ "mix/victory/ronin/cloth": [
+  "chain/rattle_01",
+  "impact/pan_01",
+  "impact/pan_02",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/creak": [
+  "impact/pan_01",
+  "impact/pan_02",
+  "stress/closet_door_01"
+ ],
+ "mix/victory/ronin/draw": [
+  "scrape/knife_01",
+  "sweep/blade_01"
+ ],
+ "mix/victory/ronin/felt_1": [
+  "impact/pan_01",
+  "steam/hiss_02"
+ ],
+ "mix/victory/ronin/felt_2": [
+  "impact/pan_02",
+  "steam/hiss_02"
+ ],
+ "mix/victory/ronin/gears": [
+  "gear/cog_wheel_01"
+ ],
+ "mix/victory/ronin/grip": [
+  "impact/pan_02",
+  "mechanism/lock_03",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/hand": [
+  "impact/box_hit_02",
+  "impact/clank_05",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/kneel": [
+  "chain/rattle_01",
+  "foot/stone_step_01",
+  "impact/clank_02",
+  "impact/clank_05",
+  "impact/pan_01",
+  "impact/thump_low_02",
+  "steam/hiss_02"
+ ],
+ "mix/victory/ronin/pat_1": [
+  "impact/box_hit_01",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/pat_2": [
+  "impact/box_hit_03",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/pat_3": [
+  "impact/box_hit_02",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/pat_4": [
+  "impact/box_hit_04",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/pat_5": [
+  "impact/hollow_thud_02",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/pat_6": [
+  "impact/hollow_thud_03",
+  "percussion/bassdrum_rub10_01"
+ ],
+ "mix/victory/ronin/rattle": [
+  "chain/rattle_01",
+  "impact/clank_02",
+  "impact/clank_05",
+  "impact/pan_01",
+  "impact/pan_02"
+ ],
+ "mix/victory/ronin/scrape": [
+  "foot/gravel_step_01",
+  "foot/gravel_step_02",
+  "scrape/on_stone_06"
+ ],
+ "mix/victory/ronin/settle": [
+  "chain/rattle_01",
+  "foot/stone_step_02",
+  "impact/clank_02",
+  "impact/clank_05",
+  "impact/pan_01",
+  "impact/pan_02",
+  "impact/thump_low_09"
+ ],
+ "mix/victory/ronin/sheathe": [
+  "impact/box_hit_01",
+  "impact/lid_ring_02",
+  "mechanism/lock_03"
+ ],
+ "mix/victory/ronin/sigh": [
+  "steam/hiss_02"
+ ],
+ "mix/victory/ronin/stop": [
+  "impact/box_hit_03",
+  "impact/pan_01",
+  "ratchet/wrench_click_03"
+ ],
+ "mix/victory/ronin/strips_1": [
+  "chain/rattle_01",
+  "impact/clank_02",
+  "impact/pan_01",
+  "impact/pan_02"
+ ],
+ "mix/victory/ronin/strips_2": [
+  "chain/rattle_01",
+  "impact/clank_02",
+  "impact/clank_05",
+  "impact/pan_01",
+  "impact/pan_02"
+ ],
+ "mix/victory/ronin/swish_1": [
+  "sweep/blade_01",
+  "sweep/stick_01"
+ ],
+ "mix/victory/ronin/swish_2": [
+  "sweep/blade_01",
+  "sweep/stick_02"
+ ],
+ "mix/victory/ronin/tap_1": [
+  "foot/metal_step_01",
+  "impact/box_hit_01",
+  "impact/clank_05",
+  "impact/pan_01"
+ ],
+ "mix/victory/ronin/tap_2": [
+  "chain/rattle_01",
+  "foot/stone_step_01",
+  "impact/box_hit_02",
+  "impact/pan_01",
+  "impact/pan_02"
+ ],
+ "mix/victory/ronin/tap_3": [
+  "foot/metal_step_02",
+  "impact/box_hit_03",
+  "impact/clank_05",
+  "impact/pan_02"
+ ],
+ "mix/victory/ronin/tap_4": [
+  "chain/rattle_01",
+  "foot/stone_step_02",
+  "impact/box_hit_04",
+  "impact/pan_01",
+  "impact/pan_02"
+ ],
+ "mix/victory/ronin/tap_5": [
+  "chain/rattle_01",
+  "foot/concrete_step_01",
+  "impact/box_hit_01",
+  "impact/clank_02",
+  "impact/pan_01"
+ ],
+ "mix/victory/ronin/tap_6": [
+  "foot/concrete_step_02",
+  "impact/box_hit_02",
+  "impact/clank_02",
+  "impact/pan_01",
+  "impact/pan_02"
+ ],
+ "mix/victory/ronin/tick_1": [
+  "impact/pan_01",
+  "mechanism/lock_03"
+ ],
+ "mix/victory/ronin/tick_2": [
+  "impact/pan_02",
+  "mechanism/lock_05"
+ ],
+ "mix/victory/ronin/tick_3": [
+  "impact/pan_01",
+  "mechanism/lock_09"
+ ],
+ "mix/victory/ronin/wipe": [
+  "steam/hiss_02"
+ ],
+ "mix/victory/titan/beep_1": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/beep_2": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/beep_3": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/beep_4": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/boom_1": [
+  "foot/concrete_heavy_03",
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "impact/thump_low_02"
+ ],
+ "mix/victory/titan/boom_2": [
+  "foot/concrete_heavy_03",
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "impact/thump_low_05"
+ ],
+ "mix/victory/titan/boom_3": [
+  "foot/concrete_heavy_03",
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "impact/thump_low_01"
+ ],
+ "mix/victory/titan/clang": [
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "impact/thump_low_05"
+ ],
+ "mix/victory/titan/cough_1": [
+  "generated/titan_echo_moves",
+  "impact/thump_low_02"
+ ],
+ "mix/victory/titan/cough_2": [
+  "generated/titan_echo_moves",
+  "impact/thump_low_05"
+ ],
+ "mix/victory/titan/cough_3": [
+  "generated/titan_echo_moves",
+  "impact/thump_low_01"
+ ],
+ "mix/victory/titan/creak_1": [
+  "stress/closet_door_01"
+ ],
+ "mix/victory/titan/creak_2": [
+  "stress/closet_door_01"
+ ],
+ "mix/victory/titan/grip": [
+  "generated/titan_echo",
+  "mechanism/lock_07"
+ ],
+ "mix/victory/titan/hiss": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/hush": [
+  "generated/titan_echo",
+  "mechanism/lock_07"
+ ],
+ "mix/victory/titan/ping_1": [
+  "generated/titan_echo_moves",
+  "impact/clank_03",
+  "impact/clank_05"
+ ],
+ "mix/victory/titan/ping_2": [
+  "generated/titan_echo_moves",
+  "impact/clank_03",
+  "impact/clank_05"
+ ],
+ "mix/victory/titan/rattle": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/relay": [
+  "mechanism/lock_07",
+  "mechanism/toggle_switch_01"
+ ],
+ "mix/victory/titan/rev_1": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/rev_2": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/sigh": [
+  "generated/titan_echo_moves"
+ ],
+ "mix/victory/titan/thud": [
+  "generated/titan_echo",
+  "generated/titan_echo_moves",
+  "impact/thump_low_09"
+ ],
+ "mix/victory/titan/winch_down": [
+  "generated/titan_echo"
+ ],
+ "mix/victory/titan/winch_up": [
+  "generated/titan_echo"
+ ],
+ "mix/victory/viper/clack": [
+  "impact/gate_close_01",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_03",
+  "impact/sheet_hit_05",
+  "mechanism/lock_01",
+  "pneumatic/hose_coupler_03",
+  "steam/burst_03"
+ ],
+ "mix/victory/viper/claw": [
+  "impact/angle_iron_01",
+  "impact/on_concrete_04",
+  "scrape/on_stone_03"
+ ],
+ "mix/victory/viper/rib_1": [
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_03",
+  "impact/sheet_hit_05",
+  "mechanism/lock_01",
+  "pneumatic/hose_coupler_03",
+  "servo/scanner_01",
+  "spring/release_01",
+  "steam/burst_03"
+ ],
+ "mix/victory/viper/rib_2": [
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_03",
+  "impact/sheet_hit_05",
+  "mechanism/lock_01",
+  "pneumatic/hose_coupler_03",
+  "servo/scanner_01",
+  "spring/release_01",
+  "steam/burst_03"
+ ],
+ "mix/victory/viper/rib_3": [
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_03",
+  "impact/sheet_hit_05",
+  "mechanism/lock_01",
+  "pneumatic/hose_coupler_03",
+  "servo/scanner_01",
+  "spring/release_01",
+  "steam/burst_03"
+ ],
+ "mix/victory/viper/scrape_1": [
+  "scrape/knife_01"
+ ],
+ "mix/victory/viper/scrape_2": [
+  "scrape/on_stone_01"
+ ],
+ "mix/victory/viper/scrape_3": [
+  "scrape/knife_01"
+ ],
+ "mix/victory/viper/scrape_4": [
+  "scrape/on_stone_05"
+ ],
+ "mix/victory/viper/scrape_5": [
+  "scrape/knife_01"
+ ],
+ "mix/victory/viper/scratch": [
+  "scrape/disk_on_concrete_03",
+  "scrape/on_stone_06"
+ ],
+ "mix/victory/viper/servo_1": [
+  "mechanism/lock_05",
+  "servo/scanner_01"
+ ],
+ "mix/victory/viper/servo_2": [
+  "mechanism/lock_06",
+  "servo/scanner_01"
+ ],
+ "mix/victory/viper/servo_3": [
+  "mechanism/lock_07",
+  "servo/scanner_01"
+ ],
+ "mix/victory/viper/servos_down": [
+  "mechanism/lock_05",
+  "mechanism/lock_07",
+  "servo/scanner_01"
+ ],
+ "mix/victory/viper/smooth_1": [
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_03",
+  "impact/sheet_hit_05",
+  "servo/scanner_01",
+  "steam/hiss_02"
+ ],
+ "mix/victory/viper/smooth_2": [
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_03",
+  "impact/sheet_hit_05",
+  "servo/scanner_01",
+  "steam/hiss_02"
+ ],
+ "mix/victory/viper/tail": [
+  "foot/stone_step_01",
+  "impact/angle_iron_02",
+  "impact/sheet_hit_03"
+ ],
+ "mix/victory/viper/tap_1": [
+  "impact/angle_iron_02",
+  "ratchet/wrench_click_03"
+ ],
+ "mix/victory/viper/tap_2": [
+  "impact/angle_iron_02",
+  "ratchet/wrench_click_03"
+ ],
+ "mix/victory/viper/tap_3": [
+  "impact/angle_iron_02",
+  "ratchet/wrench_click_03"
+ ],
+ "mix/victory/volt/breath": [
+  "pneumatic/exhaust_vent_03",
+  "steam/hiss_04"
+ ],
+ "mix/victory/volt/clank_1": [
+  "impact/box_hit_01",
+  "impact/clank_01",
+  "impact/clank_05"
+ ],
+ "mix/victory/volt/clank_2": [
+  "impact/box_hit_04",
+  "impact/clank_04",
+  "impact/clank_07"
+ ],
+ "mix/victory/volt/clank_3": [
+  "impact/box_hit_01",
+  "impact/clank_02",
+  "impact/clank_06"
+ ],
+ "mix/victory/volt/clap_1": [
+  "foot/gravel_step_01",
+  "impact/box_hit_01",
+  "impact/steel_on_steel_02",
+  "steam/burst_07"
+ ],
+ "mix/victory/volt/clap_2": [
+  "foot/gravel_step_01",
+  "impact/box_hit_04",
+  "impact/steel_on_steel_03",
+  "steam/burst_07"
+ ],
+ "mix/victory/volt/clap_3": [
+  "foot/gravel_step_01",
+  "impact/box_hit_01",
+  "impact/steel_on_steel_05",
+  "steam/burst_07"
+ ],
+ "mix/victory/volt/exhale_1": [
+  "fan/extractor_01",
+  "impact/thump_low_02",
+  "steam/hiss_04"
+ ],
+ "mix/victory/volt/exhale_2": [
+  "fan/extractor_01",
+  "impact/thump_low_05",
+  "steam/hiss_04"
+ ],
+ "mix/victory/volt/exhale_3": [
+  "fan/extractor_01",
+  "impact/thump_low_01",
+  "steam/hiss_04"
+ ],
+ "mix/victory/volt/fans": [
+  "fan/ventilation_01"
+ ],
+ "mix/victory/volt/fists": [
+  "airtool/riveter_start_06",
+  "airtool/riveter_start_08",
+  "impact/clank_03",
+  "impact/clank_05",
+  "impact/hollow_thud_01",
+  "impact/tank_machine_03",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/flash_1": [
+  "electric/flash_charge_01",
+  "electric/spark_ignition_03",
+  "mechanism/shutter_01"
+ ],
+ "mix/victory/volt/flash_2": [
+  "electric/flash_charge_01",
+  "electric/spark_ignition_03",
+  "mechanism/shutter_01"
+ ],
+ "mix/victory/volt/flash_3": [
+  "electric/flash_charge_01",
+  "electric/spark_ignition_03",
+  "mechanism/shutter_01"
+ ],
+ "mix/victory/volt/inhale_1": [
+  "fan/extractor_01",
+  "steam/hiss_04"
+ ],
+ "mix/victory/volt/inhale_2": [
+  "fan/extractor_01",
+  "steam/hiss_04"
+ ],
+ "mix/victory/volt/kiss_1": [
+  "impact/clank_03",
+  "pneumatic/hose_coupler_02",
+  "pneumatic/hose_coupler_04"
+ ],
+ "mix/victory/volt/kiss_2": [
+  "impact/clank_04",
+  "pneumatic/hose_coupler_03",
+  "pneumatic/hose_coupler_05"
+ ],
+ "mix/victory/volt/knee": [
+  "airtool/riveter_start_05",
+  "airtool/riveter_start_07",
+  "impact/clank_07",
+  "impact/hollow_thud_01",
+  "impact/thump_low_05",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01",
+  "stress/closet_door_01"
+ ],
+ "mix/victory/volt/loser": [
+  "electric/spark_ignition_02",
+  "electric/spark_ignition_04",
+  "electric/spark_ignition_05",
+  "electric/weld_sparks_01"
+ ],
+ "mix/victory/volt/relay": [
+  "impact/box_hit_01",
+  "mechanism/lock_07",
+  "mechanism/toggle_switch_01"
+ ],
+ "mix/victory/volt/rub_1": [
+  "scrape/disk_on_concrete_01"
+ ],
+ "mix/victory/volt/rub_2": [
+  "scrape/disk_on_concrete_02"
+ ],
+ "mix/victory/volt/rub_3": [
+  "scrape/disk_on_concrete_01"
+ ],
+ "mix/victory/volt/servo_1": [
+  "airtool/riveter_start_05",
+  "airtool/riveter_start_07",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/servo_2": [
+  "airtool/riveter_start_06",
+  "airtool/riveter_start_08",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/servo_3": [
+  "airtool/riveter_start_05",
+  "airtool/riveter_start_07",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/servo_long_1": [
+  "airtool/riveter_start_06",
+  "airtool/riveter_start_08",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/servo_long_2": [
+  "airtool/riveter_start_05",
+  "airtool/riveter_start_07",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/servo_mid_1": [
+  "airtool/riveter_start_06",
+  "airtool/riveter_start_08",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/servo_mid_2": [
+  "airtool/riveter_start_05",
+  "airtool/riveter_start_07",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/servo_tiny_1": [
+  "airtool/riveter_start_06",
+  "airtool/riveter_start_08",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/servo_tiny_2": [
+  "airtool/riveter_start_05",
+  "airtool/riveter_start_07",
+  "impact/hollow_thud_01",
+  "motor/gantry_move_03",
+  "motor/industrial_whirr_01"
+ ],
+ "mix/victory/volt/sigh": [
+  "fan/extractor_01"
+ ],
+ "mix/victory/volt/slip": [
+  "scrape/disk_on_concrete_03",
+  "stress/braking_metal_01",
+  "water/mud_pool_01"
+ ],
+ "mix/victory/volt/stomp": [
+  "foot/concrete_heavy_03",
+  "impact/oil_tank_parts_02",
+  "impact/tank_machine_04",
+  "impact/thump_low_05"
+ ],
+ "mix/victory/volt/thud_1": [
+  "impact/tank_machine_02",
+  "impact/thump_low_09",
+  "spring/release_01"
+ ],
+ "mix/victory/volt/thud_2": [
+  "impact/tank_machine_03",
+  "impact/thump_low_13",
+  "spring/release_01"
+ ],
+ "mix/victory/volt/ting": [
+  "bell/hand_nepal_01",
+  "impact/brake_disc_02"
+ ]
+}

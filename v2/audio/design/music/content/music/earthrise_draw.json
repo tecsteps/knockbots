@@ -1,0 +1,33 @@
+{
+ "note": "draw: two bars and a chord that rings out; the calm layer fades in under its end, from the middle of the fifth bar",
+ "gain": 1,
+ "length": 8.571429,
+ "loopFrom": 3,
+ "stems": {
+  "base": [
+   "music/earthrise/draw",
+   "music/earthrise/base_start",
+   "music/earthrise/base_01",
+   "music/earthrise/base_02",
+   "music/earthrise/base_03",
+   "music/earthrise/base_04",
+   "music/earthrise/base_05",
+   "music/earthrise/base_06",
+   "music/earthrise/base_07",
+   "music/earthrise/base_08",
+   "music/earthrise/base_09",
+   "music/earthrise/base_10",
+   "music/earthrise/base_11",
+   "music/earthrise/base_12",
+   "music/earthrise/base_13",
+   "music/earthrise/base_14",
+   "music/earthrise/base_15",
+   "music/earthrise/base_16",
+   "music/earthrise/base_again"
+  ]
+ },
+ "beat": 0.5357143,
+ "direct": true,
+ "first": 9.642857,
+ "rise": 4.285714
+}

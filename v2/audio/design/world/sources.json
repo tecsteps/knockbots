@@ -1,0 +1,631 @@
+{
+ "forge_hammers": {
+  "title": "Luckhauser Straße, Remscheid-Lüttringhausen, Germany - Dirostahl",
+  "author": "Peter Stets",
+  "url": "https://archive.org/details/aporee_68068_78821",
+  "download": "https://archive.org/download/aporee_68068_78821/202516Di04151137DirostahlRemscheid.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_68068_78821",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "939b3993a2ff60116bb24de6d8bb3acb9cd13551",
+  "fetched_bytes_sha256": "0f12088a937061d33d40760cc95a62f74bd57c26d616abcd82458188f31e18e9",
+  "fetched_part": 14680064,
+  "excerpt_s": [
+   1.5,
+   43.0
+  ],
+  "sha256": "477f1f7d3bb3d664e88366e79c7364663130514e61a39b823956a6e78e420038"
+ },
+ "roof_vent": {
+  "title": "Jazminų g. 13 - Large air vent amidst droplets",
+  "author": "Marius Paulikas",
+  "url": "https://archive.org/details/aporee_52653_60164",
+  "download": "https://archive.org/download/aporee_52653_60164/LituanikosPastatoKiemasOroSiurblys.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_52653_60164",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "01567eb55674e14a2b7e48c9e13eb27f6df5e687",
+  "fetched_bytes_sha256": "fc1ba99e734a4f26e04dcb7c527d5ac099e66b6177d73443bcf26324cac4e69f",
+  "fetched_part": 14680064,
+  "excerpt_s": [
+   6.0,
+   66.0
+  ],
+  "sha256": "37724946208f165ed1df1ab6522f826d0740e622f979500aa2086545f778b758"
+ },
+ "jungle_day": {
+  "title": "Salto Horacio, Ruta Provincial 2, Misiones, Argentina - Daylight jungle",
+  "author": "Santiago Cáceres",
+  "url": "https://archive.org/details/aporee_55408_63311",
+  "download": "https://archive.org/download/aporee_55408_63311/Selvadeda3MoconMisiones.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_55408_63311",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "c67b8e568d2b6047447955a2bdc398c096b30cf7",
+  "fetched_bytes_sha256": "0e9724c8a6e38e939762e5080b4804cab30832d24f4a027ca157c4bdd64dc17e",
+  "fetched_part": 14680064,
+  "excerpt_s": [
+   0.5,
+   79.0
+  ],
+  "sha256": "d37f1c6b99e36f702c673ea56ed30ef471ffcbb3d0fb1149c08b4fc4e35d3cfd"
+ },
+ "jungle_fiji": {
+  "title": "Waterfall track, Abaca, Fidschi - Forest in Fiji in the morning",
+  "author": "matthias.feuersenger",
+  "url": "https://archive.org/details/aporee_53938_61659",
+  "download": "https://archive.org/download/aporee_53938_61659/20120605T210SoundscapeAbaca09Uhr10.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_53938_61659",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "325769960e516e62a9d0f2d69290d10afd59e7b2",
+  "fetched_bytes_sha256": "47a5ca05e4752015c62a8f0af2f28d3088f886f0a7a4af4bb13fcb9a86e62268",
+  "fetched_part": 14680064,
+  "excerpt_s": [
+   28.0,
+   150.0
+  ],
+  "sha256": "a215ee749ac17f3ea019d71a2d61b998578afd2d287da96b572d209cfc40212c"
+ },
+ "leaves_oak": {
+  "title": "Long Lane, Ackworth, West Yorkshire, UK - Strong wind in dry oak leaves",
+  "author": "RorySmith",
+  "url": "https://archive.org/details/aporee_26999_31125",
+  "download": "https://archive.org/download/aporee_26999_31125/Strongwindindryoakleaves.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_26999_31125",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "c21bbb2c57775d92c644158f48c1f30f719978c9",
+  "fetched_bytes_sha256": "d38c614015c22926643e785b0d70e21ccd5263ef8077a79d12b26c25957c5b7c",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   2.0,
+   60.0
+  ],
+  "sha256": "f575a6c7ecdeb2aba25b6b3d899f133be3b75122cdb1a883c97a630e9a40b474"
+ },
+ "shrine_meiji": {
+  "title": "1 Yoyogikamizonochō, Shibuya-ku, Tōkyō-to 151-0052, Япония - Meiji Shrine Gyoen 2",
+  "author": "lesniknn@gma...",
+  "url": "https://archive.org/details/aporee_32960_37864",
+  "download": "https://archive.org/download/aporee_32960_37864/0002020230.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_32960_37864",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "a25d98671d9a21de4720eb3f6308ccac160e1be5",
+  "fetched_bytes_sha256": "12c207aadc90f4157084165a5fd4838c808c0cc0b9878132f32d3b298dc43294",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   3.0,
+   62.0
+  ],
+  "sha256": "4fc1a1771c0ef9202d33da9a6fe74a4416a39ec142acdb0e72a9e0da8eaf020e"
+ },
+ "crickets_aso": {
+  "title": "Unnamed Road, Haru, Kikuchi, Kumamoto 861-1441, Japan - Mt. Aso Autumn Crickets",
+  "author": "thmsntt",
+  "url": "https://archive.org/details/aporee_52725_60237",
+  "download": "https://archive.org/download/aporee_52725_60237/thomasmartinnuttMtAsoAutumnCrickets.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_52725_60237",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "e11539100d1fa28bd8d88a62a91ba3ed2d76cdaf",
+  "fetched_bytes_sha256": "7f96cc36d85e2d5ae69f05329ca3364d29082a3a32ef6cb1185535ad02831fc8",
+  "fetched_part": 14680064,
+  "excerpt_s": [
+   1.0,
+   54.0
+  ],
+  "sha256": "2a67f319383aa56bd0d7480381a9970154bb195c387f31ef4fcc0ca8dcb8acca"
+ },
+ "station_contact_mic": {
+  "title": "Padbuožė, Lithuania, water pumping station",
+  "author": "alas23/sala",
+  "url": "https://archive.org/details/aporee_66188_76528",
+  "download": "https://archive.org/download/aporee_66188_76528/padbuozepumpstation1355.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_66188_76528",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "362ee77e5e057e4fccc1f9038acb33fd14fc6d16",
+  "fetched_bytes_sha256": "4a3764357ce713d75e854d5c895359003c9d6de9303aea98c54505df094bf4c9",
+  "fetched_part": 14680064,
+  "excerpt_s": [
+   1.0,
+   55.0
+  ],
+  "sha256": "ca882943a145189de55a1bd75a2d7994713d577481bd28e6c9ff2d1abe968123"
+ },
+ "bridge_engine": {
+  "title": "Siberiabrug, Kattendijkdok, 2030 Antwerpen, België - siberiabrug",
+  "author": "info",
+  "url": "https://archive.org/details/aporee_62026_71375",
+  "download": "https://archive.org/download/aporee_62026_71375/siberiabrug.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_62026_71375",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "8eafb7f121c09f44adb77ec9e071f1eca66ced2c",
+  "fetched_bytes_sha256": "a80217df85ba6b801fe89bb0c787140c930d04c2722d880b1a96d54c0b8be467",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   0.5,
+   95.0
+  ],
+  "sha256": "ef2d8d692be835ad37f72897872aac28063927d70ab3d49ac40d7ff15ae7bc1e"
+ },
+ "bridge_door": {
+  "title": "Mexicobruggen, Houtdok-Zuidkaai, 2030 Antwerpen, België - mexicobrug",
+  "author": "info",
+  "url": "https://archive.org/details/aporee_62028_71377",
+  "download": "https://archive.org/download/aporee_62028_71377/mexicobrug.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_62028_71377",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "fc2393fc014b78a0c59b4555458d717c7fde4897",
+  "fetched_bytes_sha256": "c775f6a9cb6240bb04ab29c76f8d269149ec803df7fd254496dc9ad0e1351a1d",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   0.0,
+   45.0
+  ],
+  "sha256": "8187b16a0b331ece16f8a3f4e0d4ca78c9aafb3d7cc32bb7e3f6673f0cec956b"
+ },
+ "gong_smiths": {
+  "title": "Gamelan Factory - Solo, Laban, Kec. Mojolaban, Kabupaten Sukoharjo, Jawa Tengah 57554, Indonésie - Gamelan Forge",
+  "author": "Xavier Vochelle",
+  "url": "https://archive.org/details/aporee_53801_61505",
+  "download": "https://archive.org/download/aporee_53801_61505/FabriquedeGamelan.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_53801_61505",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "d51b30c28b44a24c2fbcbdcd9bbb9731599772c1",
+  "fetched_bytes_sha256": "5c1c8d3933cfb5fb7656dafd3c4a92215fae8d2056bbdbc81eec597d0000b7d8",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   33.0,
+   59.5
+  ],
+  "sha256": "5eb79dd9d78b7b65336a1873398fe36986cb6120c94224f9b0424674254b68c7"
+ },
+ "boat_hull": {
+  "title": "Šlavantai, Lithuania - Metal boat swaying",
+  "author": "Marius Paulikas",
+  "url": "https://archive.org/details/aporee_49881_56890",
+  "download": "https://archive.org/download/aporee_49881_56890/MetalineValtisSlavantai2019628.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_49881_56890",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "33b1e1e76a7688096cf0363125749298866a4bcb",
+  "fetched_bytes_sha256": "02a460e8bd7bef881f9e614e043eab852f27163fad845d75d81dd6b3cdf60cd1",
+  "fetched_part": 41943040,
+  "excerpt_s": [
+   0.0,
+   95.0
+  ],
+  "sha256": "61b9b394aef79c7d7ac309f0b5f6410d5fc2bb8528b49959df4617024d46d64d"
+ },
+ "steel_geophone": {
+  "title": "Camberwell Submarine 25 Cormont Rd, London SE5 9RH - Camberwell Submarine",
+  "author": "Yiding Zhang",
+  "url": "https://archive.org/details/aporee_63922_73698",
+  "download": "https://archive.org/download/aporee_63922_73698/240412005Tr1.mp3",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_63922_73698",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "f430cf3a0ec524bca01247ac041349b4216ba672",
+  "fetched_bytes_sha256": "f2ff94d202a473c706909cce857fc247c4e83dff3e1bdf2f25937443a2968de8",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   26.0,
+   79.0
+  ],
+  "sha256": "0cb7b3d6e5373ac2b30f4a82c4498428814157dc01390c7334da5862338f9c71"
+ },
+ "jungle_fiji_b": {
+  "title": "Waterfall track, Abaca, Fidschi - Forest in Fiji in the morning",
+  "author": "matthias.feuersenger",
+  "url": "https://archive.org/details/aporee_53938_61659",
+  "download": "https://archive.org/download/aporee_53938_61659/20120605T210SoundscapeAbaca09Uhr10.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_53938_61659",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "325769960e516e62a9d0f2d69290d10afd59e7b2",
+  "fetched_bytes_sha256": "47a5ca05e4752015c62a8f0af2f28d3088f886f0a7a4af4bb13fcb9a86e62268",
+  "fetched_part": 14680064,
+  "excerpt_s": [
+   213.0,
+   311.0
+  ],
+  "sha256": "3cd2090a4b501f12caa8e04b2b9a9a3270ca99414b49e252d3a5ee8205f6530a"
+ },
+ "sub_shelter": {
+  "title": "island Vis, Croatia - abandoned submarine shelter",
+  "author": "Roberto Vodanović Čopor",
+  "url": "https://archive.org/details/aporee_58998_67705",
+  "download": "https://archive.org/download/aporee_58998_67705/abandonedsubmarineshelterislandVisCroatia.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_58998_67705",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "b848ba16418f54dfa68b26096e58e9eb5ef5cbf6",
+  "fetched_bytes_sha256": "6d612b87c7717d9849be000178b94a9110125be39bd82e217abf8f7ad6fc1870",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   17.5,
+   63.0
+  ],
+  "sha256": "0d950e0fce18d9efa6be80b44a2d730a6d425ece2bf5035fb8371ce3af1d7962"
+ },
+ "sub_base_rain": {
+  "title": "Base sous-marine de 1943, 44600 Saint-Nazaire, France - the rain in the submarine base of Saint-Nazaire",
+  "author": "ollivier.moreels",
+  "url": "https://archive.org/details/aporee_52327_59730",
+  "download": "https://archive.org/download/aporee_52327_59730/pluiesouslabase.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_52327_59730",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "8273f9e902f32ac2a096c5211fa6c8a97ff444f0",
+  "fetched_bytes_sha256": "e8c4aecbe0feaf17ab93429192c7cf729577b8b43236fae337d53dd881fee83c",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   4.0,
+   34.0
+  ],
+  "sha256": "1d605d6a7dfb8e05da1da97dda5e08cab6cef41e993a48590828891bb31c2c53"
+ },
+ "bunker_birds": {
+  "title": "Unnamed Road, 28777 Bremen, Germany - Valentin bunker, birds",
+  "author": "bradley.davies90",
+  "url": "https://archive.org/details/aporee_50175_57249",
+  "download": "https://archive.org/download/aporee_50175_57249/pigeonsbirdsValentin.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_50175_57249",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "d2afcce2a56013f8ee780db20f716f0636e00f59",
+  "fetched_bytes_sha256": "f8b1957aea880da62a5e56aead7d25bdc9d852c09861c6efa7ae1447efea1a5c",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   0.0,
+   42.0
+  ],
+  "sha256": "3feffce4b73333901cb344bb02ad30e1dff2468f4ccb002139e31f60b6fe949c"
+ },
+ "stream_ito": {
+  "title": "湯川, 伊東市, 静岡県, 414-0006, 日本 - Stream and Cicadas",
+  "author": "minatokodashima0173",
+  "url": "https://archive.org/details/aporee_69243_80489",
+  "download": "https://archive.org/download/aporee_69243_80489/2508090027.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_69243_80489",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "7c2249ce6a2e2b16777c3d491f97df8e8e32b08a",
+  "fetched_bytes_sha256": "767a467759d2a7d4eb6013e145b790d8fc01184df02b4934d722eba2ca467c5e",
+  "fetched_part": 41943040,
+  "excerpt_s": [
+   25.0,
+   58.0
+  ],
+  "sha256": "68e29afc7acb2c2a7afc98a811d4d566c81b651ff4a29d01f8bc49ac3c6d05f5"
+ },
+ "transformer": {
+  "title": "Weißwasser, Germany - Transformer 2– eletrical hum, spattering rain",
+  "author": "Peter Cusack",
+  "url": "https://archive.org/details/aporee_33859_38950",
+  "download": "https://archive.org/download/aporee_33859_38950/electricalhumbesidefoxesinrainedit.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_33859_38950",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "c702538b88c5a7d59fddace6e5947f1252bd8cb3",
+  "fetched_bytes_sha256": "65366797ba171650e301d4b6e9df81077618618378f8d3c7e3d03714ce73d3b6",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   0.0,
+   40.0
+  ],
+  "sha256": "a301c81f396c2758b01e86e4160bb1168d048e35e8cb00cb268d4308ae75a992"
+ },
+ "steelworks": {
+  "title": "1-chōme-3 Hibikimachi, Wakamatsu Ward, Kitakyushu, Fukuoka 808-0021, Japan - Meiji Steel Works",
+  "author": "thomasmartinnutt",
+  "url": "https://archive.org/details/aporee_52741_60256",
+  "download": "https://archive.org/download/aporee_52741_60256/wakamatsusteel.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_52741_60256",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "88c2045a5e8c197e57b54811f85e3a69ca2a97c7",
+  "fetched_bytes_sha256": "9244d04b7401810b494fee66286479097cad20a5155821848b6c525c7e9093fe",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   0.6,
+   178.0
+  ],
+  "sha256": "54911f0f351531cb7b641b2fdcea3ec73f790e655363935a916e4424d6368443"
+ },
+ "rail_yard_a": {
+  "title": "Overhead crane moving steel rails in the storage yard, Grenzstraße 69, 14774 Brandenburg an der Havel, Germany - Overhead crane moving steel rails in the storage yard",
+  "author": "Peter Cusack",
+  "url": "https://archive.org/details/aporee_66065_76378",
+  "download": "https://archive.org/download/aporee_66065_76378/0011240steelrailsmovedbyoverheadmagneticcraneedit.mp3",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_66065_76378",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "0aea955c4e89a6e50692eab7f34ea2b2c5d88b11",
+  "fetched_bytes_sha256": "99f5d43002fb6380e1960fe7bcaaabc034cc8da6004429825c03a8f657256670",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   0.0,
+   72.0
+  ],
+  "sha256": "fb1c6991390d85f81afc1377a0dd68aaf9362369fe5a86073cfd1d679d4a0dd8"
+ },
+ "rail_yard_b": {
+  "title": "Overhead crane moving steel rails in the storage yard, Grenzstraße 69, 14774 Brandenburg an der Havel, Germany - Overhead crane moving steel rails in the storage yard",
+  "author": "Peter Cusack",
+  "url": "https://archive.org/details/aporee_66065_76378",
+  "download": "https://archive.org/download/aporee_66065_76378/0011240steelrailsmovedbyoverheadmagneticcraneedit.mp3",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_66065_76378",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "0aea955c4e89a6e50692eab7f34ea2b2c5d88b11",
+  "fetched_bytes_sha256": "99f5d43002fb6380e1960fe7bcaaabc034cc8da6004429825c03a8f657256670",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   104.0,
+   198.0
+  ],
+  "sha256": "35dc866914f4e1b9cee0f6ae90d10f50e049f67d54d7c84375c949a7389a2944"
+ },
+ "rail_yard_c": {
+  "title": "Overhead crane moving steel rails in the storage yard, Grenzstraße 69, 14774 Brandenburg an der Havel, Germany - Overhead crane moving steel rails in the storage yard",
+  "author": "Peter Cusack",
+  "url": "https://archive.org/details/aporee_66065_76378",
+  "download": "https://archive.org/download/aporee_66065_76378/0011240steelrailsmovedbyoverheadmagneticcraneedit.mp3",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_66065_76378",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "0aea955c4e89a6e50692eab7f34ea2b2c5d88b11",
+  "fetched_bytes_sha256": "99f5d43002fb6380e1960fe7bcaaabc034cc8da6004429825c03a8f657256670",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   404.0,
+   450.0
+  ],
+  "sha256": "1c4169b8224a31d4030da5e15bd893e49489d8d77a1a8f849f62b35a5d065649"
+ },
+ "rail_yard_d": {
+  "title": "Overhead crane moving steel rails in the storage yard, Grenzstraße 69, 14774 Brandenburg an der Havel, Germany - Overhead crane moving steel rails in the storage yard",
+  "author": "Peter Cusack",
+  "url": "https://archive.org/details/aporee_66065_76378",
+  "download": "https://archive.org/download/aporee_66065_76378/0011240steelrailsmovedbyoverheadmagneticcraneedit.mp3",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_66065_76378",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "0aea955c4e89a6e50692eab7f34ea2b2c5d88b11",
+  "fetched_bytes_sha256": "99f5d43002fb6380e1960fe7bcaaabc034cc8da6004429825c03a8f657256670",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   504.0,
+   516.0
+  ],
+  "sha256": "81d0e6869805780f7807cc29a33dd609cb2092656da0b13274b252875e10352d"
+ },
+ "shipyard_far": {
+  "title": "Podstoczna, Młode Miasto, Śródmieście, Gdańsk, województwo pomorskie, 80-882, Polska - shipyard from a distance",
+  "author": "Krzysztof Topolski",
+  "url": "https://archive.org/details/aporee_67885_78577",
+  "download": "https://archive.org/download/aporee_67885_78577/shipyardfromadistance.mp3",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_67885_78577",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "f18ac4e3469e8be548a536c17189b6ac024c9432",
+  "fetched_bytes_sha256": "dad1defe561410489f5ad530a5754d7ebd470eb26b4f74625402c2b120f5ae52",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   28.0,
+   217.0
+  ],
+  "sha256": "93d82f606116a6c35a4952e81a7af661f30441bac045a951616b26cfaadf4508"
+ },
+ "shipyard_doors": {
+  "title": "Narzędziowców 037, Gdańsk, Polska - machines",
+  "author": "Krzysztof Topolski",
+  "url": "https://archive.org/details/aporee_67880_78572",
+  "download": "https://archive.org/download/aporee_67880_78572/machines20250526202033.mp3",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_67880_78572",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "ddb4e6b8ec29fce85fe173ef0e6fa09d2b02b233",
+  "fetched_bytes_sha256": "eff6af113a21c30f9d11f0831ef775585cb29af0ca1cff3f54576dc68fd0970e",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   98.0,
+   116.0
+  ],
+  "sha256": "a129f0acebdf31a172cdfa66cee6dd0155f154fd6b6e3f3c46f7702564e34625"
+ },
+ "estate_echo": {
+  "title": "Poznan, balcony - district holiday",
+  "author": "maciej janasik",
+  "url": "https://archive.org/details/aporee_10272_27480",
+  "download": "https://archive.org/download/aporee_10272_27480/lushfireworks.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_10272_27480",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "1d1067f6b808a53f76996c85d7d999bb3e1fb92a",
+  "fetched_bytes_sha256": "ac97485541778a6ca030f35c55fc696475a6a3e3295d543ee68fbe0ad60afee1",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   118.0,
+   124.5
+  ],
+  "sha256": "19ec6195d09f99849cd6917a7ce693f0cccbcceb475c0f02fb2356b72167d27c"
+ },
+ "field_bang": {
+  "title": "Chediston Hall farm, pea field, loud birdscarers, 8FXV+72 Halesworth, UK - Last bang of the day",
+  "author": "Peter Cusack",
+  "url": "https://archive.org/details/aporee_64960_75032",
+  "download": "https://archive.org/download/aporee_64960_75032/2407212116trafficatmoslastbangsoftodaydistgullsrooksplaneedit.mp3",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_64960_75032",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "b81e2e56750f06c8e6ae562a05cd7a308a3b61ee",
+  "fetched_bytes_sha256": "fec6c1b51e6b1ff36c8c279727a480c48bb2702f61e9fd26019e8de9684c31bb",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   10.0,
+   17.0
+  ],
+  "sha256": "e6329717912a698618076e780fce67d972f53974254417fcb709132c01bd76fa"
+ },
+ "castle_claps": {
+  "title": "Warszawa-Śródmieście, 01-001 Varsovie, Pologne - ECHOES museum",
+  "author": "jul@etwasdel...",
+  "url": "https://archive.org/details/aporee_13191_15423",
+  "download": "https://archive.org/download/aporee_13191_15423/warszawaECHOESmusee.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_13191_15423",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "622bbcde0233eb31c940c6b9edc8606181c567c4",
+  "fetched_bytes_sha256": "c21048c299c3b26469689c28f308939720f596c55eb6d94e937b724fa45ab060",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   13.0,
+   95.0
+  ],
+  "sha256": "72997f416b55bffd504451152aabb8e5c06e559a35f35817b1719f4e0b274603"
+ },
+ "cave_stones": {
+  "title": "Faris Caves, Kanopolis, Kansas - Inside the Main Cave",
+  "author": "Vince Hancock",
+  "url": "https://archive.org/details/aporee_38484_43990",
+  "download": "https://archive.org/download/aporee_38484_43990/FarrisCavesextract1533pm.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_38484_43990",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "0f9f6c13344c688974d47b6052d19d2ffb43377c",
+  "fetched_bytes_sha256": "cc9e431cbe329121ce6deb3a7ea7ad80c63241579d828a4fa5e81ee4a21d2771",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   112.0,
+   163.6
+  ],
+  "sha256": "f5553ee5fa4784c6a84aa3ace4f75a2ef5f695eb68c33042eab7cd3e79abeb12"
+ },
+ "lava_drips": {
+  "title": "Fujikawaguchiko, Yamanashi Prefecture, Japan - Wind cave Fujikawaguchiko drips",
+  "author": "Mike Blow",
+  "url": "https://archive.org/details/aporee_72102_84204",
+  "download": "https://archive.org/download/aporee_72102_84204/WindcaveFujikawaguchikodrips.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_72102_84204",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "88e8478a2e29a5871430a9f37bb680813d03c0ca",
+  "fetched_bytes_sha256": "2d79f0a5e331f6b7596985d8a781041fb7e20f6b0f91abf7ed552cd9e4f50bf0",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   0.0,
+   42.0
+  ],
+  "sha256": "8e1c027c0af5ba478dd49521b5cbd711b7118354041f5a4a6726f2d80381a7b0"
+ },
+ "miidera": {
+  "title": "Mii-dera",
+  "author": "chase_lynn@hotma...",
+  "url": "https://archive.org/details/aporee_31518_36212",
+  "download": "https://archive.org/download/aporee_31518_36212/54Miidera.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_31518_36212",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "e01b624cf55b5fa213b9048bcfecd9c55a3c8029",
+  "fetched_bytes_sha256": "dc16239550dfa3b8f6d0e96714b2b1ae4a0fd0eeabd3fa113bfbbcd533965650",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   19.0,
+   168.5
+  ],
+  "sha256": "a5b8f0448fab10580ee1b44b2355076f25bbe561023cb9b9bd208d3e26bb959f"
+ },
+ "phuquoc_bell": {
+  "title": "2276+W33, Unnamed, Road, Tp. Phú Quốc, Kiên Giang, Vietnam - Buddhist Temple Bell",
+  "author": "Martin Lauer",
+  "url": "https://archive.org/details/aporee_66215_76558",
+  "download": "https://archive.org/download/aporee_66215_76558/AnThoiChuaSngDuc.WAV",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_66215_76558",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "931cf6902fd2fff1b510349e387e56915919c261",
+  "fetched_bytes_sha256": "5b8b2fae1f648696227619f728882a3e5bc75bb37395c2f047692d528eddc55b",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   20.0,
+   74.0
+  ],
+  "sha256": "d4f1ff2e0782806c5f4e1d510d310da90c0841b186ae1ff38b9d777eeda536d0"
+ },
+ "tachiki_gongs": {
+  "title": "Tachiki Kannon Anyo-Ji - New Years Gongs at Tachiki Kannon",
+  "author": "Sam Moss",
+  "url": "https://archive.org/details/aporee_43031_49054",
+  "download": "https://archive.org/download/aporee_43031_49054/27JAN2019OtsuGongs.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_43031_49054",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "6697b92266d2c70231a48bb6291f59ea770cf944",
+  "fetched_bytes_sha256": "22c33c0ede21b495ea82332bb84f94c1e6e1d55882c7a52b3626d6ab2a66817b",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   84.0,
+   108.5
+  ],
+  "sha256": "7cdfdbd8fa1742cfee906e8fc12dce4c9a32005b961918b790d124f9d6b76bb5"
+ },
+ "shitennoji": {
+  "title": "Osaka, Tennōji district, Shitennoji Temple area - shrine procedure",
+  "author": "maciej janasik",
+  "url": "https://archive.org/details/aporee_17360_20205",
+  "download": "https://archive.org/download/aporee_17360_20205/temple2.mp3",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_17360_20205",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "f6fb06fa2d0e15ea3538b1e38c1e5fa71b51a4df",
+  "fetched_bytes_sha256": "3bc4b9ceddb2e1e13637117279fc3289f3f73b7536d8bcbdab0d227ff0ed2139",
+  "fetched_part": "whole file",
+  "excerpt_s": [
+   4.0,
+   54.0
+  ],
+  "sha256": "ac08903e5aca234c7d00463e28bdf6197d680cfaa46c710cec6e0e6ecaf4fdf6"
+ },
+ "ema_plaques": {
+  "title": "7-1 Miyaji Motomachi, Fukutsu, Fukuoka 811-3309, Japan - Ema Plaques",
+  "author": "thomasmartinnutt",
+  "url": "https://archive.org/details/aporee_66487_76878",
+  "download": "https://archive.org/download/aporee_66487_76878/woodenprayerboardsmiyajidakeMASTER.wav",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_66487_76878",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "5efd78b7be5d13bd0cb588ac97e066c52cbaea47",
+  "fetched_bytes_sha256": "2b2c9270bacd6e0ae59ac20ae6454c668ede9f36d9dc4d804c89ff984722a155",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   70.0,
+   109.0
+  ],
+  "sha256": "74d767d9101eab193a74db8326d20e5cb4ac083651f85f523e21d2a31dddc3b6"
+ },
+ "banners": {
+  "title": "7 Miyaji Motomachi, Fukutsu, Fukuoka 811-3309, Japan - Banners in Light Breeze at Miyajidake Shrine",
+  "author": "thmsntt",
+  "url": "https://archive.org/details/aporee_52726_60238",
+  "download": "https://archive.org/download/aporee_52726_60238/thomasmartinnuttBannersinLightBreezeatMiyajidakeShrine.wav",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "evidence": "field \"licenseurl\" of https://archive.org/metadata/aporee_52726_60238",
+  "retrieved": "2026-12-23",
+  "original_sha1_by_archive": "6979aa69dec39460354699469ceb051f2a13993a",
+  "fetched_bytes_sha256": "8579f39d11b542f6c5efe6831862ade980c43413776c149845a74cbcb40b9763",
+  "fetched_part": 31457280,
+  "excerpt_s": [
+   38.0,
+   100.0
+  ],
+  "sha256": "43e6777433448bc1e79f97de38fafc76aee3420b3eb4b9571780fa972732bddf"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "round.ready": {"bus": "impacts", "at": "center", "priority": 60, "max": 1, "note": "The barrier is wound up, faster and faster, and stops just before the start.", "duck": [{"bus": "ambience", "db": -8, "attack": 0.25, "hold": 2.4, "release": 1.0}, {"bus": "music", "db": -5, "attack": 0.25, "hold": 2.4, "release": 1.0}], "layers": [
+   {"clips": ["world/round/contactor_1", "world/round/contactor_2", "world/round/contactor_3", "world/round/contactor_4"], "gain": -3},
+   {"clips": ["world/round/lamps_hum"], "gain": -22, "delay": 0.12},
+   {"clips": ["world/round/winch_1", "world/round/winch_2", "world/round/winch_3"], "gain": -5, "delay": 0.45, "wet": 0.7, "pitchRange": [-0.6, 0.6]}
+ ] },
+ "round.start": {"bus": "impacts", "at": "center", "priority": 88, "max": 1, "note": "Only the latch and the air; the stroke itself belongs to the place (@arena.start).", "duck": [{"bus": "music", "db": -5, "attack": 0.01, "hold": 0.4, "release": 0.7}, {"bus": "ambience", "db": -12, "attack": 0.01, "hold": 0.9, "release": 2.2}], "layers": [
+   {"clips": ["world/round/pawl_1", "world/round/pawl_2", "world/round/pawl_3"], "gain": -9, "pitchRange": [-1, 1]},
+   {"clips": ["world/round/air_dump_1", "world/round/air_dump_2", "world/round/air_dump_3"], "gain": -22, "delay": 0.07, "pitchRange": [-1, 1]}
+ ] },
+ "round.clock": {"bus": "impacts", "at": "center", "priority": 70, "max": 3, "note": "At half speed the engine's clock second lasts two real seconds; the softer second beat fills the middle.", "duck": [{"bus": "ambience", "db": -7, "attack": 0.02, "hold": 0.18, "release": 0.5}, {"bus": "music", "db": -4, "attack": 0.02, "hold": 0.12, "release": 0.4}], "layers": [
+   {"clips": ["world/round/tick_1", "world/round/tick_2", "world/round/tick_3", "world/round/tick_4", "world/round/tick_5", "world/round/tick_6"], "gain": -8, "align": "hit", "wet": 0.6, "by": {"gain": {"param": "energy", "curve": [[0, -4], [1, 3]]}}},
+   {"clips": ["world/round/pawl_1", "world/round/pawl_2", "world/round/pawl_3"], "gain": -12, "wet": 0.6, "length": 0.16, "fadeOut": 0.05, "when": {"energy": [0.69, null]}},
+   {"clips": ["world/round/tick_1", "world/round/tick_2", "world/round/tick_3", "world/round/tick_4", "world/round/tick_5", "world/round/tick_6"], "gain": -14, "align": "hit", "pitch": -1.5, "delay": 1.0, "wet": 0.6}
+ ] },
+ "round.ko": {"bus": "impacts", "at": "center", "priority": 95, "max": 1, "note": "Plays under ko.hit (impacts) and @self.power_down (machines): the ground, the distance, the fans. The body of the hit is @arena.ko.", "duck": [{"bus": "music", "db": -14, "attack": 0.01, "hold": 0.9, "release": 1.2}, {"bus": "machines", "db": -6, "attack": 0.01, "hold": 0.4, "release": 0.8}, {"bus": "ambience", "db": -15, "attack": 0.01, "hold": 1.9, "release": 3}], "layers": [
+   {"clips": ["world/round/ko_body_1", "world/round/ko_body_2", "world/round/ko_body_3", "world/round/ko_body_4"], "gain": -7, "align": "hit", "pitchRange": [-0.7, 0.7], "gainRange": [-1, 0]},
+   {"clips": ["world/round/ko_far_1", "world/round/ko_far_2", "world/round/ko_far_3", "world/round/ko_far_4"], "gain": -10, "delay": 0.05, "delayRange": [0, 0.05], "pitchRange": [-1, 0.5]},
+   {"clips": ["world/round/power_down_1", "world/round/power_down_2"], "gain": -19, "delay": 0.25, "pitchRange": [-0.7, 0.7]}
+ ] },
+ "round.end": {"bus": "impacts", "at": "center", "priority": 90, "max": 1, "duck": [{"bus": "music", "db": -8, "attack": 0.01, "hold": 0.6, "release": 1}, {"bus": "ambience", "db": -8, "attack": 0.01, "hold": 0.6, "release": 1.5}], "layers": [
+   {"clips": ["world/round/contactor_1", "world/round/contactor_2", "world/round/contactor_3", "world/round/contactor_4"], "gain": -1, "pitch": -2},
+   {"clips": ["world/round/power_down_1", "world/round/power_down_2"], "gain": -14, "delay": 0.1}
+ ] },
+ "round.result": {"note": "Only for an arena without its own result.", "bus": "impacts", "at": "center", "priority": 55, "max": 1, "layers": [
+   {"clips": ["world/ui/clamp_1", "world/ui/clamp_2", "world/ui/clamp_3"], "gain": -7, "pitch": -3, "pitchRange": [-0.7, 0.7]},
+   {"clips": ["world/round/contactor_1", "world/round/contactor_2", "world/round/contactor_3", "world/round/contactor_4"], "gain": -10, "delay": 0.11, "pitchRange": [-0.7, 0.7]}
+ ] }
+}

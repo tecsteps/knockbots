@@ -1,0 +1,27 @@
+{
+ "note": "100 bpm, 60 bars; the first 4 are an introduction, the other 56 repeat every 134.4 s",
+ "gain": 1,
+ "length": 9.6,
+ "loopFrom": 2,
+ "stems": {
+  "base": [
+   "music/menu/base_start",
+   "music/menu/base_01",
+   "music/menu/base_02",
+   "music/menu/base_03",
+   "music/menu/base_04",
+   "music/menu/base_05",
+   "music/menu/base_06",
+   "music/menu/base_07",
+   "music/menu/base_08",
+   "music/menu/base_09",
+   "music/menu/base_10",
+   "music/menu/base_11",
+   "music/menu/base_12",
+   "music/menu/base_13",
+   "music/menu/base_14",
+   "music/menu/base_again"
+  ]
+ },
+ "beat": 0.6
+}

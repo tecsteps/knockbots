@@ -1,0 +1,607 @@
+{
+ "volt/*": {
+  "kbps": 56
+ },
+ "volt/idle": {
+  "trim": false,
+  "kbps": 48
+ },
+ "volt/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "volt/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "volt/arm": {
+  "trim": false,
+  "kbps": 48
+ },
+ "volt/leg": {
+  "trim": false,
+  "kbps": 48
+ },
+ "volt/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "volt/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "volt/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "volt/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "volt/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "volt/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "volt/step_*": {
+  "kbps": 64
+ },
+ "volt/land_*": {
+  "kbps": 64
+ },
+ "volt/latch_*": {
+  "kbps": 64
+ },
+ "volt/slam_*": {
+  "kbps": 64
+ },
+ "ronin/*": {
+  "kbps": 56
+ },
+ "ronin/idle": {
+  "trim": false,
+  "kbps": 48
+ },
+ "ronin/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "ronin/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "ronin/arm": {
+  "trim": false,
+  "kbps": 48
+ },
+ "ronin/leg": {
+  "trim": false,
+  "kbps": 48
+ },
+ "ronin/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "ronin/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "ronin/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "ronin/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "ronin/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "ronin/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "ronin/step_*": {
+  "kbps": 64
+ },
+ "ronin/land_*": {
+  "kbps": 64
+ },
+ "ronin/latch_*": {
+  "kbps": 64
+ },
+ "ronin/slam_*": {
+  "kbps": 64
+ },
+ "halo/*": {
+  "kbps": 56
+ },
+ "halo/idle": {
+  "trim": false,
+  "kbps": 56
+ },
+ "halo/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "halo/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "halo/arm": {
+  "trim": false,
+  "kbps": 56
+ },
+ "halo/leg": {
+  "trim": false,
+  "kbps": 56
+ },
+ "halo/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "halo/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "halo/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "halo/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "halo/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "halo/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "halo/step_*": {
+  "kbps": 64
+ },
+ "halo/land_*": {
+  "kbps": 64
+ },
+ "halo/latch_*": {
+  "kbps": 64
+ },
+ "halo/slam_*": {
+  "kbps": 64
+ },
+ "titan/*": {
+  "kbps": 48
+ },
+ "titan/idle": {
+  "trim": false,
+  "kbps": 48
+ },
+ "titan/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "titan/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "titan/arm": {
+  "trim": false,
+  "kbps": 48
+ },
+ "titan/leg": {
+  "trim": false,
+  "kbps": 48
+ },
+ "titan/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "titan/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "titan/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "titan/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "titan/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "titan/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "titan/step_*": {
+  "kbps": 64
+ },
+ "titan/land_*": {
+  "kbps": 64
+ },
+ "titan/latch_*": {
+  "kbps": 64
+ },
+ "titan/slam_*": {
+  "kbps": 64
+ },
+ "viper/*": {
+  "kbps": 56
+ },
+ "viper/idle": {
+  "trim": false,
+  "kbps": 48
+ },
+ "viper/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "viper/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "viper/arm": {
+  "trim": false,
+  "kbps": 48
+ },
+ "viper/leg": {
+  "trim": false,
+  "kbps": 48
+ },
+ "viper/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "viper/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "viper/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "viper/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "viper/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "viper/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "viper/step_*": {
+  "kbps": 64
+ },
+ "viper/land_*": {
+  "kbps": 64
+ },
+ "viper/latch_*": {
+  "kbps": 64
+ },
+ "viper/slam_*": {
+  "kbps": 64
+ },
+ "echo/*": {
+  "kbps": 56
+ },
+ "echo/idle": {
+  "trim": false,
+  "kbps": 48
+ },
+ "echo/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "echo/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "echo/arm": {
+  "trim": false,
+  "kbps": 48
+ },
+ "echo/leg": {
+  "trim": false,
+  "kbps": 48
+ },
+ "echo/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "echo/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "echo/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "echo/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "echo/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "echo/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "echo/step_*": {
+  "kbps": 64
+ },
+ "echo/land_*": {
+  "kbps": 64
+ },
+ "echo/latch_*": {
+  "kbps": 64
+ },
+ "echo/slam_*": {
+  "kbps": 64
+ },
+ "frost/*": {
+  "kbps": 56
+ },
+ "frost/idle": {
+  "trim": false,
+  "kbps": 56
+ },
+ "frost/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "frost/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "frost/arm": {
+  "trim": false,
+  "kbps": 56
+ },
+ "frost/leg": {
+  "trim": false,
+  "kbps": 56
+ },
+ "frost/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "frost/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "frost/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "frost/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "frost/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "frost/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "frost/step_*": {
+  "kbps": 64
+ },
+ "frost/land_*": {
+  "kbps": 64
+ },
+ "frost/latch_*": {
+  "kbps": 64
+ },
+ "frost/slam_*": {
+  "kbps": 64
+ },
+ "anubis/*": {
+  "kbps": 56
+ },
+ "anubis/idle": {
+  "trim": false,
+  "kbps": 56
+ },
+ "anubis/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "anubis/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "anubis/arm": {
+  "trim": false,
+  "kbps": 56
+ },
+ "anubis/leg": {
+  "trim": false,
+  "kbps": 56
+ },
+ "anubis/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "anubis/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "anubis/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "anubis/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "anubis/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "anubis/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "anubis/step_*": {
+  "kbps": 64
+ },
+ "anubis/land_*": {
+  "kbps": 64
+ },
+ "anubis/latch_*": {
+  "kbps": 64
+ },
+ "anubis/slam_*": {
+  "kbps": 64
+ },
+ "brass/*": {
+  "kbps": 52
+ },
+ "brass/idle": {
+  "trim": false,
+  "kbps": 48
+ },
+ "brass/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "brass/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "brass/arm": {
+  "trim": false,
+  "kbps": 48
+ },
+ "brass/leg": {
+  "trim": false,
+  "kbps": 48
+ },
+ "brass/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "brass/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "brass/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "brass/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "brass/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "brass/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "brass/step_*": {
+  "kbps": 64
+ },
+ "brass/land_*": {
+  "kbps": 64
+ },
+ "brass/latch_*": {
+  "kbps": 64
+ },
+ "brass/slam_*": {
+  "kbps": 64
+ },
+ "onyx/*": {
+  "kbps": 52
+ },
+ "onyx/idle": {
+  "trim": false,
+  "kbps": 48
+ },
+ "onyx/sag": {
+  "trim": false,
+  "kbps": 40
+ },
+ "onyx/idle2": {
+  "trim": false,
+  "kbps": 40
+ },
+ "onyx/arm": {
+  "trim": false,
+  "kbps": 48
+ },
+ "onyx/leg": {
+  "trim": false,
+  "kbps": 48
+ },
+ "onyx/strain": {
+  "trim": false,
+  "kbps": 48
+ },
+ "onyx/loose": {
+  "trim": false,
+  "kbps": 48
+ },
+ "onyx/leak": {
+  "trim": false,
+  "kbps": 40
+ },
+ "onyx/chuff": {
+  "trim": false,
+  "kbps": 48
+ },
+ "onyx/rev": {
+  "trim": false,
+  "kbps": 48
+ },
+ "onyx/spool": {
+  "trim": false,
+  "kbps": 48
+ },
+ "onyx/step_*": {
+  "kbps": 64
+ },
+ "onyx/land_*": {
+  "kbps": 64
+ },
+ "onyx/latch_*": {
+  "kbps": 64
+ },
+ "onyx/slam_*": {
+  "kbps": 64
+ },
+ "floor/*": {
+  "kbps": 56
+ },
+ "floor/step_*": {
+  "kbps": 64
+ },
+ "floor/land_*": {
+  "kbps": 64
+ },
+ "floor/latch_*": {
+  "kbps": 64
+ },
+ "floor/slam_*": {
+  "kbps": 64
+ }
+}

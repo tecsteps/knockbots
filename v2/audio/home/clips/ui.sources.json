@@ -1,0 +1,223 @@
+{
+ "uimove_1": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_07",
+  "space/tunnel_clap_04"
+ ],
+ "uimove_2": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_08",
+  "space/tunnel_clap_04"
+ ],
+ "uimove_3": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_09",
+  "space/tunnel_clap_04"
+ ],
+ "uimove_4": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_10",
+  "space/tunnel_clap_04"
+ ],
+ "uimove_5": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_11",
+  "space/tunnel_clap_04"
+ ],
+ "uimove_6": [
+  "mechanism/toolcase_01",
+  "ratchet/wrench_click_12",
+  "space/tunnel_clap_04"
+ ],
+ "uislide_1": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_01",
+  "space/tunnel_clap_04"
+ ],
+ "uislide_2": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_02",
+  "space/tunnel_clap_04"
+ ],
+ "uislide_3": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_03",
+  "space/tunnel_clap_04"
+ ],
+ "uislide_4": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_04",
+  "space/tunnel_clap_04"
+ ],
+ "uislide_5": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_05",
+  "space/tunnel_clap_04"
+ ],
+ "uislide_6": [
+  "mechanism/toolcase_01",
+  "ratchet/drill_click_06",
+  "space/tunnel_clap_04"
+ ],
+ "uitab_1": [
+  "impact/hollow_thud_01",
+  "mechanism/lock_08",
+  "mechanism/shutter_02",
+  "space/tunnel_clap_04"
+ ],
+ "uitab_2": [
+  "impact/hollow_thud_02",
+  "mechanism/lock_09",
+  "mechanism/lock_11",
+  "space/tunnel_clap_04"
+ ],
+ "uitab_3": [
+  "impact/hollow_thud_03",
+  "mechanism/lead_screw_vise_02",
+  "mechanism/shutter_04",
+  "space/tunnel_clap_04"
+ ],
+ "uitab_4": [
+  "impact/hollow_thud_04",
+  "mechanism/drill_mode_lever_01",
+  "mechanism/shutter_06",
+  "space/tunnel_clap_04"
+ ],
+ "uiok_1": [
+  "mechanism/lock_12",
+  "space/tunnel_clap_04"
+ ],
+ "uiok_2": [
+  "mechanism/lock_10",
+  "space/tunnel_clap_04"
+ ],
+ "uiok_3": [
+  "mechanism/lock_07",
+  "space/tunnel_clap_04"
+ ],
+ "uiok_4": [
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "uiback_1": [
+  "impact/hollow_thud_04",
+  "mechanism/drawer_01",
+  "space/tunnel_clap_04"
+ ],
+ "uiback_2": [
+  "debris/toolbox_02",
+  "impact/hollow_thud_02",
+  "space/tunnel_clap_04"
+ ],
+ "uiback_3": [
+  "impact/hollow_thud_03",
+  "mechanism/drawer_01",
+  "space/tunnel_clap_04"
+ ],
+ "uiback_4": [
+  "debris/toolbox_02",
+  "impact/hollow_thud_01",
+  "space/tunnel_clap_04"
+ ],
+ "uipick_1": [
+  "gear/column_shift_02",
+  "impact/hollow_thud_01",
+  "impact/thump_low_07",
+  "space/tunnel_clap_04"
+ ],
+ "uipick_2": [
+  "gear/column_shift_01",
+  "impact/hollow_thud_02",
+  "impact/thump_low_09",
+  "space/tunnel_clap_04"
+ ],
+ "uipick_3": [
+  "impact/hollow_thud_03",
+  "impact/thud_metallic_01",
+  "impact/thump_low_08",
+  "space/tunnel_clap_04"
+ ],
+ "uipick_4": [
+  "impact/hollow_thud_04",
+  "impact/thump_low_06",
+  "mechanism/toolcase_02",
+  "space/tunnel_clap_04"
+ ],
+ "uistart_1": [
+  "impact/gate_close_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "uistart_2": [
+  "impact/gate_close_01",
+  "mechanism/toolcase_02",
+  "space/tunnel_clap_04"
+ ],
+ "uistart_3": [
+  "impact/door_slam_02",
+  "impact/gate_close_01",
+  "space/tunnel_clap_04"
+ ],
+ "uion_1": [
+  "mechanism/toggle_switch_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "uion_2": [
+  "mechanism/toggle_switch_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "uioff_1": [
+  "mechanism/toggle_switch_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "uioff_2": [
+  "mechanism/toggle_switch_01",
+  "mechanism/toolcase_01",
+  "space/tunnel_clap_04"
+ ],
+ "uino_1": [
+  "mechanism/lock_07",
+  "space/tunnel_clap_04"
+ ],
+ "uino_2": [
+  "mechanism/lock_10",
+  "space/tunnel_clap_04"
+ ],
+ "uino_3": [
+  "impact/thud_metallic_01",
+  "space/tunnel_clap_04"
+ ],
+ "uiopen_1": [
+  "mechanism/drawer_01",
+  "space/tunnel_clap_04"
+ ],
+ "uiopen_2": [
+  "debris/toolbox_02",
+  "space/tunnel_clap_04"
+ ],
+ "uiopen_3": [
+  "debris/toolbox_02",
+  "space/tunnel_clap_04"
+ ],
+ "uishut_1": [
+  "impact/hollow_thud_02",
+  "mechanism/drawer_01",
+  "mechanism/lock_12",
+  "space/tunnel_clap_04"
+ ],
+ "uishut_2": [
+  "impact/hollow_thud_04",
+  "mechanism/drawer_01",
+  "mechanism/lock_10",
+  "space/tunnel_clap_04"
+ ],
+ "uishut_3": [
+  "debris/toolbox_02",
+  "impact/hollow_thud_03",
+  "mechanism/drawer_01",
+  "space/tunnel_clap_04"
+ ]
+}

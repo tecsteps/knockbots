@@ -1,0 +1,124 @@
+{
+ "round.ready": [
+  "round.start"
+ ],
+ "round.fight": [
+  "round.start"
+ ],
+ "attack": [
+  "@self.drive_burst",
+  "move.air"
+ ],
+ "attack.signature": [
+  "@self.signature_charge",
+  "move.air"
+ ],
+ "swing.signature": [
+  "@self.signature_release"
+ ],
+ "step": [
+  "@self.step"
+ ],
+ "step.push": [
+  "@self.step"
+ ],
+ "jump": [
+  "@self.jump",
+  "@self.step"
+ ],
+ "jump.double": [
+  "@self.jump"
+ ],
+ "land": [
+  "@self.step",
+  "body.settle"
+ ],
+ "land.hurt": [
+  "body.fall"
+ ],
+ "duck": [
+  "@self.joint"
+ ],
+ "rise": [
+  "@self.joint"
+ ],
+ "guard": [
+  "@self.joint"
+ ],
+ "throw.lift": [
+  "@self.drive_burst"
+ ],
+ "throw.drop": [
+  "move.air"
+ ],
+ "slam": [
+  "body.slam"
+ ],
+ "hit": [
+  "impact.body",
+  "@other.ring"
+ ],
+ "hit.jab": [
+  "impact.light",
+  "@other.ring"
+ ],
+ "hit.low": [
+  "impact.light",
+  "@other.ring"
+ ],
+ "hit.airjab": [
+  "impact.light",
+  "@other.ring"
+ ],
+ "hit.throw": [
+  "impact.grab"
+ ],
+ "block": [
+  "impact.guard"
+ ],
+ "parry": [
+  "impact.guard",
+  "impact.parry"
+ ],
+ "clash": [
+  "impact.guard",
+  "impact.body"
+ ],
+ "feedback.guardbreak": [
+  "impact.guardbreak"
+ ],
+ "break": [
+  "break.part"
+ ],
+ "debris": [
+  "debris.floor"
+ ],
+ "damage.critical": [
+  "@self.fault"
+ ],
+ "chill": [
+  "ice.creak"
+ ],
+ "ko": [
+  "ko.hit",
+  "@self.power_down"
+ ],
+ "ko.fall": [
+  "body.slam"
+ ],
+ "timeup": [
+  "round.end"
+ ],
+ "result.win": [
+  "round.end"
+ ],
+ "ui": [
+  "ui.tick"
+ ],
+ "ui.confirm": [
+  "ui.latch"
+ ],
+ "intro": [
+  "@self.power_up"
+ ]
+}

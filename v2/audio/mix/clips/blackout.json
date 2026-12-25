@@ -1,0 +1,339 @@
+{
+ "mix/blackout/hall": [
+  "src/sub_base_rain"
+ ],
+ "mix/blackout/drop_1": [
+  "ambience/hangar_rain_drips_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/blackout/drop_2": [
+  "ambience/hangar_rain_drips_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/blackout/drop_3": [
+  "ambience/hangar_rain_drips_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/blackout/drop_4": [
+  "rain/gutter_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/blackout/drop_5": [
+  "rain/gutter_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/blackout/drop_6": [
+  "rain/gutter_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/blackout/drop_7": [
+  "rain/gutter_01",
+  "src/castle_claps",
+  "src/cave_stones"
+ ],
+ "mix/blackout/strain_1": [
+  "impact/metal_bang_04",
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/strain_2": [
+  "impact/metal_bang_04",
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/strain_3": [
+  "impact/metal_bang_04",
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/strain_4": [
+  "impact/metal_bang_04",
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/knock_1": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/knock_2": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/knock_3": [
+  "impact/oil_tank_parts_04",
+  "src/station_contact_mic"
+ ],
+ "mix/blackout/knock_4": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/knock_5": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/knock_6": [
+  "impact/oil_tank_parts_04",
+  "src/boat_hull"
+ ],
+ "mix/blackout/ir": [
+  "impact/metal_bang_03",
+  "space/tunnel_clap_01"
+ ],
+ "mix/blackout/splash_1": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/wade_1": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/splash_2": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/wade_2": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/splash_3": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/wade_3": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/splash_4": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/wade_4": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/splash_5": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/wade_5": [
+  "water/waterfall_01"
+ ],
+ "mix/blackout/floor_fall_01": [
+  "foot/concrete_heavy_02",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_02",
+  "impact/on_concrete_03",
+  "impact/pipe_slap_01",
+  "impact/thump_low_13",
+  "percussion/bassdrum_hit_f_01",
+  "x/slap_water_2",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_fall_02": [
+  "foot/concrete_heavy_02",
+  "foot/concrete_heavy_03",
+  "foot/concrete_heavy_04",
+  "impact/on_concrete_02",
+  "impact/on_concrete_03",
+  "impact/pipe_slap_01",
+  "impact/thump_low_15",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_2",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement"
+ ],
+ "mix/blackout/floor_fall_03": [
+  "foot/concrete_heavy_04",
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_02",
+  "impact/pipe_fist_04",
+  "impact/pipe_slap_01",
+  "impact/thump_low_11",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_1",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_fall_04": [
+  "foot/concrete_heavy_02",
+  "foot/concrete_heavy_03",
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/pipe_slap_01",
+  "impact/thump_low_13",
+  "x/slap_water_1",
+  "x/slap_water_3",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_part_01": [
+  "impact/concrete_slam_02",
+  "impact/on_concrete_02",
+  "impact/on_concrete_05",
+  "impact/pipe_slap_01",
+  "impact/steel_on_steel_04",
+  "impact/thump_low_13",
+  "x/slap_water_1",
+  "x/slap_water_3"
+ ],
+ "mix/blackout/floor_part_02": [
+  "foot/concrete_heavy_02",
+  "impact/concrete_slam_01",
+  "impact/disk_bang_04",
+  "impact/on_concrete_03",
+  "impact/on_concrete_05",
+  "impact/pipe_slap_01",
+  "x/slap_water_2",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_part_03": [
+  "foot/concrete_heavy_04",
+  "impact/disk_bang_04",
+  "impact/on_concrete_02",
+  "impact/on_concrete_08",
+  "impact/pipe_slap_01",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_3",
+  "x/slap_water_5"
+ ],
+ "mix/blackout/floor_part_04": [
+  "foot/concrete_heavy_03",
+  "impact/on_concrete_03",
+  "impact/on_concrete_06",
+  "impact/on_concrete_08",
+  "impact/pipe_fist_04",
+  "impact/pipe_slap_01",
+  "x/slap_water_2",
+  "x/splash_cement"
+ ],
+ "mix/blackout/floor_part_05": [
+  "foot/concrete_heavy_04",
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_06",
+  "impact/pipe_slap_01",
+  "impact/steel_on_steel_04",
+  "x/slap_water_1",
+  "x/slap_water_5"
+ ],
+ "mix/blackout/floor_slam_01": [
+  "impact/concrete_slam_01",
+  "impact/concrete_slam_02",
+  "impact/on_concrete_03",
+  "impact/pipe_fist_04",
+  "impact/pipe_slap_01",
+  "impact/thump_low_13",
+  "x/slap_water_1",
+  "x/slap_water_2",
+  "x/slap_water_3",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_slam_02": [
+  "foot/concrete_heavy_03",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_02",
+  "impact/pipe_slap_01",
+  "impact/thump_low_06",
+  "impact/thump_low_13",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_slam_03": [
+  "foot/concrete_heavy_02",
+  "foot/concrete_heavy_04",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_02",
+  "impact/pipe_slap_01",
+  "impact/thump_low_13",
+  "percussion/bassdrum_hit_f_01",
+  "x/slap_water_3",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_slam_04": [
+  "foot/concrete_heavy_02",
+  "impact/concrete_slam_01",
+  "impact/on_concrete_03",
+  "impact/pipe_slap_01",
+  "impact/thump_low_15",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_2",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_slam_05": [
+  "foot/concrete_heavy_04",
+  "impact/concrete_slam_01",
+  "impact/pipe_fist_04",
+  "impact/pipe_slap_01",
+  "impact/thump_low_11",
+  "percussion/bassdrum_hit_ff_01",
+  "x/slap_water_4",
+  "x/slap_water_5",
+  "x/splash_cement",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_wall_01": [
+  "impact/car_door_02",
+  "x/radiator_spoons",
+  "x/slap_water_1"
+ ],
+ "mix/blackout/floor_wall_02": [
+  "impact/door_slam_02",
+  "x/radiator_spoons",
+  "x/splash_water"
+ ],
+ "mix/blackout/floor_wall_03": [
+  "impact/dumpster_01",
+  "x/radiator_spoons",
+  "x/slap_water_3"
+ ],
+ "mix/blackout/floor_wall_04": [
+  "impact/car_hood_01",
+  "x/radiator_spoons",
+  "x/slap_water_2"
+ ],
+ "mix/blackout/lamps": [
+  "electric/lamps_power_up_01"
+ ],
+ "mix/blackout/door_1": [
+  "impact/concrete_slam_01",
+  "impact/metal_boom_01",
+  "impact/oil_tank_parts_04"
+ ],
+ "mix/blackout/door_2": [
+  "impact/concrete_slam_02",
+  "impact/gate_close_03",
+  "impact/tank_machine_06"
+ ],
+ "mix/blackout/door_3": [
+  "impact/metal_bang_02",
+  "impact/thump_low_14",
+  "src/bridge_door"
+ ],
+ "mix/blackout/door_4": [
+  "impact/metal_bang_04",
+  "impact/tank_machine_10",
+  "impact/thump_low_12"
+ ],
+ "mix/time_up": [
+  "steam/hiss_01",
+  "steam/whistle_01"
+ ]
+}

@@ -1,0 +1,122 @@
+# repo | instrument | regular expression on the path. Every repository's LICENSE must be CC0 1.0 (checked by fetch.py).
+sgossner/VCSL | piano | Grand Piano, Steinway B/Sus/.*_(C|E|G#)[1-7]_vl[234]_
+sgossner/VCSL | harp | Composite Chordophones/Concert Harp/.*_(f|mf|p|mp)[123]\.
+sgossner/VCSL | zither | Zithers/Dan Tranh/Normal/
+sgossner/VCSL | zither_vib | Zithers/Dan Tranh/Vibrato/
+sgossner/VCSL | zither_trem | Zithers/Dan Tranh/Tremolo/
+sgossner/VCSL | zither_gliss | Zithers/Dan Tranh/Gliss/
+sgossner/VCSL | ocarina | Ocarina, Typical/Sustains/SusVib/
+sgossner/VCSL | recorder_t | Baroque Tenor Recorder/SusVib/
+sgossner/VCSL | recorder_b | Baroque Bass Recorder/SusVib/
+sgossner/VCSL | recorder_t_stac | Baroque Tenor Recorder/Staccato/
+sgossner/VCSL | kalimba | Kalimba, Kenya/
+sgossner/VCSL | kalimba_t | Kalimba, Tanzania/
+sgossner/VCSL | mbira | Mbira Mavembe
+sgossner/VCSL | marimba | Struck Idiophones/Marimba/
+sgossner/VCSL | balafon | Struck Idiophones/Balafon/(Soft|Trad)
+sgossner/VCSL | vibes | Vibraphone/Soft Mallets/
+sgossner/VCSL | vibes_bow | Vibraphone/Bowed/
+sgossner/VCSL | glock | Struck Idiophones/Glockenspiel/
+sgossner/VCSL | tubular | Tubular Bells 1/
+sgossner/VCSL | chimes | Struck Idiophones/Hand Chimes/
+sgossner/VCSL | glass | Wine Glasses/Sustains/Slow/
+sgossner/VCSL | tenorsax | Tenor Saxophone/Vibrato/
+sgossner/VCSL | organ | Edge-blown Aerophones/Pipe Organ/Loud/
+sgossner/VCSL | organ_soft | Edge-blown Aerophones/Pipe Organ/Quiet/
+sgossner/VCSL | organ_ped | Edge-blown Aerophones/Pipe Organ/Loud Pedal/
+sgossner/VCSL | bassdrum1 | Struck Membranophones/Bass Drum 1/
+sgossner/VCSL | bassdrum2 | Bass Drum 2/bassdrum_(hit|cresc)
+sgossner/VCSL | timpani | Timpani 1/Hit/
+sgossner/VCSL | timpani_roll | Timpani 1/Roll/
+sgossner/VCSL | tom1 | Tom 1/(Mallet|Stick)/
+sgossner/VCSL | tom2 | Tom 2/(Mallet|Stick)/
+sgossner/VCSL | framedrum | Struck Membranophones/Frame Drum/
+sgossner/VCSL | darbuka | Struck Membranophones/Darbuka/
+sgossner/VCSL | conga | Struck Membranophones/Conga/
+sgossner/VCSL | shaker | Struck Idiophones/Shaker, (Small|Large)/
+sgossner/VCSL | claps | Struck Idiophones/Claps/
+sgossner/VCSL | tamb | Struck Idiophones/Tambourine [12]/
+sgossner/VCSL | woodblock | Struck Idiophones/Woodblock/
+sgossner/VCSL | slitdrum | Struck Idiophones/Slit Drum/
+sgossner/VCSL | anvil | Struck Idiophones/Anvil/
+sgossner/VCSL | brake | Struck Idiophones/Brake Drum/.*(Hammer|Susp)
+sgossner/VCSL | clash | Struck Idiophones/Clash Cymbals [12]/
+sgossner/VCSL | suscym | Suspended Cymbal 1/susCymb1_(cresc|hit)
+sgossner/VCSL | gong | Struck Idiophones/Gong 1/
+sgossner/VCSL | triangle | Struck Idiophones/Triangles/Triangle1_Hit
+sgossner/VCSL | fingercym | Struck Idiophones/Finger Cymbals/
+sgossner/VCSL | snare_orch | Snare Drum, Modern 1/
+sgossner/VCSL | snare_rope | Snare Drum, Rope Tension/(Hi|Low)/
+sgossner/VSCO-2-CE | vln | Strings/Violin Section/susVib/
+sgossner/VSCO-2-CE | vln_spic | Strings/Violin Section/Spic/
+sgossner/VSCO-2-CE | vln_pizz | Strings/Violin Section/Pizz/
+sgossner/VSCO-2-CE | vln_trem | Strings/Violin Section/Trem/
+sgossner/VSCO-2-CE | vla | Strings/Viola Section/susvib/
+sgossner/VSCO-2-CE | vla_spic | Strings/Viola Section/spic/
+sgossner/VSCO-2-CE | vla_pizz | Strings/Viola Section/pizz/
+sgossner/VSCO-2-CE | vla_trem | Strings/Viola Section/trem/
+sgossner/VSCO-2-CE | vc | Strings/Cello Section/susvib/
+sgossner/VSCO-2-CE | vc_spic | Strings/Cello Section/spic/
+sgossner/VSCO-2-CE | vc_pizz | Strings/Cello Section/pizzT/
+sgossner/VSCO-2-CE | vc_trem | Strings/Cello Section/trem/
+sgossner/VSCO-2-CE | cb | Strings/Solo Contrabass/SusVib/
+sgossner/VSCO-2-CE | cb_spic | Strings/Solo Contrabass/Spic/
+sgossner/VSCO-2-CE | cb_pizz | Strings/Solo Contrabass/Pizz/
+sgossner/VSCO-2-CE | violin | Strings/Solo Violin/Arco Vib/
+sgossner/VSCO-2-CE | horn | Brass/F Horn/sus/
+sgossner/VSCO-2-CE | horn_stac | Brass/F Horn/stac/
+sgossner/VSCO-2-CE | tpt | Brass/Trumpet/sus/
+sgossner/VSCO-2-CE | tpt_stac | Brass/Trumpet/stac/
+sgossner/VSCO-2-CE | tbn | Brass/Tenor Trombone/sus/
+sgossner/VSCO-2-CE | tbn_stac | Brass/Tenor Trombone/stac/
+sgossner/VSCO-2-CE | tuba | Brass/Tuba/sus/
+sgossner/VSCO-2-CE | tuba_stac | Brass/Tuba/stac/
+sgossner/VSCO-2-CE | flute_exp | Woodwinds/Flute/expvib/
+sgossner/VSCO-2-CE | flute | Woodwinds/Flute/susvib/
+sgossner/VSCO-2-CE | flute_stac | Woodwinds/Flute/stac/
+sgossner/VSCO-2-CE | oboe | Woodwinds/Oboe/Vib/
+sgossner/VSCO-2-CE | clarinet | Woodwinds/Clarinet/susLong/.*_v2
+sgossner/VSCO-2-CE | bassoon | Woodwinds/Bassoon/vib/
+sgossner/VSCO-2-CE | giant | other/ethnic/giant/
+sgossner/VSCO-2-CE | logdrum | varWood/log_drum/
+sfzinstruments/karoryfer.shinyguitar | guitar | Samples/electric/[a-g]b?[0-9]_vl[134]_rr[123]_
+sfzinstruments/karoryfer.growlybass | bass | sustain/.*_(p|f|ff)_rr[123]
+sfzinstruments/karoryfer.growlybass | bass_stac | staccato/
+sfzinstruments/karoryfer.weresax | altosax | Samples/alto/.*_cnd
+sfzinstruments/karoryfer-bigcat.cello | cello | Samples/sus/.*_(p|mf|f)_
+sfzinstruments/karoryfer.unruly-drums | kick | Samples/k20/(in|oh)/rr[1-4]/kick_(clean|dirty)_vl
+sfzinstruments/karoryfer.unruly-drums | snare | Samples/s14/(top|ohl|ohr)/rr[1-4]/s14_(center|rimshot)_
+sfzinstruments/karoryfer.unruly-drums | snare_deep | Samples/s22/(top|ohl|ohr)/rr[1-4]/s22_(center|rimshot)_
+sfzinstruments/karoryfer.unruly-drums | hat | Samples/h14/(cl|ohl|ohr)/rr[1-4]/hh_(closed_tip|closed_shank|tight_tip|open_tip|open_shank|half_open_shank|footchik)_
+sfzinstruments/karoryfer.unruly-drums | crash | Samples/c16/(cl|oh)/rr[1-4]/cr_edge_
+sfzinstruments/karoryfer.unruly-drums | ride | Samples/r20/(cl|oh)/rr[1-3]/ride_(bow|bell|edge)_
+sfzinstruments/karoryfer.big-rusty-drums | tom_hi | Samples/tom_14/center/(cl|oh)/
+sfzinstruments/karoryfer.big-rusty-drums | tom_mid | Samples/tom_15/center/(cl|oh)/
+sfzinstruments/karoryfer.big-rusty-drums | tom_lo | Samples/tom_18/center/(cl|oh)/
+sfzinstruments/karoryfer.big-rusty-drums | tom_sub | Samples/tom_22/mallet/(cl|oh)/
+sfzinstruments/karoryfer.big-rusty-drums | china | Samples/china_18/cn/(cl|oh)/
+sfzinstruments/karoryfer.big-rusty-drums | kick_big | Samples/kick_24/kick/(kick|oh)/k_vl(4|6|8|9|1[0-4])_
+sfzinstruments/karoryfer.swirly-drums | djembe | Samples/djembe/
+sfzinstruments/karoryfer.swagbass | bass_round | notes/[a-g]b?[1-4]_(p|f|fff)_rr
+sfzinstruments/karoryfer.pastabass | bass_flat | samples/fetuccine/[a-g]b?[23]_vl[1-4]_rr
+# round 2: performed legato, a multi-microphone kit, close electric guitar with hammer-ons and releases, a recorded amplifier, short reeds and cello
+sfzinstruments/legato_vocal_tutorial | voice | Samples/vowel_(sustain|transition)/a/
+sfzinstruments/virtuosity_drums | v_kick | Samples/(kickmic|oh|room)/kick/
+sfzinstruments/virtuosity_drums | v_snare | Samples/(snaremic|oh|room)/snare/.*_(center|offcenter|rimshot|crossstick|stickshot1|buzz|flam)_
+sfzinstruments/virtuosity_drums | v_hat | Samples/(oh|mid)/hh/
+sfzinstruments/virtuosity_drums | v_ride | Samples/(oh|room)/ride/
+sfzinstruments/virtuosity_drums | v_crash | Samples/(oh|room)/crash/
+sfzinstruments/virtuosity_drums | v_ltom | Samples/(kickmic|oh|room)/ltom/.*_(center|rimshot)_
+sfzinstruments/virtuosity_drums | v_htom | Samples/(snaremic|oh|room)/htom/.*_center_
+sfzinstruments/virtuosity_drums | v_bongo | Samples/perc/(close|room)/.*Bongo
+sfzinstruments/virtuosity_drums | v_shaker | Samples/perc/(close|room)/.*(LShaker|Cabasa)
+sfzinstruments/karoryfer.black-and-green-guitars | gretsch | Samples/green/ord/.*\.wav
+sfzinstruments/karoryfer.black-and-green-guitars | gretsch_ham | Samples/green/hammer/
+sfzinstruments/karoryfer.black-and-green-guitars | gretsch_stac | Samples/green/stac/
+sfzinstruments/karoryfer.black-and-green-guitars | gretsch_rel | Samples/green/rel/
+freepats/electric-guitar-FSBS-dist1 | gtr_amp | samples/bridge/
+sfzinstruments/karoryfer.bear-sax | bari_stac | Samples/[a-g]b?\d_vl
+sfzinstruments/karoryfer.bear-sax | bari | Samples/[a-g]b?\d_looped_
+sfzinstruments/karoryfer-bigcat.cello | cello_stac | Samples/staccato/
+# round 3: a soft grand piano played with the pedal down, three microphones
+sfzinstruments/Osiris_Piano | una | UC-Sus/(A|B|C)/.*_vl

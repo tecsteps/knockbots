@@ -1,0 +1,71 @@
+{
+ "intro": [
+  "@self.power_up"
+ ],
+ "attack": [
+  "@self.drive_burst",
+  "@self.air"
+ ],
+ "attack.signature": [
+  "@self.drive_burst",
+  "@self.air"
+ ],
+ "miss": [
+  "@self.joint"
+ ],
+ "swing": [
+  "@self.latch"
+ ],
+ "swing.signature": [
+  "@self.latch"
+ ],
+ "step": [
+  "@self.step",
+  "floor.step"
+ ],
+ "step.push": [
+  "@self.push"
+ ],
+ "jump": [
+  "@self.jump",
+  "floor.step"
+ ],
+ "jump.double": [
+  "@self.jump"
+ ],
+ "land": [
+  "@self.land",
+  "floor.step"
+ ],
+ "land.hurt": [
+  "@self.land",
+  "floor.step"
+ ],
+ "duck": [
+  "@self.joint"
+ ],
+ "rise": [
+  "@self.joint"
+ ],
+ "guard": [
+  "@self.joint"
+ ],
+ "throw.lift": [
+  "@self.drive_burst"
+ ],
+ "signature.ready": [
+  "@self.ready"
+ ],
+ "damage.servos": [
+  "@self.fault"
+ ],
+ "damage.critical": [
+  "@self.stall"
+ ],
+ "ko": [
+  "@self.power_down"
+ ],
+ "pose.win": [
+  "@self.joint"
+ ]
+}

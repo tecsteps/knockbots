@@ -1,0 +1,534 @@
+{
+ "anubis.effort": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 45,
+  "max": 2,
+  "follow": true,
+  "until": "action",
+  "fadeOut": 0.09,
+  "layers": [
+   {
+    "clips": [
+     "anubis/effort_1",
+     "anubis/effort_2",
+     "anubis/effort_3",
+     "anubis/effort_4",
+     "anubis/effort_5"
+    ],
+    "align": "active",
+    "gain": -4.9,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-0.7, 0.7],
+    "when": {
+     "energy": [null, 0.6]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -5],
+       [0.6, 0]
+      ]
+     },
+     "pitch": {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.5]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "anubis/heave_1",
+     "anubis/heave_2",
+     "anubis/heave_3"
+    ],
+    "align": "active",
+    "gain": -2.8,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.6, 0.6],
+    "when": {
+     "energy": [0.6001, null]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.6, -2],
+       [1, 1]
+      ]
+     },
+     "pitch": {
+      "param": "critical",
+      "curve": [
+       [0, 0],
+       [1, -1.5]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "anubis.latch": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 55,
+  "max": 2,
+  "follow": true,
+  "note": "the drive is stopped or let go: exactly the first frame on which the blow counts",
+  "layers": [
+   {
+    "clips": [
+     "anubis/latch_1",
+     "anubis/latch_2",
+     "anubis/latch_3",
+     "anubis/latch_4",
+     "anubis/latch_5"
+    ],
+    "align": "hit",
+    "gain": 3.6,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.8, 0.8],
+    "when": {
+     "energy": [null, 0.6]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -1.5],
+       [0.6, 0]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "anubis/slam_1",
+     "anubis/slam_2",
+     "anubis/slam_3"
+    ],
+    "align": "hit",
+    "gain": 4.7,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.6, 0.6],
+    "when": {
+     "energy": [0.6001, null]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.6, -1.5],
+       [1, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "anubis.push": {
+  "bus": "machines",
+  "priority": 36,
+  "max": 2,
+  "cooldown": 0.05,
+  "note": "weight shifts onto the standing foot before a blow; no footfall, and never as loud as the blow",
+  "layers": [
+   {
+    "clips": [
+     "anubis/step_1",
+     "anubis/step_2",
+     "anubis/step_3",
+     "anubis/step_4",
+     "anubis/step_5"
+    ],
+    "align": "hit",
+    "gain": -17.3,
+    "gainRange": [-2, 1],
+    "pitchRange": [-2, 0],
+    "lowpass": 1800,
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.3, -3],
+       [0.8, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "anubis.tick": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 10,
+  "max": 1,
+  "cooldown": 0.5,
+  "follow": true,
+  "note": "what the idle machine does now and then",
+  "layers": [
+   {
+    "clips": [
+     "anubis/tick_1",
+     "anubis/tick_2",
+     "anubis/tick_3",
+     "anubis/tick_4"
+    ],
+    "gain": -24.2,
+    "gainRange": [-9, 1],
+    "pitchRange": [-3, 2]
+   }
+  ]
+ },
+ "anubis.air": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 30,
+  "max": 2,
+  "follow": true,
+  "until": "contact",
+  "fadeOut": 0.04,
+  "layers": [
+   {
+    "clips": [
+     "anubis/air_1",
+     "anubis/air_2",
+     "anubis/air_3",
+     "anubis/air_4"
+    ],
+    "align": "active",
+    "gain": -27.8,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-1, 1],
+    "when": {
+     "limb": [
+      "arm"
+     ]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -4],
+       [1, 3]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [0.2, 2],
+       [1, -2]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "anubis/air_leg_1",
+     "anubis/air_leg_2",
+     "anubis/air_leg_3"
+    ],
+    "align": "active",
+    "gain": -25.9,
+    "gainRange": [-1.5, 1],
+    "pitchRange": [-1, 1],
+    "when": {
+     "limb": [
+      "leg",
+      "torso"
+     ]
+    },
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.2, -4],
+       [1, 3]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [0.2, 2],
+       [1, -2]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "anubis.joint": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 25,
+  "max": 2,
+  "cooldown": 0.08,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "anubis/joint_1",
+     "anubis/joint_2",
+     "anubis/joint_3",
+     "anubis/joint_4"
+    ],
+    "gain": -14.6,
+    "gainRange": [-3, 1],
+    "pitchRange": [-1.5, 1.5]
+   }
+  ]
+ },
+ "anubis.twitch": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 12,
+  "max": 1,
+  "cooldown": 0.4,
+  "follow": true,
+  "note": "standing machines correct their pose",
+  "layers": [
+   {
+    "clips": [
+     "anubis/joint_1",
+     "anubis/joint_2",
+     "anubis/joint_3",
+     "anubis/joint_4"
+    ],
+    "gain": -26.6,
+    "gainRange": [-6, 1],
+    "pitchRange": [-4, 0],
+    "lowpass": 4000
+   }
+  ]
+ },
+ "anubis.step": {
+  "bus": "machines",
+  "priority": 42,
+  "max": 3,
+  "cooldown": 0.05,
+  "layers": [
+   {
+    "clips": [
+     "anubis/step_1",
+     "anubis/step_2",
+     "anubis/step_3",
+     "anubis/step_4",
+     "anubis/step_5"
+    ],
+    "align": "hit",
+    "gain": -6.3,
+    "gainRange": [-2, 1],
+    "pitchRange": [-1, 1],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.15, -8],
+       [0.45, 0],
+       [1.1, 4]
+      ]
+     }
+    },
+    "when": {
+     "limp": [
+      "no"
+     ]
+    }
+   },
+   {
+    "clips": [
+     "anubis/step_1",
+     "anubis/step_2",
+     "anubis/step_3",
+     "anubis/step_4",
+     "anubis/step_5"
+    ],
+    "align": "hit",
+    "gain": -6.3,
+    "gainRange": [-9, 3],
+    "pitchRange": [-2, 1],
+    "delayRange": [0, 0.02],
+    "note": "a limping machine drops one step and spares the next",
+    "when": {
+     "limp": [
+      "yes"
+     ]
+    }
+   },
+   {
+    "clips": [
+     "anubis/fault_1",
+     "anubis/fault_2",
+     "anubis/fault_3",
+     "anubis/fault_4",
+     "anubis/fault_5"
+    ],
+    "length": 0.2,
+    "fadeOut": 0.12,
+    "delay": 0.05,
+    "gain": -16.4,
+    "gainRange": [-4, 0],
+    "pitchRange": [-3, 0],
+    "when": {
+     "limp": [
+      "yes"
+     ]
+    }
+   }
+  ]
+ },
+ "anubis.land": {
+  "bus": "machines",
+  "priority": 60,
+  "max": 2,
+  "layers": [
+   {
+    "clips": [
+     "anubis/land_1",
+     "anubis/land_2",
+     "anubis/land_3"
+    ],
+    "align": "hit",
+    "gain": 0.6,
+    "gainRange": [-1, 1],
+    "pitchRange": [-0.8, 0.8],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [0.3, -5],
+       [0.8, 1]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "anubis.jump": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 44,
+  "max": 2,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "anubis/jump_1",
+     "anubis/jump_2",
+     "anubis/jump_3"
+    ],
+    "gain": -7.4,
+    "gainRange": [-1, 1],
+    "pitchRange": [-1, 1]
+   }
+  ]
+ },
+ "anubis.fault": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 32,
+  "max": 2,
+  "cooldown": 0.15,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "anubis/fault_1",
+     "anubis/fault_2",
+     "anubis/fault_3",
+     "anubis/fault_4",
+     "anubis/fault_5"
+    ],
+    "gain": -10.4,
+    "gainRange": [-5, 1],
+    "pitchRange": [-2, 2]
+   }
+  ]
+ },
+ "anubis.stall": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 48,
+  "max": 1,
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "anubis/stall_1",
+     "anubis/stall_2",
+     "anubis/stall_3"
+    ],
+    "gain": -7.2,
+    "pitchRange": [-1, 1]
+   }
+  ]
+ },
+ "anubis.ready": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 46,
+  "max": 1,
+  "follow": true,
+  "note": "the special attack is available again: the drive engages and locks, quietly",
+  "layers": [
+   {
+    "clips": [
+     "anubis/joint_1",
+     "anubis/joint_2",
+     "anubis/joint_3",
+     "anubis/joint_4"
+    ],
+    "gain": -13.6,
+    "gainRange": [-1, 1],
+    "pitchRange": [1, 3]
+   },
+   {
+    "clips": [
+     "anubis/latch_1",
+     "anubis/latch_2",
+     "anubis/latch_3",
+     "anubis/latch_4",
+     "anubis/latch_5"
+    ],
+    "align": "hit",
+    "delay": 0.2,
+    "gain": -11.4,
+    "gainRange": [-1, 1],
+    "pitchRange": [1, 3]
+   }
+  ]
+ },
+ "anubis.up": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 50,
+  "max": 1,
+  "layers": [
+   {
+    "clips": [
+     "anubis/up"
+    ],
+    "gain": -6.2
+   }
+  ]
+ },
+ "anubis.down": {
+  "bus": "machines",
+  "at": "self",
+  "priority": 85,
+  "max": 1,
+  "layers": [
+   {
+    "clips": [
+     "anubis/down"
+    ],
+    "gain": -2.1,
+    "delay": 0.12
+   }
+  ]
+ }
+}

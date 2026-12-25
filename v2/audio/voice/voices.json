@@ -1,0 +1,775 @@
+{
+ "reference_text": "Good morning. Somebody polished me today, so please, look with your eyes. Looking is free. Touching... that costs extra. Ha. I am joking. Mostly.",
+ "emotions": {
+  "calm": {
+   "act": ""
+  },
+  "curious": {
+   "act": "He is puzzled and curious, short and quiet.",
+   "range": 1.25,
+   "drive": 0.8
+  },
+  "offended": {
+   "act": "He is personally offended and very dignified about it: first a sharp, polite question, then a hurt, proud explanation.",
+   "strain": 0.12,
+   "drive": 1.05,
+   "vent": -3
+  },
+  "dare": {
+   "act": "Quiet, slow, close and dangerous, every word separate. He is not loud. He is completely sure of himself.",
+   "st": -1.5,
+   "range": 0.85,
+   "strain": 0.4,
+   "drive": 1.25,
+   "rattle": 1.5,
+   "vent": 0
+  },
+  "hurt": {
+   "act": "First a short honest cry of pain, then a long embarrassed pause, then he states the fact flatly and pretends that nothing happened.",
+   "range": 1.15,
+   "drive": 1.1,
+   "rattle": 1.3
+  },
+  "grudging": {
+   "act": "He gives in reluctantly with a grumble, says the middle part a little too warmly, then notices it and covers it with a dry warning.",
+   "range": 1.1,
+   "vent": -4,
+   "vent_at": 0
+  },
+  "angry": {
+   "act": "Really angry now, loud, pushing every word through his chest, but still trying to stay polite.",
+   "st": 1,
+   "strain": 0.9,
+   "drive": 1.6,
+   "rattle": 2.2,
+   "buzz": 2,
+   "vent": 5
+  },
+  "breath": {
+   "act": ""
+  }
+ },
+ "voices": {
+  "boiler": {
+   "idea": "A gentle giant. The voice comes out of the big round reactor housing in his chest: very deep, warm, polite, with dignity to lose.",
+   "design": "A very deep, warm, resonant bass male voice, around fifty, big barrel chest, like a gentle heavyweight. Unhurried, precise, polite, with deadpan comic timing. He sounds calm and slightly amused, leaves small pauses before the punchline, smiles without raising his voice. Clear articulation, close microphone, dry studio.",
+   "voice": {
+    "size": 1.17,
+    "f0": 78,
+    "range": 0.95,
+    "servo": 0.75,
+    "servo_hz": 5.5,
+    "track": [
+     55,
+     300
+    ]
+   },
+   "larynx": {
+    "motor": "motor/contact_mic_razor_01",
+    "motor_hz": 89,
+    "air": "pneumatic/air_brake_01",
+    "air_at": [
+     0.6,
+     2.8
+    ],
+    "mix": 0.34
+   },
+   "speaker": {
+    "fs": 85,
+    "q": 0.9,
+    "drive": 0.75,
+    "buzz": 0.03,
+    "cone": [
+     [
+      1150,
+      2.5,
+      2.2
+     ],
+     [
+      2700,
+      3.5,
+      2.5
+     ],
+     [
+      5200,
+      -3,
+      1.5
+     ]
+    ]
+   },
+   "chest": {
+    "box": [
+     0.62,
+     0.55,
+     0.42
+    ],
+    "t60": 0.17,
+    "port": 1.6,
+    "port_hz": 108,
+    "mix": 0.5,
+    "rattle": 0.05,
+    "plates": [
+     [
+      212,
+      0.8,
+      0.22
+     ],
+     [
+      347,
+      0.6,
+      0.2
+     ],
+     [
+      566,
+      0.5,
+      0.16
+     ],
+     [
+      905,
+      0.35,
+      0.13
+     ],
+     [
+      1480,
+      0.25,
+      0.1
+     ]
+    ]
+   },
+   "foley": {
+    "relay": [
+     "mechanism/lock_12",
+     "mechanism/lock_10",
+     "ratchet/wrench_click_10"
+    ],
+    "relay_db": -16,
+    "relay_hi": 6000,
+    "relay_rate": 0.8,
+    "vent": [
+     "pneumatic/air_brake_01",
+     "pneumatic/air_burst_02"
+    ],
+    "vent_db": -21,
+    "vent_hi": 5000,
+    "vent_s": 0.5,
+    "word": [
+     "mechanism/lock_09"
+    ],
+    "word_db": null,
+    "strain": 1,
+    "strain_hz": 48
+   },
+   "breath": {
+    "in_air": "pneumatic/air_brake_02",
+    "in_at": [
+     0.8,
+     3.2
+    ],
+    "in": 1.0,
+    "pump": "motor/contact_mic_razor_01",
+    "pump_hz": 89,
+    "pump_to": 74,
+    "motor": 1.1,
+    "creaks": [
+     [
+      "stress/rusty_squeak_02",
+      0.1,
+      1.2,
+      0.3,
+      0.6,
+      0.55
+     ],
+     [
+      "stress/metal_enclosure_01",
+      1,
+      2.2,
+      0.62,
+      0.7,
+      0.8
+     ]
+    ],
+    "valve": "mechanism/lock_12",
+    "tick": "ratchet/wrench_click_08",
+    "ticks": [
+     0.45,
+     0.75
+    ],
+    "groan": [
+     "stress/boat_hull_01",
+     1,
+     1.8,
+     1,
+     1.1
+    ],
+    "release": "pneumatic/exhaust_vent_09",
+    "out_air": "pneumatic/air_brake_01",
+    "out_at": [
+     0.6,
+     3.2
+    ],
+    "end": [
+     "mechanism/lock_10",
+     1,
+     0.8
+    ],
+    "time": [
+     2.6,
+     0.9,
+     2.9
+    ],
+    "flutter": 0.12,
+    "flap": 9,
+    "burst": 0.5,
+    "soft": 0.05,
+    "leak": 1.7
+   },
+   "presence": 5
+  },
+  "veteran": {
+   "idea": "Forty years in the ring. A blown little loudspeaker behind the jaw grille, a dry larynx and no patience: says less than he could.",
+   "design": "An old retired boxing trainer, male, about seventy, gravelly, hoarse and dry like sandpaper, tired of everything, flat and unimpressed. Mutters slowly, pauses long, lets the ends of sentences fall. Deadpan working-class humour. No audible breathing. Every word clear, close microphone, dry studio.",
+   "voice": {
+    "size": 1.13,
+    "f0": 97,
+    "range": 0.85,
+    "servo": 0.45,
+    "servo_hz": 4.5,
+    "track": [
+     60,
+     320
+    ]
+   },
+   "speaker": {
+    "fs": 150,
+    "q": 1.2,
+    "drive": 1.05,
+    "buzz": 0.08,
+    "cone": [
+     [
+      950,
+      3,
+      2
+     ],
+     [
+      1900,
+      4.5,
+      3.2
+     ],
+     [
+      3300,
+      5,
+      3
+     ],
+     [
+      6200,
+      -6,
+      1
+     ]
+    ]
+   },
+   "chest": {
+    "box": [
+     0.5,
+     0.42,
+     0.3
+    ],
+    "t60": 0.12,
+    "port": 1.0,
+    "port_hz": 150,
+    "mix": 0.6,
+    "rattle": 0.08,
+    "plates": [
+     [
+      180,
+      0.6,
+      0.16
+     ],
+     [
+      285,
+      0.6,
+      0.15
+     ],
+     [
+      640,
+      0.8,
+      0.13
+     ],
+     [
+      905,
+      0.6,
+      0.11
+     ],
+     [
+      1480,
+      0.4,
+      0.08
+     ]
+    ]
+   },
+   "foley": {
+    "relay": [
+     "mechanism/toggle_switch_01",
+     "mechanism/lock_09",
+     "ratchet/wrench_click_08"
+    ],
+    "relay_db": -14,
+    "relay_hi": 7000,
+    "relay_rate": 0.9,
+    "vent": [
+     "pneumatic/air_burst_02",
+     "pneumatic/air_brake_01"
+    ],
+    "vent_db": -20,
+    "vent_hi": 6000,
+    "vent_s": 0.45,
+    "word": [
+     "mechanism/lock_09"
+    ],
+    "word_db": null,
+    "strain": 0.8,
+    "strain_rec": "motor/contact_mic_razor_01",
+    "strain_hz": 70
+   },
+   "breath": {
+    "in_air": "pneumatic/air_brake_02",
+    "in_at": [
+     1.5,
+     4.0
+    ],
+    "in": 0.9,
+    "pump": "motor/contact_mic_razor_01",
+    "pump_hz": 89,
+    "pump_to": 95,
+    "motor": 1.2,
+    "creaks": [
+     [
+      "stress/rusty_gate_01",
+      1,
+      2.1,
+      0.15,
+      1.0,
+      0.8
+     ],
+     [
+      "stress/rusty_squeak_02",
+      0.1,
+      1.2,
+      0.55,
+      0.9,
+      0.8
+     ]
+    ],
+    "valve": "mechanism/lock_08",
+    "tick": "ratchet/wrench_click_08",
+    "ticks": [
+     0.3,
+     0.55,
+     0.7,
+     0.8
+    ],
+    "groan": [
+     "stress/closet_door_01",
+     1,
+     1.6,
+     0.7,
+     0.7
+    ],
+    "release": "pneumatic/exhaust_vent_03",
+    "out_air": "pneumatic/air_burst_02",
+    "out_at": [
+     0.1,
+     1.4
+    ],
+    "flutter": 0.55,
+    "end": [
+     "mechanism/lock_08",
+     1,
+     0.8
+    ],
+    "time": [
+     2.2,
+     1.2,
+     3.4
+    ],
+    "flap": 13,
+    "burst": 0.35,
+    "leak": 1.6,
+    "soft": 0.03,
+    "puffs": [
+     [
+      0.8,
+      0.3,
+      0.2
+     ],
+     [
+      0.88,
+      0.2,
+      0.14
+     ],
+     [
+      0.97,
+      0.16,
+      0.12
+     ]
+    ],
+    "burst_air": "steam/burst_05",
+    "under": "pneumatic/air_brake_01",
+    "under_db": -15
+   },
+   "pause_max": 0.8,
+   "presence": 1.5
+  },
+  "pocket": {
+   "idea": "Somebody fitted the wrong loudspeaker: two metres of heavyweight with the voice of a door intercom. He knows it. Do not mention it.",
+   "design": "A small, fussy, high tenor male voice, about forty, British, fast and precise, prim, fragile pride, voice wobbles when he pretends to be brave. Comic, sincere, very light voice with no bass. No audible breathing. Crisp consonants, close microphone, dry studio.",
+   "voice": {
+    "size": 0.93,
+    "f0": 168,
+    "range": 1.05,
+    "servo": 0.7,
+    "servo_hz": 8,
+    "servo_damp": 0.4,
+    "track": [
+     75,
+     450
+    ]
+   },
+   "speaker": {
+    "fs": 300,
+    "q": 1.4,
+    "drive": 0.9,
+    "buzz": 0.05,
+    "cone": [
+     [
+      1250,
+      3.5,
+      2
+     ],
+     [
+      2600,
+      4.5,
+      2.6
+     ],
+     [
+      4300,
+      2,
+      3
+     ]
+    ]
+   },
+   "chest": {
+    "box": [
+     0.12,
+     0.09,
+     0.06
+    ],
+    "t60": 0.045,
+    "port": 0.2,
+    "port_hz": 330,
+    "mix": 0.35,
+    "rattle": 0.05,
+    "plates": [
+     [
+      210,
+      0.25,
+      0.35
+     ],
+     [
+      347,
+      0.3,
+      0.3
+     ],
+     [
+      1650,
+      0.5,
+      0.06
+     ],
+     [
+      2700,
+      0.4,
+      0.05
+     ]
+    ]
+   },
+   "foley": {
+    "relay": [
+     "ratchet/wrench_click_08",
+     "mechanism/lock_09"
+    ],
+    "relay_db": -13,
+    "relay_hi": 6000,
+    "relay_rate": 1.0,
+    "vent": [
+     "pneumatic/hose_coupler_04",
+     "steam/burst_07"
+    ],
+    "vent_db": -22,
+    "vent_hi": 8000,
+    "vent_s": 0.35,
+    "word": [
+     "mechanism/lock_09"
+    ],
+    "word_db": null,
+    "strain": 0.7,
+    "strain_rec": "motor/contact_mic_razor_01",
+    "strain_base": 89,
+    "strain_hz": 120
+   },
+   "breath": {
+    "in_air": "pneumatic/air_brake_04",
+    "in_at": [
+     0.8,
+     3.2
+    ],
+    "in": 1.2,
+    "pump": "servo/toy_drill_01",
+    "pump_hz": 498,
+    "pump_to": 420,
+    "motor": 0.15,
+    "creaks": [
+     [
+      "stress/metal_enclosure_01",
+      1,
+      2,
+      0.5,
+      0.8,
+      1.0
+     ],
+     [
+      "stress/rusty_squeak_02",
+      0.1,
+      1.2,
+      0.7,
+      0.7,
+      1.1
+     ]
+    ],
+    "valve": "ratchet/wrench_click_10",
+    "tick": "ratchet/wrench_click_02",
+    "ticks": [
+     0.25,
+     0.4,
+     0.55,
+     0.7,
+     0.85
+    ],
+    "groan": null,
+    "release": "pneumatic/hose_coupler_01",
+    "out_air": "pneumatic/air_brake_04",
+    "out_at": [
+     0.6,
+     3.0
+    ],
+    "end": [
+     "servo/lens_focus_06",
+     1,
+     1
+    ],
+    "time": [
+     2.6,
+     0.7,
+     2.8
+    ],
+    "gulps": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.26,
+      0.5
+     ],
+     [
+      0.56,
+      1
+     ]
+    ],
+    "flutter": 0.3,
+    "flap": 17,
+    "burst": 0.9,
+    "leak": 2.0,
+    "pump_hi": 2600,
+    "burst_air": "pneumatic/air_burst_01",
+    "puffs": [
+     [
+      0.78,
+      0.25,
+      0.14
+     ],
+     [
+      0.9,
+      0.12,
+      0.1
+     ]
+    ],
+    "release_gain": 0.7
+   },
+   "pause_max": 0.5,
+   "presence": 1
+  },
+  "valves": {
+   "idea": "No loudspeaker at all. An air motor is the voice, valves are the consonants. He has practised speaking to humans, very correctly.",
+   "design": "A flat, level male baritone reading aloud one word at a time, equal length and equal pitch on every word, tiny exact gaps between words, very hard consonants, long steady vowels, no emotion at all, no breathing, no laughing. Close microphone, dry studio.",
+   "voice": {
+    "size": 1.1,
+    "f0": 98,
+    "range": 0.8,
+    "servo": 1.0,
+    "servo_hz": 5,
+    "servo_damp": 0.4,
+    "track": [
+     60,
+     300
+    ]
+   },
+   "larynx": {
+    "motor": "motor/contact_mic_razor_01",
+    "motor_hz": 89,
+    "air": "pneumatic/air_brake_01",
+    "air_at": [
+     0.6,
+     2.8
+    ],
+    "mix": 0.96,
+    "air_level": 1.0,
+    "siren": 0.8,
+    "slot": 2.5
+   },
+   "speaker": {
+    "fs": 110,
+    "q": 0.8,
+    "drive": 0.45,
+    "buzz": 0,
+    "cone": [
+     [
+      1800,
+      2,
+      1.5
+     ]
+    ]
+   },
+   "chest": {
+    "box": [
+     0.4,
+     0.34,
+     0.26
+    ],
+    "t60": 0.12,
+    "port": 0.8,
+    "port_hz": 140,
+    "mix": 0.45,
+    "rattle": 0.05,
+    "plates": [
+     [
+      285,
+      0.7,
+      0.18
+     ],
+     [
+      470,
+      0.7,
+      0.16
+     ],
+     [
+      760,
+      0.6,
+      0.14
+     ],
+     [
+      1240,
+      0.5,
+      0.1
+     ],
+     [
+      2030,
+      0.3,
+      0.08
+     ]
+    ]
+   },
+   "foley": {
+    "relay": [
+     "pneumatic/hose_coupler_02",
+     "pneumatic/hose_coupler_03",
+     "pneumatic/hose_coupler_01"
+    ],
+    "relay_db": -13,
+    "relay_hi": 8000,
+    "vent": [
+     "pneumatic/suction_vent_02",
+     "pneumatic/air_burst_01",
+     "steam/burst_07"
+    ],
+    "vent_db": -20,
+    "vent_hi": 8000,
+    "vent_s": 0.6,
+    "word": [
+     "mechanism/lock_09",
+     "ratchet/drill_click_03",
+     "mechanism/shutter_02"
+    ],
+    "word_db": -22,
+    "strain": 1.3,
+    "strain_hz": 60
+   },
+   "breath": {
+    "in_air": "pneumatic/air_brake_02",
+    "in_at": [
+     1.0,
+     3.6
+    ],
+    "in": 1.4,
+    "pump": "airtool/drill_run_01",
+    "pump_hz": 63,
+    "pump_to": 82,
+    "motor": 1.0,
+    "creaks": [
+     [
+      "hydraulic/loader_relief_01",
+      0,
+      1,
+      0.55,
+      0.7,
+      1.0
+     ]
+    ],
+    "valve": "mechanism/toolcase_01",
+    "tick": "ratchet/hoist_pawl_02",
+    "ticks": [
+     0.35,
+     0.7
+    ],
+    "groan": [
+     "hydraulic/loader_relief_02",
+     0.2,
+     0.9,
+     0.8,
+     1.1
+    ],
+    "release": "pneumatic/exhaust_vent_09",
+    "out_air": "steam/hiss_01",
+    "out_at": [
+     1,
+     4
+    ],
+    "end": [
+     "pneumatic/hose_coupler_01",
+     1.2,
+     0.9
+    ],
+    "time": [
+     2.4,
+     1.1,
+     2.6
+    ],
+    "flutter": 0.15,
+    "flap": 7,
+    "burst": 1.0,
+    "leak": 2.2,
+    "soft": 0.01
+   },
+   "pause_max": 0.5,
+   "presence": 3
+  }
+ }
+}

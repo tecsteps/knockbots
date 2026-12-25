@@ -1,0 +1,33 @@
+{
+ "note": "draw: two bars and a chord that rings out; the calm layer fades in under its end, from the middle of the fifth bar",
+ "gain": 1,
+ "length": 10.0,
+ "loopFrom": 3,
+ "stems": {
+  "base": [
+   "music/ironworks/draw",
+   "music/ironworks/base_start",
+   "music/ironworks/base_01",
+   "music/ironworks/base_02",
+   "music/ironworks/base_03",
+   "music/ironworks/base_04",
+   "music/ironworks/base_05",
+   "music/ironworks/base_06",
+   "music/ironworks/base_07",
+   "music/ironworks/base_08",
+   "music/ironworks/base_09",
+   "music/ironworks/base_10",
+   "music/ironworks/base_11",
+   "music/ironworks/base_12",
+   "music/ironworks/base_13",
+   "music/ironworks/base_14",
+   "music/ironworks/base_15",
+   "music/ironworks/base_16",
+   "music/ironworks/base_again"
+  ]
+ },
+ "beat": 0.625,
+ "direct": true,
+ "first": 11.25,
+ "rise": 5.0
+}

@@ -1,0 +1,38 @@
+# round 3: takes of real players from the Freesound Loop Dataset (zenodo.org/records/3967852); every id is CC0 in the dataset's own metadata.
+# id | name in the bank | bpm of the take | what is played
+102011 | rp_eight | 110 | kit, plain eighths
+102012 | rp_hat10 | 110 | kit, open eighths, syncopated kick
+102014 | rp_sixteen | 110 | kit, sixteenth hi-hat
+102016 | rp_hat3 | 110 | kit, eighths, pushed kick
+102017 | rp_hat4 | 110 | kit, eighths
+102018 | rp_double | 110 | kit, double kick figure
+102021 | rp_half | 110 | kit, half time
+102022 | rp_half2 | 110 | kit, half time
+102024 | rp_snare1 | 110 | kit, snare beat
+102025 | rp_snare2 | 110 | kit, marching snare
+102044 | rp_toms | 110 | kit, tom groove
+102006 | rp_fill3 | 110 | fill
+102009 | rp_fill6 | 110 | fill
+102026 | rp_fills1 | 110 | snare fill
+102027 | rp_fills2 | 110 | snare fill
+102030 | rp_fills5 | 110 | snare fill
+101908 | rp_side1 | 130 | kit, cross-stick
+101909 | rp_side2 | 130 | kit, cross-stick
+101915 | rp_ride1 | 130 | kit, ride
+101893 | rp_crash8 | 130 | kit, crash and ride
+431872 | pg_3 | 106 | kit in a studio
+431873 | pg_2 | 106 | kit in a studio
+431874 | pg_1 | 106 | kit in a studio
+169870 | ti_hat | 120 | kit in a studio
+169871 | ti_bell | 120 | kit in a studio
+169872 | ti_fill | 120 | kit in a studio, fill
+429956 | fat_1 | 80 | kit, one microphone
+429957 | fat_2 | 80 | kit, one microphone
+485393 | dj_1 | 98 | djembe
+485392 | dj_2 | 98 | djembe
+485391 | dj_3 | 98 | djembe
+485390 | dj_4 | 98 | djembe
+485397 | dj_5 | 98 | djembe
+485396 | dj_6 | 98 | djembe
+485395 | dj_7 | 98 | djembe
+382221 | gc_chords | 78 | overdriven electric guitar, ringing chords

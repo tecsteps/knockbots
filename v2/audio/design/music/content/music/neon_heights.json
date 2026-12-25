@@ -1,0 +1,106 @@
+{
+ "note": "110 bpm, 68 bars; the first 4 are an introduction, the other 64 repeat every 139.6 s",
+ "gain": 1,
+ "length": 8.727273,
+ "loopFrom": 2,
+ "stems": {
+  "base": [
+   "music/neon_heights/base_start",
+   "music/neon_heights/base_01",
+   "music/neon_heights/base_02",
+   "music/neon_heights/base_03",
+   "music/neon_heights/base_04",
+   "music/neon_heights/base_05",
+   "music/neon_heights/base_06",
+   "music/neon_heights/base_07",
+   "music/neon_heights/base_08",
+   "music/neon_heights/base_09",
+   "music/neon_heights/base_10",
+   "music/neon_heights/base_11",
+   "music/neon_heights/base_12",
+   "music/neon_heights/base_13",
+   "music/neon_heights/base_14",
+   "music/neon_heights/base_15",
+   "music/neon_heights/base_16",
+   "music/neon_heights/base_again"
+  ],
+  "fight": [
+   "music/neon_heights/fight_start",
+   "music/neon_heights/fight_01",
+   "music/neon_heights/fight_02",
+   "music/neon_heights/fight_03",
+   "music/neon_heights/fight_04",
+   "music/neon_heights/fight_05",
+   "music/neon_heights/fight_06",
+   "music/neon_heights/fight_07",
+   "music/neon_heights/fight_08",
+   "music/neon_heights/fight_09",
+   "music/neon_heights/fight_10",
+   "music/neon_heights/fight_11",
+   "music/neon_heights/fight_12",
+   "music/neon_heights/fight_13",
+   "music/neon_heights/fight_14",
+   "music/neon_heights/fight_15",
+   "music/neon_heights/fight_16",
+   "music/neon_heights/fight_again"
+  ],
+  "final": [
+   "music/neon_heights/final_start",
+   "music/neon_heights/final_01",
+   "music/neon_heights/final_02",
+   "music/neon_heights/final_03",
+   "music/neon_heights/final_04",
+   "music/neon_heights/final_05",
+   "music/neon_heights/final_06",
+   "music/neon_heights/final_07",
+   "music/neon_heights/final_08",
+   "music/neon_heights/final_09",
+   "music/neon_heights/final_10",
+   "music/neon_heights/final_11",
+   "music/neon_heights/final_12",
+   "music/neon_heights/final_13",
+   "music/neon_heights/final_14",
+   "music/neon_heights/final_15",
+   "music/neon_heights/final_16",
+   "music/neon_heights/final_again"
+  ]
+ },
+ "beat": 0.5454545,
+ "by": {
+  "fight": {
+   "param": "fight",
+   "curve": [
+    [
+     0,
+     -60
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  "final": {
+   "param": "intensity",
+   "curve": [
+    [
+     0.55,
+     -60
+    ],
+    [
+     0.62,
+     0
+    ]
+   ]
+  }
+ },
+ "switch": {
+  "fight": 1,
+  "final": 4
+ },
+ "result": {
+  "win": "neon_heights_win",
+  "lose": "neon_heights_lose",
+  "draw": "neon_heights_draw"
+ }
+}

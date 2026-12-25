@@ -1,0 +1,1241 @@
+{
+ "brass": {
+  "lead": 0.3,
+  "tail": 0.55,
+  "lufs": -17,
+  "dull": 0.1,
+  "throat": {
+   "size": 1.05,
+   "range": 0.85,
+   "servo_hz": 6,
+   "servo_damp": 1,
+   "f0": 98,
+   "follow": 0,
+   "run_up": 1,
+   "run_out": 1,
+   "bend": 0,
+   "track": [
+    60,
+    450
+   ],
+   "own": 0.3,
+   "diction": 1.3
+  },
+  "own": 0.5,
+  "drives": [
+   {
+    "name": "brass/tenortbn_sus_f1_v3_1_01",
+    "db": -2,
+    "keep": 0.7,
+    "smooth": 2.5,
+    "air_from": 5000,
+    "breathy": 0.3
+   },
+   {
+    "name": "brass/tuba3_sus_as1_v3_rr1_mid_01",
+    "db": -7,
+    "hi": 900,
+    "voiced": 1,
+    "keep": 0.6,
+    "smooth": 2.5
+   }
+  ],
+  "air": {
+   "name": "steam/hiss_01",
+   "cons": 3
+  },
+  "mouth": [
+   [
+    480,
+    2.5,
+    1.4
+   ],
+   [
+    1300,
+    2.5,
+    1.8
+   ],
+   [
+    2800,
+    3,
+    1.0
+   ]
+  ],
+  "chest": {
+   "box": [
+    0.95,
+    0.8,
+    0.7
+   ],
+   "t60": 0.17,
+   "port": 1.5,
+   "port_hz": 88,
+   "plates": [
+    [
+     163,
+     0.5,
+     0.3
+    ],
+    [
+     247,
+     0.35,
+     0.24
+    ],
+    [
+     402,
+     0.2,
+     0.18
+    ],
+    [
+     655,
+     0.1,
+     0.12
+    ]
+   ],
+   "mix": 0.25,
+   "rattle": 0.1
+  },
+  "noises": [
+   {
+    "id": "chuff",
+    "when": "before",
+    "name": [
+     "steam/burst_01",
+     "steam/burst_02",
+     "steam/burst_03",
+     "steam/burst_04",
+     "steam/burst_05",
+     "steam/burst_06"
+    ],
+    "s": 0.24,
+    "ahead": 0.26,
+    "db": -17,
+    "lo": 120,
+    "hi": 5000,
+    "chance": 0.6,
+    "vary": 0.3
+   },
+   {
+    "id": "chuff",
+    "when": "between",
+    "name": [
+     "steam/burst_03",
+     "steam/burst_05",
+     "steam/burst_07",
+     "steam/burst_02"
+    ],
+    "s": 0.2,
+    "late": 0.05,
+    "db": -19,
+    "lo": 120,
+    "hi": 4500,
+    "chance": 0.45,
+    "vary": 0.4
+   },
+   {
+    "id": "fire",
+    "when": "under",
+    "name": "fire/furnace_roar_01",
+    "db": -26,
+    "lo": 50,
+    "hi": 900,
+    "settle": 0.5,
+    "vary": 0.3
+   },
+   {
+    "id": "vent",
+    "when": "after",
+    "name": [
+     "steam/burst_04",
+     "steam/burst_06",
+     "steam/burst_07",
+     "steam/burst_08",
+     "pneumatic/exhaust_vent_03",
+     "pneumatic/air_brake_05"
+    ],
+    "s": 0.45,
+    "late": -0.02,
+    "db": -20,
+    "lo": 200,
+    "hi": 5000,
+    "chance": 0.45,
+    "vary": 0.3
+   },
+   {
+    "id": "leak",
+    "when": "under",
+    "name": "steam/hiss_02",
+    "db": -31,
+    "lo": 300,
+    "hi": 4000,
+    "idle": 0.1,
+    "settle": 0.4,
+    "vary": 0.3
+   }
+  ],
+  "tone": {
+   "low": 60,
+   "ratio": 2.4,
+   "eq": [
+    [
+     3000,
+     3.5,
+     0.8
+    ],
+    [
+     330,
+     -3,
+     0.9
+    ]
+   ]
+  },
+  "ring": {
+   "db": -11,
+   "s": 0.9,
+   "lo": 150,
+   "hi": 2500,
+   "modes": [
+    [
+     233,
+     0,
+     0.45
+    ],
+    [
+     466,
+     -3,
+     0.4
+    ],
+    [
+     699,
+     -5,
+     0.32
+    ],
+    [
+     1165,
+     -9,
+     0.25
+    ],
+    [
+     1630,
+     -13,
+     0.2
+    ]
+   ]
+  },
+  "lines": {
+   "low_1": {
+    "lufs": -19.5,
+    "without": [
+     "chuff",
+     "vent",
+     "leak"
+    ],
+    "throat": {
+     "own": 0.8,
+     "diction": 1.4
+    },
+    "drive": -5
+   },
+   "won_4": {
+    "lufs": -21,
+    "without": [
+     "chuff",
+     "vent",
+     "leak"
+    ],
+    "throat": {
+     "own": 0.4,
+     "diction": 1.3
+    },
+    "drive": -4
+   },
+   "vs_halo": {
+    "throat": {
+     "own": 0.3,
+     "diction": 1.4
+    },
+    "drive": -2
+   },
+   "lost_1": {
+    "throat": {
+     "own": 0.5,
+     "diction": 1.4
+    },
+    "drive": -3
+   },
+   "won_1": {
+    "throat": {
+     "own": 0.45,
+     "range": 0.7
+    },
+    "drive": -2
+   }
+  }
+ },
+ "halo": {
+  "lead": 0.16,
+  "tail": 0.9,
+  "lufs": -18,
+  "dull": 0.1,
+  "throat": {
+   "size": 0.95,
+   "range": 0.7,
+   "servo_hz": 12,
+   "servo_damp": 1.0,
+   "f0": 235,
+   "follow": 0,
+   "run_up": 0,
+   "run_out": 0.4,
+   "bend": 0,
+   "track": [
+    90,
+    600
+   ],
+   "own": 0.18,
+   "diction": 0.35
+  },
+  "drives": [
+   {
+    "name": "bell/singing_bowl_01",
+    "db": 0,
+    "keep": 0.35,
+    "smooth": 4,
+    "air_from": 5000,
+    "breathy": 0.35
+   },
+   {
+    "name": "strings/susvib_g1_v3_1_01",
+    "db": -8,
+    "keep": 0.2,
+    "lo": 700
+   }
+  ],
+  "air": {
+   "name": "fan/ventilation_01",
+   "cons": 1
+  },
+  "mouth": [
+   [
+    2900,
+    3,
+    1.4
+   ],
+   [
+    700,
+    -2,
+    1
+   ]
+  ],
+  "ring": {
+   "db": -11,
+   "s": 1.1,
+   "lo": 300,
+   "hi": 7000,
+   "modes": [
+    [
+     1046,
+     0,
+     0.9
+    ],
+    [
+     2093,
+     -5,
+     0.7
+    ],
+    [
+     2830,
+     -9,
+     0.5
+    ],
+    [
+     4310,
+     -14,
+     0.4
+    ]
+   ]
+  },
+  "chest": {
+   "box": [
+    0.24,
+    0.2,
+    0.16
+   ],
+   "t60": 0.06,
+   "port": 0.3,
+   "port_hz": 310,
+   "plates": [
+    [
+     1210,
+     0.15,
+     0.2
+    ],
+    [
+     2350,
+     0.1,
+     0.16
+    ]
+   ],
+   "mix": 0.22
+  },
+  "noises": [
+   {
+    "id": "turbine",
+    "when": "under",
+    "name": "jet/tank_turbine_whine_01",
+    "db": -30,
+    "lo": 900,
+    "hi": 9000,
+    "settle": 0.35,
+    "stop": 0.12,
+    "idle": 0.8,
+    "early": 0.15
+   },
+   {
+    "id": "glass",
+    "when": "after",
+    "name": [
+     "glass/clink_01",
+     "glass/bottles_rattle_02",
+     "glass/bottles_rattle_04"
+    ],
+    "s": 0.5,
+    "late": 0.03,
+    "db": -27,
+    "lo": 900,
+    "out": 0.9,
+    "chance": 0.45,
+    "vary": 0.35
+   }
+  ],
+  "tone": {
+   "low": 120,
+   "ratio": 1.8,
+   "eq": [
+    [
+     3500,
+     1.5,
+     0.8
+    ],
+    [
+     3800,
+     -3,
+     1.0
+    ]
+   ]
+  },
+  "lines": {
+   "won_1": {
+    "throat": {
+     "own": 0.5,
+     "diction": 1.2
+    }
+   }
+  }
+ },
+ "viper": {
+  "lead": 0.14,
+  "tail": 0.4,
+  "lufs": -19,
+  "dull": 0.35,
+  "throat": {
+   "size": 1.0,
+   "range": 0.8,
+   "servo_hz": 10,
+   "servo_damp": 0.9,
+   "f0": 158,
+   "follow": 0,
+   "run_up": 0.5,
+   "run_out": 1,
+   "bend": 0,
+   "track": [
+    70,
+    500
+   ],
+   "own": 0.3,
+   "diction": 0.4
+  },
+  "drives": [
+   {
+    "name": "motor/contact_mic_razor_01",
+    "db": -4,
+    "keep": 0.3,
+    "breathy": 0.8,
+    "air_from": 1800,
+    "smooth": 4.5
+   },
+   {
+    "name": "servo/toy_drill_01",
+    "db": -14,
+    "keep": 0.5,
+    "lo": 600,
+    "hi": 6000
+   }
+  ],
+  "air": {
+   "name": "pneumatic/suction_vent_01",
+   "cons": 1
+  },
+  "mouth": [
+   [
+    420,
+    2.5,
+    1
+   ],
+   [
+    1900,
+    2,
+    1.3
+   ]
+  ],
+  "chest": {
+   "box": [
+    0.2,
+    0.16,
+    0.42
+   ],
+   "t60": 0.05,
+   "port": 0.6,
+   "port_hz": 190,
+   "plates": [
+    [
+     540,
+     0.12,
+     0.1
+    ],
+    [
+     980,
+     0.1,
+     0.08
+    ]
+   ],
+   "mix": 0.28
+  },
+  "noises": [
+   {
+    "id": "spine",
+    "when": "before",
+    "name": [
+     "servo/lens_focus_02",
+     "servo/lens_focus_04",
+     "servo/lens_focus_07"
+    ],
+    "s": 0.13,
+    "ahead": 0.13,
+    "db": -20,
+    "lo": 400,
+    "hi": 7000,
+    "vary": 0.3,
+    "chance": 0.6
+   },
+   {
+    "id": "spine",
+    "when": "word",
+    "each": 0.5,
+    "name": [
+     "servo/lens_focus_03",
+     "servo/lens_focus_05",
+     "servo/lens_focus_09"
+    ],
+    "s": 0.07,
+    "db": -26,
+    "lo": 600,
+    "hi": 8000,
+    "vary": 0.3,
+    "chance": 1
+   },
+   {
+    "id": "spine",
+    "when": "after",
+    "name": [
+     "servo/lens_focus_06",
+     "servo/lens_focus_08",
+     "servo/lens_focus_11"
+    ],
+    "s": 0.22,
+    "late": 0.02,
+    "db": -21,
+    "lo": 400,
+    "hi": 7000,
+    "turn": 0.8,
+    "vary": 0.3,
+    "chance": 0.6
+   },
+   {
+    "id": "pump",
+    "when": "under",
+    "name": "servo/scanner_01",
+    "db": -25,
+    "lo": 200,
+    "hi": 3500,
+    "idle": 0.8
+   }
+  ],
+  "tone": {
+   "low": 80,
+   "ratio": 3,
+   "thr": -26,
+   "eq": [
+    [
+     2600,
+     2,
+     0.8
+    ]
+   ]
+  }
+ },
+ "titan": {
+  "lead": 0.35,
+  "tail": 0.8,
+  "lufs": -17,
+  "dull": 0.4,
+  "throat": {
+   "size": 1.32,
+   "range": 0.6,
+   "servo_hz": 3.5,
+   "servo_damp": 1.1,
+   "f0": 62,
+   "follow": 0,
+   "run_up": 3,
+   "run_out": 3,
+   "bend": 0,
+   "track": [
+    50,
+    350
+   ],
+   "own": 0.15,
+   "diction": 0.4
+  },
+  "drives": [
+   {
+    "name": "engine/diesel_idle_01",
+    "db": -1,
+    "keep": 0.4,
+    "smooth": 5,
+    "hi": 3500
+   },
+   {
+    "name": "brass/didgeridoo1_sus8_main_01",
+    "db": -5,
+    "keep": 0.3,
+    "smooth": 5,
+    "hi": 1800
+   }
+  ],
+  "air": {
+   "name": "hydraulic/loader_relief_01",
+   "cons": 2
+  },
+  "chest": {
+   "box": [
+    1.6,
+    1.3,
+    1.1
+   ],
+   "t60": 0.3,
+   "port": 1.6,
+   "port_hz": 48,
+   "plates": [
+    [
+     71,
+     0.5,
+     0.5
+    ],
+    [
+     118,
+     0.4,
+     0.4
+    ],
+    [
+     204,
+     0.2,
+     0.3
+    ]
+   ],
+   "mix": 0.55
+  },
+  "noises": [
+   {
+    "id": "winch",
+    "when": "before",
+    "name": [
+     "hydraulic/loader_steering_01",
+     "hydraulic/loader_bucket_02"
+    ],
+    "s": 0.45,
+    "ahead": 0.35,
+    "db": -13,
+    "lo": 60,
+    "hi": 2500,
+    "strike": 0,
+    "from": 0.3
+   },
+   {
+    "id": "diesel",
+    "when": "under",
+    "name": "engine/diesel_idle_02",
+    "db": -20,
+    "lo": 35,
+    "hi": 1200,
+    "sag": -0.12,
+    "settle": 0.7,
+    "stop": 0.3
+   },
+   {
+    "id": "brake",
+    "when": "after",
+    "name": [
+     "pneumatic/air_brake_02",
+     "pneumatic/air_brake_04",
+     "pneumatic/air_brake_03"
+    ],
+    "s": 0.5,
+    "late": 0.05,
+    "db": -23,
+    "lo": 150,
+    "hi": 4000,
+    "chance": 0.45,
+    "vary": 0.35
+   }
+  ],
+  "tone": {
+   "low": 38,
+   "ratio": 2.6,
+   "eq": [
+    [
+     2300,
+     4.5,
+     0.8
+    ],
+    [
+     160,
+     -2,
+     0.9
+    ]
+   ]
+  },
+  "pause": 0.55,
+  "mouth": [
+   [
+    430,
+    3,
+    1.2
+   ],
+   [
+    1100,
+    2.5,
+    1.4
+   ]
+  ]
+ },
+ "echo": {
+  "lead": 0.1,
+  "tail": 0.6,
+  "lufs": -17,
+  "dull": 0,
+  "throat": {
+   "size": 0.86,
+   "range": 0.9,
+   "servo_hz": 11,
+   "servo_damp": 0.42,
+   "f0": 205,
+   "follow": 0,
+   "run_up": -3,
+   "run_out": -1.5,
+   "bend": 0,
+   "track": [
+    80,
+    600
+   ],
+   "own": 0.33999999999999997,
+   "diction": 0.75
+  },
+  "drives": [
+   {
+    "name": "strings/susvib_g1_v3_1_01",
+    "db": 0,
+    "keep": 0.4,
+    "smooth": 2,
+    "breathy": 0.3
+   },
+   {
+    "name": "servo/toy_drill_01",
+    "db": -12,
+    "keep": 0.5,
+    "lo": 800
+   }
+  ],
+  "air": {
+   "name": "pneumatic/hose_coupler_02",
+   "cons": 0
+  },
+  "spring": {
+   "db": -10,
+   "s": 0.55,
+   "trip": 0.031,
+   "trips": 7,
+   "back": 0.62,
+   "bend": 0.35,
+   "edge": 3600
+  },
+  "chest": {
+   "box": [
+    0.3,
+    0.26,
+    0.2
+   ],
+   "t60": 0.05,
+   "port": 0.5,
+   "port_hz": 240,
+   "plates": [
+    [
+     760,
+     0.12,
+     0.1
+    ]
+   ],
+   "mix": 0.2
+  },
+  "noises": [
+   {
+    "id": "boing",
+    "when": "before",
+    "name": [
+     "spring/scissor_spring_01",
+     "spring/scissor_spring_03",
+     "spring/scissor_spring_05"
+    ],
+    "s": 0.12,
+    "ahead": 0.1,
+    "db": -18,
+    "lo": 250,
+    "hi": 8000,
+    "chance": 0.6,
+    "vary": 0.35
+   },
+   {
+    "id": "hop",
+    "when": "after",
+    "name": [
+     "spring/scissor_spring_02",
+     "spring/scissor_spring_04"
+    ],
+    "s": 0.3,
+    "late": 0.02,
+    "db": -18,
+    "lo": 200,
+    "hi": 7000,
+    "turn": 1.2,
+    "vary": 0.35,
+    "chance": 0.6
+   }
+  ],
+  "tone": {
+   "low": 110,
+   "ratio": 2.2,
+   "eq": [
+    [
+     3200,
+     2,
+     0.8
+    ],
+    [
+     4300,
+     -4,
+     0.9
+    ]
+   ]
+  }
+ },
+ "ronin": {
+  "lead": 0.2,
+  "tail": 0.52,
+  "lufs": -19,
+  "dull": 0.35,
+  "throat": {
+   "size": 1.07,
+   "range": 0.6,
+   "servo_hz": 5,
+   "servo_damp": 1,
+   "f0": 84,
+   "follow": 0,
+   "run_up": 0,
+   "run_out": 1.5,
+   "bend": 0,
+   "track": [
+    55,
+    350
+   ],
+   "own": 0.2,
+   "diction": 0.4
+  },
+  "drives": [
+   {
+    "name": "strings/bkctbss_susnv_g0_v3_rr1_01",
+    "db": 0,
+    "keep": 0.35,
+    "smooth": 4,
+    "breathy": 0.35
+   },
+   {
+    "name": "gear/spinning_01",
+    "db": -14,
+    "keep": 0.5,
+    "lo": 500,
+    "hi": 5000
+   }
+  ],
+  "air": {
+   "name": "sweep/blade_01",
+   "cons": 0
+  },
+  "chest": {
+   "box": [
+    0.42,
+    0.36,
+    0.3
+   ],
+   "t60": 0.05,
+   "port": 0.7,
+   "port_hz": 130,
+   "plates": [
+    [
+     310,
+     0.15,
+     0.06
+    ],
+    [
+     720,
+     0.12,
+     0.05
+    ]
+   ],
+   "mix": 0.3
+  },
+  "noises": [
+   {
+    "id": "gear",
+    "when": "under",
+    "name": "gear/tower_clock_01",
+    "db": -27,
+    "lo": 300,
+    "hi": 6000,
+    "idle": 0.9,
+    "settle": 0.25,
+    "stop": 0,
+    "vary": 0.3
+   },
+   {
+    "id": "strip",
+    "when": "after",
+    "name": [
+     "mechanism/drawer_01",
+     "mechanism/drawer_02"
+    ],
+    "s": 0.16,
+    "late": 0.06,
+    "db": -25,
+    "lo": 150,
+    "hi": 5000,
+    "chance": 0.6,
+    "vary": 0.3
+   }
+  ],
+  "tone": {
+   "low": 60,
+   "ratio": 1.8,
+   "eq": [
+    [
+     2600,
+     2.5,
+     0.8
+    ]
+   ]
+  }
+ },
+ "frost": {
+  "lead": 0.3,
+  "tail": 0.7,
+  "lufs": -18,
+  "dull": 0.3,
+  "throat": {
+   "size": 1.0,
+   "range": 0.35,
+   "servo_hz": 5,
+   "servo_damp": 1,
+   "f0": 112,
+   "follow": 0,
+   "run_up": 0,
+   "run_out": 3,
+   "bend": 0,
+   "track": [
+    60,
+    400
+   ],
+   "own": 0.18,
+   "diction": 0.4
+  },
+  "drives": [
+   {
+    "name": "pneumatic/compressor_run_01",
+    "db": 0,
+    "keep": 0.35,
+    "smooth": 4,
+    "breathy": 0.35
+   },
+   {
+    "name": "hum/fridge_01",
+    "db": -7,
+    "keep": 0.6,
+    "hi": 1200
+   }
+  ],
+  "air": {
+   "name": "fan/air_conditioner_01",
+   "cons": 1
+  },
+  "mouth": [
+   [
+    950,
+    7,
+    2.4
+   ],
+   [
+    2400,
+    3,
+    2
+   ],
+   [
+    480,
+    -5,
+    1.2
+   ],
+   [
+    320,
+    3,
+    1.5
+   ]
+  ],
+  "chest": {
+   "box": [
+    0.5,
+    0.4,
+    0.6
+   ],
+   "t60": 0.09,
+   "port": 0.6,
+   "port_hz": 120,
+   "plates": [
+    [
+     182,
+     0.4,
+     0.2
+    ],
+    [
+     430,
+     0.3,
+     0.15
+    ],
+    [
+     1150,
+     0.12,
+     0.1
+    ]
+   ],
+   "mix": 0.35
+  },
+  "noises": [
+   {
+    "id": "knock",
+    "when": "before",
+    "name": [
+     "impact/barrel_hit_03",
+     "impact/barrel_hit_06"
+    ],
+    "s": 0.12,
+    "ahead": 0.22,
+    "db": -20,
+    "lo": 80,
+    "hi": 1800,
+    "vary": 0.25,
+    "chance": 0.7
+   },
+   {
+    "id": "hum",
+    "when": "under",
+    "name": "hum/fridge_02",
+    "db": -21,
+    "lo": 60,
+    "hi": 2500,
+    "idle": 1,
+    "settle": 0.12,
+    "stop": 0,
+    "early": 0.22,
+    "vary": 0.25,
+    "chance": 1
+   },
+   {
+    "id": "sigh",
+    "when": "after",
+    "name": [
+     "pneumatic/air_brake_03",
+     "pneumatic/exhaust_vent_04"
+    ],
+    "s": 0.45,
+    "late": 0.12,
+    "db": -26,
+    "lo": 250,
+    "hi": 4000,
+    "chance": 0.7,
+    "vary": 0.25
+   }
+  ],
+  "tone": {
+   "low": 90,
+   "ratio": 3,
+   "eq": [
+    [
+     2800,
+     2,
+     0.8
+    ]
+   ]
+  }
+ },
+ "anubis": {
+  "lead": 0.35,
+  "tail": 1.6,
+  "lufs": -18,
+  "dull": 0.45,
+  "throat": {
+   "size": 1.22,
+   "range": 0.45,
+   "servo_hz": 2.8,
+   "servo_damp": 1.1,
+   "f0": 66,
+   "follow": 0,
+   "run_up": 0,
+   "run_out": 2,
+   "bend": 0,
+   "track": [
+    45,
+    300
+   ],
+   "own": 0.18,
+   "diction": 0.8
+  },
+  "drives": [
+   {
+    "name": "brass/didgeridoo1_sus8_main_01",
+    "db": 0,
+    "keep": 0.35,
+    "smooth": 6,
+    "breathy": 0.3
+   },
+   {
+    "name": "bell/gong_sabi_01",
+    "db": -9,
+    "keep": 0.5,
+    "hi": 1500,
+    "smooth": 6
+   }
+  ],
+  "air": {
+   "name": "scrape/on_stone_02",
+   "cons": -2
+  },
+  "ring": {
+   "db": -9,
+   "s": 2.2,
+   "lo": 60,
+   "hi": 1400,
+   "modes": [
+    [
+     66,
+     0,
+     1.8
+    ],
+    [
+     131,
+     -4,
+     1.6
+    ],
+    [
+     183,
+     -8,
+     1.3
+    ],
+    [
+     327,
+     -13,
+     1.0
+    ]
+   ]
+  },
+  "chest": {
+   "box": [
+    1.1,
+    0.9,
+    0.8
+   ],
+   "t60": 0.2,
+   "port": 1,
+   "port_hz": 62,
+   "plates": [],
+   "mix": 0.35
+  },
+  "room": {
+   "db": -11,
+   "s": 1.44,
+   "hi": 1800,
+   "late": 0.035,
+   "lo": 220
+  },
+  "noises": [
+   {
+    "id": "stone",
+    "when": "before",
+    "name": [
+     "scrape/on_stone_01",
+     "scrape/on_stone_03",
+     "scrape/on_stone_05"
+    ],
+    "s": 0.5,
+    "ahead": 0.35,
+    "db": -19,
+    "lo": 60,
+    "hi": 2200,
+    "strike": 0,
+    "turn": 0.7,
+    "from": 0.1,
+    "vary": 0.35,
+    "chance": 0.6
+   },
+   {
+    "id": "ring",
+    "when": "after",
+    "name": [
+     "bell/gong_sabi_01",
+     "bell/gong_sabi_02"
+    ],
+    "s": 1.5,
+    "late": -0.1,
+    "db": -20,
+    "hi": 1500,
+    "out": 0.9,
+    "turn": 0.8
+   }
+  ],
+  "tone": {
+   "low": 42,
+   "ratio": 1.8,
+   "eq": [
+    [
+     2200,
+     4,
+     0.8
+    ]
+   ]
+  },
+  "pause": 0.8
+ }
+}

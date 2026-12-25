@@ -1,0 +1,5 @@
+{
+  "mass": 290,
+  "materials": {"head": "bronze", "body": "bronze", "legs": "bronze", "fist": "steel", "foot": "steel", "bare": "frame"},
+  "slots": {"armour": "armour.anubis", "armour_block": "armour.anubis.block", "body": "body.anubis", "loose": "loose.anubis", "signature_charge": "signature.anubis.charge", "signature_release": "signature.anubis.release", "signature_hit": "signature.anubis.hit", "signature_block": "signature.anubis.block"}
+}

@@ -1,0 +1,19 @@
+{
+ "note": "Beds of mode grain start a new passage of a long recording every few seconds at a random place, so nothing comes back in a fixed order. Hangar deck of a sealed station. Far: the hull works, doors and an airlock two sections away, dull and deep. Near, in air: relays, a regulator, a pump that starts and stops. Between them it is quiet.",
+ "floor": "steel",
+ "slots": {"ready": "earth.ready", "start": "earth.start", "ko": "earth.ko", "end": "earth.start", "result": "earth.result"},
+ "loops": [
+   {"id": "hullL", "mode": "grain", "clip": "world/earth/hull", "gain": 2.5, "position": {"param": "fight", "curve": [[0, 0.5], [1, 0.5]]}, "grain": {"size": 16, "overlap": 2, "jitter": 27.2, "ahead": 0.1}, "attack": 1, "release": 1, "pan": -0.7},
+   {"id": "hullR", "mode": "grain", "clip": "world/earth/hull", "gain": 2.5, "position": {"param": "fight", "curve": [[0, 0.5], [1, 0.5]]}, "grain": {"size": 16, "overlap": 2, "jitter": 27.2, "ahead": 0.1}, "attack": 1, "release": 1, "pan": 0.7},
+   {"id": "airL", "clip": "world/earth/air", "gain": -2, "xfade": 1.5, "attack": 1.5, "release": 1, "pan": -0.75},
+   {"id": "airR", "clip": "world/earth/air", "gain": -2, "xfade": 1.5, "attack": 1.5, "release": 1, "pan": 0.75},
+   {"id": "pumps", "mode": "scatter", "sound": "earth.pump", "every": 8, "gap": 13, "at": [-6, 1, -6, 3]},
+   {"id": "knocks", "mode": "scatter", "sound": "earth.knock", "every": 5.5, "gap": 1.5, "at": [0, 3, -11, 18]},
+   {"id": "strain", "mode": "scatter", "sound": "earth.strain", "every": 15, "gap": 8, "at": [0, 4, -8, 14]},
+   {"id": "doors", "mode": "scatter", "sound": "earth.door", "every": 24, "gap": 12, "at": [0, 1, -12, 18]},
+   {"id": "airlock", "mode": "scatter", "sound": "earth.airlock", "every": 26, "gap": 26, "at": [6, 1, -11, 4]},
+   {"id": "valves", "mode": "scatter", "sound": "earth.valve", "every": 20, "gap": 12, "at": [5, 1.5, -4, 4]},
+   {"id": "relays", "mode": "scatter", "sound": "earth.relay", "every": 12, "gap": 9, "at": [-3, 1, -3, 9]},
+   {"id": "ticks", "mode": "scatter", "sound": "earth.tick", "every": 9, "gap": 4, "at": [0, 3, -4, 14]} ],
+ "reverb": {"note": "Predelay and early reflections are part of the recording.", "ir": "world/ir/earthrise", "level": -10, "predelay": 0}
+}

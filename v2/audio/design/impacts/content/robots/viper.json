@@ -1,0 +1,5 @@
+{
+  "mass": 210,
+  "materials": {"head": "alloy", "body": "alloy", "legs": "alloy", "fist": "steel", "foot": "rubber", "bare": "frame"},
+  "slots": {"armour": "armour.viper", "armour_block": "armour.viper.block", "body": "body.viper", "loose": "loose.viper", "signature_charge": "signature.viper.charge", "signature_release": "signature.viper.release", "signature_hit": "signature.viper.hit", "signature_block": "signature.viper.block"}
+}

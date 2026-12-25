@@ -1,0 +1,39 @@
+{
+ "mix/gaps/broom_1": [
+  "foot/gravel_step_01",
+  "rain/steady_01"
+ ],
+ "mix/gaps/broom_2": [
+  "foot/gravel_step_02",
+  "rain/steady_01"
+ ],
+ "mix/gaps/broom_3": [
+  "foot/gravel_step_03",
+  "rain/steady_01"
+ ],
+ "mix/gaps/broom_4": [
+  "foot/gravel_step_01",
+  "rain/steady_01"
+ ],
+ "mix/gaps/chime_1": [
+  "bell/hand_nepal_01"
+ ],
+ "mix/gaps/chime_2": [
+  "bell/hand_nepal_01"
+ ],
+ "mix/gaps/chime_3": [
+  "bell/temple_otagi_02"
+ ],
+ "mix/gaps/rake_1": [
+  "scrape/disk_on_concrete_01"
+ ],
+ "mix/gaps/rake_2": [
+  "scrape/on_stone_03"
+ ],
+ "mix/gaps/hoist_1": [
+  "chain/rattle_01"
+ ],
+ "mix/gaps/hoist_2": [
+  "chain/rattle_02"
+ ]
+}

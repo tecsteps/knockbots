@@ -1,0 +1,1265 @@
+{
+ "impact.light": {
+  "bus": "impacts",
+  "priority": 80,
+  "max": 4,
+  "duck": [
+   {
+    "bus": "music",
+    "db": -3,
+    "attack": 0.005,
+    "hold": 0.06,
+    "release": 0.25
+   },
+   {
+    "bus": "machines",
+    "db": -3,
+    "attack": 0.005,
+    "hold": 0.05,
+    "release": 0.12
+   }
+  ],
+  "layers": [
+   {
+    "clips": {
+     "ceramic": [
+      "neutral/hit_ceramic_1",
+      "neutral/hit_ceramic_2",
+      "neutral/hit_ceramic_3"
+     ],
+     "*": [
+      "neutral/hit_steel_1",
+      "neutral/hit_steel_2",
+      "neutral/hit_steel_3",
+      "neutral/hit_steel_4"
+     ]
+    },
+    "choose": "material",
+    "gain": -6,
+    "gainRange": [
+     -1.5,
+     1.5
+    ],
+    "pitchRange": [
+     -1.2,
+     1.2
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -6
+       ],
+       [
+        1.1,
+        2
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    },
+    "align": "hit"
+   },
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": -9,
+    "pitch": 4,
+    "gainRange": [
+     -1,
+     1
+    ],
+    "pitchRange": [
+     -1,
+     1
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -8
+       ],
+       [
+        1.1,
+        0
+       ]
+      ]
+     }
+    },
+    "align": "hit"
+   }
+  ]
+ },
+ "impact.body": {
+  "bus": "impacts",
+  "priority": 90,
+  "max": 3,
+  "duck": [
+   {
+    "bus": "music",
+    "db": -7,
+    "attack": 0.005,
+    "hold": 0.14,
+    "release": 0.35
+   },
+   {
+    "bus": "machines",
+    "db": -6,
+    "attack": 0.005,
+    "hold": 0.1,
+    "release": 0.2
+   },
+   {
+    "bus": "ambience",
+    "db": -4,
+    "attack": 0.005,
+    "hold": 0.12,
+    "release": 0.3
+   }
+  ],
+  "layers": [
+   {
+    "clips": {
+     "ceramic": [
+      "neutral/hit_ceramic_1",
+      "neutral/hit_ceramic_2",
+      "neutral/hit_ceramic_3"
+     ],
+     "*": [
+      "neutral/hit_steel_1",
+      "neutral/hit_steel_2",
+      "neutral/hit_steel_3",
+      "neutral/hit_steel_4"
+     ]
+    },
+    "choose": "material",
+    "gain": -2,
+    "gainRange": [
+     -1,
+     1
+    ],
+    "pitchRange": [
+     -1,
+     1
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -6
+       ],
+       [
+        1.1,
+        2
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    },
+    "align": "hit"
+   },
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": 0,
+    "pitchRange": [
+     -1,
+     1
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -8
+       ],
+       [
+        1.1,
+        1
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    },
+    "align": "hit"
+   },
+   {
+    "clips": [
+     "neutral/scrape_1",
+     "neutral/scrape_2",
+     "neutral/scrape_3"
+    ],
+    "gain": -14,
+    "delay": 0.02,
+    "delayRange": [
+     0,
+     0.02
+    ],
+    "pitchRange": [
+     -2,
+     2
+    ],
+    "when": {
+     "energy": [
+      0.6,
+      null
+     ]
+    }
+   },
+   {
+    "clips": [
+     "neutral/debris_1",
+     "neutral/debris_2",
+     "neutral/debris_3"
+    ],
+    "gain": -16,
+    "delay": 0.09,
+    "delayRange": [
+     0,
+     0.06
+    ],
+    "pitchRange": [
+     -3,
+     3
+    ],
+    "when": {
+     "energy": [
+      0.7,
+      null
+     ]
+    },
+    "chance": 0.7
+   }
+  ]
+ },
+ "impact.grab": {
+  "bus": "impacts",
+  "priority": 85,
+  "layers": [
+   {
+    "clips": [
+     "neutral/hit_steel_1",
+     "neutral/hit_steel_2",
+     "neutral/hit_steel_3",
+     "neutral/hit_steel_4"
+    ],
+    "gain": -8,
+    "pitch": -3,
+    "pitchRange": [
+     -1,
+     1
+    ],
+    "align": "hit"
+   },
+   {
+    "clips": [
+     "neutral/scrape_1",
+     "neutral/scrape_2",
+     "neutral/scrape_3"
+    ],
+    "gain": -10,
+    "delay": 0.03
+   }
+  ]
+ },
+ "impact.guard": {
+  "bus": "impacts",
+  "priority": 80,
+  "max": 3,
+  "duck": [
+   {
+    "bus": "machines",
+    "db": -3,
+    "attack": 0.005,
+    "hold": 0.05,
+    "release": 0.1
+   }
+  ],
+  "layers": [
+   {
+    "clips": [
+     "neutral/hit_steel_1",
+     "neutral/hit_steel_2",
+     "neutral/hit_steel_3",
+     "neutral/hit_steel_4"
+    ],
+    "gain": -5,
+    "pitch": 3,
+    "pitchRange": [
+     -1.5,
+     1.5
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -5
+       ],
+       [
+        1.1,
+        1
+       ]
+      ]
+     }
+    },
+    "align": "hit"
+   },
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": -12,
+    "pitch": 6,
+    "align": "hit"
+   }
+  ]
+ },
+ "impact.parry": {
+  "bus": "impacts",
+  "priority": 88,
+  "duck": [
+   {
+    "bus": "music",
+    "db": -6,
+    "attack": 0.005,
+    "hold": 0.2,
+    "release": 0.4
+   }
+  ],
+  "layers": [
+   {
+    "clips": [
+     "neutral/ring_1",
+     "neutral/ring_2",
+     "neutral/ring_3"
+    ],
+    "gain": -6,
+    "pitch": 2,
+    "wet": 2
+   }
+  ]
+ },
+ "impact.guardbreak": {
+  "bus": "impacts",
+  "priority": 88,
+  "layers": [
+   {
+    "clips": [
+     "neutral/scrape_1",
+     "neutral/scrape_2",
+     "neutral/scrape_3"
+    ],
+    "gain": -5,
+    "pitch": -4
+   },
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": -3,
+    "pitch": -3
+   }
+  ]
+ },
+ "body.ring": {
+  "bus": "impacts",
+  "priority": 40,
+  "max": 4,
+  "layers": [
+   {
+    "clips": [
+     "neutral/ring_1",
+     "neutral/ring_2",
+     "neutral/ring_3"
+    ],
+    "gain": -16,
+    "gainRange": [
+     -2,
+     1
+    ],
+    "pitchRange": [
+     -2,
+     2
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -8
+       ],
+       [
+        1.1,
+        2
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "target",
+      "curve": [
+       [
+        180,
+        4
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -7
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "body.settle": {
+  "bus": "machines",
+  "priority": 35,
+  "layers": [
+   {
+    "clips": [
+     "neutral/debris_1",
+     "neutral/debris_2",
+     "neutral/debris_3"
+    ],
+    "gain": -18,
+    "pitch": -4,
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -6
+       ],
+       [
+        1.1,
+        3
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "body.fall": {
+  "bus": "impacts",
+  "priority": 60,
+  "at": "event",
+  "layers": [
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": -4,
+    "by": {
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "body.slam": {
+  "bus": "impacts",
+  "priority": 92,
+  "max": 2,
+  "duck": [
+   {
+    "bus": "music",
+    "db": -9,
+    "attack": 0.005,
+    "hold": 0.2,
+    "release": 0.5
+   },
+   {
+    "bus": "ambience",
+    "db": -5,
+    "attack": 0.005,
+    "hold": 0.2,
+    "release": 0.4
+   },
+   {
+    "bus": "machines",
+    "db": -6,
+    "attack": 0.005,
+    "hold": 0.12,
+    "release": 0.25
+   }
+  ],
+  "layers": [
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": 4,
+    "pitch": -4,
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -6
+       ],
+       [
+        1.1,
+        1
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    },
+    "wet": 1.4,
+    "align": "hit"
+   },
+   {
+    "clips": [
+     "neutral/hit_steel_1",
+     "neutral/hit_steel_2",
+     "neutral/hit_steel_3",
+     "neutral/hit_steel_4"
+    ],
+    "gain": -3,
+    "pitch": -5,
+    "delayRange": [
+     0,
+     0.006
+    ],
+    "align": "hit"
+   },
+   {
+    "clips": [
+     "neutral/debris_1",
+     "neutral/debris_2",
+     "neutral/debris_3"
+    ],
+    "gain": -10,
+    "delay": 0.07,
+    "delayRange": [
+     0,
+     0.05
+    ]
+   }
+  ]
+ },
+ "break.part": {
+  "bus": "impacts",
+  "priority": 86,
+  "max": 2,
+  "layers": [
+   {
+    "clips": [
+     "neutral/scrape_1",
+     "neutral/scrape_2",
+     "neutral/scrape_3"
+    ],
+    "gain": -2,
+    "pitchRange": [
+     -2,
+     2
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -8
+       ],
+       [
+        1.1,
+        1
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "neutral/hit_steel_1",
+     "neutral/hit_steel_2",
+     "neutral/hit_steel_3",
+     "neutral/hit_steel_4"
+    ],
+    "gain": -6,
+    "pitch": -2,
+    "delay": 0.012
+   }
+  ]
+ },
+ "debris.floor": {
+  "bus": "impacts",
+  "priority": 45,
+  "max": 4,
+  "layers": [
+   {
+    "clips": {
+     "grass": [
+      "neutral/thud_1",
+      "neutral/thud_2",
+      "neutral/thud_3"
+     ],
+     "*": [
+      "neutral/debris_1",
+      "neutral/debris_2",
+      "neutral/debris_3"
+     ]
+    },
+    "choose": "floor",
+    "gain": -8,
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -8
+       ],
+       [
+        1.1,
+        2
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        5,
+        5
+       ],
+       [
+        40,
+        0
+       ],
+       [
+        150,
+        -6
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": -12,
+    "by": {
+     "gain": {
+      "param": "mass",
+      "curve": [
+       [
+        5,
+        -20
+       ],
+       [
+        100,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "ko.hit": {
+  "bus": "impacts",
+  "priority": 100,
+  "duck": [
+   {
+    "bus": "music",
+    "db": -14,
+    "attack": 0.005,
+    "hold": 0.9,
+    "release": 1.2
+   }
+  ],
+  "layers": [
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": 4,
+    "pitch": -7,
+    "wet": 2
+   },
+   {
+    "clips": [
+     "neutral/scrape_1",
+     "neutral/scrape_2",
+     "neutral/scrape_3"
+    ],
+    "gain": -5,
+    "pitch": -5,
+    "delay": 0.05
+   }
+  ]
+ },
+ "move.air": {
+  "bus": "machines",
+  "priority": 30,
+  "max": 3,
+  "at": "self",
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "neutral/air_1",
+     "neutral/air_2",
+     "neutral/air_3"
+    ],
+    "gain": -14,
+    "pitchRange": [
+     -2,
+     2
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -8
+       ],
+       [
+        1.1,
+        4
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "energy",
+      "curve": [
+       [
+        0.2,
+        4
+       ],
+       [
+        1,
+        -3
+       ]
+      ]
+     }
+    },
+    "align": "active"
+   }
+  ],
+  "until": "contact",
+  "fadeOut": 0.04
+ },
+ "machine.burst": {
+  "bus": "machines",
+  "priority": 45,
+  "max": 4,
+  "at": "self",
+  "follow": true,
+  "until": "action",
+  "layers": [
+   {
+    "clips": [
+     "neutral/servo_1",
+     "neutral/servo_2",
+     "neutral/servo_3"
+    ],
+    "gain": -10,
+    "align": "active",
+    "pitchRange": [
+     -1,
+     1
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -8
+       ],
+       [
+        1.1,
+        2
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "machine.joint": {
+  "bus": "machines",
+  "priority": 25,
+  "max": 2,
+  "at": "self",
+  "layers": [
+   {
+    "clips": [
+     "neutral/servo_1",
+     "neutral/servo_2",
+     "neutral/servo_3"
+    ],
+    "gain": -20,
+    "length": 0.18,
+    "fadeOut": 0.05,
+    "pitch": 3,
+    "pitchRange": [
+     -2,
+     2
+    ],
+    "by": {
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "machine.step": {
+  "bus": "machines",
+  "priority": 40,
+  "max": 4,
+  "cooldown": 0.05,
+  "layers": [
+   {
+    "clips": {
+     "rubber": [
+      "neutral/step_rubber_1",
+      "neutral/step_rubber_2",
+      "neutral/step_rubber_3",
+      "neutral/step_rubber_4"
+     ],
+     "*": [
+      "neutral/step_steel_1",
+      "neutral/step_steel_2",
+      "neutral/step_steel_3",
+      "neutral/step_steel_4"
+     ]
+    },
+    "choose": "foot",
+    "gain": -8,
+    "gainRange": [
+     -2,
+     1
+    ],
+    "pitchRange": [
+     -1.5,
+     1.5
+    ],
+    "by": {
+     "gain": {
+      "param": "energy",
+      "curve": [
+       [
+        0.15,
+        -6
+       ],
+       [
+        1.1,
+        4
+       ]
+      ]
+     },
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "clips": [
+     "neutral/thud_1",
+     "neutral/thud_2",
+     "neutral/thud_3"
+    ],
+    "gain": -20,
+    "by": {
+     "gain": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        -20
+       ],
+       [
+        900,
+        4
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "machine.charge": {
+  "bus": "machines",
+  "priority": 60,
+  "max": 2,
+  "at": "self",
+  "follow": true,
+  "until": "action",
+  "duck": [
+   {
+    "bus": "music",
+    "db": -4,
+    "attack": 0.005,
+    "hold": 0.3,
+    "release": 0.4
+   }
+  ],
+  "layers": [
+   {
+    "clips": [
+     "neutral/servo_1",
+     "neutral/servo_2",
+     "neutral/servo_3"
+    ],
+    "gain": -4,
+    "pitch": -5,
+    "align": "active"
+   }
+  ]
+ },
+ "machine.release": {
+  "bus": "impacts",
+  "priority": 70,
+  "max": 2,
+  "at": "wave",
+  "follow": true,
+  "layers": [
+   {
+    "clips": [
+     "neutral/scrape_1",
+     "neutral/scrape_2",
+     "neutral/scrape_3"
+    ],
+    "gain": -4,
+    "pitch": -3,
+    "by": {
+     "pitch": {
+      "param": "mass",
+      "curve": [
+       [
+        180,
+        3
+       ],
+       [
+        420,
+        0
+       ],
+       [
+        900,
+        -5
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "machine.fault": {
+  "bus": "machines",
+  "priority": 30,
+  "max": 2,
+  "at": "self",
+  "layers": [
+   {
+    "clips": [
+     "neutral/fault_1",
+     "neutral/fault_2",
+     "neutral/fault_3"
+    ],
+    "gain": -16,
+    "pitchRange": [
+     -3,
+     3
+    ]
+   }
+  ]
+ },
+ "machine.up": {
+  "bus": "machines",
+  "priority": 50,
+  "at": "self",
+  "layers": [
+   {
+    "clips": [
+     "neutral/servo_1",
+     "neutral/servo_2",
+     "neutral/servo_3"
+    ],
+    "gain": -12,
+    "pitch": -8,
+    "fadeIn": 0.1
+   }
+  ]
+ },
+ "machine.down": {
+  "bus": "machines",
+  "priority": 85,
+  "at": "self",
+  "layers": [
+   {
+    "clips": [
+     "neutral/servo_1",
+     "neutral/servo_2",
+     "neutral/servo_3"
+    ],
+    "gain": -6,
+    "pitch": -12,
+    "delay": 0.25
+   }
+  ]
+ },
+ "ice.creak": {
+  "bus": "impacts",
+  "priority": 50,
+  "at": "self",
+  "layers": [
+   {
+    "clips": [
+     "neutral/scrape_1",
+     "neutral/scrape_2",
+     "neutral/scrape_3"
+    ],
+    "gain": -12,
+    "pitch": 7
+   }
+  ]
+ },
+ "round.start": {
+  "bus": "ui",
+  "priority": 70,
+  "layers": [
+   {
+    "clips": [
+     "neutral/ring_1",
+     "neutral/ring_2",
+     "neutral/ring_3"
+    ],
+    "gain": -4,
+    "pitch": -7
+   }
+  ]
+ },
+ "round.end": {
+  "bus": "ui",
+  "priority": 70,
+  "layers": [
+   {
+    "clips": [
+     "neutral/ring_1",
+     "neutral/ring_2",
+     "neutral/ring_3"
+    ],
+    "gain": -4,
+    "pitch": -12
+   }
+  ]
+ },
+ "ui.tick": {
+  "bus": "ui",
+  "priority": 50,
+  "max": 2,
+  "layers": [
+   {
+    "clips": [
+     "neutral/latch_1",
+     "neutral/latch_2",
+     "neutral/latch_3"
+    ],
+    "gain": -10
+   }
+  ]
+ },
+ "ui.latch": {
+  "bus": "ui",
+  "priority": 60,
+  "max": 2,
+  "layers": [
+   {
+    "clips": [
+     "neutral/latch_1",
+     "neutral/latch_2",
+     "neutral/latch_3"
+    ],
+    "gain": -4,
+    "pitch": -4
+   }
+  ]
+ },
+ "place.creak": {
+  "bus": "ambience",
+  "priority": 10,
+  "max": 2,
+  "layers": [
+   {
+    "clips": [
+     "neutral/scrape_1",
+     "neutral/scrape_2",
+     "neutral/scrape_3"
+    ],
+    "gain": -14,
+    "pitch": -9,
+    "gainRange": [
+     -6,
+     0
+    ],
+    "wet": 0
+   }
+  ]
+ }
+}

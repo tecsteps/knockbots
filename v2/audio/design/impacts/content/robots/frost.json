@@ -1,0 +1,5 @@
+{
+  "mass": 480,
+  "materials": {"head": "enamel", "body": "enamel", "legs": "enamel", "fist": "steel", "foot": "steel", "bare": "frame"},
+  "slots": {"armour": "armour.frost", "armour_block": "armour.frost.block", "body": "body.frost", "loose": "loose.frost", "signature_charge": "signature.frost.charge", "signature_release": "signature.frost.release", "signature_hit": "signature.frost.hit", "signature_block": "signature.frost.block", "signature_wave": "signature.frost.wave"}
+}

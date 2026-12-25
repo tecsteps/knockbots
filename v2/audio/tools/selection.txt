@@ -1,0 +1,594 @@
+# The curated selection. Syntax: see build_library.py. Order of lines gives the running numbers.
+# --- motors under load, travel drives, servos -------------------------------------------------
+motor/crane_travel        | fs340633 | take | max=7 tags:crane,electric,rail,heavy
+motor/crane_travel        | fs340634 | take | max=7 tags:crane,electric,rail,heavy
+motor/crane_travel        | fs340708 | take | max=7 tags:crane,chain-hoist
+motor/crane_start_stop    | fs340709 | take | max=7 tags:crane,hoist,brake
+motor/gantry_move         | fs340645 | take | max=7 tags:axis-drive,industrial,servo-size-large
+motor/gantry_move         | fs340646 | take | max=7 tags:axis-drive,industrial
+motor/gantry_move         | fs340647 | take | max=7 tags:axis-drive,industrial
+motor/gantry_move         | fs340648 | take | max=7 tags:axis-drive,industrial
+motor/gantry_move         | fs340696 | take | max=7 tags:axis-drive,industrial
+motor/gantry_move         | fs340697 | take | max=7 tags:axis-drive,industrial
+motor/pillar_drill_cut    | fs386178 | take | max=7 tags:spindle,load
+motor/drill_load_high     | fs340519 | take | max=7 tags:hand-drill,load
+motor/drill_load_medium   | fs340587 | take | max=7 tags:hand-drill,load
+motor/drill_start_hold_stop | fs340588 | take | max=7 tags:hand-drill,ramp
+motor/drill_ramp          | fs340592 | take | max=7 tags:hand-drill,ramp
+motor/drill_ramp          | fs340593 | take | max=7 tags:hand-drill,ramp
+motor/drill_ramp          | fs146249 | take | max=7 tags:hand-drill,start
+motor/drill_ramp          | fs353531 | take | max=7 tags:hand-drill
+motor/drill_ramp          | fs89099 | take | max=7 tags:hand-drill,ramp
+motor/drill_sharp_stops   | fs340619 | hits | n=6 max=2 tags:hand-drill,short
+motor/drill_run_high      | fs340595 | bed  | max=6 tags:hand-drill,loopable
+motor/drill_run_slow      | fs340617 | bed  | max=6 tags:hand-drill,loopable
+motor/drill_run_slow      | fs340594 | take | max=7 tags:hand-drill,gear-chatter
+motor/drill_gear_whine    | fs333080 | take | max=7 tags:hand-drill,gears
+motor/contact_mic_razor   | fs418458 | take | max=7 tags:contact-microphone,small-motor
+motor/industrial_cycle    | fs136859 | take | max=7 tags:factory,loop
+motor/industrial_cycle    | fs136878 | take | max=7 tags:factory,loop
+motor/industrial_cycle    | fs136852 | take | max=7 tags:factory,loop
+motor/industrial_cycle    | fs136853 | take | max=7 tags:factory,loop
+motor/industrial_cycle    | fs136767 | take | max=7 tags:factory
+motor/industrial_cycle    | fs136762 | take | max=7 tags:factory
+motor/assembly_machine    | fs209215 | take | max=7 tags:factory,pneumatic,cycle
+motor/industrial_whirr    | fs148957 | take | max=7 tags:factory
+motor/belt_drive_cycle    | fs386376 | take | max=7 tags:flat-belt,power-hammer
+motor/crank_machine       | fs395042 | take | max=7 tags:hand-crank,old-machine
+motor/crank_machine       | fs395041 | take | max=7 tags:hand-crank,squeak
+motor/elevator_door       | fs363240 | take | max=7 tags:door-drive
+servo/printer_axis        | fs161214 | take | max=7 tags:garment-printer,stepper
+servo/receipt_printer     | fs345056 | take | max=7 tags:stepper
+servo/receipt_printer     | fs345053 | take | max=7 tags:stepper
+servo/till_printer        | fs217181 | take | max=7 tags:small-motor
+servo/lens_focus          | fs116608 | hits | n=8 max=1 tags:micro-motor,camera
+servo/lens_focus          | fs104816 | hits | n=5 max=1 tags:micro-motor,camera
+servo/lens_focus          | fs154795 | take | max=7 tags:micro-motor,camera,zoom
+servo/scanner             | fs424389 | take | max=7 tags:stepper,scanner
+servo/window_lift         | fs50899 | take | max=7 tags:car,switch
+servo/toy_drill           | fs417983 | take | max=7 tags:small-motor,plastic
+# --- air tools ---------------------------------------------------------------------------------
+airtool/nut_runner_high   | fs340545 | take | max=7 tags:impact-wrench
+airtool/nut_runner_high   | fs340559 | take | max=7 tags:impact-wrench
+airtool/nut_runner_medium | fs340546 | take | max=7 tags:impact-wrench
+airtool/nut_runner_medium | fs340547 | take | max=7 tags:impact-wrench
+airtool/nut_runner_slow   | fs340548 | take | max=7 tags:impact-wrench
+airtool/nut_runner_slow   | fs340549 | take | max=7 tags:impact-wrench
+airtool/nut_runner_ramp   | fs340543 | take | max=7 tags:impact-wrench,ramp
+airtool/nut_runner_ramp   | fs340550 | take | max=7 tags:impact-wrench,ramp
+airtool/nut_runner_ramp   | fs340551 | take | max=7 tags:impact-wrench,ramp
+airtool/nut_runner_ramp   | fs386321 | take | max=7 tags:impact-wrench,start
+airtool/chisel_start      | fs386237 | hits | n=4 max=3 tags:chipping-hammer
+airtool/chisel_start      | fs386330 | hits | n=4 max=3 tags:chipping-hammer
+airtool/riveter_start     | fs386297 | hits | n=4 max=3 tags:riveting-hammer
+airtool/riveter_start     | fs386307 | hits | n=4 max=3 tags:riveting-hammer
+airtool/riveter_start     | fs386305 | hits | n=4 max=3 tags:riveting-hammer
+airtool/hammer_forging    | fs386298 | hits | n=4 max=3 tags:riveting-hammer,on-steel
+airtool/hammer_forging    | fs386240 | hits | n=4 max=3 tags:riveting-hammer,on-steel
+airtool/hammer_forging    | fs386300 | hits | n=4 max=3 tags:riveting-hammer,on-steel
+airtool/drill_start       | fs386255 | hits | n=4 max=3 tags:pneumatic-drill
+airtool/drill_start       | fs386268 | hits | n=4 max=3 tags:pneumatic-drill
+airtool/drill_start       | fs386276 | take | max=7 tags:pneumatic-drill
+airtool/drill_whine       | fs386258 | take | max=7 tags:pneumatic-drill,tonal
+airtool/drill_run         | fs386281 | take | max=7 tags:pneumatic-drill
+airtool/drill_run         | fs386264 | take | max=7 tags:pneumatic-drill,aggressive
+airtool/drill_run         | fs386294 | take | max=7 tags:pneumatic-drill
+# --- pressure release ----------------------------------------------------------------------------
+pneumatic/exhaust_vent    | fs386365 | hits | n=8 max=0.6 tags:power-hammer,valve,thump
+pneumatic/exhaust_vent    | fs386356 | take | max=7 tags:power-hammer,valve,end
+pneumatic/exhaust_cycle   | fs386354 | take | max=7 tags:power-hammer,valve,loop
+pneumatic/suction_vent    | fs386360 | take | max=7 tags:power-hammer,valve,end
+pneumatic/suction_vent    | fs386371 | take | max=7 tags:power-hammer,valve,end
+pneumatic/suction_vent    | fs386370 | take | max=7 tags:power-hammer,valve,start
+pneumatic/suction_cycle   | fs386359 | take | max=7 tags:power-hammer,valve,loop
+pneumatic/hose_coupler    | fs386182 | take | max=7 tags:release,click
+pneumatic/hose_coupler    | fs386185 | hits | n=4 max=0.8 tags:release,click
+pneumatic/air_brake       | fs388568 | take | max=7 tags:train,hiss
+pneumatic/air_brake       | fs388565 | take | max=7 tags:train,hiss
+pneumatic/air_brake       | fs393663 | take | max=7 tags:train,blast
+pneumatic/air_brake       | fs140036 | take | max=7 tags:train,hiss
+pneumatic/air_brake       | fs263116 | take | max=7 tags:bus,pop
+pneumatic/air_brake       | fs165167 | take | max=7 tags:truck
+pneumatic/air_burst       | fs367125 | take | max=7 tags:hiss,release
+pneumatic/air_burst       | fs401609 | take | max=7 tags:burst,release
+pneumatic/compressor_run  | fs340627 | bed  | max=6 tags:compressor,loopable
+pneumatic/compressor_run  | fs386140 | bed  | max=6 tags:compressor,loopable
+pneumatic/compressor_run  | fs340711 | take | max=7 tags:compressor
+pneumatic/compressor_cycle | fs426817 | take | max=7 tags:compressor,start,stop
+hydraulic/loader_steering | fs340686 | take | max=7 tags:excavator,pump,load
+hydraulic/loader_bucket   | fs340730 | take | max=7 tags:excavator,cylinder
+hydraulic/loader_bucket   | fs340731 | take | max=7 tags:excavator,cylinder
+hydraulic/loader_bucket   | fs340732 | take | max=7 tags:excavator,cylinder
+hydraulic/loader_relief   | fs340712 | take | max=7 tags:excavator,relief-valve,strain
+hydraulic/loader_relief   | fs340713 | take | max=7 tags:excavator,relief-valve,strain
+hydraulic/loader_bucket   | fs340714 | take | max=7 tags:excavator,cylinder
+hydraulic/loader_shake    | fs340729 | take | max=7 tags:excavator,rattle
+hydraulic/loader_shake    | fs340733 | take | max=7 tags:excavator,rattle
+hydraulic/pump_start      | fs340717 | take | max=7 tags:pump,motor,start
+hydraulic/pump_start      | fs340718 | take | max=7 tags:pump,motor,start,stop
+hydraulic/crane_yard      | fs424141 | take | max=7 tags:crane,outdoor
+steam/burst               | fs90143 | take | max=7 tags:release
+steam/burst               | fs405407 | take | max=7 tags:release
+steam/burst               | fs234782 | take | max=7 tags:release
+steam/burst               | fs425046 | hits | n=5 max=3 tags:iron,short
+steam/hiss                | fs182359 | take | max=7 tags:release,long
+steam/hiss                | fs174628 | take | max=7 tags:release,long
+steam/hiss                | fs50620 | take | max=7 tags:hot-metal
+steam/hiss                | fs383368 | take | max=7 tags:pressure-cooker
+steam/quench              | fs405753 | take | max=7 tags:water-on-hot-metal
+steam/quench              | fs405754 | take | max=7 tags:water-on-hot-metal
+steam/quench              | fs405755 | take | max=7 tags:water-on-hot-metal
+steam/quench              | fs405756 | take | max=7 tags:water-on-hot-metal
+steam/quench              | fs181485 | take | max=7 tags:water-on-hot-metal
+steam/quench              | fs181490 | take | max=7 tags:water-on-hot-metal
+steam/whistle             | fs407394 | take | max=7 tags:whistle
+steam/loco_run            | fs199828 | bed  | max=6 tags:locomotive,1912
+steam/loco_close          | fs9922 | take | max=7 tags:locomotive
+steam/loco_arrival        | fs420655 | take | max=7 tags:locomotive,brake
+steam/torch_flow          | fs386384 | take | max=7 tags:gas
+# --- ratchets, gears, latches --------------------------------------------------------------------
+ratchet/wrench_click      | fs386202 | hits | n=6 max=0.8 tags:torque-wrench
+ratchet/wrench_click      | fs386205 | hits | n=6 max=0.8 tags:torque-wrench
+ratchet/wrench_click      | fs386203 | take | max=7 tags:torque-wrench
+ratchet/drill_click       | fs386208 | hits | n=6 max=0.8 tags:ratchet-drill
+ratchet/drill_click       | fs386209 | take | max=7 tags:ratchet-drill
+ratchet/hoist_pawl        | fs386172 | take | max=7 tags:chain-hoist,750-kg
+ratchet/hoist_pawl        | fs386173 | take | max=7 tags:chain-hoist,750-kg
+ratchet/coaster_lift      | fs171510 | bed  | max=6 tags:chain-lift,heavy
+ratchet/coaster_lift      | fs88468 | take | max=7 tags:chain-lift,heavy
+ratchet/percussion_slow   | ~Ratchet1_Slow_rr1 | take | max=4 tags:wood-and-metal
+ratchet/percussion_slow   | ~Ratchet2_Slow_rr1 | take | max=4 tags:wood-and-metal
+ratchet/percussion_fast   | ~Ratchet1_Fast_rr1 | take | max=4 tags:wood-and-metal
+ratchet/percussion_fast   | ~Ratchet2_Fast_rr1 | take | max=4 tags:wood-and-metal
+gear/spinning             | fs336328 | bed  | max=6 tags:gear,loopable
+gear/cog_wheel            | fs328740 | take | max=7 tags:gear
+gear/generator_crank      | fs155390 | take | max=7 tags:hand-generator
+gear/generator_crank      | fs155391 | take | max=7 tags:hand-generator
+gear/adding_machine       | fs396467 | take | max=7 tags:lever,clockwork
+gear/pencil_sharpener     | fs125349 | take | max=7 tags:hand-crank,small
+gear/flywheel_gear        | fs315753 | take | max=7 tags:gear
+gear/column_shift         | fs118243 | take | max=7 tags:lever,clunk
+gear/column_shift         | fs118242 | take | max=7 tags:lever,clunk
+mechanism/toolcase        | fs386402 | take | max=7 tags:latch,steel-box
+mechanism/toolcase        | fs386404 | take | max=7 tags:steel-box,slam
+mechanism/drawer          | fs386406 | take | max=7 tags:slide,steel
+mechanism/drawer          | fs185842 | take | max=7 tags:slide,steel
+mechanism/lock            | fs422262 | hits | n=6 max=1 tags:lock,small
+mechanism/lock            | fs345312 | hits | n=6 max=1 tags:latch,small
+mechanism/shutter         | fs338219 | take | max=7 tags:small,camera
+mechanism/shutter         | fs166747 | hits | n=5 max=0.8 tags:small,camera
+mechanism/toggle_switch   | fs249931 | take | max=7 tags:switch,small
+mechanism/lead_screw_vise | fs386195 | take | max=7 tags:vise,slide
+mechanism/lead_screw_vise | fs386196 | take | max=7 tags:vise,clang
+mechanism/drill_mode_lever | fs340520 | take | max=7 tags:lever
+# --- heavy impacts ---------------------------------------------------------------------------------
+anvil/hot_steel           | fs386116 | hit  | tags:forging
+anvil/hot_steel           | fs386119 | hit  | tags:forging
+anvil/hot_steel           | fs386122 | hit  | tags:forging
+anvil/plate_3mm           | fs386111 | hit  | tags:plate
+anvil/plate_3mm           | fs386114 | hit  | tags:plate
+anvil/plate_16mm          | fs386108 | hit  | tags:plate
+anvil/horn                | fs386102 | hit  | tags:anvil
+anvil/back                | fs386100 | hit  | tags:anvil
+anvil/back                | fs386105 | hit  | tags:anvil,bright
+anvil/repeat_hot          | fs386125 | hits | n=4 max=1 tags:forging
+anvil/orchestral          | ~Anvil_Hit[123]_v3 | hit  | tags:anvil
+anvil/hammer_on_metal     | fs182821 | hits | n=5 max=2 tags:hammer
+impact/brake_drum         | ~BrakeDrum1_Hammer_v[23] | hit  | tags:cast-iron,modal
+impact/brake_drum         | ~BrakeDrum2_Hammer[13]_v[23] | hit  | tags:cast-iron,modal
+impact/brake_drum_hung    | ~BrakeDrum[12]_Susp_v[123] | hit  | tags:cast-iron,modal,ringing
+impact/brake_disc         | ~brake_fff | hit  | tags:cast-iron,modal
+impact/hung_metal         | ~metal_hit(1|10|11|13|14|2|6|8|9)[.] | hit  | tags:raw,percussion
+impact/crane_bang         | fs340632 | hit  | tags:crane,heavy
+impact/disk_bang          | fs340583 | hits | n=5 max=2 tags:steel-disk
+impact/sheet_hit          | fs340494 | hits | n=4 max=1.5 tags:sheet
+impact/sheet_hit          | fs340495 | hits | n=4 max=1.5 tags:sheet
+impact/steel_on_steel     | fs340493 | hits | n=8 max=1.5 tags:bar
+impact/barrel_hit         | fs340496 | hits | n=8 max=1.5 tags:barrel,hollow
+impact/barrel_hit         | fs340533 | hits | n=6 max=1.5 tags:barrel,hollow
+impact/barrel_drum        | fs340498 | hits | n=6 max=1.5 tags:barrel,hollow
+impact/smash              | fs340566 | hit  | tags:smash,loud
+impact/hollow_thud        | fs340567 | hits | n=4 max=1 tags:hollow
+impact/jar_bang           | fs340490 | hits | n=5 max=1 tags:hollow,small
+impact/plastic_drum       | fs340611 | hits | n=6 max=1 tags:plastic,dull
+impact/sheet_change       | fs340642 | hits | n=3 max=4 tags:laser-cutter,plate,heavy
+impact/angle_iron         | fs386214 | hit  | tags:steel,drop
+impact/angle_iron         | fs386215 | hit  | tags:steel,drop
+impact/steel_bundle       | fs386218 | hit  | tags:steel,drop
+impact/steel_on_wood      | fs386226 | hit  | tags:steel,wood
+impact/huge_hammer        | fs146257 | hit  | tags:hammer,heavy
+impact/metal_boom         | fs209772 | hit  | tags:heavy,low
+impact/metal_bang         | fs414848 | hit  | tags:heavy
+impact/metal_bang         | fs430977 | hit  | tags:heavy,low
+impact/metal_bang         | fs372901 | hit  | max=5 tags:door,reverberant
+impact/metal_bang         | fs406197 | hit  | tags:door,heavy,reverberant
+impact/door_slam          | fs48980 | hit  | tags:door
+impact/door_slam          | fs218821 | hit  | tags:door,cabinet
+impact/gate_close         | fs153362 | hit  | tags:gate
+impact/gate_close         | fs401041 | hits | n=3 max=2 tags:gate,low
+impact/thump_low          | fs400866 | hits | n=5 max=2 tags:low
+impact/thump_low          | fs401126 | hits | n=5 max=2 tags:low
+impact/thump_low          | fs400997 | hits | n=6 max=2 tags:low
+impact/thud_metallic      | fs164220 | hit  | tags:dull
+impact/pan                | fs164573 | hit  | tags:small,modal
+impact/pan                | fs164574 | hit  | tags:small,modal
+impact/clank              | fs176227 | hits | n=8 max=2.5 tags:clank,ringing
+impact/box_hit            | fs388555 | take | max=7 tags:steel-box
+impact/box_hit            | fs388556 | take | max=7 tags:steel-box
+impact/box_hit            | fs388558 | take | max=7 tags:steel-box
+impact/box_hit            | fs388551 | take | max=7 tags:steel-box
+impact/barrel_boom        | fs388552 | take | max=7 tags:barrel,low
+impact/barrel_boom        | fs388553 | take | max=7 tags:barrel,low
+impact/on_concrete        | fs263619 | hits | n=8 max=1.5 tags:concrete,drop
+impact/dumpster           | fs321143 | take | max=7 tags:concrete,glass,container
+impact/car_crash          | fs426021 | take | max=7 tags:car-body
+impact/car_hood           | fs379377 | take | max=7 tags:car-body
+impact/car_door           | fs379916 | hits | n=4 max=2.5 tags:car-body
+impact/cemetery_gate      | fs399453 | take | max=7 tags:gate,modal,ringing
+impact/cemetery_gate      | fs399449 | take | max=7 tags:gate,modal,ringing
+impact/pipe_fist          | fs369081 | hit  | tags:pipe,low
+impact/pipe_fist          | fs369082 | hit  | tags:pipe,low
+impact/pipe_fist          | fs369110 | hit  | tags:pipe,low
+impact/pipe_fist          | fs369112 | hit  | tags:pipe,low
+impact/pipe_slap          | fs369088 | hit  | tags:pipe
+impact/concrete_slam      | fs369075 | hit  | tags:concrete,low
+impact/concrete_slam      | fs369109 | hit  | tags:concrete,low
+impact/pile_driver        | fs412401 | hits | n=6 max=2 tags:pile-driver,distant
+impact/lid_ring           | fs33921 | hit  | tags:modal,ringing
+impact/lid_ring           | fs33923 | hit  | tags:modal,ringing
+impact/lid_ring           | fs33926 | hit  | tags:modal,ringing
+impact/lid_ring           | fs33919 | hit  | tags:modal,ringing
+impact/pot_dull           | fs33931 | hit  | tags:modal,small
+# --- blasts -------------------------------------------------------------------------------------------
+blast/howitzer            | fs67505 | hit  | tags:artillery,us-government-footage
+blast/howitzer            | fs67508 | hit  | tags:artillery,us-government-footage
+blast/howitzer            | fs67510 | hit  | tags:artillery,us-government-footage
+blast/tank_cannon         | fs67522 | hit  | tags:cannon,us-government-footage
+blast/tank_cannon         | fs67524 | hit  | tags:cannon,us-government-footage
+blast/explosion           | fs182431 | hit  | tags:explosion
+blast/explosion           | fs182429 | hit  | tags:explosion,low
+blast/explosion           | fs174281 | hit  | tags:explosion
+blast/explosion_debris    | fs367622 | hit  | tags:explosion,debris
+blast/distant_tank_shots  | fs184275 | take | max=7 tags:cannon,distant
+blast/shotgun_echo        | fs159706 | hit  | tags:gunshot,outdoor-echo
+# --- scrape, grind, tear -------------------------------------------------------------------------------
+scrape/disk_on_concrete   | fs340510 | take | max=7 tags:steel,concrete
+scrape/disk_on_concrete   | fs340512 | take | max=7 tags:steel,concrete
+scrape/disk_on_concrete   | fs340608 | take | max=7 tags:steel,concrete,ringing
+scrape/disk               | fs340605 | take | max=7 tags:steel
+scrape/disk               | fs340606 | take | max=7 tags:steel
+scrape/metal_strokes      | fs340521 | take | max=7 tags:steel,file
+scrape/metal_strokes      | fs340522 | take | max=7 tags:steel,file
+scrape/on_stone           | fs392055 | hits | n=6 max=2.5 tags:steel,stone,screech
+scrape/rock               | fs390858 | take | max=7 tags:stone
+scrape/gong               | ~gong_scrape | take | max=6 tags:bronze,shriek
+scrape/bowed_cymbal       | ~susCymb1_bow_(10|20) | take | max=7 tags:bronze,bowed,stress
+scrape/fork               | fs328525 | take | max=7 tags:thin,squeal
+scrape/fork               | fs319527 | take | max=7 tags:thin,squeal
+scrape/knife              | fs398396 | take | max=7 tags:blade
+stress/braking_metal      | fs172407 | take | max=7 tags:groan,reverberant
+stress/rusty_squeak       | fs335752 | take | max=7 tags:rust,squeal
+stress/rusty_squeak       | fs274085 | take | max=7 tags:rust,creak
+stress/rusty_gate         | fs394673 | take | max=7 tags:rust,hinge
+stress/closet_door        | fs104367 | take | max=7 tags:hinge,door
+stress/ship_hinge         | fs433749 | take | max=7 tags:hinge,battleship
+stress/spring_door        | fs429130 | take | max=7 tags:hinge,spring
+stress/tram_squeal        | fs417657 | take | max=7 tags:rail,flange
+stress/tram_squeal        | fs25824 | take | max=7 tags:rail,flange
+stress/tram_lines_singing | fs395626 | take | max=7 tags:rail,wire
+stress/train_brake        | fs95067 | take | max=7 tags:rail,brake
+stress/train_brake        | fs176068 | take | max=7 tags:rail,brake
+stress/flexatone          | ~flexatone_(long|slap1|slap2)[.] | take | max=6 tags:spring-steel,bend
+stress/metal_squeak       | fs184945 | take | max=7 tags:squeak
+grind/grinder_on          | fs340555 | take | max=7 tags:angle-grinder
+grind/grinder_on          | fs340570 | take | max=7 tags:angle-grinder,ramp
+grind/grinder_on_steel    | fs386097 | take | max=7 tags:angle-grinder,load
+grind/grinder_stop        | fs386092 | take | max=7 tags:angle-grinder,ramp-down
+grind/grinder_stop        | fs386088 | take | max=7 tags:angle-grinder,ramp-down
+grind/grinder_stop        | fs386084 | take | max=7 tags:angle-grinder,ramp-down
+grind/grinder_free        | fs386080 | take | max=7 tags:angle-grinder,ramp
+grind/grinder_noise       | fs386095 | bed  | max=6 tags:angle-grinder,loopable
+grind/belt_brush_steel    | fs386138 | bed  | max=6 tags:belt-grinder,loopable
+grind/belt_steel          | fs386136 | take | max=7 tags:belt-grinder,load
+grind/belt_steel          | fs386135 | take | max=7 tags:belt-grinder,load
+grind/belt_on             | fs386132 | take | max=7 tags:belt-grinder,start
+grind/air_grinder         | fs386339 | take | max=7 tags:pneumatic
+grind/air_grinder         | fs386230 | take | max=7 tags:pneumatic
+grind/circular_saw        | fs198982 | take | max=7 tags:saw
+grind/circular_saw        | fs198985 | take | max=7 tags:saw
+grind/circular_saw        | fs198988 | take | max=7 tags:saw
+grind/hacksaw             | fs391758 | take | max=7 tags:saw,hand
+tear/can_crunch           | fs398988 | take | max=7 tags:aluminium,thin
+tear/can_crunch           | fs398984 | take | max=7 tags:aluminium,thin
+tear/can_crunch           | fs398983 | take | max=7 tags:aluminium,thin
+tear/can_crunch           | fs398982 | take | max=7 tags:aluminium,thin
+tear/can_crunch           | fs405647 | take | max=7 tags:aluminium,thin
+tear/can_crunch           | fs405646 | take | max=7 tags:aluminium,thin
+tear/can_crunch           | fs188393 | take | max=7 tags:aluminium,thin
+tear/can_crunch           | fs322427 | take | max=7 tags:aluminium,thin
+tear/can_crunch           | fs322429 | take | max=7 tags:aluminium,thin
+tear/can_twist            | fs275681 | take | max=7 tags:aluminium,thin
+# --- chain, debris, glass, ice, springs ---------------------------------------------------------------------
+chain/drop                | fs386213 | take | max=7 tags:steel,drop
+chain/drop                | fs340534 | take | max=7 tags:wood,drop
+chain/smash_hall          | fs104003 | take | max=7 tags:wood,reverberant
+chain/rattle              | fs390368 | take | max=7 tags:light
+chain/rattle              | fs431156 | take | max=7 tags:light
+chain/bike_run            | fs426731 | bed  | max=6 tags:roller-chain
+chain/bike_hits           | fs267902 | hits | n=6 max=1.5 tags:roller-chain
+chain/grind               | ~chain_grind | take | max=7 tags:steel
+chain/grind               | ~chaingrindLoop | take | max=7 tags:steel
+debris/scrap_rummage      | fs340579 | take | max=7 tags:scrap
+debris/scrap_rattle       | fs340574 | take | max=7 tags:scrap,heavy
+debris/scrap_rattle       | fs340576 | take | max=7 tags:scrap
+debris/scrap_rattle       | fs340552 | take | max=7 tags:scrap
+debris/light_rattle       | fs340504 | take | max=7 tags:small
+debris/light_rattle       | fs340505 | take | max=7 tags:small
+debris/light_rattle       | fs421154 | take | max=5 tags:small
+debris/ringing_clicks     | fs340523 | hits | n=8 max=1.2 tags:small,ringing
+debris/keys               | fs432913 | take | max=7 tags:small,bright
+debris/keys               | fs405699 | take | max=7 tags:small,bright
+debris/keys               | fs336204 | take | max=7 tags:small,bright
+debris/keys               | fs336199 | take | max=7 tags:small,bright
+debris/keys               | fs51439 | take | max=7 tags:small,bright
+debris/keys               | fs152898 | take | max=7 tags:small,bright
+debris/part_fall          | fs259553 | take | max=7 tags:small
+debris/coin               | fs400115 | take | max=7 tags:small
+debris/coin               | fs400116 | take | max=7 tags:small
+debris/coin               | fs400112 | take | max=7 tags:small
+debris/coin               | fs349277 | take | max=7 tags:small
+debris/coin               | fs349275 | take | max=7 tags:small
+debris/coin               | fs349279 | take | max=7 tags:small
+debris/coin               | fs349283 | take | max=7 tags:small
+debris/coin_spill         | fs395824 | take | max=7 tags:small,many
+debris/coin_spill         | fs243517 | take | max=7 tags:small,many
+debris/coin_jar           | fs388547 | take | max=7 tags:small,many
+debris/rocks_bucket       | fs204110 | take | max=7 tags:stone
+debris/rocks_bag          | fs391882 | take | max=6 tags:stone
+debris/toolbox            | fs265311 | take | max=7 tags:tools
+debris/toolbox            | fs185838 | take | max=7 tags:tools
+debris/pots               | fs181261 | hits | n=5 max=2 tags:thin
+debris/cutlery            | fs378309 | take | max=7 tags:thin
+debris/machine_rattle     | fs400784 | take | max=7 tags:loose-panel
+glass/bottle_smash        | fs347783 | take | max=5 tags:shatter
+glass/break               | fs422633 | take | max=7 tags:shatter
+glass/stomp               | fs376308 | take | max=7 tags:crunch
+glass/crunch_boot         | fs208696 | take | max=7 tags:crunch
+glass/cut                 | fs377805 | take | max=7 tags:squeal
+glass/clink               | fs416288 | take | max=7 tags:bottle
+glass/bottles_rattle      | fs259671 | hits | n=5 max=2 tags:bottle
+ice/crack                 | fs263905 | take | max=7 tags:crunch
+ice/crack                 | fs263925 | take | max=7 tags:slow
+ice/crack                 | fs263931 | take | max=7 tags:crunch
+ice/crack                 | fs263920 | take | max=7 tags:crunch
+ice/crack                 | fs262635 | take | max=7 tags:snap
+ice/crack                 | fs262634 | take | max=7 tags:snap
+ice/crack                 | fs177214 | take | max=7 tags:crunch
+ice/crack                 | fs342546 | take | max=7 tags:snap
+ice/crack                 | fs422623 | take | max=7 tags:crunch
+ice/break                 | fs135446 | take | max=7 tags:break
+ice/break                 | fs135445 | take | max=7 tags:break
+ice/smash                 | fs267573 | hits | n=5 max=2.5 tags:smash
+spring/release            | fs418229 | take | max=7 tags:small,flick
+spring/scissor_spring     | fs81265 | hits | n=5 max=2 tags:small
+spring/bell_rattle        | fs159763 | take | max=7 tags:cowbell
+foot/metal_step           | fs421134 | take | max=7 tags:metal,boot
+foot/metal_step           | fs421147 | take | max=7 tags:metal,boot
+foot/metal_jump           | fs421141 | take | max=7 tags:metal,boot,landing
+foot/metal_walk           | fs50724 | hits | n=8 max=0.9 tags:metal,boot,muffled
+foot/concrete_heavy       | fs429317 | hits | n=8 max=0.7 tags:concrete
+foot/concrete_step        | fs166509 | take | max=7 tags:concrete
+foot/concrete_step        | fs251788 | take | max=7 tags:concrete
+foot/stone_step           | fs422756 | take | max=7 tags:stone
+foot/stone_step           | fs422762 | take | max=7 tags:stone
+foot/paving_run           | fs273117 | hits | n=8 max=0.5 tags:stone,boot,run
+foot/gravel_step          | fs422743 | take | max=7 tags:gravel
+foot/gravel_step          | fs422747 | take | max=7 tags:gravel
+foot/gravel_step          | fs422758 | take | max=7 tags:gravel
+# --- electricity, hum, air movement --------------------------------------------------------------------------
+electric/weld_sparks      | fs396240 | take | max=7 tags:arc,welding
+electric/spark_ignition   | fs234882 | hits | n=8 max=0.5 tags:spark,piezo
+electric/spark_ignition   | fs370339 | take | max=7 tags:spark,piezo
+electric/torch_striker    | fs386381 | take | max=7 tags:spark
+electric/crackle          | fs156335 | take | max=7 tags:crackle
+electric/flash_charge     | fs125326 | take | max=7 tags:capacitor,whine
+electric/lamps_power_up   | fs262510 | take | 6-13 max=7 tags:contactor,ballast,hum
+electric/hum_buzz         | fs341612 | bed  | max=6 tags:mains,note-unsure
+hum/fridge                | fs200978 | bed  | max=6 tags:compressor,loopable
+hum/fridge                | fs433998 | bed  | max=6 tags:compressor,loopable
+fan/extractor             | fs219489 | take | max=7 tags:start
+fan/extractor             | fs219491 | take | max=7 tags:stop
+fan/extractor             | fs415925 | bed  | max=6 tags:loopable
+fan/ventilation           | fs372548 | bed  | max=6 tags:loopable
+fan/ventilation           | fs241701 | bed  | max=6 tags:loopable
+fan/ventilation           | fs352807 | bed  | max=6 tags:loopable
+fan/ventilation_stop      | fs395881 | take | max=7 tags:ramp-down
+fan/fan_off               | fs330264 | take | max=7 tags:ramp-down
+fan/fan_on                | fs404071 | take | max=7 tags:ramp-up
+fan/air_conditioner       | fs273620 | bed  | max=6 tags:loopable
+fan/noisy_bearing         | fs118767 | bed  | max=6 tags:rattle,loopable
+jet/idle                  | fs187734 | bed  | max=6 tags:turbofan,loopable
+jet/liftoff_flyby         | fs162408 | take | max=9.5 tags:afterburner
+jet/pass                  | fs251963 | take | max=14 tags:distant
+jet/f16_takeoff           | fs276291 | take | max=14 tags:afterburner
+jet/helicopter_loop       | fs187678 | bed  | max=6 tags:rotor,loopable
+jet/helicopter_loop       | fs184412 | bed  | max=6 tags:rotor,loopable
+# --- engines -------------------------------------------------------------------------------------------------
+engine/tank_drive         | fs187676 | bed  | max=6 tags:tank,tracks,loopable
+engine/tank_or_aircraft   | fs425268 | bed  | max=6 tags:tank,note-unsure
+engine/diesel_start       | fs340683 | take | max=7 tags:excavator,start
+engine/diesel_start       | fs340680 | take | max=7 tags:excavator,start
+engine/diesel_start       | fs340651 | take | max=7 tags:tractor,start
+engine/diesel_start       | fs340703 | take | max=7 tags:tractor,start
+engine/diesel_crank       | fs340639 | take | max=7 tags:tractor,starter
+engine/diesel_crank       | fs340720 | take | max=7 tags:truck,starter
+engine/diesel_crank       | fs340631 | take | max=7 tags:forklift,starter
+engine/diesel_stop        | fs340682 | take | max=7 tags:excavator,stop
+engine/diesel_stop        | fs340658 | take | max=7 tags:tractor,stop
+engine/diesel_stop        | fs340716 | take | max=7 tags:tractor,stop,slow
+engine/diesel_idle        | fs340699 | bed  | max=6 tags:tractor,loopable
+engine/diesel_idle        | fs340701 | bed  | max=6 tags:tractor,knock,loopable
+engine/diesel_idle        | fs340640 | bed  | max=6 tags:tractor,loopable
+engine/diesel_idle        | fs340727 | bed  | max=6 tags:excavator,loopable
+engine/diesel_idle        | fs328615 | bed  | max=6 tags:truck,loopable
+engine/diesel_medium      | fs340726 | bed  | max=6 tags:excavator,cab,loopable
+engine/diesel_high        | fs340728 | bed  | max=6 tags:excavator,loopable
+engine/diesel_rev         | fs340681 | take | max=7 tags:excavator,throttle
+engine/diesel_rev         | fs340685 | take | max=7 tags:excavator,ramp-up
+engine/diesel_rev         | fs340684 | take | max=7 tags:excavator,ramp-down
+engine/diesel_rev         | fs340724 | take | max=7 tags:excavator,blip
+engine/diesel_rev         | fs340652 | take | max=7 tags:tractor,ramp-up
+engine/diesel_rev         | fs340653 | take | max=7 tags:tractor,blip
+engine/diesel_rev         | fs340635 | take | max=7 tags:forklift,ramp-up
+engine/diesel_drive       | fs340687 | take | max=7 tags:excavator,driving
+engine/diesel_work        | fs340693 | take | max=7 tags:excavator,load
+engine/truck_pull_away    | fs406194 | take | max=7 tags:truck
+fire/forge_ignition       | fs386162 | take | max=7 tags:gas,whoomp
+fire/forge_ignition       | fs386163 | take | max=7 tags:gas,whoomp
+fire/forge_ignition       | fs386164 | take | max=7 tags:gas,whoomp
+fire/torch_ignition       | fs386379 | take | max=7 tags:gas,pop
+fire/torch_ignition       | fs386380 | take | max=7 tags:gas,bang
+fire/torch_ignition       | fs386385 | take | max=7 tags:gas,soft
+fire/hot_steel_on_wood    | fs386220 | take | max=7 tags:sizzle
+fire/coal                 | fs386145 | take | max=7 tags:coal
+fire/furnace_roar         | fs387924 | bed  | max=6 tags:roar,low
+sweep/blade               | fs59992 | take | max=7 tags:swing
+sweep/stick               | fs59995 | take | max=7 tags:swing
+sweep/stick               | fs59990 | take | max=7 tags:swing
+sweep/stick               | fs60002 | take | max=7 tags:swing
+# --- weather, places -------------------------------------------------------------------------------------------
+rain/gutter               | fs398737 | bed  | max=10 tags:drip
+rain/gutter               | fs427602 | bed  | max=10 tags:drip
+rain/tin_roof             | fs415236 | bed  | max=6 tags:metal-roof
+rain/loop                 | fs392980 | bed  | max=6 tags:loopable
+rain/steady               | fs395937 | bed  | max=10
+thunder/close             | fs432101 | take | max=11
+thunder/close             | fs432102 | take | max=11
+thunder/close             | fs432105 | take | max=11
+thunder/roll              | fs325503 | take | max=11
+thunder/roll              | fs253953 | take | max=11
+thunder/roll              | fs399870 | take | max=10 tags:japan
+wind/howl                 | fs407013 | take | max=7 tags:whistle
+wind/howl                 | fs407011 | take | max=7 tags:whistle
+wind/howl                 | fs407029 | take | max=7 tags:whistle
+wind/howl                 | fs407025 | take | max=7 tags:whistle
+wind/whistle              | fs422866 | take | max=7 tags:whistle
+wind/whistle              | fs422863 | take | max=7 tags:whistle
+city/wet_road             | fs396489 | take | max=7 tags:cars
+city/tokyo_train          | fs364866 | take | max=7 tags:japan,train
+city/night_street         | fs18619 | bed  | max=9 tags:night
+city/night_street         | fs344573 | bed  | max=9 tags:night
+insects/cicada            | fs268960 | bed  | max=10 tags:night
+insects/cicada            | fs222640 | bed  | max=10 tags:night
+insects/crickets          | fs395222 | bed  | max=6 tags:night
+bell/temple_coins         | fs364850 | take | max=10 tags:japan,coins
+bell/temple_donation      | fs368821 | take | max=10 tags:japan,bell,coins
+bell/gong                 | ~gong_hit_(fff|ff)[.] | take | max=10 tags:tam-tam
+bell/gong                 | ~gong_roll_medium_ff | take | max=10 tags:tam-tam,swell
+bell/gong                 | ~gong_mf | take | max=10 tags:gong
+bell/gong_sabi            | fs209917 | take | max=10 tags:gong,low
+bell/gong_sabi            | fs209918 | take | max=10 tags:gong,low
+bell/tubular              | ~chimes_C3_f_rr1 | take | max=8 tags:chime
+bell/hand_nepal           | ~HB_1 | take | max=10 tags:hand-bell
+bell/singing_bowl         | fs421829 | take | max=10 tags:bowl
+bell/singing_bowl         | fs389523 | take | max=10 tags:bowl
+crowd/cheer               | fs397435 | take | max=10 tags:cheer
+crowd/cheer               | fs346689 | take | max=10 tags:cheer
+crowd/cheer               | fs267247 | take | max=10 tags:cheer
+crowd/cheer               | fs267248 | take | max=10 tags:cheer
+crowd/cheer               | fs267246 | take | max=10 tags:cheer
+water/waterfall           | fs352903 | bed  | max=6 tags:loopable
+water/mud_pool            | fs352904 | bed  | max=6 tags:steam,bubbling
+# --- short spaces ------------------------------------------------------------------------------------------------
+space/clap_bathroom       | fs180753 | hit  | tags:clap,small-room
+space/clap_bathroom       | fs180755 | hit  | tags:clap,small-room
+space/clap_landing        | fs180783 | hit  | tags:clap,stairwell
+space/clap_steam_room     | fs343407 | hit  | tags:clap,tiled-room,long
+space/balloon_burst       | fs82114 | hit  | tags:balloon
+space/balloon_burst       | fs82110 | hit  | tags:balloon
+space/balloon_burst       | fs321670 | hit  | tags:balloon
+# --- instruments ----------------------------------------------------------------------------------------------------
+percussion/               | ~BDrumNew_hit_v7 | hit  | tags:bass-drum
+percussion/               | ~bassdrum_(hit_(f|ff)|roll_ff|rub10|rub2)[.] | take | max=7 tags:bass-drum
+percussion/               | ~Timpani[1-5]_Hit_v4 | hit  | max=5 tags:timpani
+percussion/               | ~Timpani1_Roll | take | max=7 tags:timpani,roll
+percussion/               | ~EthnicLargeMallet_hit_(ff|f|mf)_ | hit  | tags:large-hand-drum
+percussion/               | ~EthnicLargeSticks_hit_(fff|ff|mp)_ | hit  | tags:large-hand-drum
+percussion/               | ~Tom[HL]_HitM_v4 | hit  | tags:tom
+percussion/               | ~(stack_3_layer|china_18) | hit  | max=4 tags:cymbal,trash
+percussion/               | ~susCymb1_hit_fff1 | hit  | max=8 tags:cymbal
+brass/                    | ~Tuba3_sus_.*_v3 | take | max=4.5 tags:tuba,sustain
+brass/                    | ~Tuba3_stac_.*_v2_rr1 | hit  | tags:tuba,short
+brass/                    | ~tenortbn_stac_.*_v4 | hit  | tags:trombone,short
+brass/                    | ~tenortbn_sus_.*_v3 | take | max=4.5 tags:trombone,sustain
+brass/                    | ~MOHorn_stac_.*_v2_rr1 | hit  | tags:horn,short
+brass/                    | ~Didgeridoo1_(BarkDown2|Sus8) | take | max=6.5 tags:didgeridoo
+strings/                  | ~spic_.*_v2_RR1 | hit  | tags:cello-section,short
+strings/                  | ~trem_.*_v2_1 | take | max=5 tags:cello-section,tremolo
+strings/                  | ~susvib_(C1|G1).*_v3_1 | take | max=4.5 tags:cello-section,sustain
+strings/                  | ~BKCtbss_Spic_.*_v3_rr1 | hit  | tags:double-bass,short
+strings/                  | ~BKCtbss_SusNV_.*_v3 | take | max=4.5 tags:double-bass,sustain
+# --- field recordings: places and machines (stereo beds are chosen by windows.py: no speech, steady level) ---
+ambience/cicada_park      | ia2f49dcbb1d | bed  | 5-29 max=18 tags:shrine,cicada,korea
+ambience/stream_cicadas   | iab2ac49b39e | bed  | 77-101 max=14 tags:shrine,cicada,water,japan
+ambience/cicada_forest    | iace141a9311 | bed  | 102-126 max=14 tags:jungle,cicada,taiwan
+ambience/rainforest_night | ia48e366e21a | bed  | 280-304 max=18 tags:jungle,insects,guatemala
+ambience/mine_waterfall   | ia7375040313 | bed  | 58-82 max=10 tags:jungle,water
+ambience/foundry_zone     | ia19bccb35d4 | bed  | 48-72 max=14 tags:foundry,outdoor
+ambience/wire_factory     | ia389001138a | bed  | 48-72 max=18 tags:foundry,machines,rhythm
+ambience/paper_factory    | iac5c9b531dd | bed  | 125-149 max=14 tags:foundry,machines
+ambience/metal_cutting    | iac6c8fdaa7b | bed  | 42-66 max=10 tags:foundry,workshop,saw
+ambience/scrap_yard       | iaa494bb85c7 | bed  | 36-60 max=10 tags:foundry,scrap,outdoor
+ambience/server_room      | ia8f29c0e955 | bed  | 36-60 max=10 tags:station,server
+ambience/broadcast_racks  | ia02ec08d713 | bed  | 1-25 max=10 tags:station,server
+ambience/hangar_ventilation | ia6e33cc2074 | bed  | 130-154 max=18 tags:station,hangar
+ambience/vacuum_pumps     | ia87184e0dac | bed  | 4-28 max=10 tags:station,pump
+ambience/underground_aircon | ia7051b99124 | bed  | 119-143 max=10 tags:station,air-conditioning
+ambience/rain_tin_roof    | iab67b5d3fae | bed  | 193-217 max=14 tags:rooftop,rain
+ambience/tokyo_rain_drain | ia90c30fbd15 | bed  | 19-43 max=10 tags:rooftop,rain,japan
+ambience/tokyo_rain_pipe  | iad2ab96b1d5 | bed  | 66-90 max=10 tags:rooftop,rain,japan
+ambience/hangar_rain_drips | ia68565b0e56 | bed  | 28-52 max=10 tags:hangar,rain
+ambience/tokyo_ikebukuro_night | ia15f0c9f4fc | bed  | 248-272 max=18 tags:rooftop,city,night,japan
+ambience/roof_city_night  | ia337379d108 | bed  | 130-154 max=14 tags:rooftop,city,night,tunis
+ambience/cell_tower_wind  | ia2fa25378b4 | bed  | 98-122 max=10 tags:rooftop,wind,structure
+hum/transformer_house     | ia91e5d78a91 | bed  | 86-110 max=6 mono tags:transformer,mains,loopable
+hum/transformer_rain      | iaa1f2aab5f8 | bed  | 35-59 max=6 mono tags:transformer,mains
+hum/substation            | ia81fec5b677 | bed  | 3-27 max=6 mono tags:transformer,mains,contact-microphone,loopable
+hum/turbine_hall          | ia59bfcf100c | bed  | 59-83 max=6 mono tags:turbine,loopable
+hum/turbine_large         | ia2ffe5b3d59 | bed  | 37-61 max=6 mono tags:turbine,air
+hum/wind_generator_inside | ia447b3033af | bed  | 74-98 max=6 mono tags:generator,nacelle
+hum/wind_generator_mechanics | ia62b86de077 | bed  | 179-203 max=6 mono tags:generator,yaw-drive
+fan/roof_aircon           | ia8a4d71d457 | bed  | 65-89 max=6 mono tags:air-conditioning,drone
+engine/bulldozer_tracks   | ia851858eef0 | take | 24-46 max=14 mono tags:tracks,crawler
+engine/excavator_hydraulic | ia3ee41c6fcc | bed  | 15-39 max=6 mono tags:excavator
+jet/tank_turbine_whine    | wc624cb759dc | bed  | 9-18 max=6 mono tags:tank,gas-turbine,ramp note:cut from a US Marine Corps video; no music visible in the spectrogram
+jet/rocket_close          | iad282ab453c | bed  | 25-37 max=6 mono tags:rocket,shuttle,nasa
+jet/rocket_texture        | iaf7b43104cb | bed  | 13-25 max=6 mono tags:rocket,nasa
+jet/rocket_low_far        | ia25644de79e | bed  | 27-39 max=6 mono tags:rocket,nasa,low
+jet/rocket_idle_launch    | ia8dd129eb54 | bed  | 105-117 max=6 mono tags:rocket,nasa
+blast/sonic_boom          | ia3d14731220 | take | 10.8-15 max=5 mono tags:sonic-boom,shuttle,nasa
+stress/metal_fence_wind   | ia5897a917a6 | bed  | 44-68 max=6 mono tags:groan,plate,contact-microphone
+stress/resonant_fence     | ia5c3ed86023 | bed  | 11-35 max=6 mono tags:resonance,contact-microphone
+stress/sign_storm         | iacd4c4aef23 | bed  | 71-95 max=6 mono tags:sheet,rattle,wind
+stress/tower_drone        | iaee52c293fa | bed  | 97-121 max=6 mono tags:drone,ladder,low
+stress/metal_enclosure    | ia94c15270dd | bed  | 120-144 max=6 tags:sheet,vibration
+stress/boat_hull          | ia8d5ee8e99a | bed  | 63-87 max=6 mono tags:hull,groan
+wind/mast_inside          | ia228dab011b | bed  | 28-52 max=6 mono tags:whistle,tonal
+wind/flag_poles           | ia57ea91531a | bed  | 60-84 max=6 tags:halyard,clank
+bell/temple_daedeoksa     | iaf2f2725551 | hits | n=2 max=12 mono tags:temple,korea
+bell/temple_otagi         | ia097f3ac22f | hits | n=4 min=4 max=8 mono tags:temple,japan
+bell/hiroshima_peace      | wc5dbc49747f | take | max=10 tags:japan
+crowd/stadium_istanbul    | iaaa627cf110 | bed  | 25-49 max=10 tags:stadium,roar
+crowd/stadium_sunderland  | iae07e51c819 | bed  | 205-229 max=10 tags:stadium
+steam/vent_street         | iac063ecf431 | bed  | max=6 mono tags:vent,loopable
+steam/loco_start          | ia17b45bc542 | take | max=7 mono tags:locomotive
+steam/loco_start          | wc73ba33fa56 | take | 20-40 max=7 mono tags:locomotive,garratt
+steam/silo_release        | ia1e4650be0f | hits | n=5 max=5 mono tags:pressure,release
+gear/tower_clock          | iab060c8e05e | take | max=7 mono tags:clockwork,heavy
+gear/lace_machine         | ia497b7bb020 | bed  | 72-96 max=6 mono tags:loom,clatter
+impact/oil_tank_parts     | ia1f963dfe62 | hits | n=8 min=1.4 max=5 mono tags:tank,hollow,long-decay
+impact/tank_machine       | iaa95ae75363 | hits | n=10 min=1 max=5 mono tags:tank,hollow,long-decay
+impact/workshop_hammer    | ia9930682521 | hits | n=6 max=1.5 mono tags:hammer
+space/tunnel_clap         | iaa3b2b0df6a | hits | n=5 max=5 tags:tunnel,clap,long
+space/cistern             | iaa54caf1d23 | hits | n=3 max=5 tags:cistern,long
+insects/hyalessa_cicada   | wc7e207276db | bed  | max=10 mono tags:cicada,close,korea

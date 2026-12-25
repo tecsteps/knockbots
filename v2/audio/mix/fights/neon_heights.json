@@ -1,0 +1,13 @@
+{
+ "note": "Both sides mix all moves until the knock-out. The seed was chosen by tools/find-fights.mjs.",
+ "fighters": [
+  "volt",
+  "viper"
+ ],
+ "arena": "neon_heights",
+ "seed": 414,
+ "players": [
+  "brawl",
+  "brawl"
+ ]
+}
