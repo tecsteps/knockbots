@@ -1,0 +1,176 @@
+robot echo
+seat -0.003 -0.121 -0.018
+seat -0.009 -0.121 0.017
+seat -0.044 -0.027 -0.106
+seat -0.051 -0.100 0.034
+seat -0.052 -0.121 0.002
+seat -0.053 -0.109 0.024
+seat -0.054 -0.116 -0.010
+seat 0.043 -0.103 0.031
+seat 0.043 -0.122 0.003
+seat 0.044 -0.111 -0.022
+move threehops big 1
+without cd
+beat 15 spring 0.51
+beat 27 land 0.46
+beat 31 spring 0.6379999999999999
+beat 43 land 0.588
+beat 48 spring 0.9900000000000001
+beat 58 clap 1
+beat 67 land 0.9400000000000002
+beat 72 squeak 0.7
+beat 83 spring 0.51
+beat 94 land 0.46
+beat 100 tada 0.6
+cam 0 0 5.0 1.24 1.0 0
+cam 44 0 5.6 1.44 0.9 -0.1
+cam 76 0 5.6 1.4 0.9 -0.25
+cam 100 0 4.8 1.26 1.05 0
+air stamp 27 28 0 0.2 toe_L 0.05 0 -0.13 0 1 0
+air stamp 27 28 0 0.2 toe_R 0.05 0 0.13 0 1 0
+air stamp 43 44 0 0.4 toe_L 0.05 0 -0.13 0 1 0
+air stamp 43 44 0 0.4 toe_R 0.05 0 0.13 0 1 0
+air stamp 67 68 0 0.9 toe_L 0.05 0 -0.13 0 1 0
+air stamp 67 68 0 0.9 toe_R 0.05 0 0.13 0 1 0
+air stamp 94 95 0 0.3 toe_L 0.05 0 -0.13 0 1 0
+air stamp 94 95 0 0.3 toe_R 0.05 0 0.13 0 1 0
+move flip big 1
+without cd
+more p 4
+beat 15 spring 1
+beat 38 land 1
+beat 50 tada 0.7
+beat 66 boot_l 0.3
+beat 82 boot_r 0.3
+beat 98 spring 0.6
+beat 107 squeak 0.8
+beat 109 bump 1
+cam 0 0 5.6 1.34 0.9 0
+cam 44 0 5.4 1.3 0.95 0
+cam 60 0 4.8 1.2 1.0 0
+cam 92 0 4.8 1.14 0.95 0
+cam 112 0 4.4 0.88 0.85 0
+air stamp 38 39 0 0.8 toe_L 0.05 0 -0.13 0 1 0
+air stamp 38 39 0 0.8 toe_R 0.05 0 0.13 0 1 0
+air stamp 109 110 0 0.9 hips -0.1 0 0 0 1 0
+move airguitar big 1
+without ab
+beat 5 spring 0.43
+beat 16 land 0.38
+beat 26 rubber 0.4
+beat 33 rubber 0.44
+beat 40 rubber 0.48000000000000004
+beat 46 rubber 0.52
+beat 51 rubber 0.56
+beat 55 rubber 0.6000000000000001
+beat 59 rubber 0.64
+beat 62 rubber 0.68
+beat 65 rubber 0.72
+beat 68 rubber 0.76
+beat 71 rubber 0.8
+beat 74 rubber 0.8400000000000001
+beat 77 rubber 0.88
+beat 87 tss 1
+beat 103 choke 0.7
+cam 0 0 4.7 1.16 1.1 0
+cam 24 0 4.5 1.12 1.1 0
+cam 76 0 4.2 1.14 1.1 0
+cam 92 0 4.7 1.26 1.1 0
+move again medium 1
+beat 12 spring 0.67
+beat 19 clap 1
+beat 26 land 0.6200000000000001
+beat 31 spring 0.606
+beat 38 clap 1
+beat 44 land 0.556
+beat 56 silence 0.8
+beat 94 ear_sinks 0.4
+beat 108 ear_sinks 0.5
+cam 0 0 5.2 1.36 1.0 0
+cam 48 0 5.2 1.36 1.0 0
+cam 72 10 4.7 1.28 1.1 0.06
+air stamp 26 27 0 0.4 toe_L 0.05 0 -0.13 0 1 0
+air stamp 26 27 0 0.4 toe_R 0.05 0 0.13 0 1 0
+air stamp 44 45 0 0.4 toe_L 0.05 0 -0.13 0 1 0
+air stamp 44 45 0 0.4 toe_R 0.05 0 0.13 0 1 0
+move copycat medium 1
+without ab
+beat 5 spring 0.44599999999999995
+beat 17 land 0.396
+beat 28 strain 0.8
+beat 62 strain 1
+beat 85 air_out 1
+beat 100 giggle 0.6
+beat 106 giggle 0.6
+beat 112 giggle 0.6
+beat 118 giggle 0.6
+beat 124 giggle 0.6
+cam 0 0 4.7 1.26 1.1 0
+cam 84 0 4.7 1.26 1.1 0
+cam 100 0 4.4 1.2 1.1 0
+move eartrouble medium 1
+without abh
+beat 5 spring 0.414
+beat 11 flop 0.6
+beat 15 land 0.364
+beat 31 puff 0.5
+beat 42 puff 0.8
+beat 56 lifts 0.3
+beat 67 flop 0.8
+beat 72 spring 0.558
+beat 82 land 0.508
+beat 83 pop 1
+cam 0 0 4.7 1.32 1.2 0
+cam 24 0 3.7 1.52 1.4 0
+cam 66 0 3.7 1.52 1.4 0
+cam 80 0 4.7 1.34 1.15 0
+air stamp 82 83 0 0.4 toe_L 0.05 0 -0.13 0 1 0
+air stamp 82 83 0 0.4 toe_R 0.05 0 0.13 0 1 0
+move highfive medium 1
+without ab
+more w 5
+beat 5 spring 0.46199999999999997
+beat 17 land 0.41200000000000003
+beat 24 hand_up 0.8
+beat 62 waits 0.4
+beat 80 clap 0.7
+beat 84 spring 0.51
+beat 94 land 0.46
+cam 0 8 5.0 1.3 1.05 0.05
+cam 76 8 5.0 1.3 1.05 0.05
+cam 96 0 4.7 1.3 1.1 0
+air stamp 94 95 0 0.3 toe_L 0.05 0 -0.13 0 1 0
+air stamp 94 95 0 0.3 toe_R 0.05 0 0.13 0 1 0
+move footforgotten small 1
+without cd
+beat 5 spring 0.44599999999999995
+beat 16 land 0.396
+beat 28 listens 0.4
+beat 54 notices 0.5
+beat 74 squeak 0.5
+cam 0 0 4.7 1.24 1.05 0
+move listenout small 1
+more t 6
+beat 5 spring 0.414
+beat 15 land 0.364
+beat 28 nothing 0.3
+beat 54 nothing 0.3
+beat 83 tap 0.8
+cam 0 0 4.7 1.26 1.1 0
+cam 60 0 4.2 1.34 1.2 0
+move halfhop small 1
+more c 6
+beat 9 step_R 0.24
+beat 12 winds 0.5
+beat 15 step_L 0.24
+beat 21 spring 0.3
+beat 27 creak 1
+beat 59 giggle 0.4
+beat 65 giggle 0.4
+beat 71 giggle 0.4
+beat 77 giggle 0.4
+beat 83 giggle 0.4
+cam 0 0 4.7 1.24 1.0 0
+cam 54 0 4.3 1.3 1.15 0
+air stamp 27 28 0 0.15 toe_L 0.05 0 -0.13 0 1 0
+air stamp 27 28 0 0.15 toe_R 0.05 0 0.13 0 1 0

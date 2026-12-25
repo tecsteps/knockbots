@@ -1,0 +1,299 @@
+robot ronin
+seat -0.014 -0.110 0.032
+seat -0.023 -0.110 0.029
+seat -0.384 -0.211 -0.240
+seat -0.386 -0.208 -0.249
+seat -0.391 -0.210 -0.240
+seat -0.392 -0.207 -0.234
+seat -0.395 -0.202 -0.249
+seat 0.011 -0.110 0.031
+seat 0.046 -0.110 0.001
+seat 0.142 0.029 0.094
+seat 0.260 0.118 -0.194
+move sheathe big 1
+without b
+beat 4 grip 0.6
+beat 9 step_L 0.14
+beat 21 swish 1
+beat 23 silence 1
+beat 24 step_R 0.32
+beat 61 step_R 0.67
+beat 68 step_L 0.55
+beat 70 wipe 0.8
+beat 98 sheathe 1
+beat 101 tick 0.6
+cam 0 0 4.8 1.22 1.0 0
+cam 22 0 5.4 1.2 0.95 -0.1
+cam 50 0 5.2 1.22 0.95 -0.1
+cam 66 0 4.0 1.36 1.2 0
+cam 92 0 4.0 1.36 1.2 0
+cam 108 0 4.7 1.26 1.05 0
+move hatfall big 1
+without bcdh
+more c 5
+beat 11 step_R 0.48
+beat 20 step_L 0.52
+beat 28 creak 0.5
+beat 42 catch 1
+beat 76 close 0.6
+beat 99 felt 0.8
+cam 0 0 4.7 1.3 1.1 0
+cam 26 0 4.2 1.36 1.2 0
+cam 84 0 4.2 1.36 1.2 0
+cam 112 0 4.4 1.36 1.15 0
+bone x_brace_hat 0 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 1 0.0000 0.0000 0.0000 -0.00 -0.00 -0.00
+bone x_brace_hat 2 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 3 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 4 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 5 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 6 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 7 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 8 0.0000 0.0000 0.0000 0.00 -0.00 0.00
+bone x_brace_hat 9 0.0000 0.0000 0.0000 -0.00 -0.00 -0.00
+bone x_brace_hat 10 0.0000 0.0000 0.0000 0.00 -0.00 0.00
+bone x_brace_hat 11 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 12 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 13 0.0000 0.0000 0.0000 0.00 -0.00 0.00
+bone x_brace_hat 14 0.0000 0.0000 0.0000 0.00 0.00 0.00
+bone x_brace_hat 15 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 16 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 17 0.0000 0.0000 0.0000 -0.00 -0.00 -0.00
+bone x_brace_hat 18 0.0000 0.0000 0.0000 0.00 -0.00 0.00
+bone x_brace_hat 19 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 20 0.0000 0.0000 0.0000 -0.00 -0.00 -0.00
+bone x_brace_hat 21 0.0000 0.0000 0.0000 0.00 0.00 0.00
+bone x_brace_hat 22 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 23 0.0000 0.0000 0.0000 -0.00 -0.00 -0.00
+bone x_brace_hat 24 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 25 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 26 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 27 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 28 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 29 -0.0019 0.0002 0.0068 1.01 0.06 0.48
+bone x_brace_hat 30 -0.0067 0.0006 0.0246 3.66 0.21 1.76
+bone x_brace_hat 31 -0.0136 0.0011 0.0498 7.41 0.38 3.58
+bone x_brace_hat 32 -0.0215 0.0018 0.0786 11.71 0.45 5.67
+bone x_brace_hat 33 -0.0294 0.0024 0.1075 16.02 0.39 7.77
+bone x_brace_hat 34 -0.0364 0.0030 0.1327 19.77 0.20 9.59
+bone x_brace_hat 35 -0.0413 0.0034 0.1505 22.41 -0.04 10.87
+bone x_brace_hat 36 -0.0432 0.0035 0.1572 23.42 -0.18 11.34
+bone x_brace_hat 37 -0.1136 -0.0084 0.2219 19.52 0.13 9.47
+bone x_brace_hat 38 -0.1874 -0.0496 0.2941 15.62 0.33 7.58
+bone x_brace_hat 39 -0.2647 -0.1176 0.3748 11.71 0.42 5.68
+bone x_brace_hat 40 -0.3453 -0.2075 0.4645 7.81 0.40 3.78
+bone x_brace_hat 41 -0.4249 -0.3334 0.5545 3.90 0.26 1.88
+bone x_brace_hat 42 -0.5017 -0.5222 0.6409 -0.00 -0.00 0.00
+bone x_brace_hat 43 -0.5026 -0.5650 0.6372 -0.00 0.00 -0.00
+bone x_brace_hat 44 -0.5041 -0.5964 0.6340 -0.00 0.00 -0.00
+bone x_brace_hat 45 -0.5044 -0.6025 0.6320 -0.00 0.00 -0.00
+bone x_brace_hat 46 -0.5030 -0.5868 0.6306 0.00 -0.00 0.00
+bone x_brace_hat 47 -0.5013 -0.5614 0.6291 -0.00 0.00 -0.00
+bone x_brace_hat 48 -0.5003 -0.5403 0.6274 -0.00 0.00 -0.00
+bone x_brace_hat 49 -0.5003 -0.5320 0.6258 -0.00 0.00 -0.00
+bone x_brace_hat 50 -0.5009 -0.5334 0.6245 -0.00 0.00 -0.00
+bone x_brace_hat 51 -0.5015 -0.5360 0.6232 -0.00 0.00 -0.00
+bone x_brace_hat 52 -0.5019 -0.5371 0.6220 -0.00 0.00 -0.00
+bone x_brace_hat 53 -0.5021 -0.5367 0.6206 0.00 -0.00 0.00
+bone x_brace_hat 54 -0.5023 -0.5359 0.6193 -0.00 -0.00 0.00
+bone x_brace_hat 55 -0.4945 -0.5294 0.6273 -0.32 0.75 -0.10
+bone x_brace_hat 56 -0.4723 -0.5127 0.6508 -1.07 2.81 -0.34
+bone x_brace_hat 57 -0.4377 -0.4867 0.6846 -1.96 5.89 -0.67
+bone x_brace_hat 58 -0.3928 -0.4524 0.7230 -2.89 9.70 -1.03
+bone x_brace_hat 59 -0.3402 -0.4114 0.7607 -3.88 13.93 -1.38
+bone x_brace_hat 60 -0.2829 -0.3666 0.7937 -4.99 18.29 -1.73
+bone x_brace_hat 61 -0.2246 -0.3211 0.8193 -6.74 22.47 -2.30
+bone x_brace_hat 62 -0.1695 -0.2788 0.8368 -10.17 26.08 -3.68
+bone x_brace_hat 63 -0.1703 -0.2796 0.8361 -10.16 26.03 -3.05
+bone x_brace_hat 64 -0.1711 -0.2802 0.8354 -10.17 26.04 -3.17
+bone x_brace_hat 65 -0.1718 -0.2808 0.8346 -10.17 26.09 -3.77
+bone x_brace_hat 66 -0.1725 -0.2811 0.8339 -11.16 26.04 -5.06
+bone x_brace_hat 67 -0.1731 -0.2813 0.8331 -13.12 25.85 -6.86
+bone x_brace_hat 68 -0.1736 -0.2812 0.8323 -14.96 25.62 -8.59
+bone x_brace_hat 69 -0.1740 -0.2808 0.8315 -16.57 25.38 -10.12
+bone x_brace_hat 70 -0.1744 -0.2801 0.8306 -17.88 25.16 -11.38
+bone x_brace_hat 71 -0.1747 -0.2791 0.8297 -18.91 24.96 -12.38
+bone x_brace_hat 72 -0.1748 -0.2776 0.8287 -19.66 24.81 -13.12
+bone x_brace_hat 73 -0.1749 -0.2756 0.8276 -20.17 24.70 -13.63
+bone x_brace_hat 74 -0.1748 -0.2732 0.8264 -20.48 24.62 -13.95
+bone x_brace_hat 75 -0.1757 -0.2853 0.8235 -19.87 24.68 -13.78
+bone x_brace_hat 76 -0.1783 -0.3213 0.8166 -18.21 24.81 -13.07
+bone x_brace_hat 77 -0.1820 -0.3676 0.8042 -16.41 24.81 -12.24
+bone x_brace_hat 78 -0.1860 -0.4078 0.7865 -14.90 24.62 -11.49
+bone x_brace_hat 79 -0.1904 -0.4316 0.7664 -12.12 24.51 -10.19
+bone x_brace_hat 80 -0.1958 -0.4348 0.7485 -7.99 24.43 -8.31
+bone x_brace_hat 81 -0.2028 -0.4154 0.7367 -5.01 24.04 -6.91
+bone x_brace_hat 82 -0.2115 -0.3691 0.7320 -3.77 23.38 -6.21
+bone x_brace_hat 83 -0.2278 -0.3033 0.7282 -3.85 22.11 -5.92
+bone x_brace_hat 84 -0.2552 -0.2306 0.7185 -4.34 20.07 -5.62
+bone x_brace_hat 85 -0.2899 -0.1549 0.7014 -5.13 17.51 -5.29
+bone x_brace_hat 86 -0.3281 -0.0803 0.6765 -4.63 14.78 -4.54
+bone x_brace_hat 87 -0.3588 -0.0025 0.6320 -0.00 0.00 -0.00
+bone x_brace_hat 88 -0.3706 0.0747 0.5630 -0.00 0.00 -0.00
+bone x_brace_hat 89 -0.3611 0.1382 0.4813 -0.00 0.00 0.00
+bone x_brace_hat 90 -0.3309 0.1791 0.3981 0.00 0.00 -0.00
+bone x_brace_hat 91 -0.2857 0.1961 0.3167 -0.00 -0.00 -0.00
+bone x_brace_hat 92 -0.2323 0.1923 0.2366 0.00 0.00 -0.00
+bone x_brace_hat 93 -0.1757 0.1702 0.1625 -0.00 -0.00 0.00
+bone x_brace_hat 94 -0.1209 0.1338 0.0999 -0.00 0.00 -0.00
+bone x_brace_hat 95 -0.0725 0.0895 0.0525 -0.00 0.00 -0.00
+bone x_brace_hat 96 -0.0342 0.0460 0.0212 -0.00 0.00 -0.00
+bone x_brace_hat 97 -0.0090 0.0130 0.0047 0.00 0.00 -0.00
+bone x_brace_hat 98 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 99 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 100 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 101 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 102 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 103 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 104 0.0000 0.0000 0.0000 -0.00 -0.00 -0.00
+bone x_brace_hat 105 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 106 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 107 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 108 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 109 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 110 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 111 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 112 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 113 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 114 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 115 0.0000 0.0000 0.0000 0.00 0.00 -0.00
+bone x_brace_hat 116 0.0000 0.0000 0.0000 0.00 -0.00 0.00
+bone x_brace_hat 117 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 118 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 119 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 120 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 121 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 122 0.0000 0.0000 0.0000 0.00 -0.00 0.00
+bone x_brace_hat 123 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 124 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 125 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+bone x_brace_hat 126 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 127 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 128 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 129 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 130 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 131 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 132 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 133 0.0000 0.0000 0.0000 -0.00 -0.00 -0.00
+bone x_brace_hat 134 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 135 0.0000 0.0000 0.0000 -0.00 -0.00 0.00
+bone x_brace_hat 136 0.0000 0.0000 0.0000 -0.00 -0.00 -0.00
+bone x_brace_hat 137 0.0000 0.0000 0.0000 -0.00 0.00 0.00
+bone x_brace_hat 138 0.0000 0.0000 0.0000 -0.00 0.00 -0.00
+move candle big 1
+without abcd
+beat 11 step_L 0.1
+beat 28 kneel 0.6
+beat 38 breath 0.7
+beat 100 swish 0.9
+beat 102 tick 0.7
+cam 0 0 4.8 1.2 1.0 0
+cam 30 0 4.6 1.2 0.95 0.14
+cam 100 0 4.6 1.2 0.95 0.14
+air thread 42 101 0 1 hand_L 0.02 0.93 -0.62 0 1 0
+air stamp 28 29 0 0.5 shin_R 0.05 0.1 0.1 0 1 0
+move lastbow medium 1
+beat 10 step_R 0.62
+beat 18 step_L 0.62
+beat 30 bow 0.8
+beat 38 silence 0.8
+beat 72 pat 0.5
+beat 80 pat 0.5
+beat 86 pat 0.5
+beat 91 pat 0.5
+beat 95 pat 0.5
+beat 98 pat 0.5
+cam 0 0 4.8 1.24 1.0 0.1
+cam 60 0 4.6 1.14 1.0 0.14
+cam 92 0 4.4 1.2 1.05 0.1
+move drawline medium 1
+without cd
+beat 12 step_R 0.42
+beat 18 scrape 1
+beat 64 step_R 0.84
+beat 66 settle 0.8
+beat 75 swish 0.7
+cam 0 0 4.8 1.2 0.9 0
+cam 40 0 5.0 1.1 0.8 0.1
+cam 74 0 5.2 1.1 0.75 0
+air stamp 18 19 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 20 21 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 22 23 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 24 25 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 26 27 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 28 29 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 30 31 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 32 33 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 34 35 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 36 37 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 38 39 0 0.28 toe_L 0.06 0 -0.1 0 1 0
+air stamp 62 63 0 0.5 toe_R 0.05 0 0.1 0 1 0
+move rethink medium 1
+without b
+beat 9 step_L 0.16
+beat 20 gears 0.8
+beat 42 stop 0.6
+beat 53 tick 1
+beat 77 whoosh 0.9
+beat 79 right 0.8
+cam 0 0 4.7 1.32 1.1 0.2
+cam 90 0 4.7 1.32 1.1 0.2
+cam 112 0 4.7 1.3 1.1 0.05
+move impatient medium 1
+without abcd
+more t 6
+beat 8 step_R 0.48
+beat 17 step_L 0.52
+beat 24 pat 0.5
+beat 32 pat 0.5
+beat 38 pat 0.5
+beat 43 pat 0.5
+beat 47 pat 0.5
+beat 50 notices 0.5
+beat 61 hand 0.9
+beat 72 tap 0.7
+beat 80 tap 0.7
+beat 87 tap 0.7
+beat 93 tap 0.7
+beat 98 tap 0.7
+beat 103 tap 0.7
+cam 0 0 4.7 1.24 1.05 0
+cam 14 0 3.9 1.2 1.05 0
+cam 58 0 3.9 1.2 1.05 0
+cam 72 0 4.8 1.16 0.9 0
+air stamp 72 73 0 0.2 toe_L 0.05 0 -0.1 0 1 0
+air stamp 80 81 0 0.2 toe_L 0.05 0 -0.1 0 1 0
+air stamp 87 88 0 0.2 toe_L 0.05 0 -0.1 0 1 0
+air stamp 93 94 0 0.2 toe_L 0.05 0 -0.1 0 1 0
+air stamp 98 99 0 0.2 toe_L 0.05 0 -0.1 0 1 0
+air stamp 103 104 0 0.2 toe_L 0.05 0 -0.1 0 1 0
+move hatdown small 1
+without bh
+beat 8 step_R 0.48
+beat 17 step_L 0.52
+beat 27 felt 0.6
+beat 46 tick 0.5
+cam 0 0 4.7 1.32 1.1 0
+cam 26 0 4.0 1.42 1.2 0
+move turnaway small 1
+more p 4
+beat 14 cloth 1
+beat 15 step_R 0.97
+beat 24 step_L 0.96
+beat 25 tick 0.5
+cam 0 0 4.7 1.28 1.05 0
+cam 34 0 4.5 1.3 1.1 0
+cam 110 52 4.5 1.3 1.1 0
+move halfbreath small 1
+more c 6
+beat 8 step_R 0.48
+beat 17 step_L 0.52
+beat 30 breath 1
+beat 34 strips 0.8
+beat 57 look 0.4
+beat 70 look 0.4
+beat 80 tick 0.5
+cam 0 0 4.6 1.3 1.1 0
+cam 30 0 4.2 1.34 1.15 0
+air leak 30 44 0 1.2 neck -0.02 1.63 0 -0.5 0.5 0
+air leak 30 44 0 1.2 spine_03 0.17 1.446 0 1 0.2 0

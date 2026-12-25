@@ -1,0 +1,293 @@
+robot brass
+seat -0.021 -0.109 -0.230
+seat -0.059 -0.088 -0.224
+seat -0.081 -0.213 0.030
+seat -0.085 -0.213 -0.015
+seat 0.000 -0.118 -0.224
+seat 0.021 -0.109 -0.230
+seat 0.127 -0.207 0.042
+seat 0.133 -0.217 0.028
+seat 0.136 -0.214 -0.029
+seat 0.136 -0.214 0.029
+seat 0.139 -0.214 0.014
+move whistle big 1
+beat 15 step_R 0.21
+beat 26 step_L 0.19
+beat 40 whistle_L 0.8
+beat 78 whistle_R 1.0
+cam 0 4 5.0 1.24 1.05 0
+cam 60 4 5.0 1.24 1.05 0
+cam 90 -6 4.4 1.34 1.15 0
+air jet 40 64 0 1.0 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air jet 78 113 0 1.25 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 142 145 60 0.3 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+fire 0 1
+fire 32 0.8
+fire 40 1.8
+fire 64 1.2
+fire 78 2.1
+fire 113 1.4
+fire 132 1.2
+move drumroll big 1
+without ab
+beat 13 step_R 0.21
+beat 24 step_L 0.19
+beat 32 belly 0.45
+beat 39 belly 0.485
+beat 46 belly 0.52
+beat 53 belly 0.555
+beat 58 belly 0.5900000000000001
+beat 63 belly 0.625
+beat 68 belly 0.66
+beat 72 belly 0.6950000000000001
+beat 76 belly 0.73
+beat 80 belly 0.7650000000000001
+beat 84 belly 0.8
+beat 88 belly 0.835
+beat 92 belly 0.8700000000000001
+beat 96 belly 0.905
+beat 119 bell 1
+cam 0 0 4.9 1.2 1.1 0
+cam 96 0 4.9 1.2 1.1 0
+cam 118 6 4.4 1.28 1.15 0.04
+air puff 32 35 0 0.5 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 46 49 0 0.5 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 58 61 0 0.5 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 68 71 0 0.5 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 76 79 0 0.5 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 84 87 0 0.5 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 92 95 0 0.5 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 96 99 0 0.5 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air jet 119 128 0 1.0 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air jet 119 128 0 1.0 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+fire 0 1
+fire 30 1.1
+fire 100 2.0
+fire 119 2.6
+fire 128 1.3
+move valves big 1
+without ab
+more p 3
+beat 13 step_R 0.21
+beat 24 step_L 0.19
+beat 30 shriek_1 0.5
+beat 45 plug 0.4
+beat 56 shriek_2 0.7
+beat 65 plug 0.4
+beat 74 shriek_3 1
+beat 100 boom 1
+cam 0 0 4.8 1.2 1.1 0
+cam 30 0 4.8 1.2 1.1 0
+cam 62 0 3.9 1.26 1.2 0
+cam 92 0 3.9 1.26 1.2 0
+cam 106 0 5.0 1.24 1.05 0
+air leak 30 45 0 1 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air leak 56 65 0 1.2 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air leak 74 99 0 1.3 spine_03 0.3 1.05 0 0.6 0.5 0
+air jet 100 124 0 1.6 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air jet 100 124 0 1.6 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air cloud 100 112 0 0.8 spine_03 0 1.7 0 0 1 0
+fire 0 1
+fire 30 1.4
+fire 98 2.8
+fire 102 0.8
+fire 144 1.3
+move bellylaugh medium 1
+beat 13 step_R 0.15
+beat 24 step_L 0.17
+beat 32 chuff 0.5
+beat 38 chuff 0.58
+beat 44 chuff 0.66
+beat 50 chuff 0.74
+beat 55 chuff 0.8200000000000001
+beat 60 chuff 0.9
+beat 63 rivet 1
+beat 75 step_R 0.44
+beat 91 pat 0.5
+beat 97 chuff 0.95
+beat 103 chuff 0.8899999999999999
+beat 109 chuff 0.83
+beat 115 chuff 0.77
+beat 121 chuff 0.71
+cam 0 0 4.8 1.22 1.05 0
+cam 62 0 4.8 1.24 1.05 0
+cam 78 0 5.0 1.16 1.0 0
+cam 104 6 4.4 1.1 1.0 0
+air puff 32 35 0 0.7 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 32 35 0 0.7 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 38 41 0 0.75 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 38 41 0 0.75 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 44 47 0 0.7999999999999999 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 44 47 0 0.7999999999999999 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 50 53 0 0.85 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 50 53 0 0.85 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 55 58 0 0.8999999999999999 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 55 58 0 0.8999999999999999 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 60 63 0 0.95 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 60 63 0 0.95 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 97 100 0 1.0 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 97 100 0 1.0 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 103 106 0 1.05 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 103 106 0 1.05 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 109 112 0 1.1 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 109 112 0 1.1 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 115 118 0 1.15 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 115 118 0 1.15 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 121 124 0 1.2 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 121 124 0 1.2 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 134 137 20 0.8 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 134 137 20 0.8 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air rivet 63 64 0 1 spine_03 0.33 1.35 0.1 0.75 0.75 0.3
+air stamp 75 76 0 0.7 toe_R 0.1 0 0.12 0 1 0
+fire 0 1
+fire 30 1.0
+fire 33 1.7
+fire 36 1.08
+fire 39 1.8199999999999998
+fire 42 1.16
+fire 45 1.94
+fire 48 1.24
+fire 51 2.06
+fire 53 1.32
+fire 56 2.1799999999999997
+fire 58 1.4
+fire 61 2.3
+fire 68 1.0
+fire 92 1.0
+fire 95 1.2
+fire 98 2.2
+fire 101 1.2
+fire 104 2.2
+fire 107 1.2
+fire 110 2.2
+fire 113 1.2
+fire 116 2.2
+fire 119 1.2
+fire 122 2.2
+fire 134 1.5
+move warmhands medium 1
+without ab
+beat 13 step_R 0.21
+beat 24 step_L 0.19
+beat 30 crackle 0.6
+beat 52 rub 0.4
+beat 60 rub 0.4
+beat 68 rub 0.4
+beat 87 step_L 0.27
+beat 96 servo 0.5
+cam 0 -4 4.5 1.12 1.15 0
+cam 70 -4 4.5 1.12 1.15 0
+cam 96 14 4.8 1.14 1.1 0.12
+air leak 34 74 0 0.5 spine_03 0.3 1.05 0 0.6 0.5 0
+air puff 80 83 0 0.6 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+fire 0 1
+fire 30 1.7
+fire 74 2.0
+fire 120 1.5
+move cantear medium 1
+without ab
+beat 13 step_R 0.21
+beat 24 step_L 0.19
+beat 44 chuff 0.5
+beat 52 chuff 0.8
+beat 57 chuff 0.8
+beat 62 chuff 0.8
+beat 72 servo 0.6
+beat 88 clap 0.8
+beat 95 clap 0.8
+beat 102 clap 0.8
+cam 0 0 4.6 1.26 1.15 0
+cam 28 0 4.6 1.26 1.15 0
+cam 44 -8 4.1 1.34 1.25 0
+cam 72 0 4.6 1.26 1.15 0
+air puff 44 47 0 0.8 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 52 55 0 0.8 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air puff 57 60 0 0.8 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 62 65 0 0.8 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+fire 0 1
+fire 42 1
+fire 45 1.6
+fire 50 1
+fire 53 1.7
+fire 56 1
+fire 58 1.7
+fire 61 1
+fire 63 1.8
+fire 70 1.1
+move crank medium 1
+without ab
+beat 11 step_R 0.21
+beat 18 crank 0.9
+beat 22 step_L 0.23
+beat 32 crank 0.75
+beat 47 crank 0.6000000000000001
+beat 69 crank 0.45000000000000007
+beat 76 whistle_out 0.7
+beat 82 clank 0.6
+beat 95 pat 0.5
+beat 102 pat 0.5
+cam 0 0 5.2 1.3 1.0 0
+cam 64 0 5.2 1.34 1.0 0
+cam 90 -6 4.3 1.24 1.15 0
+air jet 76 100 0 0.55 forearm_R -0.02 1.02 0.52 -0.3 0.9 0.3
+air puff 24 27 0 0.5 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+fire 0 1
+fire 28 1
+fire 60 1.8
+fire 84 0.8
+move knockgauge small 1
+without ab
+more t 4
+beat 11 step_R 0.21
+beat 22 step_L 0.19
+beat 34 gauge_knock 0.6
+beat 42 gauge_knock 0.6
+beat 44 tick 0.5
+beat 63 thumb 0.5
+cam 0 4 4.4 1.26 1.2 0
+cam 24 6 3.7 1.34 1.3 0
+cam 48 6 3.7 1.34 1.3 0
+cam 68 0 4.4 1.26 1.15 0
+air jet 44 50 0 0.7 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 64 67 0 0.7 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+fire 0 0.7
+fire 42 0.7
+fire 46 1.9
+fire 60 1.4
+move quietfire small 0.6
+more c 7
+beat 13 step_R 0.21
+beat 24 step_L 0.19
+beat 26 silence 1
+beat 42 tick 0.4
+beat 62 tick 0.3
+beat 96 chuff 1
+beat 103 exhale 0.7
+cam 0 2 5.0 1.2 1.0 0
+cam 90 2 4.0 1.24 1.05 0
+air puff 96 99 0 1.3 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air puff 97 100 0 1.3 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air leak 103 114 0 0.7 spine_03 0.3 1.05 0 0.6 0.5 0
+fire 0 1
+fire 22 0.35
+fire 92 0.3
+fire 97 2.2
+fire 108 1.1
+move sitsteam small 1
+beat 13 step_R 0.21
+beat 24 step_L 0.23
+beat 34 steam 1
+beat 51 clank 0.6
+cam 0 8 4.8 1.08 1.05 0
+cam 100 14 4.6 1.02 1.0 0
+air leak 34 51 0 0.8 spine_03 0.3 1.05 0 0.6 0.5 0
+air cloud 51 67 0 1.15 hips -0.25 0.22 -0.5 -0.4 0.45 -0.8
+air cloud 51 67 0 1.15 hips -0.25 0.22 0.5 -0.4 0.45 0.8
+air jet 52 100 0 0.8 x_stack_L -0.252 1.95 -0.281 -0.1 0.98 -0.2
+air jet 58 104 0 0.7 x_stack_R -0.262 2.054 0.205 -0.1 0.98 0.12
+air stamp 51 52 0 1.1 toe_L 0.1 0 -0.12 0 1 0
+air stamp 51 52 0 1.1 toe_R 0.1 0 0.12 0 1 0
+fire 0 1
+fire 34 1.3
+fire 52 1.9
+fire 100 0.7

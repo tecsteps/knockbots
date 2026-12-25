@@ -1,0 +1,140 @@
+robot viper
+seat -0.100 -0.055 -0.124
+seat -0.100 -0.055 0.124
+seat -0.115 -0.043 0.100
+seat 0.000 -0.094 -0.121
+seat 0.009 -0.100 0.088
+seat 0.016 -0.136 0.000
+seat 0.017 -0.090 -0.121
+seat 0.019 -0.134 0.000
+seat 0.031 -0.101 0.081
+seat 0.042 -0.065 -0.121
+seat 0.047 -0.088 0.081
+move listen big 1
+beat 66 servos_down 0.6
+beat 108 nod 0.4
+cam 0 10 4.6 1.05 1.0 0
+cam 50 16 4.3 0.92 0.75 0.12
+cam 112 16 3.6 0.88 0.72 0.1
+move hoodrise big 1
+without h
+more p 4
+beat 13 step_R 0.37
+beat 25 step_L 0.49
+beat 46 rib_1 0.6000000000000001
+beat 59 rib_2 0.8
+beat 73 rib_3 1.0
+cam 0 0 4.6 1.0 1.0 0
+cam 30 0 3.8 0.95 0.6 0
+cam 92 0 4.2 1.34 0.85 0
+move signature big 1
+without cd
+beat 13 step_R 0.46
+beat 30 scratch 0.8
+beat 30 step_R 0.17
+beat 37 step_L 0.64
+beat 44 step_R 0.47
+beat 51 step_L 0.64
+beat 58 step_R 0.61
+beat 65 step_L 0.41
+beat 72 step_R 0.17
+beat 79 step_L 0.47
+beat 86 step_R 0.64
+beat 93 step_L 0.61
+beat 94 circle_closed 0.5
+beat 112 claw_down 0.7
+cam 0 0 5.0 0.98 1.15 0
+cam 28 0 5.2 0.92 1.45 0
+cam 96 0 5.2 0.9 1.45 0
+cam 122 -6 4.0 0.84 0.95 0
+air stamp 34 35 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 38 39 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 42 43 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 46 47 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 50 51 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 54 55 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 58 59 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 62 63 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 66 67 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 70 71 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 74 75 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 78 79 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 82 83 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 86 87 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 90 91 0 0.22 x_tail_08 0 0 0 0 1 0
+air stamp 113 114 0 0.3 hand_R 0 0 0 0 1 0
+move count medium 1
+without ab
+beat 13 step_R 0.37
+beat 25 step_L 0.49
+beat 38 tap 0.5
+beat 55 tap 0.5
+beat 74 tap 0.5
+beat 90 look 0.4
+cam 0 0 4.5 1.12 1.1 0
+cam 30 6 3.7 1.26 1.2 0
+cam 78 6 3.7 1.26 1.2 0
+cam 104 0 3.4 1.32 1.25 0
+move cleanclaw medium 1
+without ab
+beat 13 step_R 0.37
+beat 25 step_L 0.49
+beat 37 scrape 0.4
+beat 48 scrape 0.4
+beat 59 scrape 0.4
+beat 70 scrape 0.4
+beat 81 scrape 0.4
+cam 0 0 4.5 1.1 1.1 0
+cam 32 4 3.7 1.18 1.15 0
+cam 100 0 3.6 1.22 1.15 0
+move tuckin medium 1
+without ab
+beat 17 step_L 0.29
+beat 38 smooth 0.4
+beat 58 smooth 0.4
+beat 86 tuck 0.5
+beat 97 tuck 0.5
+cam 0 8 4.7 1.02 1.1 0
+cam 36 14 4.8 0.92 1.0 0.2
+cam 112 12 4.4 0.96 0.95 0.14
+move pointnext medium 1
+without b
+more t 4
+beat 13 step_R 0.37
+beat 25 step_L 0.49
+beat 37 point 0.7
+beat 64 tilt 0.4
+cam 0 0 4.6 1.12 1.05 0
+cam 34 0 4.2 1.16 0.85 0
+cam 80 0 3.6 1.22 0.85 0
+move tailtap small 1
+beat 13 step_R 0.45
+beat 25 step_L 0.61
+beat 34 tail_tap 0.5
+beat 51 tail_tap 0.5
+beat 66 tail_up 0.3
+cam 0 14 4.8 1.06 1.0 0
+cam 30 20 4.6 0.98 0.85 -0.06
+cam 82 20 4.4 1.0 0.85 -0.06
+air stamp 34 35 0 0.28 x_tail_08 0 0 0 0 1 0
+air stamp 51 52 0 0.28 x_tail_08 0 0 0 0 1 0
+move snapshut small 0.8
+without h
+more c 6
+beat 11 step_R 0.37
+beat 23 step_L 0.49
+beat 26 clack 1
+beat 48 rib_1 0.5
+beat 58 rib_2 0.5
+beat 68 rib_3 0.5
+cam 0 0 4.5 1.12 1.05 0
+cam 28 0 3.6 1.34 1.2 0
+cam 78 0 3.6 1.34 1.2 0
+move coil small 1
+beat 15 step_R 0.41
+beat 28 step_L 0.53
+beat 72 servos_down 0.7
+cam 0 8 4.7 1.0 1.0 0
+cam 60 10 4.4 0.74 0.75 0
+cam 100 10 4.0 0.68 0.62 0
+air stamp 72 73 0 0.35 hips 0 0 0 0 1 0

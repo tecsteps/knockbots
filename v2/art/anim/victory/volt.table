@@ -1,0 +1,411 @@
+robot volt
+seat -0.011 -0.118 -0.169
+seat -0.071 -0.141 0.008
+seat -0.089 -0.038 0.236
+seat -0.107 -0.031 -0.240
+seat -0.107 -0.031 0.240
+seat 0.032 -0.110 -0.169
+seat 0.068 0.031 0.240
+seat 0.082 -0.181 0.005
+seat 0.085 -0.179 -0.004
+move photocall big 1
+without ab
+beat 17 step_R 0.31
+beat 28 step_L 0.33
+beat 38 servo 0.8
+beat 45 flash 1
+beat 70 servo 0.8
+beat 76 flash 1
+beat 101 servo 0.8
+beat 108 flash 1
+cam 0 6 4.7 1.24 1.15 0
+cam 88 6 4.7 1.24 1.15 0
+cam 112 0 3.9 1.3 1.25 0
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 15 0 0.0110 0 0 0 0
+bone x_shutter_01 20 0 0.0120 0 0 0 0
+bone x_shutter_01 31 0 0.0120 0 0 0 0
+bone x_shutter_01 36 0 -0.0000 0 0 0 0
+bone x_shutter_01 51 0 -0.0000 0 0 0 0
+bone x_shutter_01 56 0 0.0120 0 0 0 0
+bone x_shutter_01 65 0 0.0120 0 0 0 0
+bone x_shutter_01 70 0 -0.0000 0 0 0 0
+bone x_shutter_01 83 0 -0.0000 0 0 0 0
+bone x_shutter_01 88 0 0.0120 0 0 0 0
+bone x_shutter_01 95 0 0.0120 0 0 0 0
+bone x_shutter_01 100 0 0.0145 0 0 0 0
+bone x_shutter_01 107 0 0.0145 0 0 0 0
+bone x_shutter_01 110 0 -0.0305 0 0 0 0
+bone x_shutter_01 114 0 0.0020 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 15 0 0.0000 0 0 0 0.0
+bone x_shutter_02 20 0 0.0000 0 0 0 0.0
+bone x_shutter_02 31 0 0.0000 0 0 0 0.0
+bone x_shutter_02 36 0 0.0036 0 0 0 0.0
+bone x_shutter_02 51 0 0.0036 0 0 0 0.0
+bone x_shutter_02 56 0 0.0000 0 0 0 0.0
+bone x_shutter_02 65 0 0.0000 0 0 0 0.0
+bone x_shutter_02 70 0 0.0036 0 0 0 0.0
+bone x_shutter_02 83 0 0.0036 0 0 0 0.0
+bone x_shutter_02 88 0 0.0000 0 0 0 0.0
+bone x_shutter_02 95 0 0.0000 0 0 0 0.0
+bone x_shutter_02 100 0 0.0000 0 0 0 0.0
+bone x_shutter_02 107 0 0.0000 0 0 0 0.0
+bone x_shutter_02 110 0 0.0180 0 0 0 0.0
+bone x_shutter_02 114 0 0.0024 0 0 0 0.0
+move everyside big 1
+without cd
+beat 14 step_R 0.45
+beat 28 fists_up 1
+beat 40 step_R 0.4
+beat 49 step_L 0.78
+beat 58 step_R 0.78
+beat 67 step_L 0.9
+beat 76 step_R 0.8
+beat 82 servo 0.8
+beat 97 step_L 0.53
+beat 106 step_R 0.5
+beat 115 step_L 0.78
+beat 124 step_R 0.9
+beat 133 step_L 0.8
+cam 0 4 5.4 1.26 1.0 0
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 23 0 0.0110 0 0 0 0
+bone x_shutter_01 28 0 0.0145 0 0 0 0
+bone x_shutter_01 55 0 0.0145 0 0 0 0
+bone x_shutter_01 60 0 0.0020 0 0 0 0
+bone x_shutter_01 87 0 0.0020 0 0 0 0
+bone x_shutter_01 92 0 0.0120 0 0 0 0
+bone x_shutter_01 127 0 0.0120 0 0 0 0
+bone x_shutter_01 132 0 0.0120 0 0 0 0
+bone x_shutter_01 138 0 0.0120 0 0 0 0
+bone x_shutter_01 143 0 -0.0010 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 23 0 0.0000 0 0 0 0.0
+bone x_shutter_02 28 0 0.0000 0 0 0 0.0
+bone x_shutter_02 55 0 0.0000 0 0 0 0.0
+bone x_shutter_02 60 0 0.0036 0 0 0 0.0
+bone x_shutter_02 87 0 0.0036 0 0 0 0.0
+bone x_shutter_02 92 0 0.0000 0 0 0 0.0
+bone x_shutter_02 127 0 0.0000 0 0 0 0.0
+bone x_shutter_02 132 0 0.0000 0 0 0 0.0
+bone x_shutter_02 138 0 0.0000 0 0 0 0.0
+bone x_shutter_02 143 0 0.0041 0 0 0 0.0
+move wetfloor big 1
+without cd
+beat 15 step_R 0.45
+beat 26 step_L 0.43
+beat 40 servo 0.7
+beat 47 step_R 0.26
+beat 50 stomp 0.8
+beat 52 slip 1
+beat 77 thud 0.7
+beat 121 clank 0.5
+cam 0 0 5.4 1.2 1.05 -0.05
+cam 92 0 5.4 1.2 1.05 -0.12
+cam 120 0 4.2 0.98 0.95 -0.14
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 35 0 0.0110 0 0 0 0
+bone x_shutter_01 40 0 0.0020 0 0 0 0
+bone x_shutter_01 45 0 0.0020 0 0 0 0
+bone x_shutter_01 50 0 0.0120 0 0 0 0
+bone x_shutter_01 54 0 0.0170 0 0 0 8
+bone x_shutter_01 89 0 0.0170 0 0 0 8
+bone x_shutter_01 94 0 0.0170 0 0 0 8
+bone x_shutter_01 97 0 -0.0330 0 0 0 0
+bone x_shutter_01 101 0 0.0120 0 0 0 0
+bone x_shutter_01 113 0 0.0120 0 0 0 0
+bone x_shutter_01 118 0 -0.0010 0 0 0 0
+bone x_shutter_01 131 0 -0.0010 0 0 0 0
+bone x_shutter_01 136 0 -0.0030 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 35 0 0.0000 0 0 0 0.0
+bone x_shutter_02 40 0 0.0012 0 0 0 0.0
+bone x_shutter_02 45 0 0.0012 0 0 0 0.0
+bone x_shutter_02 50 0 0.0000 0 0 0 0.0
+bone x_shutter_02 54 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 89 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 94 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 97 0 0.0204 0 0 0 0.0
+bone x_shutter_02 101 0 0.0000 0 0 0 0.0
+bone x_shutter_02 113 0 0.0000 0 0 0 0.0
+bone x_shutter_02 118 0 0.0036 0 0 0 0.0
+bone x_shutter_02 131 0 0.0036 0 0 0 0.0
+bone x_shutter_02 136 0 0.0048 0 0 0 0.0
+move polish medium 1
+without abh
+beat 15 step_R 0.35
+beat 26 step_L 0.39
+beat 31 servo 0.4
+beat 44 inhale 0.6
+beat 53 breath 0.8
+beat 64 rub 0.4
+beat 74 rub 0.4
+beat 84 rub 0.4
+beat 116 ting 0.6
+cam 0 -4 4.4 1.25 1.25 0
+cam 28 -4 4.4 1.25 1.25 0
+cam 56 -18 3.4 1.42 1.45 0
+cam 92 -18 3.4 1.42 1.45 0
+cam 118 -4 3.9 1.3 1.25 0
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 23 0 0.0110 0 0 0 0
+bone x_shutter_01 28 0 0.0120 0 0 0 0
+bone x_shutter_01 31 0 -0.0040 0 0 0 0
+bone x_shutter_01 39 0 -0.0040 0 0 0 0
+bone x_shutter_01 44 0 0.0020 0 0 0 0
+bone x_shutter_01 57 0 0.0020 0 0 0 0
+bone x_shutter_01 62 0 0.0070 0 0 0 0
+bone x_shutter_01 93 0 0.0070 0 0 0 0
+bone x_shutter_01 98 0 0.0120 0 0 0 0
+bone x_shutter_01 101 0 0.0120 0 0 0 0
+bone x_shutter_01 106 0 0.0120 0 0 0 0
+bone x_shutter_01 111 0 0.0120 0 0 0 0
+bone x_shutter_01 116 0 -0.0010 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 23 0 0.0000 0 0 0 0.0
+bone x_shutter_02 28 0 0.0000 0 0 0 0.0
+bone x_shutter_02 31 0 0.0060 0 0 0 0.0
+bone x_shutter_02 39 0 0.0060 0 0 0 0.0
+bone x_shutter_02 44 0 0.0036 0 0 0 0.0
+bone x_shutter_02 57 0 0.0036 0 0 0 0.0
+bone x_shutter_02 62 0 0.0024 0 0 0 0.0
+bone x_shutter_02 93 0 0.0024 0 0 0 0.0
+bone x_shutter_02 98 0 0.0000 0 0 0 0.0
+bone x_shutter_02 101 0 0.0000 0 0 0 0.0
+bone x_shutter_02 106 0 0.0000 0 0 0 0.0
+bone x_shutter_02 111 0 0.0000 0 0 0 0.0
+bone x_shutter_02 116 0 0.0048 0 0 0 0.0
+move thankyou medium 1
+without abh
+beat 15 step_R 0.37
+beat 22 servo 0.4
+beat 26 step_L 0.39
+beat 44 kiss 0.7
+beat 61 servo 0.4
+beat 83 kiss 0.7
+beat 107 servo 0.5
+cam 0 4 3.9 1.32 1.35 0
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 21 0 0.0110 0 0 0 0
+bone x_shutter_01 26 0 0.0070 0 0 0 0
+bone x_shutter_01 37 0 0.0070 0 0 0 0
+bone x_shutter_01 42 0 -0.0280 0 0 0 0
+bone x_shutter_01 48 0 -0.0280 0 0 0 0
+bone x_shutter_01 53 0 -0.0280 0 0 0 0
+bone x_shutter_01 58 0 0.0095 0 0 0 0
+bone x_shutter_01 65 0 0.0070 0 0 0 0
+bone x_shutter_01 76 0 0.0070 0 0 0 0
+bone x_shutter_01 81 0 -0.0280 0 0 0 0
+bone x_shutter_01 87 0 -0.0280 0 0 0 0
+bone x_shutter_01 92 0 -0.0280 0 0 0 0
+bone x_shutter_01 97 0 0.0095 0 0 0 0
+bone x_shutter_01 113 0 0.0095 0 0 0 0
+bone x_shutter_01 118 0 0.0020 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 21 0 0.0000 0 0 0 0.0
+bone x_shutter_02 26 0 0.0000 0 0 0 0.0
+bone x_shutter_02 37 0 0.0000 0 0 0 0.0
+bone x_shutter_02 42 0 0.0156 0 0 0 0.0
+bone x_shutter_02 48 0 0.0156 0 0 0 0.0
+bone x_shutter_02 53 0 0.0156 0 0 0 0.0
+bone x_shutter_02 58 0 0.0000 0 0 0 0.0
+bone x_shutter_02 65 0 0.0000 0 0 0 0.0
+bone x_shutter_02 76 0 0.0000 0 0 0 0.0
+bone x_shutter_02 81 0 0.0156 0 0 0 0.0
+bone x_shutter_02 87 0 0.0156 0 0 0 0.0
+bone x_shutter_02 92 0 0.0156 0 0 0 0.0
+bone x_shutter_02 97 0 0.0000 0 0 0 0.0
+bone x_shutter_02 113 0 0.0000 0 0 0 0.0
+bone x_shutter_02 118 0 0.0036 0 0 0 0.0
+move stillthere medium 1
+without bcdh
+beat 25 step_R 0.65
+beat 38 servo 0.5
+beat 38 step_L 0.34
+beat 72 loser_hum 0.3
+beat 94 sigh 0.7
+beat 111 thumb 0.5
+cam 0 32 4.3 1.12 0.95 0.12
+cam 84 32 4.3 1.12 0.95 0.12
+cam 118 16 4.0 1.28 1.15 0.08
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 15 0 0.0110 0 0 0 0
+bone x_shutter_01 20 0 0.0120 0 0 0 0
+bone x_shutter_01 25 0 0.0120 0 0 0 0
+bone x_shutter_01 30 0 0.0170 0 0 0 8
+bone x_shutter_01 71 0 0.0170 0 0 0 8
+bone x_shutter_01 76 0 0.0170 0 0 0 8
+bone x_shutter_01 79 0 0.0170 0 0 0 8
+bone x_shutter_01 84 0 0.0020 0 0 0 0
+bone x_shutter_01 93 0 0.0020 0 0 0 0
+bone x_shutter_01 98 0 -0.0280 0 0 0 0
+bone x_shutter_01 104 0 0.0070 0 0 0 0
+bone x_shutter_01 115 0 0.0070 0 0 0 0
+bone x_shutter_01 120 0 0.0020 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 15 0 0.0000 0 0 0 0.0
+bone x_shutter_02 20 0 0.0000 0 0 0 0.0
+bone x_shutter_02 25 0 0.0000 0 0 0 0.0
+bone x_shutter_02 30 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 71 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 76 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 79 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 84 0 0.0036 0 0 0 0.0
+bone x_shutter_02 93 0 0.0036 0 0 0 0.0
+bone x_shutter_02 98 0 0.0156 0 0 0 0.0
+bone x_shutter_02 104 0 0.0000 0 0 0 0.0
+bone x_shutter_02 115 0 0.0000 0 0 0 0.0
+bone x_shutter_02 120 0 0.0036 0 0 0 0.0
+move bow medium 1
+more p 2
+beat 15 step_R 0.43
+beat 25 servo 0.6
+beat 26 step_L 0.45
+beat 44 bow 0.7
+beat 99 bow 0.5
+beat 117 servo 0.5
+cam 0 0 4.6 1.14 0.85 0
+cam 62 0 4.6 1.14 0.85 0
+cam 80 0 3.8 1.08 0.85 0
+cam 96 0 3.8 1.08 0.85 0
+cam 118 0 4.4 1.16 1.0 0
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 35 0 0.0110 0 0 0 0
+bone x_shutter_01 40 0 0.0070 0 0 0 0
+bone x_shutter_01 45 0 0.0070 0 0 0 0
+bone x_shutter_01 50 0 -0.0230 0 0 0 0
+bone x_shutter_01 63 0 -0.0230 0 0 0 0
+bone x_shutter_01 68 0 -0.0230 0 0 0 0
+bone x_shutter_01 74 0 0.0170 0 0 0 6
+bone x_shutter_01 89 0 0.0170 0 0 0 6
+bone x_shutter_01 94 0 0.0170 0 0 0 6
+bone x_shutter_01 100 0 -0.0230 0 0 0 0
+bone x_shutter_01 109 0 -0.0230 0 0 0 0
+bone x_shutter_01 114 0 0.0120 0 0 0 0
+bone x_shutter_01 119 0 0.0120 0 0 0 0
+bone x_shutter_01 124 0 0.0020 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 35 0 0.0000 0 0 0 0.0
+bone x_shutter_02 40 0 0.0000 0 0 0 0.0
+bone x_shutter_02 45 0 0.0000 0 0 0 0.0
+bone x_shutter_02 50 0 0.0132 0 0 0 0.0
+bone x_shutter_02 63 0 0.0132 0 0 0 0.0
+bone x_shutter_02 68 0 0.0132 0 0 0 0.0
+bone x_shutter_02 74 0 -0.0012 0 0 0 -2.4
+bone x_shutter_02 89 0 -0.0012 0 0 0 -2.4
+bone x_shutter_02 94 0 -0.0012 0 0 0 -2.4
+bone x_shutter_02 100 0 0.0132 0 0 0 0.0
+bone x_shutter_02 109 0 0.0132 0 0 0 0.0
+bone x_shutter_02 114 0 0.0000 0 0 0 0.0
+bone x_shutter_02 119 0 0.0000 0 0 0 0.0
+bone x_shutter_02 124 0 0.0036 0 0 0 0.0
+move goodside small 1
+more p 3
+more t 2
+beat 12 relay 1
+beat 15 step_R 0.39
+beat 40 step_L 0.42
+beat 47 servo 0.5
+beat 51 step_R 0.24
+beat 65 servo 0.3
+beat 75 servo 0.2
+cam 0 2 4.2 1.26 1.2 0
+cam 50 2 4.2 1.26 1.2 0
+cam 74 2 3.6 1.36 1.3 0
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 15 0 0.0110 0 0 0 0
+bone x_shutter_01 20 0 0.0120 0 0 0 0
+bone x_shutter_01 53 0 0.0120 0 0 0 0
+bone x_shutter_01 58 0 0.0120 0 0 0 0
+bone x_shutter_01 62 0 0.0020 0 0 0 0
+bone x_shutter_01 73 0 0.0020 0 0 0 0
+bone x_shutter_01 78 0 0.0020 0 0 0 0
+bone x_shutter_01 81 0 0.0020 0 0 0 0
+bone x_shutter_01 86 0 -0.0080 0 0 0 0
+bone x_shutter_01 96 0 -0.0080 0 0 0 0
+bone x_shutter_01 101 0 -0.0080 0 0 0 0
+bone x_shutter_01 105 0 0.0145 0 0 0 0
+bone x_shutter_01 112 0 -0.0030 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 15 0 0.0000 0 0 0 0.0
+bone x_shutter_02 20 0 0.0000 0 0 0 0.0
+bone x_shutter_02 53 0 0.0000 0 0 0 0.0
+bone x_shutter_02 58 0 0.0000 0 0 0 0.0
+bone x_shutter_02 62 0 0.0012 0 0 0 0.0
+bone x_shutter_02 73 0 0.0012 0 0 0 0.0
+bone x_shutter_02 78 0 0.0012 0 0 0 0.0
+bone x_shutter_02 81 0 0.0012 0 0 0 0.0
+bone x_shutter_02 86 0 0.0060 0 0 0 0.0
+bone x_shutter_02 96 0 0.0060 0 0 0 0.0
+bone x_shutter_02 101 0 0.0060 0 0 0 0.0
+bone x_shutter_02 105 0 0.0000 0 0 0 0.0
+bone x_shutter_02 112 0 0.0048 0 0 0 0.0
+move notired small 0.4
+more ct 8
+beat 17 step_R 0.39
+beat 28 step_L 0.41
+beat 32 clank 0.7
+beat 39 inhale 0.6
+beat 45 exhale 0.9
+beat 54 inhale 0.6
+beat 60 exhale 0.9
+beat 69 inhale 0.6
+beat 75 exhale 0.9
+beat 98 servo 1
+beat 111 knee 0.6
+cam 0 0 4.4 1.12 0.95 0
+cam 92 0 4.4 1.12 0.95 0
+cam 108 0 4.1 1.24 1.15 0
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 25 0 0.0110 0 0 0 0
+bone x_shutter_01 30 0 -0.0130 0 0 0 0
+bone x_shutter_01 79 0 -0.0130 0 0 0 0
+bone x_shutter_01 84 0 -0.0080 0 0 0 0
+bone x_shutter_01 88 0 0.0170 0 0 0 8
+bone x_shutter_01 91 0 0.0170 0 0 0 8
+bone x_shutter_01 96 0 0.0120 0 0 0 0
+bone x_shutter_01 106 0 0.0120 0 0 0 0
+bone x_shutter_01 111 0 0.0170 0 0 0 8
+bone x_shutter_01 118 0 0.0020 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 25 0 0.0000 0 0 0 0.0
+bone x_shutter_02 30 0 0.0084 0 0 0 0.0
+bone x_shutter_02 79 0 0.0084 0 0 0 0.0
+bone x_shutter_02 84 0 0.0060 0 0 0 0.0
+bone x_shutter_02 88 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 91 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 96 0 0.0000 0 0 0 0.0
+bone x_shutter_02 106 0 0.0000 0 0 0 0.0
+bone x_shutter_02 111 0 -0.0012 0 0 0 -3.2
+bone x_shutter_02 118 0 0.0036 0 0 0 0.0
+move dusted small 0.7
+without ab
+more w 5
+beat 14 step_R 0.37
+beat 24 step_L 0.4
+beat 26 clap 0.7
+beat 36 clap 0.7
+beat 46 clap 0.7
+beat 69 clank 0.4
+cam 0 5 4.1 1.27 1.25 0
+bone x_shutter_01 0 0 0.0110 0 0 0 0
+bone x_shutter_01 15 0 0.0110 0 0 0 0
+bone x_shutter_01 20 0 0.0095 0 0 0 0
+bone x_shutter_01 49 0 0.0095 0 0 0 0
+bone x_shutter_01 54 0 0.0120 0 0 0 0
+bone x_shutter_01 60 0 0.0045 0 0 0 0
+bone x_shutter_01 69 0 0.0045 0 0 0 0
+bone x_shutter_01 74 0 0.0120 0 0 0 0
+bone x_shutter_01 79 0 0.0120 0 0 0 0
+bone x_shutter_01 84 0 -0.0010 0 0 0 0
+bone x_shutter_02 0 0 0.0000 0 0 0 0.0
+bone x_shutter_02 15 0 0.0000 0 0 0 0.0
+bone x_shutter_02 20 0 0.0000 0 0 0 0.0
+bone x_shutter_02 49 0 0.0000 0 0 0 0.0
+bone x_shutter_02 54 0 0.0000 0 0 0 0.0
+bone x_shutter_02 60 0 0.0012 0 0 0 0.0
+bone x_shutter_02 69 0 0.0012 0 0 0 0.0
+bone x_shutter_02 74 0 0.0000 0 0 0 0.0
+bone x_shutter_02 79 0 0.0000 0 0 0 0.0
+bone x_shutter_02 84 0 0.0048 0 0 0 0.0

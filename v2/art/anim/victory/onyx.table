@@ -1,0 +1,691 @@
+robot onyx
+seat -0.007 -0.054 -0.217
+seat -0.007 -0.054 0.217
+seat -0.045 -0.098 0.022
+seat -0.056 -0.033 -0.201
+seat -0.057 -0.032 0.200
+seat -0.080 -0.083 0.002
+seat 0.007 -0.102 -0.077
+seat 0.016 -0.055 -0.217
+seat 0.016 -0.055 0.217
+seat 0.035 -0.049 -0.212
+seat 0.035 -0.049 0.212
+seat 0.064 -0.094 0.002
+move stillhungry big 1
+beat 9 servo 0.7
+beat 28 servo 0.6
+beat 42 creak 0.7
+beat 68 silence 1
+beat 110 boot_l 0.8
+beat 110 step_L 0.25
+beat 168 servo 0.4
+beat 268 clack 0.4
+beat 408 servo 0.4
+beat 508 clack 0.4
+cam 0 0 4.9 1.1 0.95 0
+cam 50 0 4.6 1.1 1.0 0
+cam 70 0 4.0 1.18 1.15 0
+cam 112 0 3.8 1.16 1.15 0
+cam 158 30 3.8 1.16 1.3 0
+fire 0 1
+fire 56 1
+fire 70 2.2
+fire 126 1.6
+fire 136 2.16
+fire 156 1.264
+fire 176 2.16
+fire 196 1.264
+fire 216 2.16
+fire 236 1.264
+fire 256 2.16
+fire 276 1.264
+fire 296 2.16
+fire 316 1.264
+fire 336 2.16
+fire 356 1.264
+fire 376 2.16
+fire 396 1.264
+fire 416 2.16
+fire 436 1.264
+fire 456 2.16
+fire 476 1.264
+fire 496 2.16
+fire 516 1.264
+fire 536 2.16
+fire 556 1.264
+fire 576 2.16
+fire 596 1.264
+fire 616 2.16
+fire 636 1.264
+fire 656 2.16
+fire 676 1.264
+fire 696 2.16
+fire 716 1.264
+fire 736 2.16
+fire 756 1.264
+fire 776 2.16
+fire 796 1.264
+fire 816 2.16
+fire 836 1.264
+fire 856 2.16
+fire 876 1.264
+fire 896 2.16
+fire 916 1.264
+fire 936 2.16
+fire 956 1.264
+fire 976 2.16
+fire 996 1.264
+fire 1016 2.16
+fire 1036 1.264
+fire 1056 2.16
+fire 1076 1.264
+move roar big 1
+more p 5
+beat 10 step_R 0.19
+beat 12 inhale 0.8
+beat 21 step_L 0.31
+beat 26 fan_open 0.7
+beat 40 boom 0.8
+beat 49 silence 1
+beat 80 creak 0.4
+beat 212 inhale 0.5
+beat 220 exhale 0.6
+beat 452 inhale 0.5
+beat 460 exhale 0.6
+cam 0 0 4.9 1.1 0.95 0
+cam 24 0 4.8 1.2 1.1 0
+cam 60 0 4.4 1.3 1.2 0
+cam 68 0 4.4 1.3 1.2 0
+cam 118 20 4.4 1.3 1.2 0
+air puff 44 47 0 0.8 spine_03 -0.25 1.5 0 -1 0.8 0
+air smoke 56 59 0 0.4 spine_03 -0.2 1.55 0 0 1 0
+air smoke 70 73 0 0.4 spine_03 -0.2 1.55 0 0 1 0
+air smoke 84 87 0 0.4 spine_03 -0.2 1.55 0 0 1 0
+air smoke 220 223 240 0.5 spine_03 -0.2 1.55 0 0 1 0
+fire 0 1
+fire 18 1.4
+fire 46 3.2
+fire 50 0.12
+fire 114 0.3
+fire 124 0.405
+fire 144 0.237
+fire 164 0.405
+fire 184 0.237
+fire 204 0.405
+fire 224 0.237
+fire 244 0.405
+fire 264 0.237
+fire 284 0.405
+fire 304 0.237
+fire 324 0.405
+fire 344 0.237
+fire 364 0.405
+fire 384 0.237
+fire 404 0.405
+fire 424 0.237
+fire 444 0.405
+fire 464 0.237
+fire 484 0.405
+fire 504 0.237
+fire 524 0.405
+fire 544 0.237
+fire 564 0.405
+fire 584 0.237
+fire 604 0.405
+fire 624 0.237
+fire 644 0.405
+fire 664 0.237
+fire 684 0.405
+fire 704 0.237
+fire 724 0.405
+fire 744 0.237
+fire 764 0.405
+fire 784 0.237
+fire 804 0.405
+fire 824 0.237
+fire 844 0.405
+fire 864 0.237
+fire 884 0.405
+fire 904 0.237
+fire 924 0.405
+fire 944 0.237
+fire 964 0.405
+fire 984 0.237
+fire 1004 0.405
+fire 1024 0.237
+fire 1044 0.405
+fire 1064 0.237
+move tearfloor big 1
+without ab
+beat 26 boom 0.8
+beat 40 scratch 0.7
+beat 58 scratch 0.7
+beat 76 scratch 0.7
+beat 116 servo 0.4
+beat 244 scratch 0.6
+beat 484 scratch 0.6
+cam 0 0 4.9 1.05 0.9 0
+cam 28 0 4.8 0.9 0.7 0
+cam 104 0 4.6 1.0 0.85 0
+cam 176 38 4.6 1 1 0
+air stamp 26 27 0 1 toe_L 0.45 0 0 0 1 0
+air stamp 38 39 0 0.4 toe_L 0.25 0 0 -0.6 0.6 0
+air stamp 46 47 0 0.4 toe_L 0.25 0 0 -0.6 0.6 0
+air stamp 54 55 0 0.4 toe_L 0.25 0 0 -0.6 0.6 0
+air stamp 62 63 0 0.4 toe_L 0.25 0 0 -0.6 0.6 0
+air stamp 70 71 0 0.4 toe_L 0.25 0 0 -0.6 0.6 0
+air stamp 78 79 0 0.4 toe_L 0.25 0 0 -0.6 0.6 0
+air stamp 86 87 0 0.4 toe_L 0.25 0 0 -0.6 0.6 0
+air stamp 94 95 0 0.4 toe_L 0.25 0 0 -0.6 0.6 0
+fire 0 1
+fire 26 2
+fire 104 1.2
+fire 142 1.62
+fire 162 0.948
+fire 182 1.62
+fire 202 0.948
+fire 222 1.62
+fire 242 0.948
+fire 262 1.62
+fire 282 0.948
+fire 302 1.62
+fire 322 0.948
+fire 342 1.62
+fire 362 0.948
+fire 382 1.62
+fire 402 0.948
+fire 422 1.62
+fire 442 0.948
+fire 462 1.62
+fire 482 0.948
+fire 502 1.62
+fire 522 0.948
+fire 542 1.62
+fire 562 0.948
+fire 582 1.62
+fire 602 0.948
+fire 622 1.62
+fire 642 0.948
+fire 662 1.62
+fire 682 0.948
+fire 702 1.62
+fire 722 0.948
+fire 742 1.62
+fire 762 0.948
+fire 782 1.62
+fire 802 0.948
+fire 822 1.62
+fire 842 0.948
+fire 862 1.62
+fire 882 0.948
+fire 902 1.62
+fire 922 0.948
+fire 942 1.62
+fire 962 0.948
+fire 982 1.62
+fire 1002 0.948
+fire 1022 1.62
+fire 1042 0.948
+fire 1062 1.62
+fire 1082 0.948
+move halves medium 1
+without ab
+beat 10 step_R 0.19
+beat 21 step_L 0.31
+beat 26 fists_up 0.4
+beat 42 clack 0.4
+beat 62 clack 0.4
+beat 80 silence 0.6
+beat 94 servos_down 0.4
+beat 178 clack 0.4
+beat 264 clack 0.4
+beat 418 clack 0.4
+beat 504 clack 0.4
+cam 0 0 4.8 1.1 1.0 0
+cam 24 0 4.0 1.2 1.15 0
+cam 74 0 4 1.2 1.15 0
+cam 124 22 4 1.2 1.15 0
+fire 0 1
+fire 90 0.8
+fire 130 1.08
+fire 150 0.632
+fire 170 1.08
+fire 190 0.632
+fire 210 1.08
+fire 230 0.632
+fire 250 1.08
+fire 270 0.632
+fire 290 1.08
+fire 310 0.632
+fire 330 1.08
+fire 350 0.632
+fire 370 1.08
+fire 390 0.632
+fire 410 1.08
+fire 430 0.632
+fire 450 1.08
+fire 470 0.632
+fire 490 1.08
+fire 510 0.632
+fire 530 1.08
+fire 550 0.632
+fire 570 1.08
+fire 590 0.632
+fire 610 1.08
+fire 630 0.632
+fire 650 1.08
+fire 670 0.632
+fire 690 1.08
+fire 710 0.632
+fire 730 1.08
+fire 750 0.632
+fire 770 1.08
+fire 790 0.632
+fire 810 1.08
+fire 830 0.632
+fire 850 1.08
+fire 870 0.632
+fire 890 1.08
+fire 910 0.632
+fire 930 1.08
+fire 950 0.632
+fire 970 1.08
+fire 990 0.632
+fire 1010 1.08
+fire 1030 0.632
+fire 1050 1.08
+fire 1070 0.632
+move hornhide medium 1
+without h
+more t 5
+beat 10 step_R 0.19
+beat 21 step_L 0.31
+beat 34 silence 0.5
+beat 40 creak 0.8
+beat 56 clank 0.5
+beat 258 creak 0.5
+beat 498 creak 0.5
+cam 0 0 4.8 1.12 1.0 0
+cam 30 0 4.0 1.25 1.15 0
+fire 0 1
+fire 30 0.6
+fire 102 0.7
+fire 112 0.945
+fire 132 0.553
+fire 152 0.945
+fire 172 0.553
+fire 192 0.945
+fire 212 0.553
+fire 232 0.945
+fire 252 0.553
+fire 272 0.945
+fire 292 0.553
+fire 312 0.945
+fire 332 0.553
+fire 352 0.945
+fire 372 0.553
+fire 392 0.945
+fire 412 0.553
+fire 432 0.945
+fire 452 0.553
+fire 472 0.945
+fire 492 0.553
+fire 512 0.945
+fire 532 0.553
+fire 552 0.945
+fire 572 0.553
+fire 592 0.945
+fire 612 0.553
+fire 632 0.945
+fire 652 0.553
+fire 672 0.945
+fire 692 0.553
+fire 712 0.945
+fire 732 0.553
+fire 752 0.945
+fire 772 0.553
+fire 792 0.945
+fire 812 0.553
+fire 832 0.945
+fire 852 0.553
+fire 872 0.945
+fire 892 0.553
+fire 912 0.945
+fire 932 0.553
+fire 952 0.945
+fire 972 0.553
+fire 992 0.945
+fire 1012 0.553
+fire 1032 0.945
+fire 1052 0.553
+move quench medium 1
+without b
+beat 10 step_R 0.19
+beat 16 crackle 0.5
+beat 21 step_L 0.23
+beat 36 tss 1
+beat 40 hiss 0.9
+beat 64 hiss 0.4
+beat 88 quiet 0.5
+beat 196 crackle 0.4
+beat 436 crackle 0.4
+cam 0 0 4.8 1.08 0.95 0
+cam 30 0 4.2 1.0 0.9 0
+cam 74 0 4.2 1 0.9 0
+cam 124 32 4.2 1 1 0
+air puff 36 40 0 0.8 middle_03_R 0.0223 0.6803 0.8335 0 1 0.2
+air leak 38 88 0 1 middle_03_R 0.0223 0.6803 0.8335 0 1 0.2
+fire 0 1
+fire 30 1.6
+fire 92 0.6
+fire 130 0.81
+fire 150 0.474
+fire 170 0.81
+fire 190 0.474
+fire 210 0.81
+fire 230 0.474
+fire 250 0.81
+fire 270 0.474
+fire 290 0.81
+fire 310 0.474
+fire 330 0.81
+fire 350 0.474
+fire 370 0.81
+fire 390 0.474
+fire 410 0.81
+fire 430 0.474
+fire 450 0.81
+fire 470 0.474
+fire 490 0.81
+fire 510 0.474
+fire 530 0.81
+fire 550 0.474
+fire 570 0.81
+fire 590 0.474
+fire 610 0.81
+fire 630 0.474
+fire 650 0.81
+fire 670 0.474
+fire 690 0.81
+fire 710 0.474
+fire 730 0.81
+fire 750 0.474
+fire 770 0.81
+fire 790 0.474
+fire 810 0.81
+fire 830 0.474
+fire 850 0.81
+fire 870 0.474
+fire 890 0.81
+fire 910 0.474
+fire 930 0.81
+fire 950 0.474
+fire 970 0.81
+fire 990 0.474
+fire 1010 0.81
+fire 1030 0.474
+fire 1050 0.81
+fire 1070 0.474
+move circle medium 1
+without abcd
+beat 15 step_L 0.39
+beat 33 step_R 0.7
+beat 42 step_L 0.25
+beat 72 step_R 0.48
+beat 81 step_L 0.43
+beat 102 step_R 0.3
+beat 108 clank 0.9
+beat 118 silence 0.6
+beat 236 clank 0.7
+beat 476 clank 0.7
+cam 0 0 5.0 1.05 0.85 0
+cam 30 0 5.4 1.0 0.75 0.1
+cam 120 0 5.2 1.0 0.8 0.1
+fire 0 1
+fire 142 1.35
+fire 162 0.79
+fire 182 1.35
+fire 202 0.79
+fire 222 1.35
+fire 242 0.79
+fire 262 1.35
+fire 282 0.79
+fire 302 1.35
+fire 322 0.79
+fire 342 1.35
+fire 362 0.79
+fire 382 1.35
+fire 402 0.79
+fire 422 1.35
+fire 442 0.79
+fire 462 1.35
+fire 482 0.79
+fire 502 1.35
+fire 522 0.79
+fire 542 1.35
+fire 562 0.79
+fire 582 1.35
+fire 602 0.79
+fire 622 1.35
+fire 642 0.79
+fire 662 1.35
+fire 682 0.79
+fire 702 1.35
+fire 722 0.79
+fire 742 1.35
+fire 762 0.79
+fire 782 1.35
+fire 802 0.79
+fire 822 1.35
+fire 842 0.79
+fire 862 1.35
+fire 882 0.79
+fire 902 1.35
+fire 922 0.79
+fire 942 1.35
+fire 962 0.79
+fire 982 1.35
+fire 1002 0.79
+fire 1022 1.35
+fire 1042 0.79
+fire 1062 1.35
+fire 1082 0.79
+move closewound small 1
+more c 6
+beat 10 step_R 0.19
+beat 21 step_L 0.31
+beat 28 clack 0.4
+beat 40 clack 0.5
+beat 52 clack 0.6000000000000001
+beat 64 clack 0.7000000000000001
+beat 68 quiet 0.5
+beat 156 crackle 0.4
+beat 214 clack 0.5
+beat 396 crackle 0.4
+beat 454 clack 0.5
+cam 0 0 4.7 1.15 1.05 0
+cam 24 0 4.0 1.2 1.1 0
+cam 44 0 4 1.2 1.1 0
+cam 94 24 4 1.2 1.1 0
+air leak 14 66 0 0.6 spine_03 0.15 1.35 0 1 0.3 0
+air leak 156 212 240 0.5 spine_03 0.15 1.35 0 1 0.3 0
+fire 0 2.2
+fire 30 1.7
+fire 50 1.1
+fire 72 0.5
+fire 90 0.5
+fire 100 0.675
+fire 120 0.395
+fire 140 0.675
+fire 160 0.395
+fire 180 0.675
+fire 200 0.395
+fire 220 0.675
+fire 240 0.395
+fire 260 0.675
+fire 280 0.395
+fire 300 0.675
+fire 320 0.395
+fire 340 0.675
+fire 360 0.395
+fire 380 0.675
+fire 400 0.395
+fire 420 0.675
+fire 440 0.395
+fire 460 0.675
+fire 480 0.395
+fire 500 0.675
+fire 520 0.395
+fire 540 0.675
+fire 560 0.395
+fire 580 0.675
+fire 600 0.395
+fire 620 0.675
+fire 640 0.395
+fire 660 0.675
+fire 680 0.395
+fire 700 0.675
+fire 720 0.395
+fire 740 0.675
+fire 760 0.395
+fire 780 0.675
+fire 800 0.395
+fire 820 0.675
+fire 840 0.395
+fire 860 0.675
+fire 880 0.395
+fire 900 0.675
+fire 920 0.395
+fire 940 0.675
+fire 960 0.395
+fire 980 0.675
+fire 1000 0.395
+fire 1020 0.675
+fire 1040 0.395
+move almostcalm small 1
+beat 34 silence 1
+beat 74 inhale 0.9
+beat 86 exhale 0.7
+beat 218 quiet 0.4
+beat 258 exhale 0.6
+beat 458 quiet 0.4
+beat 498 exhale 0.6
+cam 0 0 4.8 1.1 1.0 0.1
+cam 34 0 4.4 1.14 1.05 0.1
+cam 62 0 4.4 1.14 1.05 0.1
+cam 112 36 4.4 1.14 1.15 0.1
+fire 0 1.4
+fire 34 0.22
+fire 70 0.22
+fire 84 1.5
+fire 118 2.025
+fire 138 1.185
+fire 158 2.025
+fire 178 1.185
+fire 198 2.025
+fire 218 1.185
+fire 238 2.025
+fire 258 1.185
+fire 278 2.025
+fire 298 1.185
+fire 318 2.025
+fire 338 1.185
+fire 358 2.025
+fire 378 1.185
+fire 398 2.025
+fire 418 1.185
+fire 438 2.025
+fire 458 1.185
+fire 478 2.025
+fire 498 1.185
+fire 518 2.025
+fire 538 1.185
+fire 558 2.025
+fire 578 1.185
+fire 598 2.025
+fire 618 1.185
+fire 638 2.025
+fire 658 1.185
+fire 678 2.025
+fire 698 1.185
+fire 718 2.025
+fire 738 1.185
+fire 758 2.025
+fire 778 1.185
+fire 798 2.025
+fire 818 1.185
+fire 838 2.025
+fire 858 1.185
+fire 878 2.025
+fire 898 1.185
+fire 918 2.025
+fire 938 1.185
+fire 958 2.025
+fire 978 1.185
+fire 998 2.025
+fire 1018 1.185
+fire 1038 2.025
+fire 1058 1.185
+move turnback small 1
+without cd
+more w 5
+beat 14 step_R 0.31
+beat 28 step_L 1
+beat 46 step_R 0.97
+beat 62 step_L 1
+beat 72 silence 0.6
+beat 178 servo 0.4
+beat 418 servo 0.4
+cam 0 0 4.8 1.15 1.0 0
+cam 40 0 5.2 1.15 0.95 0
+air stamp 50 51 0 0.6 toe_L 0.1 0 0 0 1 0
+fire 0 1.2
+fire 78 0.8
+fire 94 1.08
+fire 114 0.632
+fire 134 1.08
+fire 154 0.632
+fire 174 1.08
+fire 194 0.632
+fire 214 1.08
+fire 234 0.632
+fire 254 1.08
+fire 274 0.632
+fire 294 1.08
+fire 314 0.632
+fire 334 1.08
+fire 354 0.632
+fire 374 1.08
+fire 394 0.632
+fire 414 1.08
+fire 434 0.632
+fire 454 1.08
+fire 474 0.632
+fire 494 1.08
+fire 514 0.632
+fire 534 1.08
+fire 554 0.632
+fire 574 1.08
+fire 594 0.632
+fire 614 1.08
+fire 634 0.632
+fire 654 1.08
+fire 674 0.632
+fire 694 1.08
+fire 714 0.632
+fire 734 1.08
+fire 754 0.632
+fire 774 1.08
+fire 794 0.632
+fire 814 1.08
+fire 834 0.632
+fire 854 1.08
+fire 874 0.632
+fire 894 1.08
+fire 914 0.632
+fire 934 1.08
+fire 954 0.632
+fire 974 1.08
+fire 994 0.632
+fire 1014 1.08
+fire 1034 0.632

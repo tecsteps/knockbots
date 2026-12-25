@@ -1,0 +1,178 @@
+robot frost
+seat -0.059 -0.112 -0.158
+seat -0.059 -0.112 0.158
+seat -0.086 -0.147 0.056
+seat -0.089 -0.146 -0.056
+seat 0.002 -0.135 -0.158
+seat 0.002 -0.135 0.158
+seat 0.114 -0.166 0.051
+seat 0.115 -0.165 0.053
+seat 0.118 -0.163 0.050
+seat 0.120 -0.155 -0.061
+move fileclosed big 1
+without ab
+beat 14 step_R 0.33
+beat 30 scratch 0.5
+beat 40 scratch 0.5
+beat 50 scratch 0.5
+beat 68 breath 0.7
+beat 90 thud 1
+beat 114 knock 0.6
+beat 234 breath 0.4
+beat 313 knock 0.5
+beat 474 breath 0.4
+beat 553 knock 0.5
+cam 0 0 4.8 1.24 1.05 0
+cam 26 0 3.9 1.3 1.15 0
+cam 92 0 3.9 1.3 1.15 0
+cam 112 0 3.6 1.36 1.2 0
+air cold 68 76 0 0.8 jaw 0.162 1.755 0 0.958 -0.287 0
+air cold 234 242 240 0.8 jaw 0.162 1.755 0 0.958 -0.287 0
+move cordon big 1
+without b
+beat 13 step_R 0.21
+beat 28 hiss 0.7
+beat 56 crackle 0.6
+beat 82 stop 0.6
+beat 93 tick 0.4
+beat 101 tick 0.4
+beat 109 tick 0.4
+beat 117 tick 0.4
+beat 130 knock 0.5
+beat 181 tick 0.4
+beat 240 breath 0.4
+beat 281 tick 0.4
+beat 421 tick 0.4
+beat 480 breath 0.4
+beat 521 tick 0.4
+cam 0 0 4.9 1.2 1.0 0.1
+cam 30 0 5.2 1.1 0.85 0.25
+cam 84 0 5.2 1.1 0.85 0.25
+cam 128 0 4.7 1.24 1.05 0
+air cold 28 84 0 1.1 hand_R 0 0.9705 0.6305 0.96 -0.29 0
+air cold 240 248 240 0.8 jaw 0.162 1.755 0 0.958 -0.287 0
+move freezeframe big 1
+without ab
+more p 5
+beat 10 step_R 0.25
+beat 21 step_L 0.37
+beat 23 clap 1
+beat 26 silence 1
+beat 54 ting 0.4
+beat 63 ting 0.4
+beat 72 ting 0.4
+beat 81 ting 0.4
+beat 95 crackle 0.7
+beat 240 ting 0.5
+beat 480 ting 0.5
+cam 0 0 4.8 1.26 1.05 0
+cam 24 0 4.4 1.3 1.1 0
+cam 60 0 4.0 1.38 1.2 0
+air cold 23 27 0 1.4 spine_03 0.34 1.32 -0.16 0.7 -0.1 -0.64
+air cold 23 27 0 1.4 spine_03 0.34 1.32 0 0.7 -0.1 0
+air cold 23 27 0 1.4 spine_03 0.34 1.32 0.16 0.7 -0.1 0.64
+move approved medium 1
+without ab
+beat 10 step_R 0.27
+beat 21 step_L 0.35
+beat 29 clack 0.5
+beat 38 knock 0.8
+beat 84 knock 0.8
+beat 210 knock 0.6
+beat 292 breath 0.4
+beat 450 knock 0.6
+beat 532 breath 0.4
+cam 0 0 4.7 1.28 1.05 0
+cam 30 0 4.0 1.36 1.15 0
+air cold 292 300 240 0.7 jaw 0.162 1.755 0 0.958 -0.287 0
+move finalwarning medium 1
+without b
+beat 12 step_R 0.27
+beat 20 stop 0.7
+beat 46 knock 0.7
+beat 62 knock 0.7
+beat 70 silence 0.6
+beat 92 servo 0.4
+beat 198 servo 0.4
+beat 228 servo 0.3
+beat 438 servo 0.4
+beat 468 servo 0.3
+cam 0 0 4.7 1.3 1.05 0.1
+cam 28 0 4.1 1.38 1.15 0.1
+move defrost medium 1
+without ab
+more c 6
+beat 10 step_R 0.27
+beat 21 step_L 0.35
+beat 27 creak 0.6
+beat 31 creak 0.6
+beat 44 tick 0.35
+beat 52 tick 0.35
+beat 60 tick 0.35
+beat 71 knock 1
+beat 74 crackle 0.8
+beat 108 knock 0.4
+beat 207 creak 0.6
+beat 223 creak 0.6
+beat 315 knock 0.4
+beat 447 creak 0.6
+beat 463 creak 0.6
+beat 555 knock 0.4
+cam 0 0 4.7 1.24 1.05 0
+cam 30 0 4.1 1.24 1.1 0
+air cold 71 77 0 1 hand_R 0 0.9705 0.6305 0.96 -0.29 0
+move drop medium 1
+beat 10 step_R 0.25
+beat 21 step_L 0.37
+beat 30 ting 0.5
+beat 54 servo 0.4
+beat 84 knock 0.6
+beat 166 ting 0.5
+beat 200 servo 0.3
+beat 258 breath 0.5
+beat 406 ting 0.5
+beat 440 servo 0.3
+beat 498 breath 0.5
+cam 0 0 4.7 1.32 1.1 0
+cam 28 0 3.7 1.52 1.25 0
+air cold 258 268 240 0.9 jaw 0.162 1.755 0 0.958 -0.287 0
+move clockout small 1
+without ab
+more t 5
+beat 12 step_R 0.29
+beat 28 scratch 0.5
+beat 40 scratch 0.4
+beat 60 knock 0.5
+beat 64 servos_down 0.8
+beat 180 servo 0.3
+beat 236 servos_down 0.4
+beat 420 servo 0.3
+beat 476 servos_down 0.4
+cam 0 0 4.7 1.26 1.05 0
+cam 26 0 4.1 1.3 1.1 0
+air cold 62 78 0 0.7 spine_03 -0.24 1.13 0 0 -1 0
+move tipcheck small 1
+beat 10 step_R 0.27
+beat 21 step_L 0.35
+beat 28 creak 0.6
+beat 50 creak 0.6
+beat 68 knock 0.8
+beat 152 creak 0.5
+beat 188 creak 0.5
+beat 392 creak 0.5
+beat 428 creak 0.5
+cam 0 0 4.8 1.26 1.05 0
+move coldbreath small 1
+beat 10 step_R 0.25
+beat 18 inhale 0.4
+beat 21 step_L 0.37
+beat 28 breath 1
+beat 66 crackle 0.4
+beat 162 inhale 0.3
+beat 172 breath 0.7
+beat 402 inhale 0.3
+beat 412 breath 0.7
+cam 0 0 4.7 1.3 1.1 0
+cam 24 0 4.0 1.38 1.15 0
+air cold 28 50 0 1.3 jaw 0.162 1.755 0 0.958 -0.287 0
+air cold 172 190 240 1.2 jaw 0.162 1.755 0 0.958 -0.287 0

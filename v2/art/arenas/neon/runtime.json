@@ -1,0 +1,230 @@
+{
+ "note": "Hand-written part of the runtime spec. build.py turns 'fx' and 'lights' into marker empties; spec.py merges the measured part of the bake and writes neon_heights.json.",
+ "lights": [
+  {
+   "name": "sign_magenta",
+   "pos": [
+    7.8,
+    6.6,
+    -0.8
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.06,
+    0.45
+   ],
+   "radiance_scale": 44.0,
+   "range": 16.0,
+   "casts_shadow": false,
+   "script": "neon_flicker",
+   "why": "points[1] of arena.json. Live share of the TAKANE sign on the scaffold, placed in front of the frame so it does not flood the steel; the broad part is baked."
+  },
+  {
+   "name": "sign_cyan",
+   "pos": [
+    -9.6,
+    5.4,
+    1.2
+   ],
+   "type": "point",
+   "color": [
+    0.04,
+    0.62,
+    1.0
+   ],
+   "radiance_scale": 90.0,
+   "range": 17.0,
+   "casts_shadow": false,
+   "script": "neon_breathe",
+   "why": "points[0] of arena.json. Live share of the NH-07 sign, for the fighters. Stands well in front of the machine room, whose cyan is baked."
+  }
+ ],
+ "fx": [
+  {
+   "name": "drizzle",
+   "pos": [
+    0,
+    5.0,
+    0
+   ],
+   "kind": "rain",
+   "box": [
+    20,
+    8,
+    12
+   ],
+   "rate_per_s": 900,
+   "speed": 7.5,
+   "wind": [
+    0.9,
+    0,
+    0.3
+   ],
+   "streak": [
+    0.0012,
+    0.05
+   ],
+   "lit_by": "key",
+   "script": "rain"
+  },
+  {
+   "name": "ripples",
+   "pos": [
+    0,
+    0.002,
+    0
+   ],
+   "kind": "puddle_ripples",
+   "box": [
+    16,
+    0,
+    9.6
+   ],
+   "rate_per_s": 60,
+   "radius": 0.07,
+   "life": 0.55,
+   "script": "rain"
+  },
+  {
+   "name": "mist_street",
+   "pos": [
+    0,
+    -8,
+    -75
+   ],
+   "kind": "mist_card",
+   "box": [
+    60,
+    20,
+    60
+   ],
+   "drift": [
+    0.25,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "steam_vent",
+   "pos": [
+    -5.6,
+    0.6,
+    -6.3
+   ],
+   "kind": "steam",
+   "rate_per_s": 6,
+   "rise": 0.5,
+   "size": [
+    0.25,
+    1.1
+   ],
+   "opacity": 0.05
+  }
+ ],
+ "emissive": {
+  "neon_flicker": {
+   "module": "anim_neon",
+   "gain": "1 most of the time; every 6 to 14 s two or three drops to 0.35 for 50 to 90 ms",
+   "colour_script": "drops come every 1.5 to 4 s in the last seconds"
+  },
+  "neon_breathe": {
+   "gain": "1 + 0.03 sin(2 pi 0.4 t)"
+  },
+  "aviation_red": {
+   "gain": "1.2 s on, 1.2 s off, smooth 0.25 s edges"
+  },
+  "pad_lights": {
+   "gain": "steady green"
+  },
+  "wheel": {
+   "module": "anim_wheel",
+   "rotate": "about its own centre, axis = street direction, one turn in 6 minutes",
+   "static_fallback": "leave in place"
+  },
+  "train": {
+   "module": "anim_train",
+   "move": "5 cars on the elevated line, 14 m/s along +x every 25 to 40 s",
+   "static_fallback": "leave in place"
+  },
+  "jam": {
+   "note": "replaced by real traffic, see live/life.json in the living build: no parked cars are baked. Wheel, train, neon, fx and light groups are specified there too."
+  }
+ },
+ "colour_script": [
+  {
+   "at": "menu",
+   "exposure_ev": -0.25,
+   "saturation": 0.92,
+   "tint": [
+    0.95,
+    0.99,
+    1.06
+   ],
+   "rain": 0.5,
+   "sign_gain": 0.7,
+   "key_gain": 0.85
+  },
+  {
+   "at": "fight",
+   "exposure_ev": 0.0,
+   "saturation": 1.0,
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "rain": 1.0,
+   "sign_gain": 1.0,
+   "key_gain": 1.0
+  },
+  {
+   "at": "last_seconds",
+   "exposure_ev": -0.1,
+   "saturation": 1.05,
+   "tint": [
+    1.0,
+    0.98,
+    1.03
+   ],
+   "rain": 2.5,
+   "sign_gain": 1.15,
+   "key_gain": 1.0
+  },
+  {
+   "at": "victory",
+   "exposure_ev": 0.05,
+   "saturation": 0.95,
+   "tint": [
+    1.03,
+    1.0,
+    0.96
+   ],
+   "rain": 1.2,
+   "sign_gain": 0.55,
+   "key_gain": 1.1
+  }
+ ],
+ "colour_script_blend_s": 20,
+ "floor": {
+  "material": "wet_concrete",
+  "wetness": 0.6,
+  "footstep": "concrete_wet",
+  "slide": "concrete_wet_scrape",
+  "debris": [
+   "concrete_dust_wet",
+   "water_droplets"
+  ],
+  "splash_in_puddles": true,
+  "slab_m": [
+   2.0,
+   2.4
+  ]
+ },
+ "ambience": [
+  "city_hum_low",
+  "drizzle_on_concrete",
+  "neon_transformer_buzz_right",
+  "air_unit_fan_right"
+ ]
+}

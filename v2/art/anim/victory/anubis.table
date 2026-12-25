@@ -1,0 +1,157 @@
+robot anubis
+seat -0.026 -0.125 0.024
+seat -0.028 -0.081 -0.074
+seat -0.041 -0.125 0.010
+seat -0.057 -0.053 -0.075
+seat -0.057 -0.118 0.001
+seat -0.063 -0.086 0.035
+seat 0.007 -0.127 -0.020
+seat 0.009 -0.125 0.028
+seat 0.028 -0.081 -0.074
+seat 0.043 -0.125 0.001
+seat 0.110 -0.017 -0.066
+seat 0.110 -0.017 0.066
+move weighing big 1
+beat 14 step_R 0.26
+beat 25 step_L 0.42
+beat 28 relay 0.5
+beat 44 creak 0.7
+beat 124 ringing 0.8
+beat 210 servo 0.3
+beat 450 servo 0.3
+cam 0 0 4.9 1.3 1.05 0
+cam 28 0 4.5 1.3 1.1 0.15
+cam 124 0 4.2 1.26 1.05 0.15
+move lights big 1
+without b
+more p 5
+beat 14 step_R 0.3
+beat 25 step_L 0.38
+beat 28 relay 0.5
+beat 40 silence 1
+beat 104 relay 0.4
+beat 116 boom 0.7
+beat 198 servo 0.3
+beat 438 servo 0.3
+cam 0 0 4.9 1.3 1.05 0
+cam 34 0 5.2 1.36 1.05 0
+cam 110 0 5.2 1.36 1.05 0
+move collar big 1
+without h
+beat 14 step_R 0.3
+beat 25 step_L 0.38
+beat 38 feather_tick 0.4
+beat 43 feather_tick 0.48000000000000004
+beat 48 feather_tick 0.56
+beat 53 feather_tick 0.64
+beat 58 feather_tick 0.72
+beat 63 feather_tick 0.8
+beat 68 ringing 0.6
+beat 98 silence 0.7
+beat 244 clack 0.4
+beat 286 clack 0.5
+beat 484 clack 0.4
+beat 526 clack 0.5
+cam 0 0 4.8 1.34 1.1 0
+cam 34 0 4.2 1.46 1.2 0
+cam 98 0 3.7 1.56 1.3 0
+move handfuls medium 1
+without ab
+beat 14 step_R 0.3
+beat 25 step_L 0.38
+beat 36 scrape 0.3
+beat 94 relay 0.5
+beat 120 ting 0.3
+beat 194 hiss 0.3
+beat 434 hiss 0.3
+cam 0 0 4.8 1.3 1.05 0
+cam 30 0 4.0 1.24 1.1 0
+cam 90 0 3.8 1.28 1.15 0
+air sand 34 92 0 1 hand_R 0 0.9565 0.4927 0 -1 0
+air sand 194 222 240 0.8 hand_R 0 0.9565 0.4927 0 -1 0
+move summon medium 1
+without b
+more w 5
+beat 14 step_R 0.3
+beat 25 step_L 0.38
+beat 26 inhale 0.8
+beat 69 clack 0.8
+beat 88 silence 0.4
+beat 103 thud 0.7
+beat 182 servo 0.3
+beat 202 servo 0.3
+beat 222 servo 0.3
+beat 422 servo 0.3
+beat 442 servo 0.3
+beat 462 servo 0.3
+cam 0 0 4.8 1.3 1.05 0
+cam 24 0 4.4 1.32 1.1 0
+cam 80 0 4.0 1.3 1.1 0
+air stamp 26 27 0 0.4 toe_L 0.4 0 -0.2 -1 0.4 0
+air stamp 26 27 0 0.4 toe_R 0.4 0 0.3 -1 0.4 0
+air stamp 34 35 0 0.4 toe_L 0.4 0 -0.2 -1 0.4 0
+air stamp 34 35 0 0.4 toe_R 0.4 0 0.3 -1 0.4 0
+air stamp 42 43 0 0.4 toe_L 0.4 0 -0.2 -1 0.4 0
+air stamp 42 43 0 0.4 toe_R 0.4 0 0.3 -1 0.4 0
+air stamp 50 51 0 0.4 toe_L 0.4 0 -0.2 -1 0.4 0
+air stamp 50 51 0 0.4 toe_R 0.4 0 0.3 -1 0.4 0
+air stamp 58 59 0 0.4 toe_L 0.4 0 -0.2 -1 0.4 0
+air stamp 58 59 0 0.4 toe_R 0.4 0 0.3 -1 0.4 0
+move silence medium 1
+without bh
+more t 5
+beat 14 step_R 0.3
+beat 25 step_L 0.38
+beat 40 silence 1
+beat 80 tick 0.4
+beat 110 tick 0.3
+beat 176 silence 0.4
+beat 416 silence 0.4
+cam 0 0 4.8 1.34 1.1 0
+cam 30 0 3.8 1.52 1.25 0
+cam 100 0 3.8 1.52 1.25 0
+move statue medium 1
+without cd
+beat 15 step_R 0.14
+beat 28 clack 0.5
+beat 28 step_L 0.18
+beat 40 clack 0.6
+beat 52 stop 0.9
+beat 64 scrape 0.3
+beat 258 hiss 0.2
+beat 498 hiss 0.2
+cam 0 0 4.9 1.28 1.0 0
+cam 44 0 4.9 1.28 1.0 0
+air sand 62 104 0 0.7 x_ear_L 0.0042 1.9794 -0.0682 0 -1 0
+air sand 258 284 240 0.6 x_ear_L 0.0042 1.9794 -0.0682 0 -1 0
+move earturn small 1
+without h
+beat 12 step_R 0.3
+beat 23 step_L 0.38
+beat 26 tick 0.5
+beat 51 tick 0.4
+cam 0 0 4.7 1.36 1.1 0
+cam 24 0 3.9 1.5 1.25 0
+move straighten small 1
+more c 6
+beat 4 rattle 0.6
+beat 14 rattle 0.4
+beat 34 step_R 0.3
+beat 45 step_L 0.38
+beat 48 ringing 0.6
+beat 56 silence 0.5
+beat 150 clack 0.4
+beat 390 clack 0.4
+cam 0 0 4.7 1.3 1.05 0
+cam 40 0 4.2 1.42 1.15 0
+air puff 5 8 0 0.3 spine_03 0.16 1.44 0 1 -0.4 0
+air puff 13 16 0 0.3 spine_03 0.16 1.44 0 1 -0.4 0
+move sinkhand small 1
+beat 12 step_R 0.26
+beat 23 step_L 0.4
+beat 34 relay 0.4
+beat 40 boom 0.6
+cam 0 0 4.7 1.32 1.05 0
+cam 30 0 4.4 1.32 1.05 0
+air stamp 40 41 0 0.8 toe_L 0.1 0 0 0 1 0
+air stamp 40 41 0 0.8 toe_R 0.1 0 0 0 1 0
