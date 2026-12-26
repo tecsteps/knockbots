@@ -62,6 +62,10 @@ inline void tall(const Rig& r, PoseData& p, float w, bool feet) {
   if (w <= .001f) return; const float k = size(r); if (feet) for (int q = 0; q < 2; q++) p.foot[q].ball += vec3(q ? -.05f : .06f, 0, q ? .10f : -.10f) * (k * w);
   p.hips.y += .035f * k * w; Solve z; z.begin(r, p); trunk(z, vec3(0, 0, .26f) * w, .55f); for (int h = 0; h < 2; h++) { const float s = h ? -1.f : 1.f; const int o = h * kSide; z.turn(r.id[ClavicleL + o], exp(vec3(s * .10f * w, 0, 0))); z.turn(r.id[UpperarmL + o], exp(vec3(s * .26f * w, 0, 0))); z.turn(r.id[ForearmL + o], exp(vec3(-s * .12f * w, 0, 0))); } p.q = z.q;
 }
+// Tired, for those whose own stance swallows the shared layer: knees soften, the trunk hangs, the hands sink.
+inline void weary(const Rig& r, PoseData& p, float w) {
+  if (w <= .001f) return; const float k = size(r); p.hips += vec3(-.01f, -.045f, 0) * (k * w); Solve z; z.begin(r, p); trunk(z, vec3(0, 0, -.26f) * w, .15f); for (int h = 0; h < 2; h++) hand(z, h, z.at(HandL + h * kSide) + vec3(-.05f, -.14f, 0) * k, w); p.q = z.q;
+}
 inline void guard(const Rig& r, PoseData& p, float w, int id, bool armL, bool armR) {
   if (w <= .001f || (id != 6 && id != 8)) return; const float k = size(r); const bool frost = id == 6, have[2] = {armL, armR}; p.hips += vec3(-.03f, frost ? -.10f : -.09f, 0) * (k * w);
   Solve z; z.begin(r, p); trunk(z, frost ? vec3(0, -.26f, -.14f) * w : vec3(0, -.08f, -.14f) * w, .7f); const vec3 face = z.at(Head) + vec3(.33f, .02f, 0) * k, high = z.at(Head) + vec3(.40f, -.03f, 0) * k;

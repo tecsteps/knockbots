@@ -32,6 +32,7 @@ struct Target {
   float blend = 6, snap = 0;           // ticks to reach the target; part of the way covered at once
   bool stance = false, ground = true, lying = false;   // feet may step into place; feet work against the floor; body on the floor
   float roll = 0;                      // how much the lowest point of the shell is held on the floor
+  float rest = 0, rock = -1;           // how much the back is held on it while he lies; ticks since he began to rock up onto his feet, or -1
   float breath = 0;                    // idle motion on top of a held pose
 };
 }  // namespace kb::anim
@@ -72,11 +73,12 @@ class Director {
     PoseData shown, before; float between = 1;          // the last two poses before IK, and the ticks from one to the other
     std::vector<vec3> off, vel; vec3 hipOff{0}, hipVel{0}; quat footOff[2]; float bt = 0, bT = 0;   // inertialisation
     float idle = 0, phase = 0, land = 100, hold = 100, x = 0, y = 0, jump = 0, tilt = 0, limp = 0; // clocks in ticks, root
-    bool perfect = false, duckLow = false, leaned = false, clash = false, hop = false; float climb = 0; float y0 = 0; int atk = -1; float atkFrame = 0, entry = 0; int hitClip = cHitMid; float koX = 0, koY = 0, koV = 0, koVx = 0; int koStyle = 0; Play last; float lastEnd = 0, fall = 0;
+    bool perfect = false, duckLow = false, raised = false, leaned = false, clash = false, hop = false; float climb = 0; float y0 = 0; int atk = -1; float atkFrame = 0, entry = 0; int hitClip = cHitMid; float koX = 0, koY = 0, koV = 0, koVx = 0; int koStyle = 0; Play last; float lastEnd = 0, fall = 0;
+    struct Stagger { bool on = false; int step = -1, last = -1, count = 0; float t = 0, T = 4, age = 0, over = 0, seen = 0, late = 0; vec3 from{0}, err{0}; } stagger; float up = 100;   // thrown back by a blow: catching steps; ticks since he may fight again after lying down
     FootState foot[2]; Spring pelvis, chest, head; float shake = 0, shakeT = 100;
     float pin = 0, wait = 0, rise = 0, hang[2] = {}, dangle[2] = {}, nod = 0;     // ticks a struck head stays at the fist, and the fist there, and how far it goes up after that; arms, legs and head behind the trunk while he flies
-    vec3 fix{0}, reach{0}; float body = 0, fixHold = 0; bool struck = false, fixed = false; float share = 0, legs = 1; float struckT = 0;   // strike correction
-    float flight = 37, flightT = 0, flightE = 0, lift = 0, liftFrom = 0, liftBack = 0, goX = 0; bool mid = true, push = false; vec3 stood[2]{}; float pushY[2] = {}; int landClip = cLand; bool knocked = false; float tuck[2] = {}, tuckX[2] = {}; float knockT = 26, knockF = 6, airLeft = 0; /* off his feet: ticks to the floor, how far he tips */ float fold[2] = {}; bool flips = false, pulled = false; float caught = 0; bool leave = false; bearing::Balance sway; float guard = 0, tall = 0;   // legs kept off the one who threw him up, in metres; a whole turn; dragged towards the other one   // jump: its length in ticks, frame of the flight clip, picture above the root, where the boots push off
+    vec3 fix{0}, reach{0}; float body = 0, fixHold = 0; bool struck = false, fixed = false; float share = 0, legs = 1; float struckT = 0, stop = -1, press = 0;   // strike correction; stop: a guard held the blow this far in front of its owner
+    float flight = 37, flightT = 0, flightE = 0, lift = 0, liftFrom = 0, liftBack = 0, goX = 0; bool mid = true, push = false; vec3 stood[2]{}; float pushY[2] = {}; int landClip = cLand; bool knocked = false; float tuck[2] = {}, tuckX[2] = {}; float knockT = 26, knockF = 6, airLeft = 0; /* off his feet: ticks to the floor, how far he tips */ float fold[2] = {}, swung[2] = {}, drawn[2] = {}; vec3 elbow[2]{}; bool flips = false, pulled = false; float caught = 0; bool leave = false; bearing::Balance sway; float guard = 0, tall = 0, weary = 0;   // legs kept off the one who threw him up, in metres; a whole turn; dragged towards the other one   // jump: its length in ticks, frame of the flight clip, picture above the root, where the boots push off
     Turn turn; bool passed = false;                     // coming round after a change of face; passed: because they went past each other
     int stage = 0; float from = 0, memory[16] = {};     // the signature: present stage, the frame at which it began, notes of its picture (sig/)
     ClipPack vicPack; Binding vicBind; std::vector<victory::Move> vics; std::vector<vec3> seat; int vic = -1; float vicT = -1, vicLids = 0; bool armless[2] = {}; vec3 give[2] = {}; int giveFace = 1; Gaze gaze; int gazeFace = 1; Shell shell; Clear clear[2]; Floor floor; int clearFace = 1;   // victory move, its clock in frames
@@ -93,6 +95,7 @@ private:
   float tip(const Side& s, float y, float vy, float alpha) const;
   float landEnd(const Side& s) const { return s.landClip == cTripped ? kKneel : info(s, s.landClip).last; }      // ticks until he stands again
   float landFrame(const Side& s) const { return s.landClip == cTripped ? 29.4f - 1.4f * Turn::W(s.land, 0, 3.5f) + 8 * Turn::W(s.land, 3, kKneel) : s.flips && s.landClip == cLandHard ? s.land - 1.3f * Turn::W(s.land, 0, 3) * (1 - Turn::W(s.land, 6, landEnd(s))) : s.land; }      // out of the flip: the knees take it softer
+  static constexpr float kRisen = 6;     // the last straightening of a get-up runs on for so long after he may fight again
   static constexpr float kKneel = 17;    // a hard landing on knee and hand: the end of the get-up
   Target resolve(int i, const View& v);
   sig::Cue cue(int i, const View& v);
@@ -106,6 +109,8 @@ private:
   void roots(const View& v, float x[2], float y[2]);
   void solve(int i, const View& v);
   void feet(int i, const View& v, PoseData& p, bool change);
+  void staggers(int i, const View& v, PoseData& p, bool swings[2]);
+  void rock(const Side& s, PoseData& p, float u) const;
   void trail(int i, const View& v, PoseData& p);
   void carriage(int i, const View& v, PoseData& p);
   bool chin(int foe, const View& v, vec3& to) const;

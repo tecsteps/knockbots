@@ -25,6 +25,7 @@ for (const [name, robots] of Object.entries(out)) for (const [who, list] of Obje
   if (ko) for (const o of L) o.e = Math.min(1, o.e * 1.25)                          // the picture runs slower then, the floor is as hard
   if (ko && name !== 'koThrown') { L.sort((a, b) => a.u - b.u); const from = name === 'ko' ? 20 : -2, main = L.find((o) => TRUNK.includes(o.n) && o.u >= from) ?? L.filter((o) => o.u >= from).sort((a, b) => b.e - a.e)[0]; const m = name === 'koSunk' ? L[0] : main; if (m) m.n = 'fall' }
   if (name === 'launched' && !L.length) L.push({ u: 3, n: 'knee', e: .62 })          // no plate touches, his weight still arrives
+  if (name === 'koThrown' && !L.length) L.push({ u: 3, n: 'body', e: .3 })          // a small bounce after the slam (Ronin, 5 cm): too low to count, he still settles
   // what comes together is one sound of the heavier part
   L.sort((a, b) => b.e - a.e); const K = []; for (const o of L) if (!K.some((q) => Math.abs(q.u - o.u) < (q.n === 'fall' || o.n === 'fall' ? 2.1 : 1.1))) K.push(o); else if (o.n === 'fall') { const i = K.findIndex((q) => Math.abs(q.u - o.u) < (q.n === 'fall' || o.n === 'fall' ? 2.1 : 1.1)); K[i] = o }
   K.sort((a, b) => a.u - b.u); (T[name] ??= {})[who] = K.map((o) => [Math.round(o.u - .1), o.n, +o.e.toFixed(2)]) }

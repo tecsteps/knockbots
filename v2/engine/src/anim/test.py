@@ -25,6 +25,7 @@ for name, src, args in (('anim', ['src/anim/anim_test.cc'], ['assets/fighters/cl
                         ('carry', ['src/anim/carry_test.cc'], ['assets/fighters']),
                         ('over', ['src/anim/over_test.cc'], ['assets/fighters']),
                         ('miss', ['src/anim/miss_test.cc'], ['assets/fighters']),
+                        ('weight', ['src/anim/weight_test.cc'], ['assets/fighters']),
                         ('still', ['src/anim/still_test.cc'], ['assets/fighters']),
                         ('launch', ['src/anim/launch_test.cc'], ['assets/fighters']),
                         ('sig', ['src/anim/sig_test.cc'], ['assets/fighters']),

@@ -127,7 +127,7 @@ export class Director {
     if (down && !legs[0] && !legs[1] && HEAVE.includes(this.robots[i]?.name) && b.act === p.act && p.frame < (thrown ? 36 : 28) && b.frame >= (thrown ? 36 : 28)) this.fire('getup', i, { energy: 0.62, lead: 4 * TICK })
   }
   touch(i, part, energy, f = {}) {
-    if (f.act === ACT.Idle && part === 'body') part = 'knee'; const zone = part === 'head' ? 'head' : part === 'body' || part === 'fall' ? 'body' : part === 'hand' || part === 'arm' ? 'fist' : part === 'foot' ? 'foot' : 'legs', tags = { part, material: this.material(i, zone) }, was = f.act === ACT.Idle
+    if (f.act === ACT.Idle && part === 'body') part = 'knee'; const zone = part === 'head' ? 'head' : part === 'body' || part === 'fall' ? 'body' : part === 'hand' || part === 'arm' ? 'fist' : part === 'foot' ? 'foot' : 'legs', tags = { part, material: this.material(i, zone) }, was = f.act === ACT.Idle && part !== 'hand'      // the hand beside the knee sounds like a hand
     if (part === 'fall' && !f.sunk) this.fire('ko.fall', i, { y: 0, energy: 1.1, tags })
     else this.fire(was ? 'land.knee' : part === 'body' || part === 'head' || part === 'fall' ? 'touch.body' : 'touch', i, { y: 0, energy, tags })
   }

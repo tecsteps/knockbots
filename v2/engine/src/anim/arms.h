@@ -52,7 +52,7 @@ struct Clear {
   static float deepest(const Body& b, const std::vector<vec3>& v, vec3* at = nullptr, int* which = nullptr) { float d = -1; for (vec3 p : v) { int w = 0; if (float e = b.depth(p, &w); e > d) { d = e; if (at) *at = p; if (which) *which = w; } } return d; }
   void flip() { had = false; swing = -swing; push.x = -push.x; }
   // on: this arm may be moved. hold: 1 the hand has to stay (contact, grip), 0 it may give way. ticks: since the last picture. sudden: no memory.
-  void apply(Solve& s, const Shell& sh, int side, bool on, float hold, float ticks, bool sudden) {
+  void apply(Solve& s, const Shell& sh, int side, bool on, float hold, float ticks, bool sudden, float most = 2 * kSpan) {
     const Rig& r = *s.rig; const int o = side * kSide, U = r.id[UpperarmL + o], F = r.id[ForearmL + o], H = r.id[HandL + o]; const float k = r.hipHeight / .92f; static thread_local std::vector<vec3> fore, hand, all;
     const vec3 S = s.X[size_t(U)], wrist = s.X[size_t(H)]; held = on ? hold : -1; saw = 0; const float reach = glm::length(wrist - S); float want = 0; vec3 give(0); const Body body(sh, s);
     // Where the pose itself jumps (a hit takes him), the correction may jump along with it.
@@ -64,7 +64,7 @@ struct Clear {
         return 1000 * std::max(0.f, d - kFree) + 9 * std::fabs(q) + 45 * q * q + 5 * std::fabs(q - swing) + 25 * inward + 450 * lift; };
       float best = cost(0); saw = best * .001f; if (best > 0 || std::fabs(swing) > .01f) { for (float q = -kSpan; q <= kSpan + .01f; q += .16f) if (float c = cost(q); c < best) best = c, want = q; for (float e = .08f; e > .01f; e *= .5f) for (float q : {want - e, want + e}) if (float c = cost(q); c < best) best = c, want = q; }
     }
-    if (sudden) swing = want; else { float go = (want - swing) * lerp(1 - std::pow(.5f, ticks / .7f), 1.f, leap), m = .30f * ticks + 2 * kSpan * leap; swing += std::clamp(go, -m, m); }
+    if (sudden) swing = want; else { float go = (want - swing) * lerp(1 - std::pow(.5f, ticks / .7f), 1.f, leap), m = .30f * ticks + most * leap; swing += std::clamp(go, -m, m); }
     if (std::fabs(swing) > .002f && reach > .05f) { const quat q = s.R[size_t(H)]; s.turn(U, glm::angleAxis(swing, (wrist - S) / reach)); s.place(H, q); }
     if (on && hold < 1) {
       Solve t = s; for (int n = 0; n < 8; n++) {      // what the elbow cannot do: the whole arm out of the body, the shortest way

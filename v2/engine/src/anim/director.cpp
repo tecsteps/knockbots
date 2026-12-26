@@ -21,6 +21,8 @@ const StandIn kStandIns[] = {{cHookL, cJabL, false}, {cHookR, cJabR, false}, {cO
   {cBootL, cBootR, true}, {cDiveL, cDiveR, true}, {cUpperL, cUpper, true}, {cBackfistL, cBackfistR, true}, {cHitLow, cHitMid, false}, {cHitHeavy, cHitMid, false}, {cHitLaunch, cHitHeavy, false}, {cGuardBreak, cHitHeavy, false}, {cHitHigh, cHitMid, false},
   {cBlockIn, cBlock, false}, {cBlockLow, cDuck, false}, {cBlockLowHit, cBlockLow, false}, {cBlockHit, cBlock, false}, {cBlockPerfect, cBlockHit, false}, {cKoFloor, cKo, false}, {cWinB, cWinA, false}, {cOneR, cOneL, true}, {cOneRF, cOneLF, true}, {cOneRB, cOneLB, true}, {cDuckIn, cDuck, false}, {cJumpF, cJump, false}, {cJumpB, cJump, false}, {cLandF, cLand, false}, {cLandB, cLand, false}, {cLandHard, cLand, false}, {cSelect, cIdle, false}};
 constexpr float kGravity = .0085f;                       // rules, per tick
+constexpr float kDrawn = .16f;                           // how close a boot comes to the hip when the knees are drawn up
+constexpr float kStagger = .3f;                          // a push that carries him further than this (metres) takes catching steps
 // Jump and landing, the same rules and numbers as v2/ui/app/leap.js. The flight clips hold the dip, the push and the reach for the floor: frame = tick of a standard jump, 37 = touch-down.
 constexpr float kFlight = 37, kPushHold = 3.4f, kPushFree = 8, kHop = 26, kSecond = .115f;   // the boots stay where they stood, then come under him; the second one is this high when the first one touches
 float floorTicks(float y, float v) { float u = v + kGravity / 2; return std::max(1.f, std::ceil((u + std::sqrt(std::max(0.f, u * u + 2 * kGravity * y))) / kGravity - 1e-3f)); }
@@ -31,6 +33,8 @@ bool tumbles(int id) { return id == 2 || id == 4 || id == 5; }
 float rise(float f) { f = std::clamp(f, 0.f, kFlight); auto at = [](int n) { return n >= int(kFlight) ? 0.f : float(n) * .15f - kGravity * float(n * (n - 1)) / 2; }; int i = std::min(int(kFlight) - 1, int(f)); return lerp(at(i), at(i + 1), f - float(i)); }
 bool pulled(const FightState& g, int i) { return int(g.kind) == Signature && int(g.bot[1 - i].type) == sig::Anubis && g.bot[i].vx * g.bot[i].face > .02f; }      // Gravity Well: towards him, not away
 float over(float e, float n) { float u = e / n; return 5 + std::sqrt((kFlight - 10) / n) * n * u * (1 - u) * (1 - 2 * u) + (kFlight - 10) * u * u * (3 - 2 * u); }   // a shorter or longer jump: the push and the reach at their own pace, the way between them stretched
+bool tired(const BotState& b) { return b.hp < 52.5f; }
+constexpr float kTired[10] = {1, 1, 1, 1.2f, .5f, 1, 1, 1, 1.1f, 0}, kWeary[10] = {0, 0, 0, .6f, .8f, 0, 0, 0, 0, 1};      // how much of the shared layer, and of bearing::weary, a body needs before it shows
 int landing(float vx, int still, int f, int b) { return vx > .012f ? f : vx < -.012f ? b : still; }
 float decay(float ticks, float half) { return std::exp2(-ticks / half); }
 bool hoist(int id) { return id == 0 || id == 3 || id == 8; }
@@ -90,7 +94,7 @@ bool Director::fighter(int side, int id, std::vector<Bone> bones, const uint8_t*
 std::vector<std::string> Director::missing(int i) const { std::vector<std::string> o; auto& s = f_[i]; for (int c = 0; c < cVictory; c++) if (s.ref[c].standIn) o.push_back(c == cSignature ? kSignatures[s.id] : c == cThrowLift ? kThrowStyle[hoist(s.id) ? 0 : vault(s.id) ? 1 : 2] : kClipNames[c]); for (int c = cSigA; c < Clips; c++) if (s.ref[c].standIn) o.push_back(sig::clip(s.id, c - cSigA)); return o; }
 void Director::reset() {
   any_ = false; over_ = 0; oldFreezeKO_ = 0; carry_.on = false;
-  for (auto& s : f_) { s.vic = -1; s.vicT = -1; s.vicLids = 0; s.live = false; s.act = s.clip = -1; s.off.assign(s.rig.bones.size(), vec3(0)); s.vel = s.off; s.hipOff = s.hipVel = vec3(0); s.footOff[0] = s.footOff[1] = quat(1, 0, 0, 0); s.bt = s.bT = 0; s.idle = s.phase = s.jump = s.tilt = s.limp = 0; s.land = s.hold = 100; s.perfect = s.struck = false; s.foot[0] = s.foot[1] = {}; s.pelvis = s.chest = s.head = {}; s.shakeT = 100; s.pin = s.wait = s.rise = s.nod = s.fold[0] = s.fold[1] = 0; s.sway = {}; s.guard = s.tall = s.caught = 0; s.leave = false; s.flips = s.pulled = false; s.hang[0] = s.hang[1] = s.dangle[0] = s.dangle[1] = 0; s.knocked = false; s.tuck[0] = s.tuck[1] = s.tuckX[0] = s.tuckX[1] = 0; s.fix = s.reach = vec3(0); s.last = {}; s.mid = true; s.push = false; s.lift = s.goX = 0; s.landClip = cLand; s.turn.reset(); s.gaze.reset(); s.gazeFace = s.face; s.clear[0] = s.clear[1] = {}; s.floor.reset(); s.clearFace = s.face; }
+  for (auto& s : f_) { s.vic = -1; s.vicT = -1; s.vicLids = 0; s.live = false; s.stagger = {}; s.up = 100; s.act = s.clip = -1; s.off.assign(s.rig.bones.size(), vec3(0)); s.vel = s.off; s.hipOff = s.hipVel = vec3(0); s.footOff[0] = s.footOff[1] = quat(1, 0, 0, 0); s.bt = s.bT = 0; s.idle = s.phase = s.jump = s.tilt = s.limp = 0; s.land = s.hold = 100; s.perfect = s.struck = false; s.foot[0] = s.foot[1] = {}; s.pelvis = s.chest = s.head = {}; s.shakeT = 100; s.pin = s.wait = s.rise = s.nod = s.fold[0] = s.fold[1] = s.swung[0] = s.swung[1] = s.drawn[0] = s.drawn[1] = 0; s.sway = {}; s.guard = s.tall = s.weary = s.caught = 0; s.leave = false; s.flips = s.pulled = false; s.hang[0] = s.hang[1] = s.dangle[0] = s.dangle[1] = 0; s.knocked = false; s.tuck[0] = s.tuck[1] = s.tuckX[0] = s.tuckX[1] = 0; s.fix = s.reach = vec3(0); s.stop = -1; s.last = {}; s.mid = true; s.push = false; s.lift = s.goX = 0; s.landClip = cLand; s.turn.reset(); s.gaze.reset(); s.gazeFace = s.face; s.clear[0] = s.clear[1] = {}; s.floor.reset(); s.clearFace = s.face; }
 }
 bool Director::planted(const Side& s, const Play& p, int foot) const { if (p.clip < 0) return false; auto& r = s.ref[p.clip]; bool m = r.mirror != p.mirror; return r.bind->pack->planted(r.clip, m ? 1 - foot : foot, r.bind->pack->wrap(r.clip, p.t)); }
 void Director::one(const Side& s, const Play& p, float ahead, PoseData& o) const { auto& r = s.ref[p.clip]; r.bind->sample(r.clip, p.t + p.rate * ahead, o); if (r.mirror != p.mirror) mirrorPose(s.rig, o); }
@@ -113,17 +117,32 @@ PoseData Director::sample(const Side& s, const Target& t, float ahead) const {
 // A smooth way through keys of x, y and slope.
 template <size_t N> float course(const float (&k)[N][3], float x) { if (x <= k[0][0]) return x + k[0][1] - k[0][0]; for (size_t i = 1; i < N; i++) if (x <= k[i][0]) { const float w = k[i][0] - k[i - 1][0], u = (x - k[i - 1][0]) / w, v = 1 - u; return k[i - 1][1] * (1 + 2 * u) * v * v + k[i][1] * (3 - 2 * u) * u * u + w * u * v * (k[i - 1][2] * v - k[i][2] * u); } return k[N - 1][1] + x - k[N - 1][0]; }
 // The frame of a walk cycle whose feet are closest to where the feet are now.
-// On the back, then up again. Three ways, all of them over at the tick at which he may fight again: the heavy ones start early,
-// stop on one knee and heave themselves up; the light ones wait, then roll backwards over the shoulders and jump to their feet.
+// On the back, then up again. Three ways, all of them over at the tick at which he may fight again, only the knees go on straightening for a moment (kRisen).
+// He has 20 ticks from the impact, and all of them are used: weight goes onto a hand or a knee first and is carried up slowly, never thrown up.
+// The heavy ones stop on one knee and heave themselves up; the light ones roll backwards over the shoulders into a squat and rise out of it.
+// Keys: ticks after `at`, frame of the clip after `at`, frames per tick.
 void Director::getUp(const Side& s, int, bool thrown, float t, bool lame, float rate, Target& o) const {
-  static constexpr int kWay[10] = {1, 1, 2, 0, 2, 2, 0, 1, 0, 1}; const int clip = thrown ? cThrown : cTripped, way = lame ? 1 : kWay[s.id]; const float at = thrown ? 30.f : 22.f, end = at + 14, lie = thrown ? 18.f : 8.f; float f = t;
-  if (way == 0) { static constexpr float K[][3] = {{-5, -5, 1}, {-2, .4f, 1.6f}, {5, 7.2f, .55f}, {7, 8.1f, .5f}, {14, 14, .7f}}; f = at + course(K, t - at); }
-  else if (way == 1) { const float go = at - 2; if (t > go) f = go + (end - go) * (.5f * (t - go) / (end - go) + .5f * Turn::W(t, go, end)); }
-  else if (const float go = at - 4; t > go) {      // the roll takes twelve ticks, ends in the squat and rises out of it
-    const float u = t - go; o.ground = false; o.lying = false; o.roll = 1;
-    if (u < 12) o.a = {cHitLaunch, glm::mix(7.f, 21.f, .6f * u / 12 + .4f * Turn::W(u, 0, 12)), 0}, o.blend = 6; else o.a = {cLandHard, 3 + 11 * (u - 12) / 6, rate}, o.blend = 4; return;
+  static constexpr int kWay[10] = {1, 1, 2, 0, 2, 2, 0, 1, 0, 1}; const int way = lame ? 1 : kWay[s.id]; const float at = thrown ? 30.f : 22.f, hit = at - 6, lie = thrown ? 18.f : 8.f; float f = t;
+  if (s.id == 8 && !lame) { static constexpr float K[][3] = {{-6, -6, 1}, {-3, -1.2f, 1.2f}, {0, 2.4f, .7f}, {5, 5.4f, .6f}, {10, 9, .7f}, {14, 11.6f, .5f}, {20, 14, .1f}}; f = at + course(K, t - at); }      // the barrel rocks forward onto its feet
+  else if (s.id == 6 && !lame) { static constexpr float K[][3] = {{-6, -6, 1}, {-4, -3.4f, 1.1f}, {0, 1.4f, .8f}, {4.5f, 4.4f, .6f}, {9, 7.2f, .6f}, {14, 11.4f, .7f}, {20, 14, .1f}}; f = at + course(K, t - at); }
+  else if (way == 0) { static constexpr float K[][3] = {{-6, -6, 1}, {-3.5f, -2.8f, 1.2f}, {0, 3.4f, 1.2f}, {3, 6.2f, .7f}, {7.5f, 9.2f, .5f}, {14, 12.3f, .42f}, {20, 14, .1f}}; f = at + course(K, t - at); }
+  else if (way == 1) { static constexpr float K[][3] = {{-6, -6, 1.1f}, {-3, -2.3f, 1.2f}, {1, 2.9f, .95f}, {3, 4.6f, .65f}, {8.5f, 7.9f, .62f}, {14, 11.4f, .60f}, {20, 14, .1f}}; f = at + course(K, t - at); }
+  else if (const float go = at - 5; t > go) {      // fourteen ticks until he squats on both soles, then the knees push him up out of it
+    const float u = t - go; o.ground = false; o.lying = false;
+    if (u < 14) o.a = {cDuck, 0, 0}, o.blend = 6, o.rock = u, o.roll = 1 - Turn::W(u, 8.5f, 11); else { static constexpr float K[][3] = {{0, 4.2f, .5f}, {5, 7.7f, .85f}, {11, 14, .8f}}; o.a = {cLandHard, std::min(14.f, course(K, u - 14)), rate}, o.blend = 5; o.ground = true; } return;
   }
-  o.a = {clip, f, rate}; o.blend = 4; o.snap = t < lie ? .3f : 0.f; o.lying = t >= lie && f < at + (thrown ? 3 : 5); o.ground = f >= at + (thrown ? 3 : 5);
+  const bool down = thrown && t < 24; f = std::min(f, at + 14); o.a = down ? Play{cThrown, f, rate} : Play{cTripped, f - at + 22, rate}; o.blend = thrown && !down ? 6.f : 4.f;      // from the impact on everybody lies and rises in the same way, thrown or swept
+  o.snap = t < lie ? .3f : 0.f; o.lying = t >= lie && f < at + 5; o.ground = f >= at + 5; o.rest = Turn::W(t, hit - 3, hit) * (1 - Turn::W(f, at + .5f, at + 4));
+}
+// The light ones: knees to the chest, back onto the shoulders for a swing, and with it forward over the seat onto both soles. The head never touches the floor.
+void Director::rock(const Side& s, PoseData& P, float u) const {
+  static constexpr float kBack[][3] = {{0, 96, 8}, {4, 122, 0}, {9, 58, -19}, {14, -16, -8}}, kHip[][3] = {{0, .07f, -.05f}, {4, -.08f, 0}, {9, -.02f, .02f}, {14, .02f, 0}}, kHigh[][3] = {{8, .19f, .01f}, {11, .27f, .04f}, {14, .42f, .05f}};
+  const Rig& r = s.rig; const float k = r.hipHeight / .9f, rest = r.restT[size_t(r.id[Hips])].y; PoseData d, e; one(s, {cDuck, 0, 0}, 0, d); one(s, {cLandHard, 3.4f, 0}, 0, e); const float curl = 1 - Turn::W(u, 8, 14), out = Turn::W(u, 7, 14); P = d; for (size_t i = 0; i < P.q.size(); i++) P.q[i] = nlerp(d.q[i], e.q[i], out);
+  P.hips = vec3(course(kHip, u) * k, (u < 8 ? .19f : course(kHigh, u)) * k - rest, glm::mix(d.hips.z, e.hips.z, out));
+  Solve z; z.begin(r, P); const vec3 side(0, 0, 1); const vec3 up = z.delta(Hips) * vec3(0, 1, 0); z.turn(r.id[Hips], glm::angleAxis(glm::radians(course(kBack, u)) - std::atan2(-up.x, up.y), side));
+  for (int j : {Spine1, Spine2, Spine3}) z.turn(r.id[j], glm::angleAxis(-.20f * curl, side)); for (int j : {Neck, Head}) z.turn(r.id[j], glm::angleAxis(-.16f * curl, side)); for (int j : {ThighL, ThighR}) z.turn(r.id[j], glm::angleAxis(.42f * curl + (j == ThighR ? .55f : 0), side));
+  P.q = z.q; for (int f = 0; f < 2; f++) {      // both soles come down in front of the seat; the rear one steps back under him as he rises
+    const float w = f ? Turn::W(u, 6, 12) : Turn::W(u, 5.5f, 10.5f); const vec3 at = z.at(ToeL + f * kSide), to((f ? .07f : .27f) * k, r.ballHeight, e.foot[f].ball.z); P.foot[f] = {vec3(glm::mix(at.x, to.x, w), glm::mix(at.y, to.y, w), glm::mix(at.z, to.z, w)), nlerp(z.delta(FootL + f * kSide), e.foot[f].rot, w)}; }
 }
 // The metal that is furthest ahead (way 1) or behind (-1) between two heights: how far that is, or -9.
 constexpr int kHand = 1 << HandL | 1 << KnuckleL | 1 << ForearmL, kFoot = 1 << FootL | 1 << ToeL | 1 << ShinL, kSkull = 1 << Head | 1 << Neck, kBody = kSkull | 1 << Hips | 1 << Spine1 | 1 << Spine2 | 1 << Spine3 | kFoot | kFoot << kSide | 1 << ThighL | 1 << ThighR | 1 << UpperarmL | 1 << UpperarmR; constexpr float kGap = .19f;
@@ -175,7 +194,7 @@ Target Director::resolve(int i, const View& v) {
   const bool noL = g.parts[i].lead >= 32, noR = g.parts[i].rear >= 32, armR = g.wear[i].right >= 28; const int legs = noL && noR ? cNoLegs : noL ? cOneR : noR ? cOneL : -1;
   auto lean = [&](int clip) { if (legs >= 0) o.legs = {clip, clip == legs ? s.idle : s.phase, 1}; };
   auto strike = [&](int clip) { o.a.clip = clip; o.a.t = retime(info(s, clip), out, t); float su = out.startup; o.blend = std::clamp(su - b.frame - .5f, 2.f, 5.f); };
-  auto stance = [&] { o.a = {legs >= 0 ? legs : int(cIdle), s.idle, 1}; o.stance = true; if (b.hp < 52.5f && legs < 0) o.add = {cHurt, s.idle, 1}, o.wadd = 1; };
+  auto stance = [&] { o.a = {legs >= 0 ? legs : int(cIdle), s.idle, 1}; o.stance = true; if (tired(b) && legs < 0) o.add = {cHurt, s.idle, 1}, o.wadd = kTired[s.id]; };
   const int right = g.jabSide[i] > 0;
   if (v.match.delay > 0 && !g.result) {                                    // walk-on, before the bell
     float sub = std::clamp((v.time - v.match.time) * 60, 0.f, 1.f), at = float((i ? 76 : 112) - v.match.delay) + sub; stance(); if (at >= 0 && at < info(s, cIntro).last && legs < 0) o = {}, o.a = {cIntro, at, 1}; o.blend = 8; return o;
@@ -183,7 +202,7 @@ Target Director::resolve(int i, const View& v) {
   switch (a) {
     case Walk: {
       float dir = std::fabs(b.vx) > 1e-4f ? b.vx * b.face : (b.last & KeyRight ? 1.f : -1.f) * b.face; bool f = dir > 0; if (s.phase < 0) s.phase = legs >= 0 ? 0.f : stride(i, f ? cWalkF : cWalkB); o.a = {legs >= 0 ? legs + (f ? 1 : 2) : f ? cWalkF : cWalkB, s.phase, 1}; o.blend = 7;
-      if (legs < 0 && g.wear[i].legs >= 26) o.add = {cLimp, s.phase, 1}, o.wadd = 1; break; }
+      if (legs < 0 && g.wear[i].legs >= 26) o.add = {cLimp, s.phase, 1}, o.wadd = 1; else if (tired(b) && legs < 0) o.add = {cHurt, s.idle, 1}, o.wadd = kTired[s.id]; break; }
     case Air: {
       if (s.knocked && (s.act == Hit || s.act == Air) && b.vy <= s.climb + .01f) { s.climb = b.vy; o.a = {cHitLaunch, tip(s, b.y, b.vy, v.alpha), 0}; o.blend = 4; o.ground = false; break; }   // still falling from the blow
       s.knocked = false;
@@ -194,7 +213,8 @@ Target Director::resolve(int i, const View& v) {
     case Duck: { if (fresh) s.duckLow = s.act == Low || s.act == Sweep || s.clip == cBlockLow || s.clip == cBlockLowHit; float n = info(s, cDuckIn).last; if (!s.duckLow && t < n) o.a = {cDuckIn, t, rate}; else o.a = {cDuck, t - (s.duckLow ? 0 : n), rate}; o.stance = true; o.blend = 5; lean(legs); break; }
     case Block: {
       bool low = b.last & KeyDown; if (fresh && b.duration == 2) s.perfect = true, s.hold = 0;
-      if (b.duration > 2) { if (!fresh) low = s.clip == cBlockLowHit; o.a = {low ? cBlockLowHit : cBlockHit, t, rate}; o.blend = 2; o.snap = .4f; } else if (!low && t < info(s, cBlockIn).last) o.a = {cBlockIn, t, rate}, o.blend = 4; else o.a = {low ? cBlockLow : cBlock, s.idle, 1}, o.blend = s.act == Block ? 5.f : 4.f;   // shut at once, a short stop, then it settles
+      if (fresh) s.raised = s.act == Hit && s.clip == cGuardBreak;      // his hands are up already: straight back into the guard
+      if (b.duration > 2) { if (!fresh) low = s.clip == cBlockLowHit; o.a = {low ? cBlockLowHit : cBlockHit, t, rate}; o.blend = 2; o.snap = .4f; } else if (!low && !s.raised && t < info(s, cBlockIn).last) o.a = {cBlockIn, t, rate}, o.blend = 4; else o.a = {low ? cBlockLow : cBlock, s.idle, 1}, o.blend = s.act == Block ? 5.f : 4.f;   // shut at once, a short stop, then it settles
       o.stance = true; lean(legs); break; }
     case Jab: { int c = std::clamp(b.chain, 0, 2); strike(cJabL + 2 * c + right); lean(legs); break; }
     case Low: strike(right ? cLowR : cLowL); lean(legs); break;
@@ -212,7 +232,7 @@ Target Director::resolve(int i, const View& v) {
     case Hit: {
       if (fresh) {
         int k = int(g.kind); float h = g.ey - b.y;
-        s.hitClip = b.y > 0 || b.vy > 0 ? cHitLaunch : g.feedback == 4 ? cGuardBreak : k == Low ? cHitLow : k == Jab || k == AirJab || k == Headbutt ? cHitHigh : k == Dive ? cHitMid : k == Boot && h < 1 ? cHitMid : cHitHeavy;
+        s.hitClip = b.y > 0 || b.vy > 0 ? cHitLaunch : g.feedback == 4 ? cGuardBreak : k == Low || (k == Signature && int(foe.type) == sig::Titan && h < .5f) /* the shock wave runs along the floor */ ? cHitLow : k == Jab || k == AirJab || k == Headbutt ? cHitHigh : k == Dive ? cHitMid : k == Boot && h < 1 ? cHitMid : cHitHeavy;
         if (k == Low && b.combo > 1 && int(b.combo) % 2 == 0) s.hitClip = cHitMid;
         s.pulled = pulled(g, i);
       }
@@ -228,7 +248,7 @@ Target Director::resolve(int i, const View& v) {
         s.climb = b.vy; o.a = {cHitLaunch, tip(s, b.y, b.vy, v.alpha), 0}; o.blend = 4; o.snap = added ? .1f : .35f /* in the air already: the whole body would jump, not only the struck part */; o.ground = false; break;
       }
       if (fresh) s.knocked = false;
-      auto& c = info(s, s.hitClip); float r = c.last / std::max(1.f, b.duration); o.a = {s.hitClip, t * r, rate * r}; o.blend = 4; o.snap = .35f; o.ground = b.y <= 0; if (b.y <= 0) lean(legs);
+      auto& c = info(s, s.hitClip); float r = c.last / std::max(1.f, b.duration); o.a = {s.hitClip, t * r, rate * r}; if (const float most = .9f * c.last; s.hitClip == cGuardBreak && o.a.t > most) o.a.t = most, o.a.rate = 0; /* the end of the clip lets the hands sink; what comes next decides that */ o.blend = 4; o.snap = .35f; o.ground = b.y <= 0; if (b.y <= 0) lean(legs);
       if (s.pulled && s.hitClip == cHitHeavy) { const float n = std::max(12.f, b.duration); o.a = {cIdle, s.idle, 0}; o.b = {cHitHeavy, 13 + (c.last - 13) * Turn::W(t, 5, n), 0}; o.wb = Turn::W(t, 5, 11); o.snap = .1f; }      // dragged off his place, then the stumble that catches him: the second half of the clip, bent over the front boot
       break; }
     case Thrown: case Tripped: getUp(s, i, a == Thrown, t, legs >= 0, rate, o); break;
@@ -238,13 +258,13 @@ Target Director::resolve(int i, const View& v) {
         s.koStyle = s.act == Thrown ? 1 : hit && (s.act == Tripped || int(g.kind) == Sweep) ? 2 : hit && (s.koY > .45f || b.vy > .045f) ? 3 : legs == cNoLegs ? 4 : 0;
         if (s.koStyle == 2 && s.act != Tripped) s.koV = std::max(s.koV, .061f);
       }
-      float land = (s.koV + std::sqrt(s.koV * s.koV + 2 * kGravity * s.koY)) / kGravity; o.blend = 4; o.snap = .35f;
-      if (s.koStyle == 0) { o.a = {cKo, t, rate}; o.lying = t > 14; o.ground = t <= 14; }
-      else if (s.koStyle == 1 || s.koStyle == 4) { o.a = {cKoFloor, t + 1, rate}; o.lying = true; o.ground = false; o.blend = s.koStyle == 1 && s.ref[cThrown].bind != &s.shared ? 4 : 14; o.snap = 0; }
+      float land = (s.koV + std::sqrt(s.koV * s.koV + 2 * kGravity * s.koY)) / kGravity; o.blend = g.ticks > 0 ? 4 : 10; o.snap = g.ticks > 0 ? .35f : 0.f;      // out of time: no blow came, he sinks
+      if (s.koStyle == 0) { o.a = {cKo, t, rate}; o.lying = t > 14; o.ground = t <= 14; o.rest = Turn::W(t, 18, 30); }
+      else if (s.koStyle == 1 || s.koStyle == 4) { o.a = {cKoFloor, t + 1, rate}; o.lying = true; o.ground = false; o.blend = s.koStyle == 1 && s.ref[cThrown].bind != &s.shared ? 4 : 14; o.snap = 0; o.rest = 1; }
       else if (t < land) {
-        float u = t / std::max(1.f, land); o.ground = false; o.lying = u > .5f;
+        float u = t / std::max(1.f, land); o.ground = false; o.lying = u > .5f; o.rest = Turn::W(u, .75f, 1);
         if (s.koStyle == 2) o.a = {cTripped, u * 15.5f, rate}; else o.a = {cHitLaunch, std::min(12.f, u * 24), rate}, o.b = {cTripped, 15.5f, 0}, o.wb = smooth((u - .25f) / .65f);
-      } else o.a = {cKoFloor, t - land, rate}, o.lying = true, o.ground = false, o.snap = 0;
+      } else o.a = {cKoFloor, t - land, rate}, o.lying = true, o.ground = false, o.snap = 0, o.rest = 1;
       break; }
     case Win: {
       if (fresh) { s.vic = -1; s.vicT = -1;                                                        // let the last strike finish
@@ -254,7 +274,8 @@ Target Director::resolve(int i, const View& v) {
       if (t < s.lastEnd) { o.a = s.last; o.a.t += t; o.a.rate = rate; o.blend = 2; o.ground = t >= s.fall && s.last.clip != cDiveR && s.last.clip != cDiveL && s.last.clip != cAirjabL && s.last.clip != cAirjabR; if (s.leaned) lean(legs); break; }
       if (celebrate(i, v, t - s.lastEnd + over_, o)) { lean(legs); break; }
       int c = (s.id + v.match.finishStyle) & 1 ? cWinB : cWinA; float w = t - s.lastEnd + over_, end = info(s, c).last; o.a = {c, w, rate}; o.blend = 12; o.breath = smooth((w - end + 20) / 20); lean(legs); break; }
-    default: stance(); if (s.land < landEnd(s) && legs < 0) o.a = {s.landClip, landFrame(s), rate}, o.stance = false, o.add = {}, o.blend = s.land >= 1 ? 5.f : s.landClip == cTripped ? 4.f : s.landClip == cSigB ? 3.f : s.landClip == cLandHard ? 9.f : s.act == Air ? 4.f : 7.f; else o.blend = s.act == Block ? 9 : s.act == Duck ? 7 : 6; break;
+    default: stance(); if (s.up < kRisen && legs < 0) { getUp(s, i, false, 36 + s.up, false, rate, o); o.stance = false; o.add = {}; o.lying = false; o.ground = true; o.rest = 0; break; }
+      if (s.land < landEnd(s) && legs < 0) o.a = {s.landClip, landFrame(s), rate}, o.stance = false, o.add = {}, o.blend = s.land >= 1 ? 5.f : s.landClip == cTripped ? 4.f : s.landClip == cSigB ? 3.f : s.landClip == cLandHard ? 9.f : s.act == Air ? 4.f : 7.f; else o.blend = s.act == Block ? 9 : s.act == Duck ? 7 : 6; break;
   }
   if (const float end = landEnd(s); s.land < end && legs < 0 && a != Idle && b.y <= 0) {
     const float su = b.attacking() ? float(moveTiming(int(a), int(b.type)).startup) : 0; vec4 w = a == Walk ? vec4(1, .7f, .35f, 13) : a == Duck ? vec4(.4f, .6f, .5f, 14) : a == Block ? vec4(1, .55f, .12f, 16) : su > 0 ? vec4(.9f, .7f, 0, 0) * (s.landClip == cTripped ? .4f : 1.f) : vec4(0);
@@ -309,7 +330,7 @@ void Director::events(const View& v) {
     if (e.type != FightEvent::Hit && e.type != FightEvent::Blocked && e.type != FightEvent::Clash) { if (e.type == FightEvent::Slam) { Side& s = f_[e.side]; s.pelvis.v.y -= .01f; } continue; }
     const bool clash = e.type == FightEvent::Clash, block = e.type == FightEvent::Blocked; int a = int(g.attacker);
     for (int k = 0; k < 2; k++) if (clash || k == a) { Side& s = f_[k]; s.point = e.pos; s.rise = 0; s.shake = .006f + .004f * e.strength; s.shakeT = 0; s.chest.v += vec3(0, 0, clash ? .02f : block ? .012f : -.006f * e.strength); }
-    if (clash) continue;
+    f_[a].stop = block ? 0.f : -1.f; if (clash) continue;
     if (block && g.feedback == 1) { Side& s = f_[a]; s.chest.v += vec3(0, .04f, .055f); s.head.v += vec3(0, 0, .06f); }      // a perfect guard throws the attacker off balance
     Side &s = f_[1 - a], &o = f_[a]; float f = block ? .3f : e.strength; int c = o.clip; bool left = c >= 0 && (kClipNames[c][0] && std::string_view(kClipNames[c]).ends_with("_L"));
     if (vec3 to; !block && e.act == Upper && g.bot[1 - a].y <= .3f && chin(1 - a, v, to)) o.point += vec3(std::clamp(to.x - o.point.x, -.34f, .34f), std::clamp(to.y - o.point.y, -.42f, .15f), 0), o.rise = std::max(0.f, e.pos.y - o.point.y), s.pin = o.wait = .5f * std::max(float(g.freeze), float(v.match.freezeKO));      // the fist goes on to the metal, and the head stays on it for the first half of the stop; then both go up
@@ -369,17 +390,48 @@ void Director::roots(const View& v, float x[2], float y[2]) {
   old_ = g; any_ = true;
 }
 
+// A hard blow drives him back faster than two boots can stand it. One boot after the other is lifted and put down behind him, long steps first, short ones as he comes
+// to a stop; the boot that bears him meanwhile stands, and scrapes only when the leg cannot reach any further. swings: this boot is in the air.
+void Director::staggers(int i, const View& v, PoseData& P, bool swings[2]) {
+  Side& s = f_[i]; auto& g = v.state(); auto& b = g.bot[i]; const Rig& r = s.rig; auto& G = s.stagger; const float face = float(s.face), k = r.hipHeight / .9f, run = v.match.frozen() ? 0 : ticks_, a = v.match.frozen() ? 0 : v.alpha; swings[0] = swings[1] = false;
+  const bool can = b.action() == Hit && b.y <= 0 && b.vy <= 0 && s.tg.ground && s.tg.legs.clip < 0 && !s.pulled && !s.turn.on && !g.result && s.live && g.parts[i].lead < 32 && g.parts[i].rear < 32;
+  auto way = [&](float n) { const float n0 = std::min(n, 1 - a), n1 = n - n0; return std::clamp(s.x + b.vx * n0 + .84f * b.vx * (1 - std::pow(.84f, n1)) / .16f, -4.6f, 4.6f); };      // where the push carries him
+  const float end = way(60), left = std::fabs(end - s.x);
+  if (!can) { if (G.on) { G.on = false; if (G.step >= 0) s.foot[G.step].lock = true; } return; }
+  if (b.frame < 1 && left > kStagger) { if (!G.on) G = {}, G.on = true; } if (!G.on) return;
+  const bool again = b.frame < G.seen - .5f; G.seen = b.frame; G.late += run; if (again && G.step >= 0) G.t = std::min(G.t, .4f * G.T);      // struck again in the middle of a step: it goes on from where the boot is, further than it was meant to
+  const float dir = end > s.x + 1e-4f ? 1.f : end < s.x - 1e-4f ? -1.f : -face, heavy = hoist(s.id) || s.id == 6 ? 1.2f : 1.f; PoseData z; one(s, {cIdle, s.idle, 0}, 0, z); G.age += run; const float low = std::clamp((s.s.at(Hips).y / k - .42f) / .36f, .75f, 1.f);      // deep in the knees a boot passes low
+  float still[2]; for (int f = 0; f < 2; f++) still[f] = dir * (end + face * z.foot[f].ball.x - s.foot[f].at.x);      // how far this boot has to go yet
+  if (G.step < 0 && run > 0) {
+    const float least = .09f * k; const bool on[2] = {still[0] > least, still[1] > least}; int f = on[0] && on[1] ? (dir * s.foot[0].at.x < dir * s.foot[1].at.x ? 0 : 1) : on[0] ? 0 : on[1] ? 1 : -1; if (on[0] && on[1] && f == G.last) f = 1 - f;
+    if (f >= 0) { G.step = f; G.t = G.count ? G.over : -run; G.T = std::min(6.f, 3.9f + .6f * float(G.count)) * heavy; G.from = s.foot[f].at; G.err = vec3(0); G.count++; }
+  }
+  for (int f = 0; f < 2; f++) {
+    FootState& F = s.foot[f]; const float hip = s.s.at(ThighL + f * kSide).x * face, most = .47f * k; F.step = false; F.err = vec3(0); F.t = F.T = 1; F.lift = 0; s.rep.drag[f] = 0; float pitch = 0;
+    if (f == G.step) {
+      G.t += run; const vec3 was = F.at; const float u = saturate(G.t / G.T), rest = std::max(0.f, G.T - G.t), goal = end + face * z.foot[f].ball.x, reach = way(rest) + .6f * hip + dir * .16f * k, x = dir * std::max(dir * G.from.x, std::min(dir * goal, dir * reach)), far = std::fabs(x - G.from.x);
+      F.at = vec3(lerp(G.from.x, x, Turn::S(u)), r.ballHeight + (.06f + .11f * saturate(far / .9f)) * k * low * std::pow(std::sin(kPi * std::pow(u, .9f)), 1.4f), lerp(G.from.z, z.foot[f].ball.z, smooth(u))); if (again) G.err = was - F.at, G.late = 0; F.at += G.err * (1 - smooth(G.late / 3.5f)); if (F.at.y < r.ballHeight) F.at.y = r.ballHeight; pitch = -.35f * std::sin(kPi * u) * saturate(far / .5f); F.lock = false; swings[f] = u < 1;
+      if (u >= 1) { F.at.y = r.ballHeight; F.lock = true; G.last = f; G.step = -1; G.over = std::min(G.t - G.T, 1.f); }
+    } else {
+      F.lock = true; F.at.y += (r.ballHeight - F.at.y) * (1 - decay(ticks_, .6f)); if (const float lag = dir * (s.x + hip - F.at.x); lag > most) F.at.x = s.x + hip - dir * most, s.rep.drag[f] = lag - most;
+    }
+    P.foot[f].rot = glm::normalize(glm::angleAxis(pitch, vec3(0, 0, 1)) * nlerp(P.foot[f].rot, z.foot[f].rot, saturate(G.age / 3)));
+  }
+}
 void Director::feet(int i, const View& v, PoseData& P, bool change) {
   Side& s = f_[i]; auto& g = v.state(); auto& b = g.bot[i]; const Rig& r = s.rig; const float face = float(s.face), k = r.hipHeight / .9f; Target& t = s.tg; const int act = int(b.act);
   const bool gone[2] = {g.parts[i].lead >= 32, g.parts[i].rear >= 32}, hit = act == Hit || (act == Block && b.duration > 0); const float shift = s.shift, move = v.match.frozen() ? 0 : ticks_;
   const Play& p = t.legs.clip >= 0 ? t.legs : t.a; 
   int striker = -1; if (s.fixHold > 0) { int e = info(s, t.a.clip).effector; if (e >= kba::SoleL && e <= kba::InstepR) striker = ((e - kba::SoleL) & 1) ^ int(s.ref[t.a.clip].mirror != t.a.mirror); }
   vec3 ankle[2]; bool on[2] = {}; auto world = [&](vec3 m) { return vec3(s.x + face * m.x, s.y + m.y, m.z); }; auto model = [&](vec3 w) { return vec3((w.x - s.x) * face, w.y - s.y, w.z); };
+  bool swings[2]; staggers(i, v, P, swings);
   for (int f = 0; f < 2; f++) {
     FootState& F = s.foot[f]; Foot& want = P.foot[f]; int o = f * kSide; if (gone[f]) { F.lock = F.step = false; F.at = world(want.ball); continue; }
-    if (s.push && int(b.act) == Air && !s.turn.on) {                        // pushing off: the boots stay where they stood until the legs are long, then come under him
+    if (s.stagger.on) {} else if (s.push && int(b.act) == Air && !s.turn.on) {                        // pushing off: the boots stay where they stood until the legs are long, then come under him
       vec3 D = world(want.ball); float w = 1 - Turn::W(s.flightT, kPushHold, kPushFree); if (s.pushY[f] > 1e8f) s.pushY[f] = s.stood[f].y - D.y; if (s.flightT < kPushHold) F.err = s.stood[f] - D;
       F.at = D + vec3(F.err.x * w, s.pushY[f] * (1 - Turn::S(s.flightT / 2)), F.err.z * w); F.lock = F.step = false; F.t = F.T = 1; F.lift = 0; s.rep.drag[f] = 0; if (F.at.y < r.ballHeight) F.at.y = r.ballHeight; if (s.flightT + ticks_ >= kPushFree) F.err = vec3(0);
+    } else if (t.rock >= 0) {      // rocking up: the soles go where the motion puts them, and once they are down they stay
+      F.at = world(want.ball); F.lock = t.rock >= (f ? 12.f : 10.5f); F.step = false; F.err = vec3(0); F.t = F.T = 1; F.lift = 0; s.rep.drag[f] = 0; if (F.at.y < r.ballHeight) F.at.y = r.ballHeight;
     } else if (s.turn.on && s.turn.mine[f]) {                                      // on its way round
       F.at = world(want.ball); F.lock = s.turn.held[f]; F.step = false; F.err = vec3(0); F.t = F.T = 1; F.lift = 0; s.rep.drag[f] = 0; if (!s.turn.air && F.at.y < r.ballHeight) F.at.y = r.ballHeight;
     } else {
@@ -388,21 +440,21 @@ void Director::feet(int i, const View& v, PoseData& P, bool change) {
     if (!s.live) { F = {}; F.at = D; F.lock = plant; }
     vec2 d(F.at.x - D.x, F.at.z - D.z); float len = glm::length(d); s.rep.drag[f] = 0;
     if (F.lock) {
-      const float m = hit ? .10f : t.stance ? .6f : .13f;
-      if (!plant) { F.lock = F.step = false; F.err = F.at - D; F.t = 0; F.T = 5; F.lift = 0; }
+      const float m = hit ? .10f : t.stance ? .6f : !f && t.a.clip == cLandHard && (act == Tripped || act == Thrown) ? .3f /* out of the squat only the rear boot steps back */ : .13f;
+      if (!plant || F.at.y > r.ballHeight + .015f * k /* a catching step that was cut short */) { F.lock = F.step = false; F.err = F.at - D; F.t = 0; F.T = 5; F.lift = 0; }
       else if (t.stance && len > .045f * k && !s.foot[1 - f].step && !v.match.frozen() && !hit) { F.lock = false; F.step = true; F.err = F.at - D; F.err.y = 0; F.t = 0; F.T = std::clamp(5 + len * 18, 6.f, 11.f); F.lift = std::min(.10f, .02f + .22f * len); }
       else if ((change && len > m * k) || len > (m + .12f) * k) { F.lock = false; F.step = true; F.err = F.at - D; F.err.y = 0; F.t = 0; F.T = std::max(4.f, t.blend); F.lift = .04f; }
       else { if (len > m * k) { vec2 e = d * (m * k / len); s.rep.drag[f] = len - m * k; F.at.x = D.x + e.x; F.at.z = D.z + e.y; } F.at.y = r.ballHeight; }
     }
     if (!F.lock) {
-      F.t += move; float u = saturate(F.t / std::max(1.f, F.T)), e = 1 - u * u * u * (u * (6 * u - 15) + 10); F.at = D + F.err * e; if (F.step) F.at.y += F.lift * std::sin(kPi * u);
+      F.t += move; float u = saturate(F.t / std::max(1.f, F.T)), e = 1 - u * u * u * (u * (6 * u - 15) + 10); F.at = D + F.err * e; if (s.land < 4 && grounded && F.err.y > 0) { F.at.y = D.y + F.err.y * (1 - smooth(F.t / 2)); if (F.t >= 2) F.err.y = 0; } if (F.step) F.at.y += F.lift * std::sin(kPi * u);
       if (plant && (F.step ? u >= 1 : F.at.y < r.ballHeight + .012f && (u >= 1 || std::hypot(F.err.x, F.err.z) * e < .03f * k))) { F.lock = true; F.step = false; F.at.y = r.ballHeight; }
     }
     }
     s.rep.lock[f] = F.lock; s.rep.ball[f] = F.at;
     // Sole and heel stay above the floor.
     vec3 m = model(F.at), rel = r.restT[size_t(r.id[ToeL + o])] - r.restT[size_t(r.id[FootL + o])]; quat q = want.rot; float floor = -s.y; if (t.ground || !t.lying) { float heel = m.y + (q * vec3(-(rel.x + .075f * k), -r.ballHeight, 0)).y, toe = m.y - r.ballHeight; float low = std::min(heel, toe) - floor; if (low < 0) m.y -= low; }
-    ankle[f] = m - q * rel; on[f] = t.ground && s.y < .01f;
+    ankle[f] = m - q * rel; on[f] = t.ground && s.y < .01f && !swings[f];
   }
   // The strike moves the kicking foot; the pelvis gives when a planted leg is too short.
   if (int e = s.rep.contact || s.fixHold > 0 ? info(s, s.tg.a.clip).effector : 0; e >= kba::SoleL && e <= kba::InstepR) { bool m = s.ref[s.tg.a.clip].mirror != s.tg.a.mirror; int f = ((e - kba::SoleL) & 1) ^ int(m); if (!gone[f]) {
@@ -435,7 +487,8 @@ void Director::carriage(int i, const View& v, PoseData& P) {
   { const bool fly = calm && s.knocked && !s.flips && b.y > 0 && s.tg.a.clip == cHitLaunch; const float u = fly ? std::clamp(1 - (floorTicks(b.y, b.vy) - v.alpha) / s.knockT, 0.f, 1.f) : 0; bearing::aloft(r, P, fly ? std::min(1.f, s.knockT / 24) * W(u, 0, .2f) * (1 - W(u, .85f, 1)) : 0, u, s.id & 1 ? 1.f : -1.f); }
   if (calm && a == Hit && s.pulled && s.hitClip == cHitHeavy && b.y <= 0 && !noL && !noR) bearing::dragged(r, P, W(v.at(i), -1.5f, 3) * (1 - W(v.at(i), 7, 12)));
   { const float to = calm && a == Block && !(b.last & KeyDown) && s.tg.a.clip != cBlockLow && s.tg.a.clip != cBlockLowHit ? s.tg.a.clip == cBlockPerfect ? .35f : 1.f : 0; s.guard += std::clamp(to - s.guard, -run / 7, run / 5); bearing::guard(r, P, smooth(s.guard), s.id, !noArm[0], !noArm[1]); }
-  if (s.id == sig::Titan) { const float to = calm && b.y <= 0 && !noL && !noR && s.land >= landEnd(s) ? a == Idle ? 1.f : a == Walk ? .7f : 0.f : 0.f; if (!s.live) s.tall = to; s.tall += std::clamp(to - s.tall, -run / 5, run / 9); bearing::tall(r, P, smooth(s.tall), a == Idle); }
+  if (s.id == sig::Titan) { const float to = calm && b.y <= 0 && !noL && !noR && s.land >= landEnd(s) ? (a == Idle ? 1.f : a == Walk ? .7f : 0.f) * (tired(b) ? .25f : 1.f) : 0.f; if (!s.live) s.tall = to; s.tall += std::clamp(to - s.tall, -run / 5, run / 9); bearing::tall(r, P, smooth(s.tall), a == Idle); }
+  { const float to = calm && tired(b) && b.y <= 0 && !noL && !noR && (a == Idle || a == Walk) ? kWeary[s.id] : 0.f; if (!s.live) s.weary = to; s.weary += std::clamp(to - s.weary, -run / 5, run / 8); bearing::weary(r, P, s.weary); }
   if (carry_.on && calm && a == Throw && g.bot[1 - i].action() == Thrown && !noL && !noR) bearing::lift(r, P, heft_, v.at(1 - i));
   const bool one = noL != noR && calm && b.y <= 0 && (a == Idle || a == Block) && s.tg.a.clip != cTripped && s.land > 5; s.sway.w = std::clamp(s.sway.w + (one ? 1.f / 12 : -1.f / 6) * run, 0.f, 1.f); if (s.sway.w > 0) s.sway.t += run;
   if (noL != noR) bearing::balance(r, P, {smooth(s.sway.w) * (a == Block ? .55f : 1.f), s.sway.t}, s.id, noL ? 1 : 0, !noArm[0], !noArm[1]);
@@ -449,7 +502,7 @@ void Director::solve(int i, const View& v) {
   const bool lifted = b.action() == Thrown || foe.action() == Thrown, turned = s.live && face != s.face, drawn = turned && b.action() == Signature && s.clip >= cSigA && s.clip < Clips && info(s, s.clip).flip >= 0 /* the clip draws the turn */, flipped = turned && (lifted || drawn);
   if (turned) {                                                            // the reflection turns over: same picture, new names
     if (flipped) flipPose(r, s.shown), flipPose(r, s.before), s.turn.on = false, s.turn.slot = 0; else { s.turn.begin(r, s.s, s.rep.x, s.rep.y, float(s.face), s.x, b.y > 0); if (b.action() == Walk && g.parts[i].lead < 32 && g.parts[i].rear < 32) s.phase = firstStep(i, b.vx * float(face) > 0 ? cWalkF : cWalkB, float(face), b.vx * float(face)); }
-    std::swap(s.foot[0], s.foot[1]); auto turn = [](vec3& a) { a = vec3(a.x, -a.y, -a.z); }; for (auto* q : {&s.chest, &s.head}) turn(q->x), turn(q->v); s.pelvis.x.x *= -1; s.pelvis.v.x *= -1; s.fix = vec3(0); s.reach.x *= -1;
+    std::swap(s.foot[0], s.foot[1]); auto turn = [](vec3& a) { a = vec3(a.x, -a.y, -a.z); }; for (auto* q : {&s.chest, &s.head}) turn(q->x), turn(q->v); s.pelvis.x.x *= -1; s.pelvis.v.x *= -1; s.fix = vec3(0); s.reach.x *= -1; std::swap(s.tuck[0], s.tuck[1]); for (int f = 0; f < 2; f++) { s.tuckX[f] = 0; if (s.turn.on && b.y > 0) s.tuck[f] = 0; }      // the turn starts from the legs as they are drawn, drawn up as they are: not twice
   }
   if (turned) s.passed = !flipped && crossing(g);
   { const Act a = b.action(); const int now = a == Signature || g.sig[i].stage == 2 ? int(g.sig[i].stage) : 0, was = s.stage; if (now != was || (a == Signature && s.act != Signature)) s.stage = now, s.from = b.frame; sigWas_ = was; }
@@ -458,12 +511,16 @@ void Director::solve(int i, const View& v) {
   if (g.result && (b.action() == KO || b.action() == Win)) { float n = v.at(i); s.y = std::max(0.f, s.koY + s.koV * n - kGravity / 2 * n * n); s.x = std::clamp(b.x + s.koVx * (1 - std::pow(.84f, n)) / .16f, std::min(b.x, -4.5f), std::max(b.x, 4.5f)); }
   const bool ending = b.action() == Win && s.atk >= 0 && v.at(i) < s.lastEnd; if (b.action() != Win) s.atk = -1;
   const bool loop = t.stance || int(b.act) == Walk || int(b.act) == Air, restart = !loop && s.act == int(b.act) && b.frame < s.frame - .5f, change = s.live && (flipped || turned /* the turn leads over by itself */ || restart || t.a.clip != s.clip || t.a.mirror != s.clipMirror || (int(b.act) != before && !ending) || (int(b.act) == Air && s.hop) || again || s.sorted); s.sorted = false;
-    if ((int(b.act) != before && !ending) || restart || again) { s.struck = false; s.fixHold = 0; s.rep.contact = false; s.fix = vec3(0); s.entry = b.frame; }
+    if ((int(b.act) != before && !ending) || restart || again) { s.struck = false; s.stop = -1; s.fixHold = 0; s.rep.contact = false; s.fix = vec3(0); s.entry = b.frame; }
   for (auto& e : v.events) if ((e.type == FightEvent::Hit || e.type == FightEvent::Blocked || e.type == FightEvent::Clash) && (e.type == FightEvent::Clash || i == int(g.attacker))) s.fixed = false, s.clash = e.type == FightEvent::Clash, s.struck = true, s.struckT = ending ? s.atkFrame : b.frame;
   PoseData P = sample(s, t, 0); if (s.pin > 0) s.pin -= ticks_, t.snap = 0; const bool pinned = s.pin > 0;
+  if ((b.action() == Dive || b.action() == AirJab) && b.y > 0 && b.vy < 0 && !g.result) if (const float near_ = (1 - smooth((floorTicks(b.y, b.vy) - v.alpha - .3f) / 5)) * (1 - s.fixHold); near_ > 0) {      // coming down out of a blow: the legs reach for the floor before it is there
+    PoseData z; one(s, {cLandHard, 0, 0}, 0, z); for (size_t j = 0; j < P.q.size(); j++) if (r.lower[j]) P.q[j] = nlerp(P.q[j], z.q[j], near_); P.hips = glm::mix(P.hips, z.hips, near_); for (int f = 0; f < 2; f++) P.foot[f] = {glm::mix(P.foot[f].ball, z.foot[f].ball, near_), nlerp(P.foot[f].rot, z.foot[f].rot, near_)};
+  }
+  if (t.rock >= 0) rock(s, P, t.rock);
   trail(i, v, P); carriage(i, v, P); if (v.match.delay <= 0 && !g.result) sig::shape(q, r, P);
   if (change) {
-    PoseData n = sample(s, t, 1); if (drawn) { sig::Cue w = q; w.still = true; sig::shape(w, r, n); } float keep = 1 - t.snap, dt = std::max(.25f, s.between);
+    PoseData n = sample(s, t, 1); if (t.rock >= 0) rock(s, n, t.rock + 1); if (drawn) { sig::Cue w = q; w.still = true; sig::shape(w, r, n); } float keep = 1 - t.snap, dt = std::max(.25f, s.between);
     for (size_t j = 0; j < P.q.size(); j++) { s.off[j] = log(s.shown.q[j] * glm::conjugate(P.q[j])) * keep; s.vel[j] = t.snap > 0 ? vec3(0) : limit(log(s.shown.q[j] * glm::conjugate(s.before.q[j])) / dt - log(n.q[j] * glm::conjugate(P.q[j])), .4f); }
     s.hipOff = (s.shown.hips - P.hips) * keep; s.hipVel = t.snap > 0 ? vec3(0) : limit((s.shown.hips - s.before.hips) / dt - (n.hips - P.hips), .06f);
     for (int f = 0; f < 2; f++) { s.footOff[f] = nlerp(quat(1, 0, 0, 0), s.shown.foot[f].rot * glm::conjugate(P.foot[f].rot), keep); FootState& F = s.foot[f]; if (!F.lock) { vec3 ball = P.foot[f].ball; F.err = (F.at - vec3(s.x + float(face) * ball.x, s.y + ball.y, ball.z)) * keep; F.t = 0; F.T = std::max(3.f, t.blend); float far = std::hypot(F.err.x, F.err.z); F.step = t.ground && s.y < .01f && far > .08f * k && F.at.y < r.ballHeight + .05f * k; F.lift = F.step ? std::min(.09f, .015f + .15f * far) * k : 0; } }
@@ -489,7 +546,7 @@ void Director::solve(int i, const View& v) {
   const bool flipSide = s.ref[t.a.clip].mirror != t.a.mirror; Solve& S = s.s; vec3& exact = s.exact;
   if (swing) {
     Target q = t; q.a.t = c.startup; q.fall = {}; PoseData C = sample(s, q, 0); if (sig::Cue w = cue(i, v); w.on && !g.result) w.frame = m.startup, w.ticks = 0, w.still = true, sig::shape(w, r, C); Solve z; z.begin(r, C); for (int f = 0; f < 2; f++) { int o = f * kSide; vec3 rel = r.restT[size_t(r.id[ToeL + o])] - r.restT[size_t(r.id[FootL + o])]; z.limb(r.id[ThighL + o], r.id[ShinL + o], r.id[FootL + o], C.foot[f].ball - C.foot[f].rot * rel); z.place(r.id[FootL + o], C.foot[f].rot * r.restR[size_t(r.id[FootL + o])]); }
-    vec3 E = effector(z, flipSide); s.rep.from = E; s.body = std::max(.12f, C.hips.x); const int a = move; const float fx = f_[1 - i].x, dx = (fx - s.x) * float(face), dist = c.dist > 0 ? c.dist : dx; const bool near_ = dx > 0 && dx < dist + .35f; vec3 want(std::min(std::max(dx, .6f), dist) - .23f, c.point[1], E.z);
+    vec3 E = effector(z, flipSide); s.rep.from = E; s.body = std::max(.12f, C.hips.x); const int a = move; const float fx = f_[1 - i].x, dx = (fx - s.x) * float(face), dist = c.dist > 0 ? c.dist : dx; const bool above_ = (a == Dive || a == AirJab) && s.y > f_[1 - i].y + .4f /* onto him from the air: he may be right under him */, near_ = dx > (above_ ? -.3f : 0.f) && dx < dist + .35f; vec3 want(std::min(std::max(dx, above_ ? -.3f : .6f), dist) - .23f, c.point[1], E.z);
     if (near_ && a != Throw) { bool blind = g.parts[1 - i].head >= 32; float h = a == Sweep ? .26f : a == Low ? .8f : a == Headbutt || a == Roundhouse || a == Upper ? 1.72f : a == AirJab || a == Dive ? 1.28f + s.y - f_[1 - i].y : 1.42f; bool skull = !blind && h >= 1.56f && foe.y <= 0 && foe.action() != Duck; want.y = f_[1 - i].y - s.y + (skull ? 1.73f : std::clamp(h, .22f, 1.42f)); }
     if (vec3 to; near_ && a == Upper && want.y > 1.6f && !s.struck && chin(1 - i, v, to)) want.x = std::clamp((to.x - s.x) * float(face), want.x - .34f, want.x + .34f), want.y = std::clamp(to.y - s.y, want.y - .42f, want.y + .15f);
     if (const float late = std::clamp((at - float(m.startup) - 2) / 3, 0.f, 1.f), over = dx - m.reach + (a == Signature || a == Throw ? 0 : .16f * late); misses && !s.struck && near_ && f_[1 - i].live && over > 0) {      // the rules let this one fall short: then the metal stops short as well, visibly
@@ -500,10 +557,10 @@ void Director::solve(int i, const View& v) {
     }
     s.wait -= ticks_; if (const float up = s.wait > 0 ? 0 : s.rise * (1 - decay(ticks_, 1.4f)); s.struck && at <= s.struckT + .01f && up > 0) s.point.y += up, s.rise -= up, s.fix.y += up;
     if (s.struck) exact = vec3((s.point.x - s.x) * float(face), s.point.y - s.y, E.z);
-    vec3 d = limit(vec3(want.x - E.x, std::clamp(want.y - E.y, -.45f, .45f), 0), .85f); if (!s.struck) s.fix = at < s.entry + 2 && s.fix == vec3(0) ? d : s.fix + (d - s.fix) * (1 - decay(ticks_, 1.f));
+    vec3 d = limit(vec3(want.x - E.x, std::clamp(want.y - E.y, -.45f, .45f), 0), above_ ? 1.6f : .85f); if (!s.struck) s.fix = at < s.entry + 2 && s.fix == vec3(0) ? d : s.fix + (d - s.fix) * (1 - decay(ticks_, 1.f));
     const float su = float(m.startup), end = su + float(m.active) - 1, off = s.struck ? s.struckT + .5f : end; float wl = smooth((at - std::max(s.entry, su - 4)) / std::max(1.f, su - std::max(s.entry, su - 4))) * (1 - smooth((at - off) / 5)), wb = smooth((at - s.entry) / std::max(1.f, (su - s.entry) * .7f)) * (1 - smooth((at - off) / 9));
     bool head = c.effector == kba::Brow; float share = std::clamp(s.fix.x * (head ? 1.f : .8f), -(std::max(0.f, C.hips.x) + (head ? .42f : .06f)) * (t.legs.clip >= 0 ? .3f : 1.f), head ? .15f : .06f); if (s.struck && s.fixed) share = s.share; else s.share = share; shift = share * wb; limbFix = (s.fix - vec3(shift, 0, 0)) * wl;
-    s.fixHold = wl; s.rep.contact = s.struck && at <= s.struckT + .01f && !(s.clash && head); s.rep.clash = s.clash;
+    s.fixHold = wl; s.rep.contact = s.struck && at <= s.struckT + .01f && !(s.clash && head); s.rep.clash = s.clash; if (s.rep.contact && s.stop >= 0) s.stop = std::max(.01f, (f_[1 - i].x - s.x) * float(face) - exact.x);
   }
   P.hips.x += shift; s.shift = shift; s.shown.hips.x += shift; s.rep.shift = shift; s.rep.fix = s.fix;
   // Impact: springs run slowly through the hit stop, the shake dies with it.
@@ -518,6 +575,7 @@ void Director::solve(int i, const View& v) {
     vec3 p = S.at(Head); low = std::min(low, p.y + s.y + (S.delta(Head) * vec3(0, .1f * k, 0)).y - .10f * k); const bool off[4] = {g.wear[i].left >= 28, g.wear[i].right >= 28, g.parts[i].lead >= 32, g.parts[i].rear >= 32}; const int tips[4] = {HandL, HandR, FootL, FootR}; const bool fly = carry_.on && b.action() == Thrown && b.frame < 23;      // in flight a limb bends at the floor (floor.h), it does not lift the body
     for (int q = 0; q < 4 && !fly; q++) if (int j = tips[q]; !off[q] && (q < 2 || !t.ground)) low = std::min(low, S.at(j).y + s.y - .045f * k); if (low < 0) for (auto& x : S.X) x.y -= low;
   }
+  if (t.rest > 0 && !s.shell.low.empty()) if (const float gap = std::min(Carry::lowest(S, s.shell, 1u << Hips | 1u << Spine1 | 1u << Spine2 | 1u << Spine3 | 1u << Neck | 1u << Head), b.action() == KO ? .03f * k + std::max(0.f, Carry::lowest(S, s.shell, 1u << ForearmL | 1u << ForearmR | 1u << HandL | 1u << HandR)) /* he lies on his arm: it carries a little of him */ : 9.f); gap > 0) for (auto& x : S.X) x.y -= gap * t.rest * (1 - smooth((gap - .20f) / .15f));      // a thinner back than the clip was made for: it is on the floor when the rules say so, not above it
   if (t.roll > 0) { uint32_t body = 0; for (int j : {Hips, Spine1, Spine2, Spine3, Neck, Head, ThighL, ThighR, ShinL, ShinR, FootL, FootR, ToeL, ToeR}) body |= 1u << j; float low = Carry::lowest(S, s.shell, body); if (low > 8) for (int j = 0; j < Roles; j++) if (body >> j & 1 && r.id[j] >= 0) low = std::min(low, S.at(j).y - (j == Hips || j == Spine2 || j == Spine3 ? r.backDepth : .07f * k)), low = std::min(low, (S.at(Head) + S.delta(Head) * vec3(0, .2f * k, 0)).y - .05f * k); low += s.y; for (auto& x : S.X) x.y -= low * t.roll; for (auto& f : P.foot) f.ball.y -= low * t.roll; }      // rolling: whatever is lowest runs along the floor
   if (swing && s.fixHold > 0 && c.effector == kba::Brow) {
     vec3 now = effector(S, flipSide), h = S.at(Hips); float dx = s.rep.contact ? exact.x - now.x : limbFix.x, all = 0;
@@ -533,12 +591,13 @@ void Director::solve(int i, const View& v) {
   if (glm::length(s.reach) > 1e-4f) for (auto& x : S.X) x += s.reach;
   // Lying down, the chest shell touches first because it is the thickest part. The body tips over that edge until the hips or a leg rest as well.
   { float want = 0, limp = 0; vec3 chest = S.at(Spine3), hip = S.at(Hips), along(hip.x - chest.x, 0, hip.z - chest.z); float len = glm::length(along); const bool face = (S.delta(Spine3) * vec3(1, 0, 0)).y < 0; const float d = face ? r.frontDepth : r.backDepth;
+    if (len > 1e-3f) along /= len; const float flat = smooth((len - .06f * k) / (.16f * k));      // hips under the chest: there is nothing left to tip over
     if (t.lying && len > .15f * k) {
-      along /= len; float near_ = 1 - smooth((chest.y + s.y - d - .02f) / .12f), a = .32f; struct { int role; float r; } rest[] = {{Hips, .105f}, {ShinL, .07f}, {ShinR, .07f}, {FootL, .075f}, {FootR, .075f}, {ToeL, .04f}, {ToeR, .04f}};
+      float near_ = 1 - smooth((chest.y + s.y - d - .02f) / .12f), a = .32f; struct { int role; float r; } rest[] = {{Hips, .105f}, {ShinL, .07f}, {ShinR, .07f}, {FootL, .075f}, {FootR, .075f}, {ToeL, .04f}, {ToeR, .04f}};
       for (auto& q : rest) if (!((q.role == ShinL || q.role == FootL || q.role == ToeL) && g.parts[i].lead >= 32) && !((q.role == ShinR || q.role == FootR || q.role == ToeR) && g.parts[i].rear >= 32)) { vec3 x = S.at(q.role); float far = glm::dot(x - chest, along); if (far > .2f * k) a = std::min(a, std::atan2(std::max(0.f, x.y + s.y - q.r * k), far)); }
       want = a * near_; limp = near_;
     }
-    s.tilt = s.live ? s.tilt + (want - s.tilt) * (1 - decay(ticks_, t.lying ? 2.5f : 1.5f)) : want; if (s.tilt > 1e-3f && len > 1e-3f) { if (!t.lying) along /= len; vec3 edge = chest - vec3(0, d, 0); S.turn(r.id[Hips], glm::angleAxis(s.tilt, glm::cross(along, vec3(0, 1, 0)) * -1.f)); vec3 now = S.at(Spine3); quat q = glm::angleAxis(s.tilt, glm::cross(along, vec3(0, 1, 0)) * -1.f); vec3 to = edge + q * (chest - edge); for (auto& x : S.X) x += to - now; float low = 0; for (int j : {HandL, HandR, Head, FootL, FootR, ShinL, ShinR, ToeL, ToeR}) low = std::min(low, S.at(j).y + s.y - (j == ToeL || j == ToeR ? .036f : .045f) * k); if (low < 0) for (auto& x : S.X) x.y -= low; }
+    s.tilt = s.live ? s.tilt + (want - s.tilt) * (1 - decay(ticks_, t.lying ? 2.5f : 1.5f)) : want; if (const float tilt = s.tilt * flat; tilt > 1e-3f) { vec3 edge = chest - vec3(0, d, 0); S.turn(r.id[Hips], glm::angleAxis(tilt, glm::cross(along, vec3(0, 1, 0)) * -1.f)); vec3 now = S.at(Spine3); quat q = glm::angleAxis(tilt, glm::cross(along, vec3(0, 1, 0)) * -1.f); vec3 to = edge + q * (chest - edge); for (auto& x : S.X) x += to - now; float low = 0; for (int j : {HandL, HandR, Head, FootL, FootR, ShinL, ShinR, ToeL, ToeR}) if (j == Head || t.rest < .5f || s.shell.low.empty()) low = std::min(low, S.at(j).y + s.y - (j == ToeL || j == ToeR ? .036f : .045f) * k); if (low < 0) for (auto& x : S.X) x.y -= low; }
     s.limp = s.live ? s.limp + (limp - s.limp) * (1 - decay(ticks_, t.lying ? 3.f : 1.5f)) : limp;
     auto sag = [&](int joint, std::initializer_list<std::pair<int, float>> ends, float most) {      // a limb without power sinks until it touches
       float a = most; vec3 o = S.at(joint), dir(0); for (auto& e : ends) { vec3 x = S.at(e.first), h(x.x - o.x, 0, x.z - o.z); float far = glm::length(h); if (far < .05f * k) continue; dir = h / far; a = std::min(a, std::atan2(std::max(0.f, x.y + s.y - e.second * k), far)); }
@@ -552,24 +611,33 @@ void Director::solve(int i, const View& v) {
   { const Side& o = f_[1 - i]; const bool over = clears && b.action() == Air && b.y > 0 && !s.knocked && o.live && foe.y <= 0 && foe.action() != KO;      // jumping over somebody: he draws up the boot that would go through him
     for (int f = 0; f < 2; f++) {
       const int q = f * kSide; float want = 0, pull = 0; const bool gone = f ? g.parts[i].rear >= 32 : g.parts[i].lead >= 32; const vec3 hip = S.at(ThighL + q), foot = S.at(FootL + q);
-      if (over && !gone) { const float x = ((s.x + float(face) * (foot.x + .05f * k)) - o.x) * float(o.face), top = above(o.s, o.shell, x - .26f, x + .26f) + o.y, need = top + .05f - (foot.y + s.y - .13f * k); if (top > 0 && need > 0) want = std::min(need, std::max(0.f, hip.y - foot.y - .24f * k)) * (1 - smooth((need - .55f) / .35f));
+      if (over && !gone) { const float x = ((s.x + float(face) * (foot.x + .05f * k)) - o.x) * float(o.face), top = above(o.s, o.shell, x - .26f, x + .26f) + o.y, need = top + .05f - (foot.y + s.y - .13f * k); if (top > 0 && need > 0) want = std::min(need, std::max(0.f, hip.y - foot.y - kDrawn * k)) * (1 - smooth((need - .85f) / .30f));
         if (need - want > .04f) { const float y = foot.y + want + s.y - o.y, wall = (o.x - s.x) * float(face) - ahead(o.s, o.shell, kBody | kHand | kHand << kSide, y - .22f, y + .22f, float(-o.face * face)); if (wall < 8 && wall > hip.x - .15f) pull = std::clamp(foot.x + .24f * k - wall, 0.f, .42f * k); } }      // too low for that: it stays on his side
-      s.tuck[f] = s.live ? s.tuck[f] + (want - s.tuck[f]) * (1 - decay(ticks_, want > s.tuck[f] ? 1.2f : 3.f)) : want;
+      s.tuck[f] = s.live ? s.tuck[f] + (want - s.tuck[f]) * (1 - decay(ticks_, want > s.tuck[f] ? s.turn.on ? .7f : 1.2f : 3.f)) : want; if (b.y > 0 && b.vy < 0) s.tuck[f] = std::min(s.tuck[f], .6f * k * smooth((floorTicks(b.y, b.vy) - v.alpha) / 7));      // he needs them for the floor
       if (s.out.mirrored != (s.face < 0)) s.tuckX[f] = 0; s.tuckX[f] = s.live ? s.tuckX[f] + (pull - s.tuckX[f]) * (1 - decay(ticks_, 2.f)) : pull;
       if (s.tuck[f] + s.tuckX[f] > .002f && !gone) { const quat was = S.R[size_t(r.id[FootL + q])]; S.limb(r.id[ThighL + q], r.id[ShinL + q], r.id[FootL + q], foot + vec3(-.12f * s.tuck[f] - s.tuckX[f], s.tuck[f] + .25f * s.tuckX[f], 0)); S.place(r.id[FootL + q], was); }
     } }
-  { const Side& o = f_[1 - i]; const bool fly = s.knocked && s.live && o.live && b.y > 0 && t.a.clip == cHitLaunch && !g.result && !o.shell.low.empty();      // thrown up by a blow: his legs hang down in front of the other one until there is room for them
+  { const Side& o = f_[1 - i]; const bool ko = g.result && b.action() == KO && s.y > .02f, fly = (ko || (s.knocked && b.y > 0 && !g.result)) && s.live && o.live && t.a.clip == cHitLaunch && !o.shell.low.empty();      // thrown up by a blow: his legs hang down in front of the other one until there is room for them
     for (int f = 0; f < 2; f++) {
-      const int q = f * kSide; if (f ? g.parts[i].rear >= 32 : g.parts[i].lead >= 32) { s.fold[f] = 0; continue; } const vec3 hip = S.at(ThighL + q), foot = S.at(FootL + q), knee = S.at(ShinL + q); float want = 0;
+      const int q = f * kSide; if (f ? g.parts[i].rear >= 32 : g.parts[i].lead >= 32) { s.fold[f] = 0; continue; } const vec3 hip = S.at(ThighL + q), foot = S.at(FootL + q), knee = S.at(ShinL + q); float want = 0, back = 0;
       if (fly) { const float y = .5f * (foot.y + knee.y) + s.y - o.y, wall = (o.x - s.x) * float(face) - ahead(o.s, o.shell, kBody, y - .42f, y + .42f, float(-o.face * face)); if (wall < 8) want = std::clamp(std::max(foot.x + .20f * k, knee.x + .12f * k) + .06f - wall, 0.f, .85f * k); }
+      if (ko) {      // knocked out: the whole leg stays back round the hip, a pulled foot would throw the knee over on its way up
+        const vec3 d = foot - hip; const float l = std::max(.1f, std::hypot(d.x, d.y)), a = std::atan2(d.x, -d.y); if (want > 0 && a > 0) back = std::clamp(a - std::asin(std::clamp((d.x - want) / l, -.35f, 1.f)), 0.f, 2.2f) * (1 - smooth(saturate(t.wb * 2.5f - .25f))); want = 0;
+      }
+      s.swung[f] += (back - s.swung[f]) * (s.live ? 1 - decay(ko || !v.match.frozen() ? ticks_ : 0, back > s.swung[f] ? 1.f : 2.5f) : 1.f); if (s.swung[f] > .004f) S.turn(r.id[ThighL + q], exp(vec3(0, 0, -s.swung[f])));
+      { const float to = ko && t.a.clip == cHitLaunch && (s.swung[f] > .1f || s.drawn[f] > .1f) ? 1 - smooth((t.wb - .25f) / .5f) : 0.f; s.drawn[f] += (to - s.drawn[f]) * (s.live ? 1 - decay(ko || !v.match.frozen() ? ticks_ : 0, to > s.drawn[f] ? 2.f : 3.f) : 1.f);      // and comes up bent, close to his body: there is no room yet to swing it over the other one
+        if (s.drawn[f] > .004f) { const vec3 h = S.at(ThighL + q), e = S.at(FootL + q); const quat was = S.R[size_t(r.id[FootL + q])]; S.limb(r.id[ThighL + q], r.id[ShinL + q], r.id[FootL + q], h + (e - h) * (1 - .65f * s.drawn[f])); S.place(r.id[FootL + q], was); } }
       s.fold[f] += (want - s.fold[f]) * (s.live ? 1 - decay(v.match.frozen() ? 0 : ticks_, want > s.fold[f] ? .5f : 2.5f) : 1.f); if (s.fold[f] < .002f) continue;
-      const vec3 d = foot - hip; const float l = glm::length(d), x = std::max(d.x - s.fold[f], -.35f * l), up = std::sqrt(std::max(.01f, l * l - x * x)); vec3 to = hip + vec3(x, glm::mix(d.y, -up, saturate(s.fold[f] / (.30f * k))), d.z); to.y = std::max(to.y, r.ankleHeight - s.y);
-      const quat was = S.R[size_t(r.id[FootL + q])]; S.limb(r.id[ThighL + q], r.id[ShinL + q], r.id[FootL + q], to); S.place(r.id[FootL + q], exp(vec3(0, 0, -.6f * saturate(s.fold[f] / (.5f * k)))) * was);
+      const vec3 d = foot - hip; const float l = glm::length(d), hang = s.fold[f] * (s.flips ? 1 - smooth((t.a.t - 4.f) / 6.f) : 1.f), x = std::max(d.x - hang, std::min(d.x, -.35f * l)), up = std::sqrt(std::max(.01f, l * l - x * x)); vec3 to = hip + vec3(x, glm::mix(d.y, -up, saturate(hang / (.30f * k))), d.z); to.y = std::max(to.y, r.ankleHeight - s.y);
+      const quat was = S.R[size_t(r.id[FootL + q])]; S.limb(r.id[ThighL + q], r.id[ShinL + q], r.id[FootL + q], to); S.place(r.id[FootL + q], exp(vec3(0, 0, -.6f * saturate(hang / (.5f * k)))) * was);
     } }
-  if (swing && s.fixHold > 0 && (c.effector <= kba::FistR || c.effector == kba::BothFists)) {
-    vec3 now = effector(S, flipSide), go = s.rep.contact ? exact - now : limbFix; if (s.rep.contact) { go.z = 0; if (!s.fixed) s.fix = limit(go + vec3(shift, 0, 0), 1.4f), s.fixed = true; } for (int f = 0; f < 2; f++) if (c.effector == kba::BothFists || f == (((c.effector - 1) & 1) ^ int(flipSide))) { int o = f * kSide; S.limb(r.id[UpperarmL + o], r.id[ForearmL + o], r.id[HandL + o], S.at(HandL + o) + go); if (!s.turn.on) keepArm(s, f); }
+  if (swing && (s.fixHold > 0 || s.stop > 0) && (c.effector <= kba::FistR || c.effector == kba::BothFists)) {
+    vec3 now = effector(S, flipSide), go = s.rep.contact ? exact - now : limbFix; if (s.rep.contact) { go.z = 0; if (!s.fixed) s.fix = limit(go + vec3(shift, 0, 0), 1.4f), s.fixed = true; }
+    if (s.stop >= 0) { const float dx = (f_[1 - i].x - s.x) * float(face); if (!s.rep.contact && s.stop > 0) go.x = std::min(go.x, dx - s.stop - now.x); }      // a guard stopped it: the fist gets no further than where it met the forearms, however far the clip follows through
+    for (int f = 0; f < 2; f++) if (c.effector == kba::BothFists || f == (((c.effector - 1) & 1) ^ int(flipSide))) { int o = f * kSide; S.limb(r.id[UpperarmL + o], r.id[ForearmL + o], r.id[HandL + o], S.at(HandL + o) + go); if (!s.turn.on) keepArm(s, f); }
   }
   if (swing) s.rep.effector = effector(S, flipSide), s.rep.wanted = s.rep.contact ? exact : s.rep.effector;
+  if (s.tg.rock >= 0) { float under = 0; for (float o : {-.12f, .12f}) under = std::max(under, -(S.at(Spine3) + S.delta(Spine3) * (vec3(-.20f, .15f, o) * k)).y - s.y - .005f); if (under > 0) for (auto& x : S.X) x.y += under; }      // rocking on his shoulders, not in the floor
   s.rep.clip = t.a.clip; s.rep.over = t.b.clip; s.rep.t = t.a.t; s.act = int(b.act); s.frame = b.frame; s.clip = t.a.clip; s.clipMirror = t.a.mirror; s.live = true;
 }
 // The three with a throw of their own. Halo: both palms at his sides. Echo: hands at his shoulders until she lies, then both soles. Anubis holds nothing.
@@ -619,23 +687,33 @@ std::string Director::clipName(int i, int c) const { return c < 0 || c >= Clips 
 // The last word on the arms: out of the robot's own body. A hand that is on its way to a hit or that holds somebody stays.
 void Director::arms(const View& v) {
   auto& g = v.state(); for (int i = 0; i < 2; i++) {
-    Side& s = f_[i]; if (plain || s.shell.grids.empty()) continue; if (s.face != s.clearFace) { std::swap(s.clear[0], s.clear[1]); s.clear[0].flip(); s.clear[1].flip(); s.floor.flip(); s.clearFace = s.face; }
+    Side& s = f_[i]; if (plain || s.shell.grids.empty()) continue; if (s.face != s.clearFace) { std::swap(s.clear[0], s.clear[1]); s.clear[0].flip(); s.clear[1].flip(); s.floor.flip(); std::swap(s.elbow[0], s.elbow[1]); for (auto& e : s.elbow) e.x = -e.x; s.clearFace = s.face; }
     const Act a = g.bot[i].action(); const bool on = a != KO && a != Win && !s.tg.lying && s.vicLids <= 0, throws = a == Throw || a == Thrown; auto& c = info(s, s.tg.a.clip); const bool mirrored = s.ref[s.tg.a.clip].mirror != s.tg.a.mirror;
     float keep[2] = {}; bool noArm[2] = {}; for (int h = 0; h < 2; h++) {
       const bool lost = (h ? g.wear[i].right : g.wear[i].left) >= 28, hits = c.effector >= kba::FistL && (c.effector == kba::BothFists || (c.effector <= kba::FistR && h == (((c.effector - 1) & 1) ^ int(mirrored)))); const float hold = (s.rep.gripped >> h & 1) || (hits && s.rep.contact) ? 1.f : hits ? smooth(s.fixHold * 1.5f) : throws ? .5f : 0.f;
-      s.clear[h].apply(s.s, s.shell, h, on && !lost, hold, v.match.frozen() ? 0.f : ticks_, !s.live); keep[h] = throws ? 0.f : hold; noArm[h] = lost;
+      s.clear[h].apply(s.s, s.shell, h, on && !lost, hold, v.match.frozen() ? 0.f : ticks_, !s.live, throws ? .25f : 2 * Clear::kSpan); keep[h] = throws ? 0.f : hold; noArm[h] = lost;
     }
     const bool noLeg[2] = {g.parts[i].lead >= 32, g.parts[i].rear >= 32}; if (s.way == 1 && a == Throw) s.s.driven();      /* on her back, legs drawn up: the rods of the knees have to be where they belong before anything is lifted out of the floor */
-    if (a != Win) s.floor.apply(s.s, s.shell, -s.y, noLeg, noArm, keep, a == KO && s.tg.a.clip == cKo, float(s.face) * s.x, v.match.frozen() ? 0.f : ticks_); else s.floor.reset();
+    // Letting go of a throw the hand passes over the shoulder: the elbow goes round at the speed of an arm, the hand stays where it is.
+    for (int h = 0; h < 2; h++) {
+      const int o = h * kSide, U = s.rig.id[UpperarmL + o], H = s.rig.id[HandL + o]; const vec3 S = s.s.at(UpperarmL + o), a1 = s.s.at(HandL + o) - S; const float l = glm::length(a1); vec3 now(0); if (a == Throw && l > .15f) {
+        const vec3 x = a1 / l; auto off = [&](vec3 d) { return d - x * glm::dot(d, x); }; now = off(s.s.at(ForearmL + o) - S); const vec3 was = off(s.elbow[h]);
+        if (glm::length(was) > .04f && glm::length(now) > .04f) { const float q = std::atan2(glm::dot(glm::cross(was, now), x), glm::dot(was, now)), most = 1.1f * (v.match.frozen() ? 0.f : ticks_); if (std::fabs(q) > most) { const quat keep = s.s.R[size_t(H)]; s.s.turn(U, glm::angleAxis((q > 0 ? most : -most) - q, x)); s.s.place(H, keep); now = off(s.s.at(ForearmL + o) - S); } } }
+      s.elbow[h] = now;
+    }
+    if (a != Win) s.floor.apply(s.s, s.shell, -s.y, noLeg, noArm, keep, a == KO && s.tg.a.clip == cKo, float(s.face) * s.x, v.match.frozen() ? 0.f : ticks_, a == KO || s.tg.lying || s.tg.roll > 0 || g.bot[i].y > 0); else s.floor.reset();
   }
 }
 void Director::yield(const View& v) {
-  auto& g = v.state(); vec3 go[2][2] = {}; bool on = !v.match.over && !g.result && v.match.delay <= 0 && !crossing(g) && !f_[0].turn.on && !f_[1].turn.on; for (auto& b : g.bot) { Act a = b.action(); on = on && a != Throw && a != Thrown && a != KO && a != Win; }
+  auto& g = v.state(); vec3 go[2][2] = {}; bool press[2] = {}; bool on = !v.match.over && !g.result && v.match.delay <= 0 && !crossing(g) && !f_[0].turn.on && !f_[1].turn.on; for (auto& b : g.bot) { Act a = b.action(); on = on && a != Throw && a != Thrown && a != KO && a != Win; }
   if (on && glm::distance(vec2(f_[0].x, f_[0].y), vec2(f_[1].x, f_[1].y)) < 1.8f) {
     auto lost = [&](int i, int h) { return (h ? g.wear[i].right : g.wear[i].left) >= 28; }; give::Solid S[2]; for (int i = 0; i < 2; i++) S[i] = give::solid(f_[i].s, f_[i].x, f_[i].y, float(f_[i].face), std::min(f_[i].rig.backDepth, f_[i].rig.frontDepth) * .85f);
     // Who gives way: a blow keeps its line, a guard and a stance yield. Two alike share it.
     float will[2]; for (int i = 0; i < 2; i++) will[i] = f_[i].fixHold > 0 ? 1 - f_[i].fixHold : 1;
     auto push = [&](int i, int h, vec3 by, float at) { by /= std::max(.45f, at); go[i][h] += by; S[i].arm[h].b += by; };
+    for (int i = 0; i < 2; i++) { const Side &s = f_[i], &o = f_[1 - i]; if (o.stop > 0 && g.bot[i].action() == Block && glm::length(o.rep.effector) > .1f) {      // a blow that lies on the guard stays on it: the forearms neither fly off nor come back through it
+      const float e = o.x + float(o.face) * o.rep.effector.x, w = 1 - smooth((v.at(1 - i) - o.struckT - 2.5f) / 4), gap = float(s.face) * (e - s.x) - std::max(s.s.at(HandL).x, s.s.at(HandR).x); if (o.rep.contact) f_[i].press = gap; else if (w > 0) { press[i] = true; for (int h = 0; h < 2; h++) if (!lost(i, h)) push(i, h, vec3(float(s.face) * std::clamp(gap - s.press, -.25f, .25f) * w, 0, 0), 1); }
+    } }
     for (int it = 0; it < 10; it++) for (int i = 0; i < 2; i++) for (int h = 0; h < 2; h++) if (!lost(i, h)) {
       vec3 n; float u; const vec3 back(-float(f_[i].face), 0, 0);
       if (i == 0) for (int q = 0; q < 2; q++) if (!lost(1, q)) if (float d = give::depth(S[0].arm[h], S[1].arm[q], vec3(0, h == q ? .7f : -.7f, h ? .7f : -.7f), n); d > 0) { vec2 c = give::closest(S[0].arm[h], S[1].arm[q]); float a = will[0], b = will[1]; if (a + b < .05f) continue; push(0, h, n * (d * a / (a + b)), c.x); push(1, q, -n * (d * b / (a + b)), c.y); }
@@ -644,7 +722,7 @@ void Director::yield(const View& v) {
     }
   }
   for (int i = 0; i < 2; i++) { Side& s = f_[i]; const float k = s.rig.hipHeight / .92f; if (s.face != s.giveFace) std::swap(s.give[0], s.give[1]), s.give[0].x *= -1, s.give[1].x *= -1, s.giveFace = s.face; for (int h = 0; h < 2; h++) {      // a change of face swaps the names, not the picture
-    vec3 want(go[i][h].x * float(s.face), go[i][h].y, go[i][h].z); if (float l = glm::length(want); l > .30f * k) want *= .30f * k / l; s.give[h] = s.live && any_ ? s.give[h] + limit((want - s.give[h]) * (1 - decay(ticks_, .8f)), .09f * k * std::max(ticks_, .01f)) : want;
+    vec3 want(go[i][h].x * float(s.face), go[i][h].y, go[i][h].z); if (float l = glm::length(want); l > .30f * k) want *= .30f * k / l; s.give[h] = s.live && any_ ? s.give[h] + limit((want - s.give[h]) * (1 - decay(ticks_, .8f)), .09f * k * (press[i] ? 2.4f : 1.f) * std::max(ticks_, .01f)) : want;
     if (glm::length(s.give[h]) < 5e-4f) continue; int o = h * kSide; s.s.limb(s.rig.id[UpperarmL + o], s.rig.id[ForearmL + o], s.rig.id[HandL + o], s.s.at(HandL + o) + s.give[h]); keepArm(s, h);
   } }
 }
@@ -659,8 +737,8 @@ void Director::frame(const View& now) {
   ticks_ = std::clamp(v.dt * 60, 0.f, 6.f); if (v.match.freezeKO < oldFreezeKO_) ticks_ += float(oldFreezeKO_ - v.match.freezeKO); oldFreezeKO_ = v.match.freezeKO; if (v.match.over) over_ += ticks_;
   float x[2], y[2], px[2] = {f_[0].x, f_[1].x}, y0[2] = {f_[0].y, f_[1].y}; const bool frozen = v.match.frozen(), landed[2] = {any_ && old_.bot[0].y > 0 && g.bot[0].y <= 0, any_ && old_.bot[1].y > 0 && g.bot[1].y <= 0}; load(v); roots(v, x, y); events(v);
   for (int i = 0; i < 2; i++) {
-    Side& s = f_[i]; auto& b = g.bot[i]; int a = int(b.act); s.y0 = y0[i]; if (s.live && a == Idle && s.act != Idle && s.act != Walk && s.act != Block && s.act != Duck) s.idle = 0; else if (!frozen) s.idle += ticks_; if (!frozen) s.land += ticks_, s.hold += ticks_; if (b.y > 0) s.goX = b.vx * b.face; if (landed[i] && (s.act == Air || s.act == Dive || s.act == AirJab || (s.act == Hit && s.knocked))) s.land = .5f, s.landClip = s.act == Hit || (s.act == Air && s.knocked) ? s.flips ? cLandHard : cTripped : s.act != Air && a == Idle && b.duration > 6 ? s.act == Dive && s.stage == 2 && !s.ref[cSigB].standIn ? cSigB : cLandHard : landing(s.goX, cLand, cLandF, cLandB), s.knocked = false, s.idle = a == Idle ? s.land - landEnd(s) : s.idle, s.pelvis.v.y -= s.landClip == cTripped ? .022f : 0;   // the stance begins where the landing ends
-    if (s.live && a == Idle && (s.act == Tripped || s.act == Thrown)) s.pelvis.v.y -= .022f, s.chest.v.z -= .020f;      // his weight arrives in the knees
+    Side& s = f_[i]; auto& b = g.bot[i]; int a = int(b.act); s.y0 = y0[i]; if (s.live && a == Idle && s.act != Idle && s.act != Walk && s.act != Block && s.act != Duck) s.idle = 0; else if (!frozen) s.idle += ticks_; if (!frozen) s.land += ticks_, s.hold += ticks_, s.up += ticks_; if (a != Idle) s.up = 100; if (b.y > 0) s.goX = b.vx * b.face; if (landed[i] && (s.act == Air || s.act == Dive || s.act == AirJab || (s.act == Hit && s.knocked))) s.land = .5f, s.landClip = s.act == Hit || (s.act == Air && s.knocked) ? s.flips ? cLandHard : cTripped : s.act != Air && a == Idle && b.duration > 6 ? s.act == Dive && s.stage == 2 && !s.ref[cSigB].standIn ? cSigB : cLandHard : landing(s.goX, cLand, cLandF, cLandB), s.knocked = false, s.idle = a == Idle ? s.land - landEnd(s) : s.idle, s.pelvis.v.y -= s.landClip == cTripped ? .022f : 0;   // the stance begins where the landing ends
+    if (s.live && a == Idle && (s.act == Tripped || s.act == Thrown)) s.up = v.alpha;      // the end of getting up
     // Steps cover the ground the engine moves the robot over, whatever its speed and size.
     if (a == Walk) { if (s.act != Walk) s.phase = -1; else if (!frozen) { bool f = b.vx * b.face > 0; bool nl = g.parts[i].lead >= 32, nr = g.parts[i].rear >= 32; s.phase += std::clamp(pace(s, nl && nr ? (f ? cNoLegsF : cNoLegsB) : nl ? (f ? cOneRF : cOneRB) : nr ? (f ? cOneLF : cOneLB) : f ? cWalkF : cWalkB, std::fabs(s.x - px[i])), .3f * ticks_, 1.8f * ticks_); } }
   }
