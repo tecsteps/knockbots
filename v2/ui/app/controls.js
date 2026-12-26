@@ -26,7 +26,7 @@ export function controls(app) { // app: go, resume, route, mark, typing, padText
     bar(r); const id = r.edit || was; was = null; if (id) { const e = $(`[data-id=${id}]`); app.mark(e); e.closest('tr').scrollIntoView({ block: 'nearest' }) }
     app.tell(r.edit ? 'wait' : 'list')
   }
-  const html = r => `<table class="keys"><thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th><th class="tch">Touch</th></tr></thead><tbody>${ACTIONS.map(a => row(a.name, cap(r, a), PAD[a.id], TOUCH[a.id])).join('')}${FIXED.map(([n, k, g, t]) => row(n, `<kbd>${text(label(k))}</kbd>`, g, t)).join('')}</tbody></table><p class="note">Arrow keys also move, unless you give them another job.</p><p class="note" id="pad">${app.padText()}</p>`
+  const html = r => `${app.extra()}<table class="keys"><thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th><th class="tch">Touch</th></tr></thead><tbody>${ACTIONS.map(a => row(a.name, cap(r, a), PAD[a.id], TOUCH[a.id])).join('')}${FIXED.map(([n, k, g, t]) => row(n, `<kbd>${text(label(k))}</kbd>`, g, t)).join('')}</tbody></table><p class="note">Arrow keys also move, unless you give them another job.</p><p class="note" id="pad">${app.padText()}</p>`
   return {
     html, show, bar: '<div class="keybar" hidden><p role="status"></p><button class="btn small" data-reset data-nav hidden>Reset to standard keys</button></div>',
     esc(r) { if (!r.edit) return false; app.tell('cancel'); close(r); return true },

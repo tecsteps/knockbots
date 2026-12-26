@@ -3,6 +3,7 @@
 import { RULES } from '../rules.js'
 import { SIGNS, STEPS } from '../data.js'
 import { kbd, nameOf } from '../keymap.js'
+import { coarse } from './wide.js'
 const CHARGE = { volt: ['Coil', RULES.coil], brass: ['Steam', RULES.gauge] }, READY = { volt: 'Coil full. After the rush hits, press Special again.', brass: 'Steam full. Your next Boiler Punch is the hardest.' }
 const SIG = 16, UPPER = 15, S = i => 75 + 6 * i // stage, hold, charge, ice, melt of robot i
 export const lights = f => CHARGE[f.id] ? `<em class="lights" role="img" aria-label="${CHARGE[f.id][0]} 0 of ${CHARGE[f.id][1]}">${'<u></u>'.repeat(CHARGE[f.id][1])}</em>` : ''
@@ -70,7 +71,7 @@ export class Steps {
   spoken(f) { const say = b => { const t = document.createElement('p'); t.innerHTML = cap(b, f.dev); return t.querySelector('kbd').textContent || t.querySelector('svg')?.getAttribute('aria-label') }; return this.on === 'coil' ? '' : `${this.sig}: ${say(256)}. ${this.list.map(o => `${o.how} ${say(this.bit(o.key, f))}: ${o.does}`).join(', ')}.` }
 }
 // the line of the player's own robot when he is too far away: beside three lights there is only room for the short form on small windows
-export const closer = f => CHARGE[f.id] && innerWidth < 1501 && innerHeight >= 480 ? 'Get closer' : f.sig + ', get closer'
+export const closer = f => coarse.matches || CHARGE[f.id] && innerWidth < 1501 && innerHeight >= 480 ? 'Get closer' : f.sig + ', get closer'
 export const strained = f => CHARGE[f.id] && innerWidth <= 600 ? 'Guard weak' : 'Guard almost broken'
 // what the other robot (side 1) shows right now, or null
 const WHEN = {

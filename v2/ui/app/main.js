@@ -7,6 +7,7 @@ import { Ring } from './ring/fight.js'
 import { VOLUMES } from './ring/sound.js'
 import LEGAL from './legal.js'
 import { flash } from './ring/lights.js'
+import { Wide, coarse } from './ring/wide.js'
 import { credits, github } from './credits.js'
 import { Home } from './alive/view.js'
 import { training } from './dojo/view.js'
@@ -18,9 +19,9 @@ const ui = $('#ui'), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), pad = n =
 const store = { get: k => { try { return JSON.parse(localStorage.getItem('knockbots2.' + k)) } catch { return null } }, set: (k, v) => { try { localStorage.setItem('knockbots2.' + k, JSON.stringify(v)) } catch {} } }
 const last = { p1: 'volt', p2: 'ronin', arena: 'neon_heights', level: 'normal', parts: 'break', ...store.get('solo') }
 if (!ARENAS.some(a => a.id === last.arena && a.ready)) last.arena = 'neon_heights'
-const saved = store.get('settings') || {}, prefs = { ...VOLUMES, muted: false, ...(saved.impacts >= 0 && { effects: saved.impacts }), quality: 'auto', hints: true, fps: false, calm: matchMedia('(prefers-reduced-motion:reduce)').matches, ...saved }; for (const k of ['machines', 'impacts', 'ambience', 'ui']) delete prefs[k] // four sliders of before are one now
+const saved = store.get('settings') || {}, prefs = { ...VOLUMES, muted: false, ...(saved.impacts >= 0 && { effects: saved.impacts }), quality: 'auto', hints: true, buzz: true, fps: false, calm: matchMedia('(prefers-reduced-motion:reduce)').matches, ...saved }; for (const k of ['machines', 'impacts', 'ambience', 'ui']) delete prefs[k] // four sliders of before are one now
 let resizing = false; const calm = () => prefs.calm || resizing, T = t => calm() ? 0 : t
-let stage, type, fight, home, route, view, W, H, seam = null, clock = 0, lost = false
+let stage, type, fight, wide, home, route, view, W, H, seam = null, clock = 0, lost = false
 
 /* ---------- addresses ---------- */
 const ids = l => l.map(x => x.id)
@@ -245,10 +246,10 @@ function sheet(word, fresh, live) { // text pages: paper sheet on the field, the
   stage.cast([{ slot: 'a', bot: stage.get(0, 0, true), x: 0, yaw: -.75, face: 1 }]); stage.go(stage.shot({ ppm: (H - m * 1.2) / 2.1, x: x + w * .52, y: H - m, eye: 1.3, dist: 9, look: 1.05 }), T(.9)); if (fresh) act('a', 'select')
 }
 initKeys(prefs, () => save())
-const keysPage = controls({ go, resume, route: () => route, mark: e => mark(e, true), typing: () => { lastInput = 'keys' }, padText: () => padText(), tell: (what, code, e) => { if (what === 'hand') return kb.voice?.touch(e); if (home?.room) home.brain.key(what, code) } })
+const keysPage = controls({ go, resume, route: () => route, mark: e => mark(e, true), typing: () => { lastInput = 'keys' }, padText: () => padText(), extra: () => coarse.matches && navigator.vibrate ? flip('buzz', 'Vibration', 'A short tick under the thumb in fights') : '', tell: (what, code, e) => { if (what === 'hand') return kb.voice?.touch(e); if (home?.room) home.brain.key(what, code) } })
+const flip = (k, n, d) => `<div class="row"><span id="l-${k}"><b>${n}</b><small>${d}</small></span><button class="switch" role="switch" aria-checked="${!!prefs[k]}" aria-labelledby="l-${k}" data-flip="${k}" data-nav><i></i>${prefs[k] ? 'On' : 'Off'}</button></div>`
 function this_body(tab, r) {
   const range = (k, n, d) => `<label class="row"><span><b>${n}</b><small>${d}</small></span><input type="range" min="0" max="100" step="5" value="${prefs[k]}" data-pref="${k}" data-nav style="--v:${prefs[k]}%"><output>${prefs[k]}</output></label>`
-  const flip = (k, n, d) => `<div class="row"><span id="l-${k}"><b>${n}</b><small>${d}</small></span><button class="switch" role="switch" aria-checked="${!!prefs[k]}" aria-labelledby="l-${k}" data-flip="${k}" data-nav><i></i>${prefs[k] ? 'On' : 'Off'}</button></div>`
   if (tab === 'sound') return flip('muted', 'Mute', `No sound at all. Key ${label('KeyM')}, also in a fight`) + range('master', 'All sound', 'Everything together') + range('music', 'Music', 'In fights and in practice') + range('effects', 'Effects', 'Hits, motors, steps and the arena') + range('voice', 'Voice', 'When a robot speaks') + flip('subs', 'Subtitles', 'What Volt says on the home screen, as text') + '<div class="row"><span><b>What Volt remembers</b><small>That you have met, and which jokes you have heard. Only in this browser</small></span><button class="btn small" data-forget data-nav>Forget it</button></div>' + (r?.over ? '' : '<p class="note"><a href="/legal/credits" data-nav>Who recorded the sounds</a></p>')
   if (tab === 'picture') return `<div class="row"><span id="l-q"><b>Quality</b><small>Auto fits the device. Lower it when fights do not run smoothly</small></span><div class="seg" role="radiogroup" aria-labelledby="l-q">${['auto', 'low', 'medium', 'high'].map(q => `<button role="radio" data-nav data-quality="${q}" aria-checked="${prefs.quality === q}">${q[0].toUpperCase() + q.slice(1)}</button>`).join('')}</div></div>` + flip('hints', 'Hints in fights', 'What the opponent gives away and the answer to it, and the second step of your own special') + flip('calm', 'Reduce motion', 'No sweeping cameras or moving type in the menus') + flash.settings(prefs) + flip('fps', 'Show frame rate', 'Frames per second in the corner') + `<div class="row"><span><b>Full screen</b><small>Key ${label('KeyF')}</small></span><button class="btn small" data-act="full" data-nav>Switch</button></div>`
   return keysPage.html(r)
@@ -265,7 +266,7 @@ function render(again) {
   const v = views[r.name], cast = x => [x.p1?.id, x.p2?.id, x.arena?.id, x.level?.id, x.parts?.id].join(), other = r.name === 'fight' && route?.name === 'fight' && cast(r) !== cast(route), fresh = view !== v || other || r.name === 'result' && [cast(r), r.won].join() !== [cast(route), route.won].join(); if (other) fight.stop(true) // another pair: another fight
   if (fresh) { view?.leave?.(route, r); if (!/select|arena|fight|result/.test(r.name) && !over(r)) { fight.host.release(); fight.sound.release() } ui.innerHTML = v.html(r); document.body.dataset.view = r.name; $('#shroud').className = '' }
   if (fresh) lost = route?.name === 'result' && route.won === '2'; clearTimeout(ahead); if (r.name === 'home') ahead = setTimeout(() => fight.host.fetchAhead(last.arena), 4000)
-  route = r; view = v; document.title = r.name === 'home' ? 'Knockbots' : v.title(r) + ' | Knockbots'; if (fresh) v.enter?.(r); v.show(r, fresh, again === true); edge()
+  route = r; view = v; document.title = r.name === 'home' ? 'Knockbots' : v.title(r) + ' | Knockbots'; if (fresh) v.enter?.(r); v.show(r, fresh, again === true); edge(); wide.sync()
   if (fresh && T(1)) for (const e of $$('.third,.foot,.roster,.set,.sheet,.moves,.tip,.back,.seat small')) e.animate({ transform: [`translate${e.matches('.sheet,.moves') ? 'X(-60px)' : e.matches('.back,small') ? 'Y(-24px)' : 'Y(70px)'}`, 'none'], opacity: [0, 1] }, { duration: 460, easing: 'cubic-bezier(.16,.84,.2,1)', delay: 90, fill: 'backwards' })
 }
 let ahead = 0
@@ -337,7 +338,7 @@ function gamepad() { const p = [...(navigator.getGamepads?.() || [])].find(Boole
   held = n }
 
 /* ---------- frame ---------- */
-function resize() { W = innerWidth; H = innerHeight; type.W = W; stage.quality = prefs.quality === 'auto' ? 'high' : prefs.quality; stage.want = prefs.quality; if (!dark) stage.size(W, H); drawFont(); fight.frameNow(); if (view) { resizing = true; seam = null; try { view.show(route, false); edge() } finally { resizing = false } } }
+function resize() { W = innerWidth; H = innerHeight; type.W = W; stage.quality = prefs.quality === 'auto' ? 'high' : prefs.quality; stage.want = prefs.quality; if (!dark) stage.size(W, H); drawFont(); fight.frameNow(); if (view) { resizing = true; seam = null; try { view.show(route, false); edge() } finally { resizing = false } } wide.sync() }
 function drawFont() { root.style.setProperty('--m', M() + 'px') }
 let before = performance.now(), fpsN = 0, fpsT = 0
 function frame(now) {
@@ -383,7 +384,7 @@ save()
 document.fonts.load('900 100px Archivo').then(async () => {
   if (location.pathname.startsWith('/check/')) return import('/check.js').then(m => m.open()) // what the graphics card can do: a page of its own, without the game
   type = new TypeLayer($('#type')); paint('a', star()); dress(star()); root.style.setProperty('--seam', '100vw'); if (/^\/fight\/[^/]+\/[^/]+\/[^/]+(\/pause|\/lights)?$/.test(location.pathname)) $('#boot').hidden = true; else boot(0)
-  try { stage = new Stage($('#scene')); stage.calm = () => prefs.calm; fight = new Ring({ go, resume, fightUrl, selectUrl: (r, sub) => same(r, sub && { sub }), resultUrl: (r, won, left, { hp, combo, off }) => fightUrl(r, '/result', `&won=${won}&left=${left}${hp ? '&hp=' + hp : ''}${combo > 1 ? '&combo=' + combo : ''}${off ? '&off=' + off : ''}`), calm, prefs, lights, began: () => { if (view === views.fight && route.sub === 'pause') view.show(route) }, route: () => route, size: () => [W, H], bus: (n, d) => tell(n, { source: 'fight', ...d }) }) } catch (e) { console.error(e); return sorry('This browser cannot show the game', 'Open Knockbots in a current version of Chrome, Edge or Safari and switch on hardware acceleration.') }
+  try { stage = new Stage($('#scene')); stage.calm = () => prefs.calm; fight = new Ring({ go, resume, fightUrl, selectUrl: (r, sub) => same(r, sub && { sub }), resultUrl: (r, won, left, { hp, combo, off }) => fightUrl(r, '/result', `&won=${won}&left=${left}${hp ? '&hp=' + hp : ''}${combo > 1 ? '&combo=' + combo : ''}${off ? '&off=' + off : ''}`), calm, prefs, lights, began: () => { if (view === views.fight && route.sub === 'pause') view.show(route) }, route: () => route, size: () => [W, H], bus: (n, d) => tell(n, { source: 'fight', ...d }) }); wide = new Wide({ route: () => view && route, fight: () => fight, pause: rest }); fight.changed = () => wide.sync() } catch (e) { console.error(e); return sorry('This browser cannot show the game', 'Open Knockbots in a current version of Chrome, Edge or Safari and switch on hardware acceleration.') }
   try { await fight.load() } catch (e) { console.error(e); return sorry('Loading stopped', 'The game files did not arrive. Check your connection.') }
   import('./voice/fight.js').then(m => m.createFightVoice({ kb, prefs })).then(v => { fight.voice = v }).catch(e => console.warn('Volt says nothing in fights today', e)) // v2/audio/voice/runtime
   resize(); render(); addEventListener('resize', resize); requestAnimationFrame(frame); if (stage.ready || view) { kb.ready = true; $('#boot').hidden = true }

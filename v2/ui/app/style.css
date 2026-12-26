@@ -37,7 +37,7 @@ kbd { font: 700 max(14px, .82em)/1 Archivo; font-stretch: 90%; display: inline-b
 .legal a:hover, .full:hover, .back:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px }
 .fact { position: absolute; left: var(--m); bottom: 20px; font-weight: 600 }
 
-.back { position: absolute; left: var(--m); top: 24px; gap: 8px; z-index: 3; font-size: 18px; font-weight: 700 } .back svg, .pauseBtn svg, .dpad svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3 }
+.back { position: absolute; left: var(--m); top: 24px; gap: 8px; z-index: 3; font-size: 18px; font-weight: 700 } .back svg, .pauseBtn svg, .dpad svg, .pad svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3 }
 
 /* fighter select; the two halves and what the page says about whose turn it is: pick/pick.css */
 

@@ -1,0 +1,68 @@
+/* Fights under two thumbs (the practice room keeps its own buttons, style.css). Everything here counts only for fingers (pointer: coarse); --fw and --fh are the real width and height of the window (ring/wide.js):
+   100vh would count the bars of the browser as well. */
+.turn, .tapin { display: none }
+@media (pointer: coarse) {
+  html { overscroll-behavior: none } body[data-view=fight] { touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none } body[data-view=fight] .pause, body[data-view=fight] .ask { touch-action: pan-y }
+
+  /* the glass. --d: a large button. Clear of the outer 30 px, where the system waits for its back gesture, and of the score strip and the line of hints above */
+  [data-view=fight] .touch { --d: clamp(58px, min((var(--fh, 100vh) - 74px) / 2.12, (var(--fw, 100vw) - 64px) / 5), 92px); --up: calc(max(12px, (var(--fh, 100vh) - 520px) * .16) + var(--safeb)); position: absolute; inset: 0; height: auto; display: block; pointer-events: none; z-index: 1 }
+  [data-view=fight] .touch .pad { position: absolute; left: max(30px, env(safe-area-inset-left) + 10px); bottom: var(--up); width: calc(var(--d) * 1.86); height: calc(var(--d) * 1.86); border-radius: 50%; background: #0d0e1259; box-shadow: inset 0 0 0 2px #f7f2e65c; color: #fff }
+  [data-view=fight] .touch .pad.held { background: #0d0e1273; box-shadow: inset 0 0 0 2px #f7f2e6a6 }
+  [data-view=fight] .touch .pad b { position: absolute; inset: 31%; border-radius: 50%; background: #f7f2e63d; box-shadow: inset 0 0 0 2px #f7f2e680 } [data-view=fight] .touch .pad.held b { background: #f7f2e6b8 }
+  [data-view=fight] .touch .pad i { position: absolute; width: 27%; height: 27%; display: grid; place-items: center; border-radius: 50% } [data-view=fight] .touch .pad i svg { width: 62%; height: 62%; stroke-width: 3.4 }
+  [data-view=fight] .touch .pad i:nth-of-type(1) { left: 36.5%; top: 3% } [data-view=fight] .touch .pad i:nth-of-type(2) { left: 3%; top: 36.5% } [data-view=fight] .touch .pad i:nth-of-type(3) { right: 3%; top: 36.5% } [data-view=fight] .touch .pad i:nth-of-type(4) { left: 36.5%; bottom: 3% }
+  [data-view=fight] .touch .pad i.on { background: var(--paper); color: var(--night) } [data-view=fight] .touch .pad i.cue { background: var(--paint); color: var(--ink) }
+
+  [data-view=fight] .acts { position: absolute; right: max(30px, env(safe-area-inset-right) + 10px); bottom: var(--up); width: calc(var(--d) * 3); height: calc(var(--d) * 2.12); display: block }
+  [data-view=fight] .acts button { --s: .8; position: absolute; right: calc(var(--d) * (var(--x) - var(--s) / 2)); bottom: calc(var(--d) * (var(--y) - var(--s) / 2)); width: calc(var(--d) * var(--s)); height: calc(var(--d) * var(--s)); border-radius: 50%; display: grid; place-items: center; text-align: center; pointer-events: auto; touch-action: none; background: #0d0e1266; box-shadow: inset 0 0 0 2px #f7f2e673; color: #fff; font-weight: 800; font-size: clamp(12.5px, calc(var(--d) * .165), 16px); line-height: 1; font-variation-settings: "wdth" 88; text-shadow: 0 0 4px #000a; -webkit-user-select: none }
+  [data-view=fight] .acts [data-key="16"] { --s: 1; --x: 1.62; --y: .5 } [data-view=fight] .acts [data-key="32"] { --s: 1; --x: .5; --y: .74 } [data-view=fight] .acts [data-key="128"] { --x: 2.6; --y: .46 } [data-view=fight] .acts [data-key="64"] { --x: 2.04; --y: 1.4 } [data-view=fight] .acts [data-key="256"] { --x: 1.12; --y: 1.72 }
+  [data-view=fight] .acts [data-key="16"], [data-view=fight] .acts [data-key="32"] { font-size: clamp(16px, calc(var(--d) * .24), 22px); background: #0d0e1280 }
+  [data-view=fight] .acts [data-key="256"].full { background: color-mix(in srgb, var(--paint), transparent 12%); color: var(--ink); box-shadow: none; text-shadow: none }
+  [data-view=fight] .acts [data-key="256"].dim { color: #d2d0c8; box-shadow: none } [data-view=fight] .acts [data-key="256"].dim::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--paint) calc(var(--full, 0) * 360deg), #f7f2e640 0); -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, #0000 calc(100% - 5px), #000 calc(100% - 4px)) }
+  [data-view=fight] .acts button.cue { box-shadow: 0 0 0 4px var(--paint); color: #fff } [data-view=fight] .acts [data-key="256"].full.cue { box-shadow: 0 0 0 4px var(--paper); color: var(--ink) }
+  [data-view=fight] .acts button.on, [data-view=fight] .acts [data-key="256"].full.on { background: var(--paper); color: var(--night); text-shadow: none; transform: scale(1.08) }
+
+  [data-view=fight]:not([data-phase=fight]) .touch, #ui:has(.pause:not([hidden])) .touch { display: none !important }
+
+  /* pause: the upper right corner, far from every button */
+  .pauseBtn { z-index: 3; right: max(40px, env(safe-area-inset-right)); top: 120px; bottom: auto }
+  .tell, .step { bottom: auto; top: 118px; max-width: calc(100vw - 420px) } [data-view=fight] .note.a { left: 40px; right: auto } [data-view=fight] .note.b { right: 110px; left: auto }
+
+  /* the sign: the phone falls over, and he with it */
+  .turn:not([hidden]) { position: fixed; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(28px, 3vh); padding: 20px 20px calc(16px + var(--safeb)); background: var(--paint); color: var(--ink); text-align: center }
+  .turn .scene { flex: 0 1 300px; min-height: 150px; aspect-ratio: 1; display: grid; place-items: center }
+  .turn .phone { position: relative; height: 52%; aspect-ratio: 1.9; border: 8px solid var(--ink); border-radius: 22px; background: color-mix(in srgb, var(--paint), #fff 45%); overflow: hidden; animation: turnit 4.2s cubic-bezier(.6, 0, .2, 1) infinite } .turn .phone::after { content: ""; position: absolute; right: 5px; top: 40%; bottom: 40%; width: 4px; border-radius: 2px; background: var(--ink) }
+  .turn img { position: absolute; left: 50%; bottom: -10%; height: 145%; width: auto; transform: translateX(-50%); animation: getup 4.2s cubic-bezier(.6, 0, .2, 1) infinite }
+  @keyframes turnit { 0%, 30% { transform: rotate(-90deg) } 36% { transform: rotate(-96deg) } 52%, 92% { transform: rotate(0) } 100% { transform: rotate(-90deg) } }
+  @keyframes getup { 0%, 30% { transform: translateX(-50%) } 9%, 21% { transform: translateX(-50%) rotate(5deg) } 15% { transform: translateX(-50%) rotate(-5deg) } 52% { transform: translateX(-50%) } 58% { transform: translateX(-50%) translateY(-12%) } 64%, 100% { transform: translateX(-50%) } }
+  .calm .turn .phone, .calm .turn img { animation: none }
+  .turn h2 { font-weight: 900; font-size: clamp(34px, 10.4vw, 60px); line-height: .95; font-variation-settings: "wdth" 84 } .turn p { margin-top: 8px; font-size: 18px; font-weight: 600 } .turn .load { font-size: 15px; font-variant-numeric: tabular-nums } body:not([data-phase=card]) .turn .load { display: none }
+  .turn .btn { display: none } .turn.can .btn { display: inline-flex; margin: 16px 0 0; background: var(--ink); color: var(--paint) }
+  .turn nav { display: flex; gap: 32px } .turn nav a { min-height: 44px; display: flex; align-items: center; font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 3px }
+}
+
+/* a phone lying: a slim strip, clear of the round corners, one line of hints below it, the calls at its two ends */
+@media (pointer: coarse) and (max-height: 599px) and (orientation: landscape) {
+  [data-view=fight] { --edge: max(56px, env(safe-area-inset-left) + 12px, env(safe-area-inset-right) + 50px); --top: max(5px, env(safe-area-inset-top)) }
+  .bug { left: var(--edge); right: var(--edge); top: var(--top); height: 36px; grid-template-columns: 1fr 52px 1fr } .bug.wait, .bug.done { transform: translateY(-60px) }
+  .plate { width: 74px; padding: 0 8px } .plate b { font-size: 17px; font-variation-settings: "wdth" 74 } .plate small { display: none } .mods { width: 28px } svg.body { height: 31px; width: 21px } .cols { grid-template-rows: 15px 17px; gap: 1px } .sig { font-size: 12px; padding: 0 } .a .sig { padding-right: 8px } .b .sig { padding-left: 8px } .sig i { height: 3px } .sig kbd { display: none } .clock { font-size: 29px; line-height: 37px }
+  .pauseBtn { right: max(6px, env(safe-area-inset-right)); top: 0; width: 46px; height: 46px; background: none } .pauseBtn svg { filter: drop-shadow(0 0 3px #000) }
+  .tell, .step { top: calc(var(--top) + 41px); font-size: 13px; line-height: 1.15; max-width: calc(100vw - 2 * var(--edge) - 210px) } .tell b, .tell span { padding: 5px 9px; white-space: nowrap } .step .nm, .step .st { padding: 4px 9px; gap: 6px } .step kbd { font-size: 12px; min-width: 22px } .tell.style { max-width: calc(100vw - 2 * var(--edge)) } .tell.style span { white-space: nowrap }
+  [data-view=fight] .note { top: calc(var(--top) + 41px); height: 25px; line-height: 26px; font-size: 14px; padding: 0 8px; white-space: nowrap } [data-view=fight] .note.a { left: var(--edge); right: auto; border-left-width: 6px } [data-view=fight] .note.b { right: var(--edge); left: auto; border-right-width: 6px }
+  .word { top: calc(var(--top) + 36px); height: calc(var(--fh) * .22); width: calc(var(--fh) * 1.04) } .word b { font-size: calc(var(--fh) * .25) } .word.one, .word.two { width: calc(var(--fh) * .74) } .word.plain { height: calc(var(--fh) * .13); width: calc(var(--fh) * .64) } .word.plain b { font-size: calc(var(--fh) * .135) }
+  .pause { top: calc(var(--top) + 36px); width: min(480px, 100vw); padding-left: max(20px, env(safe-area-inset-left)) }
+}
+@media (pointer: coarse) and (max-height: 599px) and (max-width: 840px) and (orientation: landscape) { .tell:not(.style) b { display: none } .plate { width: 62px } .plate b { font-size: 15px } .tell.style { font-size: 12.5px } }
+@media (pointer: coarse) and (max-height: 239px) and (orientation: landscape) { [data-view=fight] .note.b { right: calc(var(--edge) + 128px) } .tell, .step { left: calc(50% - 24px) } } /* the lowest windows: Special reaches up beside the call */
+
+/* held upright by choice (?upright=1), and tablets and unfolded phones held upright: the small strip of the narrow window at every width */
+@media (pointer: coarse) and (orientation: portrait) {
+  [data-view=fight] .bug { left: 8px; right: 8px; top: max(8px, env(safe-area-inset-top)); height: 76px; grid-template-columns: 1fr 54px 1fr } .side, .side.b { flex-direction: column } .side .plate { width: auto; height: 30px; padding: 0 8px } .plate b { font-size: 20px } .plate small, .mods { display: none } .cols { grid-template-rows: 20px 24px; flex: none } .sig { font-size: 14px; overflow: hidden } .sig kbd { display: none } .clock { font-size: 34px; line-height: 78px }
+  .pauseBtn { right: 8px; top: 92px; width: 44px; height: 44px } [data-view=fight] .note { top: 92px; height: 34px; line-height: 35px; font-size: 17px; padding: 0 10px } [data-view=fight] .note.a { left: 8px; right: auto } [data-view=fight] .note.b { right: 60px; left: auto }
+  .tell { top: 142px; left: 8px; right: auto; transform: none; max-width: calc(100vw - 16px); font-size: 14px; flex-direction: row } .tell:not(.style) b { display: none } .tell b, .tell span { padding: 6px 10px }
+  .step { top: 142px; left: 8px; transform: none; max-width: calc(100vw - 16px); font-size: 13px } .step .in { flex-wrap: nowrap } .step .nm { flex: none } .step .nm b { display: none } .step .nm, .step .st { padding: 6px 8px; gap: 5px }
+}
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 599px) { .step { font-size: clamp(11px, 3.2vw, 13px); font-variation-settings: "wdth" 74 } .step .st, .step .nm { padding: 6px; gap: 4px; white-space: nowrap } .step kbd { font-size: 11px; min-width: 0; padding: 2px 4px } }
+/* a fight opened by its address: the first tap brings full screen, the fight waits for it */
+@media (pointer: coarse) { .tapin:not([hidden]) { position: fixed; inset: 0; z-index: 6; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #0d0e1299; color: #fff; text-align: center }
+  .tapin b { padding: 14px 26px; background: var(--paint); color: var(--ink); font-weight: 900; font-size: clamp(30px, 8vmin, 48px); line-height: 1; font-variation-settings: "wdth" 84 } .tapin span { font-size: 17px; font-weight: 600 } }

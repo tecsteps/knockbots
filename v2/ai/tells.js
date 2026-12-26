@@ -15,7 +15,7 @@ export const TELLS = {
   three: { robot: 'echo', see: 'two hops on the spot', hear: '"One. Two.", or two springs' },
   warning: { robot: 'frost', see: 'a flat hand, then one finger', hear: 'compressor runs on' },
   nod: { robot: 'frost', see: 'looks at the forearm and nods', hear: 'one knock of the compressor' },
-  interrupted: { robot: 'frost', see: 'from behind the guard: the flat hand again, looks at the forearm, has to start over', hear: 'compressor cuts out, sighs' },
+  interrupted: { robot: 'frost', see: 'the flat hand again: he starts over', hear: 'compressor cuts out, sighs' },
   palm: { robot: 'anubis', see: 'palm up, collar spreads', hear: 'a stone starts to slide' },
   hands: { robot: 'anubis', see: 'both hands open', hear: 'one bronze bearing' },
   point: { robot: 'brass', see: 'one hand points at you, the arm turns', hear: 'chuffs run together, a valve' },

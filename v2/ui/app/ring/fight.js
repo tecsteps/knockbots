@@ -5,6 +5,8 @@ import { Fight, FIGURE, shown, wrong } from '../fight.js'
 import { WORDS } from '../rules.js'
 import { Host } from './host.js'
 import { flash, warning } from './lights.js'
+import { glass, Touch } from './touch.js'
+import { sign } from './wide.js'
 import { Sound, VOLUMES } from './sound.js'
 import { lights, Reach, show, Signs, Steps } from './signs.js'
 import { bitOf } from '../keymap.js'
@@ -20,11 +22,15 @@ const FEEDBACK = ['', 'Perfect guard', 'Punish', 'Anti-air', 'Guard broken', 'Co
 export class Ring extends Fight {
   constructor(o) { // o: go, fightUrl, resultUrl, selectUrl, calm, route, size, prefs, bus(name, data), lights(on)
     super(o); this.dev = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys'; this.phase = ''; this.showStats = new URLSearchParams(location.search).has('stats'); this.run = 0; this.ms = 1000; this.host = new Host({ words: WORDS, prefs: o.prefs, calm: o.calm, sample: c => { this.w.reset(c.p1.n, c.p2.n, 0, 1); return this.g.slice() }, step: (k, heap, at) => { this.tick(k); heap.set(this.g, at); return true }, on: (n, d) => this.heard(n, d), busy: () => !!this.sound.key && this.sound.key !== this.sound.done })
-    this.sound = new Sound(o.prefs)
+    this.sound = new Sound(o.prefs); this.held = false
+    this.glass = new Touch({ prefs: o.prefs, on: () => this.live && this.phase === 'fight' && !this.paused && !this.held, first: () => { this.dev = 'touch'; this.skip() }, tap: k => { this.tap |= k } })
     addEventListener('kb-victory', e => { if (!this.live) return; const d = e.detail; if (d.at === 'start') this.victory = { t: 0, seconds: d.seconds, move: d.move, side: d.side }; this.bus('victory', d) })
     addEventListener('pointerdown', e => { if (this.phase === 'ko' && !e.target.closest('a')) this.hurry() })
   }
-  set(phase) { this.phase = phase; document.body.dataset.phase = phase }
+  set(phase) { this.phase = phase; document.body.dataset.phase = phase; this.changed?.() }
+  // The phone is being turned: everything waits as in a pause, without its page
+  hold(v) { if (v === this.held) return; this.held = v; if (v) this.release() }
+  release() { super.release(); this.glass?.release() }
   cast(r) { return { p1: r.p1, p2: r.p2, arena: r.arena.id } }
 
   html(r) {
@@ -34,10 +40,10 @@ export class Ring extends Fight {
     <div class="note a"></div><div class="note b"></div><p class="sr" aria-live="polite" id="say"></p><div class="word" aria-hidden="true"></div>
     <p class="step" hidden aria-hidden="true"><span class="in"></span><i></i></p><p class="tell" hidden><b></b><span></span><i></i></p><p class="busy" hidden>Restoring the picture</p>
     <a class="pauseBtn" href="${this.fightUrl(r, '/pause')}" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14"/></svg></a>
-    <div class="touch"><div class="dpad"><button data-key="4" aria-label="Jump"><svg viewBox="0 0 20 20"><path d="m4 13 6-7 6 7"/></svg></button><button data-key="1" aria-label="Left"><svg viewBox="0 0 20 20"><path d="m13 4-7 6 7 6"/></svg></button><button data-key="2" aria-label="Right"><svg viewBox="0 0 20 20"><path d="m7 4 7 6-7 6"/></svg></button><button data-key="8" aria-label="Duck"><svg viewBox="0 0 20 20"><path d="m4 7 6 7 6-7"/></svg></button></div>
-    <div class="acts"><button data-key="256">Special</button><button data-key="64">Throw</button><button data-key="128">Guard</button><button data-key="16">Jab</button><button data-key="32">Kick</button></div></div>
+    ${glass}
     <section class="card" aria-label="Loading"><a class="back" href="${this.selectUrl(r)}" data-nav><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3 5 10l7 7"/></svg>Fighters</a><section class="info l"><b>${r.p1.style}</b><span class="sg">${r.p1.sig}</span><p class="choice">${r.p1.move}</p></section><section class="info r"><b>${r.p2.style}</b><p class="choice">${STYLES[r.p2.id]}</p>${SIGNS[r.p2.id].slice(0, 1).map(s => `<p>${cap(s.see)}?<br>${s.answer}.</p>`).join('')}</section>
     <div class="bar"><i></i><span class="pic"></span><b>${r.arena.name}<small>${r.arena.place}</small></b><span role="status">Loading</span></div></section>
+    ${sign(r, this.fightUrl(r, '', r.q.get('upright') ? '' : '&upright=1'), this.selectUrl(r))}
     ${warning(r.arena, this.selectUrl(r), this.selectUrl(r, '/arena'))}
     <section class="halt" hidden><h2></h2><p></p><nav></nav></section>
     <section class="pause" hidden aria-label="Paused" role="dialog"><h2>Paused</h2><p class="rule">${r.parts.rule}</p><nav><a class="cell" data-nav data-act="resume" href="${this.fightUrl(r)}"><b>Resume</b></a><a class="cell" data-nav data-act="again" href="${this.fightUrl(r)}"><b>Start again</b></a>${r.arena.lights ? `<a class="cell" data-nav href="${this.fightUrl(r, '/lights')}"><b>Lights</b></a>` : ''}<a class="cell" data-nav href="/settings/sound?from=${encodeURIComponent(this.fightUrl(r, '/pause'))}"><b>Settings</b></a><a class="cell" data-nav href="${this.selectUrl(r)}"><b>Leave the fight</b></a></nav>
@@ -47,21 +53,21 @@ export class Ring extends Fight {
   }
   // the page's part of a new fight: always the same elements, so the strip never jumps
   start(r) {
-    const run = ++this.run; this.anew = false; this.r = r; this.live = false; this.release(); this.fingers = new Map(); this.victory = null; this.wish = false; this.done = false; this.paused = !!r.sub; this.waiting = false; this.frozen = false; this.wire()
+    const run = ++this.run; this.anew = false; this.r = r; this.live = false; this.release(); this.victory = null; this.wish = false; this.done = false; this.paused = !!r.sub; this.waiting = false; this.frozen = false; this.wire()
     if (this.old || MIND.WORDS !== WORDS) return this.halt(this.old || wrong(`the page knows ${WORDS} words of the fight, the minds ${MIND.WORDS ?? 75}`))
     if (!this.host.supported) return this.halt({ gpu: true })
     if (this.host.ready(this.cast(r))) return this.begin()
     this.set('card'); this.lights(true); this.count(); Promise.all([this.want(r), Promise.race([this.sound.ready, new Promise(ok => setTimeout(ok, 9000))])]).then(() => { if (run === this.run && this.r) this.begin() }, e => { if (run === this.run && this.r) this.halt(e) })
   }
   // the elements of the page answer to this fight
-  wire() { const t = $('.touch'); for (const n of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) t.addEventListener(n, e => this.finger(e)); $('[data-act=again]').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); this.again() }) }
+  wire() { $('[data-act=again]').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); this.again() }) }
   // Out of the pause into Settings and back: the fight stands still behind them and is still there afterwards. from: the address Settings lead back to
   keeps(from) { return !!this.r && this.live && this.phase === 'fight' && !this.g[2] && from === this.fightUrl(this.r, '/pause') }
-  back(r) { this.r = r; this.fingers = new Map(); this.told = ''; this.shownWord = undefined; this.wire(); $('[data-act=resume] b').textContent = this.unplayed ? 'Start' : 'Resume'; $('[data-act=again]').hidden = this.unplayed; this.hud(); this.host.retier() } // new elements for the same fight; another picture quality takes effect now
+  back(r) { this.r = r; this.told = ''; this.shownWord = undefined; this.wire(); $('[data-act=resume] b').textContent = this.unplayed ? 'Start' : 'Resume'; $('[data-act=again]').hidden = this.unplayed; this.hud(); this.host.retier() } // new elements for the same fight; another picture quality takes effect now
   // picture and sound of one fight
   want(r) { const c = this.cast(r); this.sound.want({ p1: r.p1, p2: r.p2, arena: c.arena }); return this.host.want(c) }
   again() { this.anew = true; this.resume(this.fightUrl(this.r)) }
-  count() { const e = $('.card'); if (!e) return; const p = Math.round(this.host.progress() * 100); if (p !== this.shown) { this.shown = p; $('i', e).style.transform = `scaleX(${p / 100})`; $('[role=status]', e).textContent = `Loading ${p} %` } }
+  count() { const e = $('.card'); if (!e) return; const p = Math.round(this.host.progress() * 100); if (p !== this.shown) { this.shown = p; $('i', e).style.transform = `scaleX(${p / 100})`; for (const t of [$('[role=status]', e), $('.turn .load')]) t.textContent = `Loading ${p} %` } }
   // The notice about flashing light. Before a fight nothing moves until the player has chosen.
   ask(on) {
     const e = $('.ask'); if (!e) return; e.hidden = !on || this.phase === 'stop'
@@ -93,7 +99,6 @@ export class Ring extends Fight {
   /* input: base class; the engine keeps the last tap until its next tick */
   key(e, r) { if (bitOf(e.code)) this.dev = 'keys'; if (this.phase === 'ko') { if (!e.repeat) this.hurry(); e.preventDefault(); return true } if (this.phase !== 'fight') return false; return super.key(e, r) }
   pad(k) { if (k) this.dev = 'pad'; if (this.phase === 'ko') { if (k & ~this.padKeys) this.hurry(); this.padKeys = k; return } super.pad(k) }
-  finger(e) { this.dev = 'touch'; super.finger(e) }
   skip() { if (this.phase === 'fight' && this.delay > 51) { this.host.E.resume(this.g, 51, 0); this.delay = 51 } }
 
   /* one engine tick, called by the engine */
@@ -128,13 +133,13 @@ export class Ring extends Fight {
   style() { const e = $('.tell'); if (!e || !this.prefs.hints) return; e.hidden = false; e.className = 'tell style'; $('b', e).textContent = this.r.p2.name; $('span', e).textContent = STYLES[this.r.p2.id]; this.told = 'style' }
 
   /* one picture */
-  frame(dt) { guard(() => this.picture(dt)); const [w, h] = this.size(); guard(() => this.sound.frame(dt, w / h, !!(this.paused || this.frozen || this.host.state === 'loading'), this.live && this.host.E)) } // the sound has its turn even if the picture failed
+  frame(dt) { guard(() => this.picture(dt)); const [w, h] = this.size(); guard(() => this.sound.frame(dt, w / h, !!(this.paused || this.frozen || this.held || this.host.state === 'loading'), this.live && this.host.E)) } // the sound has its turn even if the picture failed
   picture(dt) {
     const h = this.host, E = h.E; if (this.phase === 'card') return this.count(); if (!this.live || !E?.m || E.dead || h.state !== 'ready') return
-    const still = this.paused || this.frozen, music = this.host.track;
+    const still = this.paused || this.frozen || this.held, music = this.host.track;
     if (music) { music.level(this.prefs.muted ? 0 : .35 * (this.prefs.master / VOLUMES.master * this.prefs.music / VOLUMES.music) ** 2); if (music.paused !== !!still) music.pause(!!still); if (this.g[2]) music.call('ko'); else if (this.g[0] && this.g[0] <= 600) music.call('last'); E.m._kb_show(...music.tick(dt)) }
     if (still !== this.still) { this.still = still; E.m._kb_pause(still ? 1 : 0) }
-    E.m._kb_input(this.keys | this.touch | this.padKeys, this.tap); this.tap = 0; this.ms += dt * 1000; E.m._kb_frame(this.ms); const was = this.delay; this.delay = E.m._kb_clock(0)
+    this.touch = this.glass.read(); E.m._kb_input(this.keys | this.touch | this.padKeys, this.tap); this.tap = 0; this.ms += dt * 1000; E.m._kb_frame(this.ms); const was = this.delay; this.delay = E.m._kb_clock(0)
     if (this.delay > 60 && !this.told) this.style(); if (this.delay <= 14 && this.told === 'style') this.hide()
     this.hud(); this.lettering(was); if (this.phase === 'ko' && !still) this.close(dt)
   }

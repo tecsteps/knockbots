@@ -24,8 +24,6 @@ export class Fight {
     return `<h1 class="sr">${r.p1.name} against ${r.p2.name}</h1><div class="bug" role="group" aria-label="Score">${side(r.p1, 'a', 'You')}<div class="clock" role="timer">90</div>${side(r.p2, 'b', 'CPU')}</div>
     <div class="note a"></div><div class="note b"></div><p class="sr" aria-live="polite" id="say"></p>
     <a class="pauseBtn" href="${this.fightUrl(r, '/pause')}" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14"/></svg></a>
-    <div class="touch"><div class="dpad"><button data-key="4" aria-label="Jump"><svg viewBox="0 0 20 20"><path d="m4 13 6-7 6 7"/></svg></button><button data-key="1" aria-label="Left"><svg viewBox="0 0 20 20"><path d="m13 4-7 6 7 6"/></svg></button><button data-key="2" aria-label="Right"><svg viewBox="0 0 20 20"><path d="m7 4 7 6-7 6"/></svg></button><button data-key="8" aria-label="Duck"><svg viewBox="0 0 20 20"><path d="m4 7 6 7 6-7"/></svg></button></div>
-    <div class="acts"><button data-key="256">Special</button><button data-key="64">Throw</button><button data-key="128">Guard</button><button data-key="16">Jab</button><button data-key="32">Kick</button></div></div>
     <section class="pause" hidden aria-label="Paused" role="dialog"><h2>Paused</h2><nav><a class="cell" data-nav href="${this.fightUrl(r)}"><b>Resume</b></a><a class="cell" data-nav data-act="again" href="${this.fightUrl(r)}"><b>Start again</b></a><a class="cell" data-nav href="/solo/${r.p1.id}/vs/${r.p2.id}?arena=${r.arena.id}&level=${r.level.id}"><b>Leave the fight</b></a></nav>
     <dl>${MOVES.map(m => `<div><dt>${m.id === 'signature' ? r.p1.sig : m.name}</dt><dd class="k" data-keys="${m.keys}"></dd><dd class="tch">${m.touch}</dd></div>`).join('')}</dl></section>`
   }
@@ -34,7 +32,7 @@ export class Fight {
     this.live = true; this.paused = this.frozen = false; this.acc = 0; this.delay = 112; this.age = 100; this.event = 0; this.said = {}; this.want = 0; this.reach = new Reach(); this.koWait = 0; this.loss = [150, 150]; this.lossHold = [0, 0]; this.zoom = 3.92; this.focus = 0; this.prev = [this.snap(0), this.snap(1)]; this.now = [this.snap(0), this.snap(1)]; this.keys = this.tap = this.touch = 0; this.over = false; this.callT = [0, 0]; this.sparks ??= this.makeSparks()
     const st = this.stage; st.mood('neon'); this.slots = [r.p1, r.p2].map((f, i) => ({ slot: 'ab'[i], bot: st.get(i, i, f.ready), s: f.ready ? 1 : f.h / 1.98, z: 0, yaw: 0 })); this.d = [{ clip: '', idle: 0, phase: 0 }, { clip: '', idle: 40, phase: 0 }]
     st.cast(this.slots); for (const s of this.slots) s.bot.setLost([]); this.slots.forEach((s, i) => { s.turn = s.bot.turn ??= new Turn(s.bot); s.turn.style([r.p1, r.p2][i].id); s.turn.reset(); s.leap = s.bot.leap ??= new Leap(s.bot, s.turn); s.leap.reset() }); st.openArena(seam, time)
-    this.first = true; const t = $('.touch'); if (t) for (const n of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) t.addEventListener(n, e => this.finger(e)); this.fingers = new Map()
+    this.first = true
     $('[data-act=again]').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); this.live = false; this.go(this.fightUrl(this.r)) }); this.hud()
   }
   stop() { this.live = false; for (const s of this.slots || []) s.leap?.still(), s.turn?.undo(), s.leap?.undo(); for (const b of [this.stage.volt, ...this.stage.dummy]) b?.setLost([]); /* menus show whole robots */ this.stage.word.visible = false; if (this.sparks) this.sparks.visible = false; this.stage.flash.intensity = 0; this.stage.shutArena(); this.stage.time = 0 }
@@ -45,10 +43,7 @@ export class Fight {
   skip() { if (this.delay > 30) this.delay = 30 }
   up(e) { const k = bitOf(e.code); if (k) this.keys &= ~k }
   pad(k) { this.tap |= k & ~this.padKeys; if (k >= 16) this.skip(); this.padKeys = k }
-  release() { this.keys = this.tap = this.touch = this.padKeys = 0; this.fingers?.clear() }
-  finger(e) { e.preventDefault(); const t = $('.touch'); if (e.type === 'pointerdown') { t.setPointerCapture(e.pointerId); this.skip() } else if (!this.fingers.has(e.pointerId)) return
-    if (e.type === 'pointerup' || e.type === 'pointercancel') this.fingers.delete(e.pointerId); else { const o = document.elementFromPoint(e.clientX, e.clientY); let k = +o?.closest('[data-key]')?.dataset.key || 0; const d = $('.dpad').getBoundingClientRect(), x = (e.clientX - d.left) / d.width - .5, y = (e.clientY - d.top) / d.height - .5; if (Math.abs(x) < .62 && Math.abs(y) < .62) k = (x < -.13 ? 1 : x > .13 ? 2 : 0) | (y < -.13 ? 4 : y > .13 ? 8 : 0); this.fingers.set(e.pointerId, k) }
-    const was = this.touch; this.touch = [...this.fingers.values()].reduce((a, b) => a | b, 0); this.tap |= this.touch & ~was; for (const b of t.querySelectorAll('button')) b.classList.toggle('on', !!(this.touch & b.dataset.key)) }
+  release() { this.keys = this.tap = this.touch = this.padKeys = 0 }
   /* one engine tick */
   step() {
     const g = this.g, p = this.p; for (const d of this.d) d.idle++
@@ -133,6 +128,6 @@ export class Fight {
       const text = off ? f.sig + ' lost' : me && this.reach?.left ? 'Too far away' : b[4] === 16 ? f.sig : g[61 + i] >= 32 ? strained(f) : g[65 + i] > 0 ? 'Slowed' : cd > 0 ? f.sig : me && far && innerWidth > 600 ? closer(f) : f.sig
       const next = me && !off && !this.reach?.left && this.prefs?.hints !== false && this.steps, more = next && next.strip(this), z = $('.sig', e), t = z.lastChild, max = this['cd' + i] = Math.max(this['cd' + i] || 1, cd, 1); if (!cd) this['cd' + i] = 1; const html = more || text + (me && !cd && !off ? ' ' + cap(256, this.dev) + (next && !far ? next.ready(this) : '') : cd > 0 ? ` <b>${s}</b>` : ''); if (t.dataset.h !== html) { t.dataset.h = html; t.innerHTML = html }
       z.firstChild.style.transform = `scaleX(${off ? 0 : 1 - cd / max})`; z.classList.toggle('ready', !off && !cd && !(me && far)); z.classList.toggle('off', off); z.classList.toggle('fire', b[4] === 16)
-      if (me) { const sp = $('.acts [data-key="256"]'); if (sp) { const cue = next ? next.cues(this) : 0, how = cue & 256 ? next.list[0].how : ''; for (const x of $$('.touch button')) x.classList.toggle('cue', !!(cue & x.dataset.key)); sp.textContent = how || (off ? 'Off' : cd ? s + ' s' : 'Special'); sp.classList.toggle('dim', !(cue & 256) && (off || cd > 0)) } } })
+      if (me) { const sp = $('.acts [data-key="256"]'); if (sp) { const cue = next ? next.cues(this) : 0, how = cue & 256 ? next.list[0].how : ''; for (const x of $$('.touch [data-key]')) x.classList.toggle('cue', !!(cue & x.dataset.key)); const word = how || (off ? 'Off' : cd ? s + ' s' : 'Special'); if (sp.textContent !== word) sp.textContent = word; sp.classList.toggle('dim', !(cue & 256) && (off || cd > 0)); sp.classList.toggle('full', !off && !cd); sp.style.setProperty('--full', off ? 0 : (1 - cd / max).toFixed(2)) } } })
   }
 }
