@@ -438,6 +438,19 @@
   }
  },
  "lines": {
+  "set_up_1": {"dry": 1},
+  "set_loud_1": {"dry": 1},
+  "set_down_1": {"dry": 1},
+  "set_vup_2": {"dry": 1},
+  "set_max_2": {"dry": 1},
+  "set_sure_2": {"dry": 1},
+  "set_vup_3": {"dry": 1},
+  "set_vdown_3": {"dry": 1},
+  "set_foff_1": {"dry": 1},
+  "set_sea_1": {"dry": 1},
+  "set_hon_1": {"dry": 1},
+  "set_tabc_2": {"dry": 1},
+  "set_mdown_3": {"dry": 1},
   "wait_2": {
    "vent": null
   },

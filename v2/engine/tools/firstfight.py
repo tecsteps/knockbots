@@ -38,7 +38,8 @@ pack = lambda n: mix['packs'][n]['opus']['bytes'] if n in mix['packs'] else 0
 
 page = some(f'{V2}/ui/app/*.*', *(f'{V2}/ui/app/{d}/**' for d in ('alive', 'dojo', 'ring', 'fonts')), f'{V2}/ui/app/lib/build/three.*.js', f'{V2}/ai/*.js', f'{V2}/audio/runtime/*.js', f'{V2}/audio/mix/dist/content.json', f'{V2}/audio/voice/clips/*.json')
 engine = some(f'{V2}/engine/web/*.js', f'{V2}/engine/web/gen/*.*', f'{A}/detail.ktx2', f'{A}/fighters/clips/shared.kba', f'{A}/fighters/clips/victory.txt') + pack('core') + pack('ui')
-voices = max((some(f'{V2}/audio/voice/clips/{r}_*') for r in robots), default=0)      # at most the lines of both
+crew = json.load(open(f'{V2}/audio/voice/clips/crew.json')); spoken = {l['id'] for l in crew['lines'] if l['group'] == 'fight'}      # a fight never loads the lines of the choice page and the practice room
+voices = max((some(*(f"{V2}/audio/voice/clips/{c['file']}" for c in crew['clips'] if c['id'] in spoken and c['id'].startswith(r + '_'))) for r in robots), default=0)      # at most the lines of both
 
 
 def robot(r):

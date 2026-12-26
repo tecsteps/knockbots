@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'
 import { Mind } from '../mind.js'; import { RULES, CHANCE, JOKE } from '../keys.js'; import { DOC, seeded } from './tools.mjs'
 // recorded or not: every written line counts as a clip of its longest allowed length
-const LINES = DOC.lines.filter(l => l.group === 'keys'), HELLO = DOC.lines.filter(l => l.id.startsWith('hello')), clip = l => ({ id: l.id, take: 1, file: l.id, lead: 0, length: l.max, seconds: l.max, beats: [0], level: '' })
+const LINES = DOC.lines.filter(l => l.group === 'keys' && l.cue.event === 'keys'), HELLO = DOC.lines.filter(l => l.id.startsWith('hello')), clip = l => ({ id: l.id, take: 1, file: l.id, lead: 0, length: l.max, seconds: l.max, beats: [0], level: '' })
 const visit = (seed, events, { quiet = false, memory, until = 60 } = {}) => { // events: [t, name, key, many]
   const said = [], cut = [], m = new Mind({ script: { lines: [...LINES, ...HELLO], clips: [...LINES, ...HELLO].map(clip) }, random: typeof seed === 'function' ? seed : seeded(seed), memory, act: (what, d) => { if (what === 'say') said.push(d.item); if (what === 'cut') cut.push(d.item) } }); m.quiet = quiet; m.event('room', { name: 'desk' }, 0)
   let i = 0; for (let t = .5; t < until; t += 1 / 60) { while (events[i]?.[0] <= t) { const [, name, key = '', many] = events[i++]; m.event('keys', { name, key, many }, t) } m.tick(t) } return { said: said.filter(x => x.on), all: said, cut, m } }
@@ -17,3 +17,7 @@ test('keys: silent when muted; what was heard last time is rarer; the greeting w
 // as on the page: the gesture starts right after the event and breaks off his waiting; that must not take the line with it
 test('keys: the line survives the gesture that interrupts his waiting', () => { for (const k of ['V', 'change']) { let n = 0; for (let s = 1; s <= 100; s++) { const said = [], m = new Mind({ script: { lines: LINES, clips: LINES.map(clip) }, random: seeded(s), act: (w, d) => { if (w === 'say') said.push(d.item) } }); m.quiet = false; m.event('room', { name: 'desk' }, 0); m.event('bit', { name: 'keys.wait' }, .5); m.tick(1)
   m.event('keys', { name: k }, 1); m.event('bitEnd', { name: 'keys.wait', interrupted: true }, 1); m.event('bit', { name: k === 'V' ? 'keys.dance.disco' : 'keys.nod' }, 1); for (let t = 1; t < 3; t += 1 / 60) m.tick(t); n += said.some(i => i.on) } if (k === 'V') assert.equal(n, 100); else assert.ok(n > 60, String(n)) } })
+const LEFT = ['set_max_1']      // asked for, but no take was good enough: the page says one of its other lines
+test('settings: every line made for the settings page is asked for there, with the same words, and every line asked for by such an id exists or is on the list of the missing', async () => {
+  const { WORDS } = await import('../../../../ui/app/setfun/words.js'), asked = new Map(Object.values(WORDS).flat().filter(l => l[0].startsWith('set_'))), made = DOC.lines.filter(l => l.cue.event === 'settings')
+  assert.deepEqual(made.map(l => l.id).sort(), [...asked.keys()].filter(id => !LEFT.includes(id)).sort()); for (const l of made) { assert.equal(l.group, 'keys'); assert.equal(l.text, asked.get(l.id)) } })

@@ -9,7 +9,7 @@
   record.py hear   [id ...]              words and times of all takes (second model)
   record.py finish [--all] [id ...]      choose, cut to the script, give it his body -> KB_VOICE_HOME/final/<id>.<take>.wav
   record.py check  [id ...]              what is heard in the finished files, also through a phone speaker
-  record.py ship                         Opus in WebM and manifest.json -> clips/
+  record.py ship   [id ...]              Opus in WebM and manifest.json -> clips/; with ids only these are made, all others stay as they are
 
 Choices made by ear are in takes/volt/choice.json: for every part [seed, number] of its takes, best first. ship keeps the chosen takes in takes/volt/, so that finish and ship work without any speech model."""
 import argparse, json, os, re, shutil, subprocess, sys
@@ -58,6 +58,8 @@ def hear(ids):
 def candidates(id, k): return [(sd, i) for sd in takes(id, k) for i in range(len(np.load(path(id, k, sd))['ok']))]
 def lay(id, k, take, S, W, most=None):
     s = S[id]; p = s['parts'][k]; l = LINES[id]; w = W['.'.join(map(str, (id, k, *take)))]['words']; x = resample_poly(audio(id, k, *take), 2, 1); beats = l.get('beats') if len(s['parts']) == 1 else None
+    if C['lines'].get(id, {}).get('dry') and w:               # the actor drew breath loudly before he began: only his first consonant stays
+        t, f = V.pitch(x); on = np.convolve(f > 0, np.ones(5), 'valid') == 5; x = x.copy(); c = t[np.argmax(on)] - (.05 if re.match('[^a-z]*[aeioulmnrwydgbj]', p['say'].lower()) else .24); x[:max(0, int(c * SR))] = 0; w = [[w[0][0], max(w[0][1], min(c, w[0][2] - .05)), w[0][2]]] + w[1:]
     beats = beats if beats and len(beats) == len(p['n']) else None; said = len(X.norm(p['say'])); nw = len(w)
     n = p['n'] if len(p['n']) < 2 or nw == said else [max(1, round(q * nw / said)) for q in p['n']]; most = most or l['max'] - .02; best = None
     for soft in (1., .7, .45, .2):                          # soft pauses give way first, his words last
@@ -147,17 +149,20 @@ def keep():
     """the takes that were chosen go into the repository, so that everything after the actor can be done again anywhere"""
     S = script(); pick = load(KEEP + '/choice.json', {}); W = {**load(KEEP + '/words.json', {}), **load(TK + '/words.json', {})}; N = {}; P = {}
     for id in S:
+        if id not in pick: print('not recorded yet:', id); continue
         P[id] = [q[:LINES[id].get('takes', 1)] for q in pick[id]]
         for k, q in enumerate(P[id]):
             for t in q: N['.'.join(map(str, (id, k, *t)))] = W['.'.join(map(str, (id, k, *t)))]; os.path.exists(kept(id, k, *t)) or sf.write(kept(id, k, *t), np.load(path(id, k, t[0]))[f'a{t[1]}'], 24000, subtype='PCM_16')
     for f in os.listdir(KEEP):
         if f.endswith('.flac') and f[:-5] not in N: os.remove(f'{KEEP}/{f}')
     J = lambda f, d: open(f'{KEEP}/{f}', 'w').write('{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v)}' for k, v in d.items()) + '\n}\n'); J('choice.json', P); J('words.json', N); print(len(N), 'takes kept')
-def ship(limit=510_000):
+def ship(ids=(), limit=510_000):
     """clips/<id>.<take>.webm and clips/manifest.json. What can happen in the first half minute is marked load: first, together below 600 KB"""
-    O = HOME + '/final'; D = HERE + '/clips'; os.makedirs(D, exist_ok=True); M, bad = [], []
+    O = HOME + '/final'; D = HERE + '/clips'; os.makedirs(D, exist_ok=True); M, bad = [], []; old = {(m['id'], m['take']): m for m in load(D + '/manifest.json', dict(clips=[]))['clips']} if ids else {}
     for id, l in LINES.items():
         for t in range(1, l.get('takes', 1) + 1):
+            if ids and id not in ids and (id, t) not in old: continue
+            if (id, t) in old and id not in ids: M.append({**old[id, t], 'load': old[id, t]['load'].replace('first', 'later')}); continue
             m = json.load(open(f'{O}/{id}.{t}.json')); f = f'{O}/ship.webm'; g = 0.
             for _ in range(5):                              # Opus moves the peaks a little: measured after decoding
                 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{O}/{id}.{t}.wav', '-af', f'volume={g}dB', '-map_metadata', '-1', '-fflags', '+bitexact', '-ac', '1', '-c:a', 'libopus', '-b:a', '48k', '-vbr', 'on', '-application', 'audio', f], check=True); x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ar', '48000', '-'], capture_output=True, check=True).stdout, np.float32).astype(float); tp = V.tp(x)
@@ -165,7 +170,7 @@ def ship(limit=510_000):
                 g -= tp + 1.7
             f = shutil.copy(f, f'{D}/.new'); os.replace(f, f := f'{D}/{id}.{t}.webm')       # in one step: the game may be running from this folder
             sub = re.sub(r'\s+', ' ', l['sub'] if 'sub' in l else re.sub(r'\[[^]]*\]', '', l['text'])).strip()
-            M.append(dict(id=id, take=t, file=f'{id}.{t}.webm', bytes=os.path.getsize(f), load=l['group'] if l['group'] in ('fight', 'practice', 'keys') else 'later', kind=l['kind'], lead=m['lead'], length=m['voice'], seconds=round(len(x) / SR, 3), beats=m['beats'], lufs=round(V.loud(x), 1), peak=round(tp, 1), sub=sub, words=m['words'], level=m['level'], **(dict(loop=True) if id == 'strain_fx' else {})))
+            M.append(dict(id=id, take=t, file=f'{id}.{t}.webm', bytes=os.path.getsize(f), load=l['group'] if l['group'] in ('fight', 'practice', 'keys', 'pick') else 'later', kind=l['kind'], lead=m['lead'], length=m['voice'], seconds=round(len(x) / SR, 3), beats=m['beats'], lufs=round(V.loud(x), 1), peak=round(tp, 1), sub=sub, words=m['words'], level=m['level'], **(dict(loop=True) if id == 'strain_fx' else {})))
             if m['voice'] > l['max'] + .025: bad.append((id, t, m['voice'], l['max']))
     used = 0
     for w in FIRST:
@@ -184,4 +189,4 @@ if __name__ == '__main__':
     elif a.cmd == 'hear': hear(a.ids)
     elif a.cmd == 'finish': finish(a.ids, a.all)
     elif a.cmd == 'check': check(a.ids)
-    elif a.cmd == 'ship': keep(); ship()
+    elif a.cmd == 'ship': keep(); ship(a.ids)

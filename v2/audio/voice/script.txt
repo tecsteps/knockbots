@@ -309,3 +309,71 @@ pow_wake_9 | covering | I heard everything. |0.45~| What did you say? | Sure of 
 pow_guard_1 | politeq | That one is private. | A hand over it. Good manners, final.
 pow_guard_2 | patient | We have talked about this. | A teacher, very patient.
 pow_guard_3 | smug | Ha! | One short bark of triumph.
+set_sure_1 | politeq | You are sure you want to do this? | Polite alarm, then quite calm: a waiter who asks twice. Stress on the word sure.
+set_up_1 | delighted | Oh. |0.3~| Louder. | A small surprise, then already pleased.
+set_loud_1 | delighted | Oh. |0.2~| Louder! //0.5// That is loud. | Almost shouted with joy. // Honestly impressed and smaller, quietly.
+set_back_1 | order | And that is why I am //0.4// Oh. | Bursts in far too loud, in the middle of a grand speech, as if he had never stopped. // A very small, embarrassed oh.
+set_down_1 | icy | Quieter. |0.5~| As you wish. | One word of report, then icy good manners. Quieter at the end.
+set_sure_2 | worried | Careful. |0.45~| That one is me. | A quick warning, pause, then confidential.
+set_new_1 | gentle | Good day. |0.2~| I am Volt. |0.5~| And you are? | A stranger at a reception. Warm, perfect manners.
+set_vdown_1 | wounded | I see. |0.5~| I see. | Twice the same words. The first understanding, the second hurt.
+set_loud_3 | plain | I can feel that in my bolts. | A technical report with awe in it.
+set_mzero_1 | covering | Nobody saw the leg. | Very quietly, sideways. He hopes it is true.
+set_back_2 | order | Hello! //0.4// Hello. | Far too loud, a cheerful shout. // Normal and a little embarrassed.
+set_down_2 | wounded | Was it something I said? | An honest question, small.
+set_vup_1 | smug | More of my voice. |0.5~| You have taste. | Pleased, pause, then a compliment that is really one for himself.
+set_up_2 | proud | More of everything. |0.5~| More of me. | Generous first, then he sees the advantage.
+set_low_1 | whisper | I can do quiet. |0.5~| Listen. | Low and proud. The last word is nearly breath.
+set_mup_1 | friendly | My knee likes this one. | A little report from below. Relaxed, on the beat.
+set_vmax_2 | order | This is my outdoor voice. | Huge and slow, across a valley, very clear.
+set_emax_1 | noble | Dinner is ready. | A butler after the gong. Dead calm.
+set_max_2 | order | What? |0.4~| I said: what? | Too loud, like someone with ringing ears. The same again, slower.
+set_sea_1 | hurt | Stop. |0.3~| Please. |0.45~| I just had oil. | Weak and seasick, every word costs him. Polite nevertheless.
+set_down_3 | offended | I was not shouting. |0.5~| I am built like this. | Defends himself mildly, pause, then explains.
+set_mmax_2 | delighted | I cannot stop. //0.4// Do not help me. | Happy panic. // Suddenly stern.
+set_son_2 | proud | All of it in writing. |0.5~| I checked. | Presents it like a certificate. Pause. A small dry statement.
+set_lfull_1 | smug | One sunglass. |0.5~| I only need one. | Very cool and short. Pause. Then he explains it kindly.
+set_soff_2 | patient | I was still reading that. | A reader who is disturbed. Mild.
+set_qlow_1 | worried | Where did everybody go? | Peers into fog. Honest little worry.
+set_qhigh_1 | proud | Every scratch. |0.55~| Not every scratch. | Proud first, then he takes it back, smaller.
+set_new_2 | proud | Have we met? |0.5~| You would remember. | Friendly doubt, pause, then complete certainty.
+set_con_1 | gentle | Slowly. |0.55~| I have all day. | Very slow. He enjoys it.
+set_new_4 | gentle | Good day. |0.2~| I am Volt. //0.5// Why are you laughing? | A stranger at a reception, warm, perfect manners. // Slow suspicion.
+set_vup_2 | delighted | Oh. |0.2~| Louder. //0.45// You want the details. | Surprise, then joy. // Confidential, close and low.
+set_push_1 | covering | It moved by itself. |0.45~| They do that. | Too casual. The second half a hair too quick.
+set_back_3 | proud | Where was I? |0.5~| Everywhere. | Looks for the thread, pause, finds himself.
+set_mdown_1 | tender | Softer. |0.5~| A slow one, then. | Romantic. He is ready to dance with somebody.
+set_eup_2 | proud | That is good steel. |0.5~| Mine. | Judges like a craftsman. The last word with love.
+set_edown_1 | whisper | Like a cat. |0.5~| A heavy cat. | Tiptoe voice. Pause. Honest about his weight.
+set_vlow_1 | lonely | Now I sound like a cupboard. | Hollow and small. A plain complaint.
+set_ezero_2 | curious | Either I am broken, |0.3~| or I am velvet. | Two theories. He prefers the second.
+set_up_3 | plain | A little louder. |0.5~| I noticed. | A dry report.
+set_loud_2 | proud | Now the neighbours know me, too. | Good news about the neighbours.
+set_vdown_2 | wounded | You want less of this? |0.5~| Of this? | Hurt disbelief. The second question is smaller.
+set_max_3 | curious | My paint is moving. | Looks down at himself. Quiet wonder.
+set_low_2 | whisper | Come closer. |0.6~| Closer. | Lures the listener. The last word even softer.
+set_sure_3 | politeq | We can talk about this. |0.55~| For now. | A negotiator. A pause, then thoughtful.
+set_mup_2 | covering | Louder. |0.45~| My hips have a plan. | Pleased, then a secret about his hips.
+set_mmax_3 | offended | This is not dancing. |0.5~| This is maintenance. | Denies it with great dignity, slightly out of breath.
+set_eup_3 | smug | I sound expensive. | A connoisseur, with quiet joy.
+set_vup_3 | proud | Good. |0.35~| The back row missed a word. | An actor about his theatre.
+set_vdown_3 | offended | Fine. |0.5~| I will mumble beautifully. | Gives in too quickly, then with grandeur.
+set_mdown_2 | protective | The band is offended. |0.5~| I can tell. | Dry, looks round at a band that is not there.
+set_mdown_3 | offended | I was only getting warm. | Mild disappointment, with folded arms.
+set_edown_3 | whisper | Now I can sneak. | A whispered plan.
+set_qauto_1 | gentle | You let the machine decide. |0.5~| I like that. | Machine to machine. Warm.
+set_lsoft_1 | honest | Soft light. |0.45~| It is kind to all of us. | Soft and sincere. No joke in the voice.
+set_lsoft_2 | tender | There you are. | He sees a friend again. Warm.
+set_qlow_2 | caught | I look soft. |0.5~| Do not tell Ronin. | Alarmed, pause, a request between friends.
+set_qmed_1 | offended | Medium. |0.5~| I am a large. | Reads the label, then corrects it.
+set_hon_1 | protective | I will tell you what he is up to. |0.45~| He hates that. | Behind the hand. The second half with joy.
+set_hoff_1 | smug | No hints. |0.55~| I know something. | Closes the case, pause, cannot resist.
+set_hoff_2 | noble | My lips are sealed. |0.55~| I have none. | Solemn, then an honest detail, dry.
+set_coff_2 | friendly | My foot was asleep. |0.55~| Both of them. | Relieved, pause, a small confession.
+set_fon_1 | protective | They are counting me. | Suspicious and slightly worried.
+set_foff_1 | noble | Good. |0.45~| One does not count an artist. | Relief, then a rule of art.
+set_same_1 | plain | Back where it was. |0.5~| A nice trip. | A traveller is back home. Dry.
+set_tabs_1 | proud | Sound. |0.5~| My favourite part of me. | A list of his parts, and this one wins.
+set_tabp_1 | proud | Pictures of me, I hope. | Hope with a clear expectation.
+set_tabc_2 | curious | So this is where the fingers live. | He discovers a small village.
+set_small_1 | curious | Did the room shrink? |0.5~| Or did I grow? | Two theories, both serious.

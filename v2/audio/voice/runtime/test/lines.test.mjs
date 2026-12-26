@@ -37,10 +37,10 @@ const N = (t, scene, name) => [t, 'beatNow', { name, scene }], mad = t => [B(t, 
 }
 test('every line can really be heard', () => {
   const heard = new Set(), bad = []; for (const [k, e] of Object.entries(EVENTS)) for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) for (const memory of [{ sound: true }, { sound: true, seen: ['flex', 'shadow'], heard: ['stare_1', 'blinks_1', 'beaten_2', 'enough_1'] }]) for (const id of play(e, { seed, sure: true, memory }).heard) heard.add(id)
-  const rest = SCRIPT.lines.filter(l => !/fight|practice|keys|power/.test(l.group) && !heard.has(l.id)).map(l => l.id); for (const e of Object.values(EVENTS)) for (const id of rest) if (!heard.has(id) && play(e, { sure: true, only: [id] }).heard.includes(id)) heard.add(id) // two lines of one scene may be too close for both: then chance decides, and each has its evenings
+  const rest = SCRIPT.lines.filter(l => !/fight|practice|keys|power|pick/.test(l.group) && !heard.has(l.id)).map(l => l.id); for (const e of Object.values(EVENTS)) for (const id of rest) if (!heard.has(id) && play(e, { sure: true, only: [id] }).heard.includes(id)) heard.add(id) // two lines of one scene may be too close for both: then chance decides, and each has its evenings
   for (const [id, [e, o]] of Object.entries(RARE)) { let ok = false; for (let seed = 1; seed < 60 && !ok; seed++) { const p = play(e, { sure: true, seed, ...o }); ok = p.heard.includes(id) } if (!ok) bad.push(id); heard.add(id) }
   assert.deepEqual(bad, [], 'never heard in its own scene')
-  assert.deepEqual(DOC.lines.filter(l => !/fight|practice|keys|power/.test(l.group)).map(l => l.id).filter(i => !heard.has(i)), [])
+  assert.deepEqual(DOC.lines.filter(l => !/fight|practice|keys|power|pick/.test(l.group)).map(l => l.id).filter(i => !heard.has(i)), [])
 })
 
 test('a line without a recording is left out in the packed script and on the home screen', () => {

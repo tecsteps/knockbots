@@ -30,7 +30,7 @@ This is the draft "All machine" (`valves` in `voices.json`, heard in `casting/va
 | `words` | word, start, end in the file, for gestures on a word |
 | `level` | one digit (0 to 9) per 20 ms of the file, for lens and chest light |
 | `sub` | subtitle; empty for pure sounds |
-| `load` | `first`: load at once (together below 600 KB). `later`: stream afterwards. `fight`: only for fights |
+| `load` | `first`: load at once (together below 600 KB). `later`: stream afterwards. `fight`, `practice`, `keys`, `pick`: only there |
 | `loop` | only `strain_fx`: repeats after 4.8 s without a seam |
 
 The loudness is part of the acting: speech is at about -18 LUFS, whispers lie below and outbursts above. Do not normalise again.
@@ -68,24 +68,26 @@ Four lines ask something of the movement:
 | Group | Where | Rules |
 |---|---|---|
 | `practice` | `runtime/practice.js`, started by `ui/app/dojo/band.js` | about one event in eight, at least 14 s between two lines, never during a strike; a strike that comes first goes first |
-| `keys` | `runtime/keys.js` | loaded only when Settings > Controls opens |
+| `keys` | `runtime/keys.js` (ids `key_`) and `ui/app/setfun/say.js` (ids `set_`) | loaded only when the settings open; the game never sends the event `settings`, `say.js` takes the `set_` lines by their ids (`ui/app/setfun/words.js`) |
+| `pick` | `ui/app/pick/talk.js` | the choice page; each clip is loaded when it is about to be said |
 | `power` | `power()` in `runtime/mind.js` | cuts everything; while he is off nothing is said, whatever happens; no line twice in a visit |
 
 ## The other robots
 
-They speak only in fights, about a dozen short lines each. `crew/lines.json` holds the words, `crew/provenance.json` who spoke them: AI-generated speech, with tool, date and description. The speech gives only words and rhythm; `crew/crew.py` and `crew/crew.json` turn it into nine different machines, none of them with Volt's chain. Onyx has no words, only fire, plate and claws (`crew/onyx.py`).
+They speak in fights, on the choice page (group `pick`) and in the practice room (group `practice`), a few short lines each. A fight loads only the lines of group `fight`. `crew/lines.json` holds the words, `crew/provenance.json` who spoke them: AI-generated speech, with tool, date and description. The speech gives only words and rhythm; `crew/crew.py` and `crew/crew.json` turn it into nine different machines, none of them with Volt's chain. Onyx has no words, only fire, plate and claws (`crew/onyx.py`).
 
 ```
-python crew/make.py OUT brass          cuts the take into lines, gives them his machine (every robot but onyx)
+python crew/make.py OUT brass          cuts his takes into lines, gives them his machine (every robot but onyx)
 python crew/onyx.py OUT/onyx
-python crew/ship.py OUT                clips/<robot>_<line>.webm and clips/crew.json, for all robots found in OUT
+python crew/ship.py OUT                clips/<robot>_<line>.webm and clips/crew.json; lines that are not in OUT keep their clips
+python level.py                        one loudness for all spoken lines (also after record.py ship)
 ```
 
 `runtime/fight.js` decides for both corners together: at most three lines in a fight, 12 s apart, never two at once, never over the K.O. A line with `vs` is only for that opponent, one with `move` only for that victory move.
 
 ## Changing lines
 
-Keep the ids; audio files are named after them. `takes` says how many versions a sound needs. A new line has to replace a weaker one: 200 for the home screen and 10 for fights is the limit (it was 180 before the ten newer scenes).
+Keep the ids; audio files are named after them. `takes` says how many versions a sound needs. A new line has to replace a weaker one: 200 for the home screen and 10 for fights is the limit (it was 180 before the ten newer scenes); the settings, the choice page and the practice room have their own lines.
 
 | File | What it does |
 |---|---|
@@ -104,7 +106,7 @@ uv run --script record.py hear stomp_1            # words and times
 # put the best [seed, number] first in takes/volt/choice.json
 uv run --script record.py finish stomp_1
 uv run --script record.py check stomp_1           # is every word understood, also on a phone?
-uv run --script record.py ship                    # needs ffmpeg
+uv run --script record.py ship stomp_1            # needs ffmpeg; without ids: everything
 ```
 
 `finish` without ids and `ship` rebuild everything from `takes/volt/`; no speech model is needed for that. Then `node runtime/pack.mjs`.

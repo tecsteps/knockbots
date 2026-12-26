@@ -5,7 +5,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)), voice = path.join(her
 export const LOUD = -18, even = lufs => +Math.max(-3, Math.min(7, LOUD - lufs)).toFixed(1) // dB that bring a line to the common loudness, also the tender ones (bus.js)
 export function script() {
   const doc = json('lines.json'), man = json('clips/manifest.json'), have = new Set(man.clips.map(c => c.id)), known = new Set(doc.lines.map(l => l.id)) // only what is written and recorded: a new line waits for its clip
-  const lines = doc.lines.filter(l => have.has(l.id)).map(({ id, group, kind, bit, cue, part, needs, chance, again, pair, cutBy }) => ({ id, group, kind, bit, cue, part, needs, chance, again, pair, cutBy }))
+  const lines = doc.lines.filter(l => have.has(l.id)).map(({ id, group, kind, bit, cue, part, needs, chance, again, pair, cutBy, vs }) => ({ id, group, kind, bit, cue, part, needs, chance, again, pair, cutBy, vs }))
   const clips = man.clips.filter(c => known.has(c.id)).map(({ id, take, file, load, lead, length, seconds, beats, words, level, sub, loop, kind, lufs, fit }) => ({ id, take, file, load, lead, length, seconds, fit: fit ?? (kind === 'line' ? even(lufs) : undefined), beats, words: words?.length ? words : undefined, level, sub, loop }))
   return { format: 1, levelHz: man.level_hz, lines, clips }
 }
