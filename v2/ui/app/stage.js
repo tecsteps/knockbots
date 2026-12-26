@@ -91,7 +91,7 @@ export class Stage {
     this.dotTex = new THREE.CanvasTexture(c)
   }
   async load(progress) {
-    const got = {}, TOTAL = 8399476 + 1461756 // volt.glb, moves.glb
+    const got = {}, TOTAL = 8399476 + 1481080 // volt.glb, moves.glb
     const file = async u => { const r = await fetch(u); if (!r.ok) throw Error(u + ' ' + r.status); const parts = [], rd = r.body.getReader(); let n = 0
       for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; got[u] = n; progress(Math.min(.98, Object.values(got).reduce((x, y) => x + y, 0) / TOTAL)) } return new Blob(parts) }
     const L = this.prep(), glb = async u => L.parseAsync(await (await file(u)).arrayBuffer(), '')

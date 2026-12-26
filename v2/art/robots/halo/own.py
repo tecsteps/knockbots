@@ -351,6 +351,22 @@ for n_ in list(K.CLIPS):
         K.CLIPS[n_] = fist(K.CLIPS[n_])
 
 
+# the air punch comes from high up on her wings: with the shared legs her front boot is beside the other one's helmet before the fist is. She folds both under her
+def folded(fn):
+    def make():
+        c = fn()
+        for s, keys in (('L', ((6, .39, .05, -.36, 22), (11, .02, .06, -.40, 74), (15, -.10, .06, -.44, 84), (20, .04, .05, -.54, 48))), ('R', ((6, -.36, .04, -.53, 90), (11, -.36, .05, -.45, 96), (15, -.38, .06, -.46, 92), (20, -.32, .05, -.58, 62)))):
+            c.leg[s] = [q for q in c.leg[s] if not 3 < q[0] < 22]
+            for q in keys:
+                c.legkey(s, *q)
+        return c
+    return make
+
+
+for s_ in 'LR':
+    K.CLIPS['airjab_' + s_] = folded(K.CLIPS['airjab_' + s_])
+
+
 # her porcelain soles grip: with the shared friction a leg shoots away under her while she sinks
 LIGHT = "{{'': {}, 'thigh': .010, 'shin': .010}}"                                   # the failed restarts jerk through arms and chest, not through her light legs
 for n_, kicks_ in (('ko', (('39', '.13'), ('50.6', '.09'))), ('ko_floor', ()), ('ko_floor_over', ()), ('ko_air', (('50', '.12'),))):

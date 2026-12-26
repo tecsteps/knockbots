@@ -281,23 +281,25 @@ def _walk(name, d):
     c = Clip(name, n, lambda f: v * f, loop=True, start=False, end=False, cells=12, track=True, note='loop, root ' + f'{v:+.3f} m per frame', speed=abs(v))
     w = {'L': .095, 'R': -.105}
     a0, a1 = (.40, -.34) if d > 0 else (-.40, .30)          # touch down, lift off, root-relative
+    up, roll = S.STYLE.get('swing', (1.35, 1.5) if S.BODY == 'volt' else (1, 1))      # how high the swinging boot comes, how far it rolls from heel to toe
+    wide = .75 if up > 1 else 0          # the higher boot passes the standing leg a little further out
     for s, ph in (('L', 0), ('R', 13)):
         yaw = -8 if s == 'L' else -34
 
         def key(f, x, z, pit, m=''):
             g = f % n
-            c.foot[s].append((g, (x + v * g, w[s], z, yaw, pit, 0), m))
+            c.foot[s].append((g, (x + v * g, w[s] * (1 + wide * (z > SOLE + .05)), z, yaw, pit, 0), m))
         plant = lambda t: a0 - v * t                         # root-relative x of a fixed point
         if d > 0:
-            key(ph, a0, SOLE, -14, 'hit'); key(ph + 2.5, plant(2.5), SOLE, 0); key(ph + 9, plant(9), SOLE, 8)
+            key(ph, a0, SOLE, -14 * roll, 'hit'); key(ph + 2.5, plant(2.5), SOLE, 0); key(ph + 9, plant(9), SOLE, 8)
             key(ph + 13, plant(13), SOLE, 38, 'go')
-            key(ph + 16.5, ease(plant(13), a0, .16), SOLE + .085, 48); key(ph + 20.5, ease(plant(13), a0, .62), SOLE + .10, 14)
-            key(ph + 24, a0 + .02, SOLE + .04, -14)
+            key(ph + 16.5, ease(plant(13), a0, .16), SOLE + .085 * up, 48 + 12 * (roll - 1)); key(ph + 20.5, ease(plant(13), a0, .62), SOLE + .10 * up, 14 - 14 * (roll - 1))
+            key(ph + 24, a0 + .02, SOLE + .04 * up, -14 * roll)
         else:
             key(ph, a0, SOLE, 30, 'hit'); key(ph + 3, plant(3), SOLE, 8); key(ph + 9, plant(9), SOLE, 0)
             key(ph + 13, plant(13), SOLE, -10, 'go')
-            key(ph + 16.5, ease(plant(13), a0, .2), SOLE + .055, 6); key(ph + 20.5, ease(plant(13), a0, .66), SOLE + .07, 26)
-            key(ph + 24, a0 - .01, SOLE + .03, 32)
+            key(ph + 16.5, ease(plant(13), a0, .2), SOLE + .055 * up ** 1.3, 6 - 10 * (roll - 1)); key(ph + 20.5, ease(plant(13), a0, .66), SOLE + .07 * up ** 1.3, 26 + 10 * (roll - 1))
+            key(ph + 24, a0 - .01, SOLE + .03 * up ** 1.3, 32 + 8 * (roll - 1))
         c.foot[s].sort(key=lambda k: k[0])
         c.events += [(ph % n, f'step_{s}', .6)]
     lean = 8 if d > 0 else -7
@@ -524,8 +526,9 @@ def boot_R(dist=1.89):
     """Thrust kick with the rear leg. The frame drops onto the lead leg and coils, the
     lead boot stamps in and turns out, the folded knee is pulled up in front of the
     chest, then the pelvis rolls through and drives the sole into the target. The
-    trunk pays for it by falling back. The leg re-chambers, the boot drops behind and
-    the whole mass is caught in the knees."""
+    trunk pays for it by falling back. The knee folds first, then the boot reaches
+    back past the standing one and catches him while the hips sink; the lead boot follows into the
+    stance. One catch, no shuffle: the boots never stand side by side."""
     c = Clip('boot_R', 36, 'boot', marks=[12], active=(12, 17), dist=dist, react='hit_heavy', stun=19, cx=.55, cells=12, zoom=.95)
     x = min(dist, 1.89) - .23; q = (x - .91) / .75; z = S.STYLE.get('boot_z', 1.42); lg = S.STYLE.get('lunge', 0); cs = lambda a, b, cc: (a, b, cc, 1)
     hx = ease(.12, .755, q) + lg
@@ -535,30 +538,31 @@ def boot_R(dist=1.89):
     c.k(12, hip=(hx, .07, -.040), pel=(38, -30, -12), chest=(14, -22, -8), head=(-2, 0, -4), m='hit')
     c.k(14, hip=(hx + .035, .07, -.030), pel=(46, -34, -13), chest=(22, -31, -10), head=(-2, 2, -4))
     c.k(17.5, hip=(hx - .02, .06, -.055), pel=(34, -22, -9), chest=(12, -18, -7), head=(-4, 8, -3))
-    c.k(20.5, hip=(hx * .66, .03, -.13), pel=(2, 0, -4), chest=(-8, 8, -2), head=(-6, 10, 0))
-    c.k(25.4, hip=(hx * .16, .0, -.250), pel=(-36, 12, 1), chest=(-36, 26, 1), head=(-8, 8, 0))
-    c.settle(27.5, 1.3, 7)
+    c.k(20.5, hip=(hx * .84, .045, -.085), pel=(12, -10, -6), chest=(-2, -2, -4), head=(-6, 10, -1))
+    c.k(25, hip=(hx * .43, .01, -.235), pel=(-18, 12, 0), chest=(-22, 26, 1), head=(-8, 8, 0))
+    c.k(28.6, hip=(hx * .18, -.01, -.205), pel=(-30, 9, 0), chest=(-32, 20, 0))
+    c.settle(31, .9, 5)
     c.step('L', 2.6, 6.4, x=ease(.34, .66, q) + lg, y=.09, yaw=12, ref=12, lift=.075, land='heel', peel=10, heel=0)
     c.hold('L', 9, yaw=26, heel=4).hold('L', 12, yaw=58, heel=14).hold('L', 15, yaw=64, heel=16).hold('L', 22, yaw=20, heel=2)
-    c.step('L', 25.5, 31.5, lift=.040, land='ball', peel=22)
+    c.step('L', 25.8, 30.8, lift=.060, land='ball', peel=22)
     c.hold('R', 3.4, heel=26); c.hold('R', 5.4, heel=62)
     P = sole_at((x, 0, z), 8, -108)
     c.fk('R', 7.4, hx * .42 - .16, -.22, .56, -14, 44)
     c.fk('R', 9.6, hx * .78 + .12, -.16, .90, 2, -34)
     c.fk('R', 12, *P, 8, -108, m='hit'); P2 = sole_at((x + .012, 0, z + .004), 8, -106); c.fk('R', 14, *P2, 8, -106)
-    P3 = sole_at((x - .13, -.02, z - .04), 6, -98); c.fk('R', 17, *P3, 6, -98)
-    c.fk('R', 19.6, hx * .70 + .14, -.16, .84, -6, -20)
-    c.fk('R', 22.4, .08, -.26, .34, -34, 26)
-    c.fk('R', 25.2, FEET['R'][0] - .08, -.21, SOLE, -48, 34, ref=36, m='hit'); c.hold('R', 27.4, heel=2, yaw=-52); c.hold('R', 31, heel=20, yaw=-52)
-    c.step('R', 31.2, 34.4, lift=.016, land='ball', peel=26)
+    P3 = sole_at((x - .10, -.02, z - .04), 6, -98); c.fk('R', 16.6, *P3, 6, -98)
+    c.fk('R', 19, hx * .84 + .40, -.12, .93, -4, -50)
+    c.fk('R', 22, hx * .55 + .0, -.19, .40, -16, 8)
+    c.fk('R', 25.2, FEET['R'][0] + .07, -.205, SOLE, -44, 28, ref=36, m='hit'); c.hold('R', 27.4, heel=6, yaw=-46); c.hold('R', 30.8, heel=18, yaw=-47)
+    c.step('R', 31.2, 34.8, lift=.025, land='ball', peel=28)
     c.events.append((25.2, 'step_R', .9)); c.events.append((6.4, 'step_L', .7))
-    for f, v in ((0, (1, .3, .1)), (5, (1, .3, .3)), (9, (.6, .25, 1)), (14, (.5, .15, 1)), (20, (1, .25, .6)), (26, (1, .3, .1)), (36, (1, .3, .1))):
+    for f, v in ((0, (1, .3, .1)), (5, (1, .3, .3)), (9, (.6, .25, 1)), (14, (.5, .15, 1)), (20, (.9, .22, .8)), (25, (1, .3, .1)), (36, (1, .3, .1))):
         c.kpole['R'].append((f, v, ''))
     # arms: wound up with the crouch, then the lead glove opens the way and the rear arm is thrown down behind
     c.k(3.6, hR=cs(.22, .42, -.20), hL=cs(.44, -.08, -.10), eR=(-.7, .9, -.5)); c.k(8, hR=cs(.34, .36, -.06), eR=(-.4, 1, -.5), hL=cs(.50, .06, .02))
     c.k(12.4, hR=cs(-.12, .52, -.34), eR=(-1, .6, .1), tR=20, hL=cs(.46, .26, .04), eL=(-.1, .9, -.7)); c.k(16.5, hR=cs(-.16, .50, -.36), hL=cs(.44, .30, .0))
     c.k(22, hR=cs(.30, .36, -.16), eR=(-.4, .9, -1), tR=30, hL=cs(.50, .14, -.10))
-    c.ring(12, 'pel', (0, 1.8, 0), 9, .28).ring(12, 'chest', (0, -2.6, 1.2), 9, .26).ring(25.2, 'chest', (0, 2.2, 0), 8, .24)
+    c.ring(12, 'pel', (0, 1.8, 0), 9, .28).ring(12, 'chest', (0, -2.6, 1.2), 9, .26).ring(24, 'chest', (0, 2.2, 0), 8, .24)
     contact(c, 12, 'soleR', (x, 0, z), 14)
     return c
 
@@ -753,35 +757,36 @@ CLIPS['upper_L'] = lambda: _upper('upper_L', 'L')
 @clip
 def headbutt(dist=1.34):
     """The gloves are thrown open and forward while the trunk rocks back over the rear
-    leg; then the lead boot stamps in, the arms are ripped behind and the whole frame,
+    leg, which has stepped up under him; it stays on the floor and pushes until the lead boot
+    has gone a long way forward and stamps in, the arms are ripped behind and the whole frame,
     chest first, skull last, drops through the target. Reads without arms: spine and
     hips do all the work. The hips are solved so that the brow meets the point."""
     def build(d):
         c = Clip('headbutt', 36, 'headbutt', marks=[12], active=(12, 15), dist=dist, react='hit_snap', stun=16, cx=.45, cells=12)
         x = dist - .23; S_ = STANCE; cs = lambda a, b, cc: (a, b, cc, 1); at = lambda a, b, cc: (a + d[0], b + d[1], cc + d[2])
         c.k(3, hip=(-.06, -.02, -.235), pel=(-38, 6, 0), chest=(-38, 10, 0), head=(-8, 6, 0))
-        c.k(6.8, hip=(-.150, -.03, -.165), pel=(-42, -8, 0), chest=(-48, -26, 2), head=(-10, -22, 2))
-        c.k(9, hip=(.06, -.01, -.190), pel=(-34, 4, 0), chest=(-42, -14, 1), head=(-8, -26, 1))
+        c.k(6.8, hip=(.015, -.03, -.195), pel=(-42, -8, 0), chest=(-48, -26, 2), head=(-10, -22, 2))
+        c.k(9, hip=(.25, -.01, -.190), pel=(-34, 4, 0), chest=(-42, -14, 1), head=(-8, -26, 1))
         c.k(12, hip=at(.50, .02, -.085), pel=(-24, 14, 0), chest=(-26, 29, -3), head=(-4, 26, -2), m='hit')
         c.k(14.5, hip=at(.53, .02, -.120), pel=(-24, 20, 0), chest=(-26, 42, -4), head=(-4, 44, -2))
         c.k(18, hip=(.44, .01, -.215), pel=(-30, 22, 0), chest=(-30, 42, -1), head=(-6, 34, 0))
         c.k(22.5, hip=(.26, -.01, -.200), pel=(-36, 6, 0), chest=(-34, 8, 0), head=(-10, -4, 0))
         c.settle(27, 1.3, 6)
-        c.step('L', .5, 5, x=.30, ref=5, lift=.03, land='ball', peel=10)
-        c.hold('L', 6.8, heel=-12)
-        c.step('L', 7, 11.4, x=.80, y=.19, yaw=-6, ref=12, lift=.10, land='heel', peel=16, heel=0)
+        c.step('R', .8, 5.2, x=.0, y=-.19, yaw=-44, ref=5, lift=.075, heel=6, peel=36)      # the rear boot comes up under him
+        c.hold('L', 4, heel=0); c.hold('L', 5.6, heel=-6)
+        c.step('L', 5.6, 10.4, x=.80, y=.19, yaw=-6, ref=12, lift=.125, land='heel', peel=20, heel=0)      # and pushes while the lead boot strides out
         c.hold('L', 22)
         c.step('L', 22.5, 28.5, lift=.045, land='ball', peel=18)
-        c.hold('R', 3, heel=8).hold('R', 7, heel=6)
-        c.step('R', 8, 12, x=.38, y=-.16, yaw=-38, ref=12, lift=.03, heel=48, peel=48)
-        c.hold('R', 17, heel=52, yaw=-38)
+        c.hold('R', 7.4, heel=10, yaw=-44); c.hold('R', 10.3, heel=58, yaw=-42)
+        far = .50 + d[0]                                      # only when the lead boot stands is the rear one dragged after him, on its toes
+        c.fk('R', 12, far - (.28 if S.BODY == 'titan' else .38), -.18, SOLE + .02, -40, 56); c.fk('R', 14, far - .30, -.17, SOLE, -38, 50); c.hold('R', 17, heel=50, yaw=-38)
         c.step('R', 17.5, 23, lift=.05, peel=50)
         c.k(3.4, hL=cs(.50, .16, -.22), hR=cs(.42, .22, -.26), eL=(-.3, 1, -.7), eR=(-.4, 1, -.7))
         c.k(7, hL=cs(.44, .46, .02), hR=cs(.40, .48, .0), eL=(-.4, 1, -.3), eR=(-.4, 1, -.3), uL=(-4, 8), uR=(-4, 8), gL=.5, gR=.5)
         c.k(12.2, hL=cs(-.20, .42, -.40), hR=cs(-.20, .42, -.40), eL=(-1, .7, .3), eR=(-1, .7, .3), uL=(-18, 6), uR=(-18, 6), gL=1, gR=1)
         c.k(16.5, hL=cs(-.14, .44, -.42), hR=cs(-.14, .44, -.42))
         c.k(23, hL=cs(.46, .22, -.20), hR=cs(.40, .22, -.22), eL=(-.1, .8, -1), eR=(-.3, .8, -1), uL=(4, 1), uR=(3, 1))
-        c.ring(12, 'chest', (0, -2.8, 0), 10, .28).event(11.4, 'step_L', .9)
+        c.ring(12, 'chest', (0, -2.8, 0), 10, .28).event(10.4, 'step_L', .9)
         contact(c, 12, 'brow', (x, 0, 1.60), 13)
         return c
     return solved_contact(build)
@@ -1142,21 +1147,22 @@ CLIPS['dive_L'] = lambda: _dive('dive_L', 'L')
 
 
 def _airjab(name, side, dist=1.41):
-    """Flying hammer straight: the fist is cocked behind the ear, the opposite knee
-    drives up, then hips, shoulder, elbow and knuckles open along one falling line.
-    The arm follows through downwards, the legs swing under for the landing."""
+    """Flying hammer straight: the fist is cocked behind the ear, then hips, shoulder, elbow
+    and knuckles open along one falling line. The legs stay as the jump left them, lead knee
+    up, rear leg behind, whichever fist flies: they only open a little against the punch and
+    swing under for the landing. Changing legs in four ticks was a snap."""
     c = _airbase(name, 27, cells=12, marks=[11], active=(11, 19), dist=dist, react='hit_mid', stun=15, cx=.40, note='root height belongs to the engine; may enter at frame 7')
     x = dist - .21; z = 1.00; R = side == 'R'; o = -1 if R else 1; q = 'L' if R else 'R'; y = 1 if R else -1
     c.k(0, hip=(-.02, -.01, -.02), pel=(-36, 6, 0), chest=(-30, 10, 0), head=(-7, 2, 0), hL=RISE['hL'], hR=RISE['hR'])
-    c.k(6.5, hip=(-.06, -.01, .05), pel=(-64 if R else -8, -4, 0), chest=(-96 if R else 38, -2, -8 * y), head=(-6, 18, 0))
-    c.k(9, pel=(-20 if R else -46, 14, 2 * y))
-    c.k(11, hip=(.10 if R else .15, .0, .055), pel=(4 if R else -64, 26, 5 * y), chest=(38 if R else -86, 42, 10 * y), head=(-2, 22, 0), m='hit')
-    c.k(14, hip=(.14 if R else .23, .0, .04), pel=(12 if R else -70, 30, 5 * y), chest=(56 if R else -104, 52, 11 * y), head=(-2, 28, 2 * y))
-    c.k(19, hip=(.10, .0, .02), pel=(0 if R else -58, 22, 3 * y), chest=(32 if R else -80, 44, 7 * y), head=(-4, 26, 0))
+    c.k(6.5, hip=(-.05, -.01, .05), pel=(-50 if R else -22, 2, 0), chest=(-96 if R else 38, -2, -8 * y), head=(-6, 18, 0))
+    c.k(9, pel=(-31 if R else -38, 12, 2 * y))
+    c.k(11, hip=(.10 if R else .15, .0, .055), pel=(-10 if R else -54, 24, 5 * y), chest=(38 if R else -86, 42, 10 * y), head=(-2, 22, 0), m='hit')
+    c.k(14, hip=(.14 if R else .23, .0, .04), pel=(0 if R else -62, 29, 5 * y), chest=(56 if R else -104, 52, 11 * y), head=(-2, 28, 2 * y))
+    c.k(19, hip=(.10, .0, .02), pel=(-8 if R else -54, 22, 3 * y), chest=(32 if R else -80, 44, 7 * y), head=(-4, 26, 0))
     c.k(27, hip=(-.02, -.01, .0), pel=(-36, 4, 0), chest=(-30, 14, 0), head=(-7, 24, 0), **FALL)
     c.legkey('L', 0, .20, .02, -.560, 44); c.legkey('R', 0, -.30, .02, -.60, 66)
-    c.legkey(side, 6, .16, .05, -.46, 60); c.legkey(side, 11, -.42, .05, -.46, 84); c.legkey(side, 15, -.46, .06, -.44, 92); c.legkey(side, 20, -.28, .06, -.58, 64)
-    c.legkey(q, 6, .22, .05, -.52, 44); c.legkey(q, 11, .36, .06, -.32, 30); c.legkey(q, 15, .32, .06, -.42, 24); c.legkey(q, 20, .20, .05, -.58, 14)
+    for f, l, r_ in ((6, (.39, .05, -.36, 22), (-.36, .04, -.53, 90)), (11, (.35, .06, -.33, 26), (-.43, .05, -.47, 94)), (15, (.33, .06, -.40, 24), (-.42, .06, -.48, 88)), (20, (.27, .05, -.56, 12), (-.32, .05, -.58, 62))):
+        c.legkey('L', f, *l); c.legkey('R', f, *r_)
     c.legkey('L', 27, .24, .03, -.655, -2); c.legkey('R', 27, -.22, .04, -.65, 40)
     h, e, t_ = 'h' + side, 'e' + side, 't' + side; cs = lambda a, b, cc: (a, b, cc, 1)
     c.k(6.5, **{h: cs(-.02, .50, .32), e: (-.8, 1, .3), t_: 10, 'u' + side: (-16, 14)}); c.k(8.5, **{h: cs(.12, .48, .30), e: (-.6, 1, .3)}); c.k(11, **{e: (-.3, .9, -.3), t_: (78, 'hit'), 'u' + side: (16, 6)}); c.k(19, **{t_: 70, e: (-.4, .9, -.35), 'u' + side: (10, 0)}); c.k(23, **{h: cs(.30, .50, -.14), t_: 24, e: (-.2, .9, -.8), 'u' + side: (3, 2)})
@@ -1436,11 +1442,15 @@ def tripped():
     c.fk('L', 0, .43, .19, SOLE + .05, -2, -14, 12); c.fk('L', 2, .52, .24, SOLE + .16, 4, -20, 16); c.fk('R', 0, *FEET['R'][:2], SOLE, -50, 24)
     s = S.solve(c); r = S.ROOTS['tripped']['x']
     sim = falls.aimed(s, 1, 28, 21, (r[21] + .06, -.02), TRIP[0], spin=TRIP[1], kicks=TRIP[2],
-                      tone={1: {'': .4, 'shin': .02, 'thigh': .05, 'foot': .05}, 6: {'': .3, 'shin': .05, 'thigh': .12, 'upperarm': .45}, 10: {'': .3, 'thigh': .25, 'shin': .2}, 13: .10, 15: .03, 19: .06, 23: .5, 28: .8})
+                      tone={1: {'': .4, 'shin': .02, 'thigh': .05, 'foot': .05}, 6: {'': .3, 'shin': .05, 'thigh': .12, 'upperarm': .45}, 10: {'': .3, 'thigh': .25, 'shin': .2}, 13: .10, 15: .03, 23: .5, 28: .8, **({17.5: {'': .05, 'upperarm': .22, 'forearm': .10}, 20: {'': .10, 'upperarm': .5, 'forearm': .3}} if S.BODY == 'volt' else {19: .06})})      # Volt's long arm starts back early, or it whips round when he gets up
     s = falls.replace(c, s, 1, 28, sim, 1, 7)
+    if S.BODY == 'volt':                                     # the rear boot does not dig into the floor when the back arrives
+        i = S.RIG.i['thigh_R']; f = np.arange(len(s['Q'])); a = np.radians(TRIPUP) * np.where(f < 8, S.smooth((f - 4) / 4), 1 - S.smooth((f - 9) / 5)); co, si = np.cos(a), np.sin(a); o, l = np.zeros(len(a)), np.ones(len(a))
+        W = np.array([[co, o, si], [o, l, o], [-si, o, co]]).transpose(2, 0, 1); G = s['G'][:, i]; Q = s['Q'].copy(); Q[:, i] = S.m2q(S.q2m(Q[:, i]) @ np.swapaxes(G, 1, 2) @ W @ G); s = falls.finish(c, s, Q, s['hips'])
     return c, falls.on_floor(c, s, 9, 33)
 
 
+TRIPUP = -14          # degrees
 TRIP = ((-.055, 0, -.004), (0, -4.5, 0), [(1, 'foot_L', (.16, .06, .08), None), (1, 'shin_L', (.11, .04, .05), None), (1.5, 'foot_R', (.22, .03, .09), None), (1.5, 'shin_R', (.15, .02, .06), None), (1.5, 'thigh_R', (.05, .0, .02), None)])
 
 
