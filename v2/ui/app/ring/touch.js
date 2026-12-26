@@ -10,7 +10,7 @@ export const glass = `<div class="touch"><div class="pad" role="img" aria-label=
     <div class="acts"><button data-key="256">Special</button><button data-key="64">Throw</button><button data-key="128">Guard</button><button data-key="16">Jab</button><button data-key="32">Kick</button></div></div>`
 
 export class Touch {
-  constructor(o) { // o: on(): does the fight listen now, first(): a new finger, tap(bits): newly pressed, prefs
+  constructor(o) { // o: on(): does the fight listen now, first(): a new finger, tap(bits): newly pressed, change(held): something is pressed or let go, prefs
     Object.assign(this, o); this.fingers = new Map(); this.held = 0; this.mode = 'mixed'
     for (const n of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) addEventListener(n, e => this.event(e), { passive: true })
     // No scrolling, zooming, selecting, pulling down or swiping back while a fight runs. Links and panels keep their touches
@@ -47,8 +47,8 @@ export class Touch {
   }
   sum() {
     const now = performance.now(), was = this.held; let k = 0, pad = null; for (const f of this.fingers.values()) { k |= f.k; if (f.roll > now) k |= GUARD; if (f.side) pad = f } this.held = k
-    const fresh = k & ~was; if (fresh) { this.tap(fresh); if (this.prefs.buzz !== false && !document.hidden) try { navigator.vibrate?.(fresh & 15 ? 6 : 12) } catch {} }
-    if (k !== was) for (const b of document.querySelectorAll('.touch [data-key]')) b.classList.toggle('on', !!(k & b.dataset.key)); this.show(pad)
+    const fresh = k & ~was; if (fresh) { this.tap?.(fresh); if (this.prefs.buzz !== false && !document.hidden) try { navigator.vibrate?.(fresh & 15 ? 6 : 12) } catch {} }
+    if (k !== was) this.change?.(k, fresh); if (k !== was) for (const b of document.querySelectorAll('.touch [data-key]')) b.classList.toggle('on', !!(k & b.dataset.key)); this.show(pad)
   }
   show(f) { // the pad under the thumb
     const e = document.querySelector('.touch .pad'); if (!e) return; this.dx = f ? f.ox - f.cx : 0; this.dy = f ? f.oy - f.cy : 0; e.classList.toggle('held', !!f)

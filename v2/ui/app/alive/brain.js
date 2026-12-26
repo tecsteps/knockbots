@@ -206,7 +206,7 @@ export class Brain {
     if (this.innocent && !this.w.calm()) { const near = d < .22; if (near && !this.wasNear && this.t - (this.whist ?? -99) > 9) { if (this.now === 'whistle') { this.whist = this.t; this.emit('pointerNear', { strength: .4 }) } else if (!this.answer && !this.lock && !this.cues.length && !this.b.clip && this.anger < 5) { this.whist = this.t; this.run(innocence.call(this), { name: 'innocent' }) } } this.wasNear = near }
   }
   // ---------- attention: pointer, menu, user, surroundings; interest fades and comes back
-  user() { const c = this.w.cam; return [c.x, c.y, c.z] }
+  user() { const c = this.w.cam, p = [c.x, c.y, c.z]; return this.w.under?.(p) ?? p }
   watch(dt) {
     const m = this.w.mouse, a = this.att, L = this.b.look, touch = m.type === 'touch', since = this.t - (m.moved ?? -99), f = this.focus; let goal = null
     if (this.glance && this.t > this.glance.from && !f) { if (this.t < this.glance.until) { const g = this.w.menuAt; if (g) goal = this.w.point(g.x, g.y, 1.9) } else this.glance = null }
@@ -225,5 +225,5 @@ export class Brain {
     // when something interesting stays far to one side he turns his feet
     if (!this.script && !this.cues.length && this.b.posture === this.stance) { const y = L.aim[0], Y = this.b.base.yaw; this.turnT = a.what === 'pointer' && m.in && Math.abs(y) > .55 ? (this.turnT || 0) + dt : 0; if (this.turnT > .55) { this.turnT = 0; this.b.root[2] = clamp(this.b.root[2] + (y > 0 ? 26 : -30), Y - 67, Y + 27) } else if (Math.abs(y) < .25 && Math.abs(this.b.root[2] - this.b.base.yaw) > 4 && this.r() < dt * .25) this.b.root[2] = this.b.base.yaw }
   }
-  pointer() { const m = this.w.mouse; return m.in || m.type === 'touch' && m.moved != null ? this.w.point(m.x, m.y, this.close ? this.w.cam.z - .30 : 1.5) : null }
+  pointer() { const m = this.w.mouse; return m.in || m.type === 'touch' && m.moved != null ? (p => this.w.under?.(p) ?? p)(this.w.point(m.x, m.y, this.close ? this.w.cam.z - .30 : 1.5)) : null }
 }

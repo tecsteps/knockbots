@@ -233,7 +233,7 @@ const views = {
 }
 views.select = choose({ go, same, fightUrl, versus, mark, back, T, calm, stage: () => stage, actors, act, size: () => [W, H], tall, short, prefs, keys: () => lastInput === 'keys', pointer: () => lastInput === 'mouse' ? pointer : null,
   remember: r => { Object.assign(last, { p1: r.p1.id, p2: r.p2.id, arena: r.arena.id, level: r.level.id, parts: r.parts.id }); store.set('solo', last) } })
-views.moves = training({ stage: () => stage, fight: () => fight, type: () => type, route: () => route, size: () => [W, H], calm, T, M, tall, short, go, ink: () => views.moves.who.ink, dress(id, now) { const f = by(FIGHTERS, id); paint('a', f, 'up', now); dress(f); setSeam(W, T(.7)) }, bus: (n, d) => tell(n, d), // the training room
+views.moves = training({ prefs, stage: () => stage, fight: () => fight, type: () => type, route: () => route, size: () => [W, H], calm, T, M, tall, short, go, ink: () => views.moves.who.ink, dress(id, now) { const f = by(FIGHTERS, id); paint('a', f, 'up', now); dress(f); setSeam(W, T(.7)) }, bus: (n, d) => tell(n, d), // the training room
   has: id => id === 'volt' ? stage.ready : !!stage.own?.has(id), body: id => id === 'volt' ? stage.get() : stage.own.bot(stage.own.body.get(id), false), load: async id => { if (id !== 'volt') return stage.own.whole(by(FIGHTERS, id)); await base(); return stage.get() }, remember(id) { last.p1 = id; store.set('solo', last) } })
 const star = () => { const f = by(FIGHTERS, last.p1); return f.ready ? f : FIGHTERS[0] } // menu pages show your fighter, once it has its new model
 const over = r => !!r.over && fight.keeps(r.from) // Settings above a fight that waits: it stays in the picture

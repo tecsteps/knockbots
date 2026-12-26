@@ -1,7 +1,7 @@
 // What only a phone can do with him: slap him in passing, tickle him, pull at him, flick him up, press him down, wipe over the letters, shake the whole phone.
 // The mouse knows nothing of all this; a plain tap stays what it was (view.js, pokeAt). Checks: node tool/homecheck.mjs <folder> swipe
-import { clamp, add, sub, mul, len } from './math.js'
-import { OPEN, FLAT } from './body.js'
+import { clamp, mix, smooth, add, sub, mul, len } from './math.js'
+import { OPEN, FLAT, LOOSE, POINT } from './body.js'
 
 const SLOP = 12, HOLD = .24
 const kind = p => p?.split('_')[0], pan = x => Math.sign(x) || 1
@@ -36,16 +36,24 @@ const SCENES = {
     this.emit('dizzy', { strength: .6 }); this.spiral = .6; g.lid = [.2, .3, -8]; this.focus = null; const w = (t, s) => ({ t, chest: [P.chest[0] + s * 6, 9 - Math.abs(s) * 3, s * 9], hip: [-.05, s * .05, -.08], tilt: s * 14, hL: ['c', .12, .56, -.24 + s * .06], hR: ['c', .12, .56, -.24 - s * .06], sn: 1 })
     yield* this.play([w(.45, 1), w(1.05, -1), w(1.65, .8), w(2.2, -.5)], { rate: 1, hold: 1, until: 2.2 }); this.spiral = 0; this.focus = 'user'; g.lid = [0, 0, -5]; B.blink(2)
     yield* this.play([{ t: .14, shake: 16, chest: P.chest, sn: 2 }, { t: .28, shake: -16 }, { t: .42, shake: 12 }, { t: .56, shake: 0, tilt: 0 }, { t: .8, hip: P.hip }], { out: .5, rate: 1, on: [[.14, () => this.emit('clank', { strength: .4 })]] }) },
-  // the phone stands on its head: down is up now. He falls to the upper edge of the page, holds himself there, and comes down like a safe when it is turned back
+  // the phone stands on its head: down is up now. The floor lets go of him, he turns over in the air, lands on the upper edge of the page and stands there, upright for whoever holds the phone. Turned back, he falls home
   *ceiling(F) {
-    const B = this.b, P = B.base, w = this.w, g = B.eye.goal, L = B.standKey('L'), R = B.standKey('R'), head = B.rig.at('head'), h = clamp(w.point(w.l.W / 2, 0, head[2])[1] - head[1] - .40, -.10, .75), up = Math.max(.16, h + .04), /* where there is no room above him he only pulls up his legs */ foot = (K, y, pitch, f = 0, o = 0) => [K[0] + f, K[1] + o, y, K[3], pitch], wide = u => ({ hL: ['c', .10, .66, u], hR: ['c', .10, .66, u], eL: [-.3, 1, -.1], eR: [-.3, 1, -.1], gL: OPEN, gR: OPEN })
-    this.focus = 'user'; g.lid = [0, 0, -9]; g.iris = 1; this.emit('servo', { strength: .8 }); for (const l of w.letters?.l || []) if (l.mode === 'fix') w.letters.hit(l.i, { y: -w.rand.in(1.2, 2.4), r: w.rand.in(-50, 50) })
-    yield* this.play([{ t: .16, m: 'go', fL: foot(L, 0, 0), fR: foot(R, 0, 0), hip: [P.hip[0], 0, -.05], ...wide(-.1), chest: P.chest, sn: 3 }, { t: .16 + .5 * Math.sqrt(up), m: 'hit', fL: foot(L, up + .06, 34, .05), fR: foot(R, up, 40, -.05), hip: [P.hip[0], 0, h], ...wide(.10), tilt: 12, uL: [0, 13], uR: [0, 13] }], { hold: 1, until: .16 + .5 * Math.sqrt(up), rate: 1 })
-    this.emit('step', { side: 'L', strength: 1 }); this.emit('clank', { strength: .8 }); F.buzz(25); B.blink(2); let n = 0; const top = { hL: ['h', .02, .32, .15], hR: ['h', .02, -.32, .15], eL: [.1, 1, .1], eR: [.1, 1, .1], gL: FLAT, gR: FLAT, aL: ['h', .9, -.3, .1, 0, 0, 1], aR: ['h', .9, .3, .1, 0, 0, 1] } // both hands against the edge, and the boots look for a floor that is not there
-    do { const s = n++ % 2 ? -1 : 1, q = this.r.in(.8, 1.2); if (n % 3 === 1) this.emit('strain', { strength: .4 }); yield* this.play([{ t: .34 * q, ...top, fL: foot(L, up + .06 + s * .08, 30 + s * 14, s * .10), fR: foot(R, up + .06 - s * .08, 30 - s * 14, -s * .10), hip: [P.hip[0], s * .03, h - .01], pel: [P.pel[0], -4, s * 4], chest: [P.chest[0], 6, -s * 5], uL: [0, 10], uR: [0, 10], tilt: s * 9, nod: 9, sn: 1.3 }], { hold: 1, until: .34 * q, rate: 1 }) } while (F.over)
-    const air = .55 * Math.sqrt(up) + .06; g.lid = [0, 0, -9]; for (const l of w.letters?.l || []) if (l.mode === 'fix') w.letters.hit(l.i, { y: w.rand.in(.8, 1.8), r: w.rand.in(-40, 40) })
-    yield* this.play([{ t: air, m: 'hit', fL: foot(L, 0, 0), fR: foot(R, 0, 0), hip: [P.hip[0], 0, -.04], ...wide(.16), tilt: 0, nod: 0, pel: P.pel, chest: P.chest, sn: 3 }, { t: air + .14, m: 'hit', fL: foot(L, 0, 0), fR: foot(R, 0, 0), hip: [P.hip[0] - .06, 0, -.36], ...wide(-.38), chest: [P.chest[0], 28, 0], uL: [0, 0], uR: [0, 0], sn: 2 }, { t: air + .7, fL: foot(L, 0, 0), fR: foot(R, 0, 0), hip: [P.hip[0] - .06, 0, -.34], chest: [P.chest[0], 24, 0] }, { t: air + 1.3, fL: foot(L, 0, 0), fR: foot(R, 0, 0), hip: P.hip, chest: P.chest, hL: P.hL, hR: P.hR, sn: 1.2 }],
-      { out: .3, rate: 1, on: [[air, () => { for (const s of 'LR') this.emit('step', { side: s, strength: 1 }); this.emit('clank', { strength: .7 }); w.letters?.jump(true, .5, null); F.buzz(30) }]] })
+    const B = this.b, P = B.base, w = this.w, g = B.eye.goal, L = B.standKey('L'), R = B.standKey('R'), foot = (K, y, pitch = 0, f = 0) => [K[0] + f, K[1], y, K[3], pitch], wide = u => ({ hL: ['c', .08, .66, u], hR: ['c', .08, .66, u], eL: [-.3, 1, -.1], eR: [-.3, 1, -.1], gL: OPEN, gR: OPEN }), rest = { hL: P.hL, hR: P.hR, eL: P.eL, eR: P.eR, gL: LOOSE, gR: LOOSE, aL: 0, aR: 0 }, flat = { fL: foot(L, 0), fR: foot(R, 0) }
+    const x = B.root[0] + B.shift[0], H = 1.0, top = Math.max(1.95, w.point(w.l.W / 2, 5, .30)[1]), dir = F.upright[0] > 0 ? 1 : -1; w.flip = null
+    const fall = function* (a0, a1, y0, y1) { // half a somersault, knees up, and a landing that goes right through him
+      const air = .50 + .10 * Math.max(0, Math.abs(y1 - y0) - .3); this.focus = 'user'; g.lid = [0, 0, -9]; g.iris = 1; this.emit('servo', { strength: .8 }); for (const l of w.letters?.l || []) if (l.mode === 'fix') w.letters.hit(l.i, { y: -Math.cos(a0) * w.rand.in(1.2, 2.4), r: w.rand.in(-50, 50) })
+      yield* this.play([{ t: .20, m: 'go', fL: foot(L, .05, 22), fR: foot(R, 0, 10), hip: [P.hip[0], 0, .02], ...wide(.10), chest: [P.chest[0], -4, 0], sn: 3 }], { hold: 1, until: .20, rate: 1 }) // his boots come off the floor, one after the other
+      w.flip = { a: a0, x, h: H, y: y0, t: 0, air, a0, a1, y0, y1 }
+      yield* this.play([{ t: air * .45, fL: foot(L, .34, 30, .10), fR: foot(R, .24, 36, -.04), hip: [P.hip[0], 0, .02], ...wide(-.02), chest: [P.chest[0], 20, 0], tilt: 10, sn: 3 }, { t: air, m: 'hit', ...flat, hip: [P.hip[0], 0, -.05], ...wide(.16), chest: P.chest, tilt: 0 }, { t: air + .13, m: 'hit', ...flat, hip: [P.hip[0] - .07, 0, -.37], ...wide(-.36), chest: [P.chest[0], 30, 0], uL: [0, 0], uR: [0, 0], sn: 2 }, { t: air + .55, ...flat, hip: [P.hip[0] - .06, 0, -.33], chest: [P.chest[0], 25, 0] }, { t: air + 1.15, ...flat, hip: P.hip, chest: P.chest, ...rest, sn: 1.2 }],
+        { out: .3, rate: 1, until: air + 1.1, on: [[air, () => { for (const s of 'LR') this.emit('step', { side: s, strength: 1 }); this.emit('clank', { strength: .8 }); w.letters?.jump(true, .5, null); F.buzz(30); B.blink(2) }]] }) }.bind(this)
+    yield* fall(0, dir * Math.PI, H, top - H)
+    const say = [
+      function* () { this.focus = [x - 2.2, 1.2, 2]; yield .75; this.focus = [x + 2.2, 1.7, 2]; yield .75; this.focus = 'user' }, // where am I?
+      function* () { this.emit('servo', { strength: .4 }); yield* this.play([{ t: .30, hL: ['c', .30, .42, -.10], hR: ['c', .30, .42, -.10], eL: [-.2, .8, -.8], eR: [-.2, .8, -.8], gL: OPEN, gR: OPEN, aL: ['c', .3, 0, 1, 1, 0, 0], aR: ['c', .3, 0, 1, 1, 0, 0], uL: [0, 13], uR: [0, 13], tilt: 11, sn: 1.5 }, { t: 1.0, tilt: 9 }], { out: .4, rate: 1, until: 1.0 }) }, // what was that for?
+      function* () { const k = (t, y) => ({ t, m: 'hit', fR: foot(R, y, y * 60), hip: [P.hip[0], .05, -.04], sn: 2 }), on = () => this.emit('step', { side: 'R', strength: .7 }); this.focus = [x, .1, 1.2]; yield .3; yield* this.play([k(.18, .16), k(.30, 0), k(.55, .16), k(.67, 0)], { out: .3, rate: 1, on: [[.30, on], [.67, on]] }); this.focus = 'user' }, // does this floor hold?
+      function* () { yield* this.play([{ t: .28, hR: ['c', .34, .40, .10], eR: [-.1, .7, -1], gR: POINT, tilt: 6, sn: 1.6 }, { t: .5, hR: ['c', .34, .40, -.12] }, { t: .72, hR: ['c', .34, .40, .12] }, { t: .94, hR: ['c', .34, .40, -.12] }, { t: 1.1, hR: ['c', .34, .40, 0] }], { out: .4, rate: 1 }) }] // turn it round again!
+    for (let n = 0; F.over; n++) { yield* say[n < 4 ? n : this.r.int ? this.r.int(4) : Math.floor(this.r() * 4)].call(this); const end = this.t + (n < 3 ? .5 : 1.8); g.lid = n > 3 ? [.45, .32, 0] : [.12, .05, 0]; yield () => !F.over || this.t > end }
+    yield* fall(dir * Math.PI, dir * 2 * Math.PI, top - H, H); w.flip = null
     this.emit('sigh', { strength: .6 }); g.lid = [.42, .2, 14]; yield* this.play([{ t: .26, hR: ['c', .30, .46, .06], eR: [-.1, .6, -1], gR: [1, 0, 1, 1, 1], aR: ['c', .1, 0, 1, 1, 0, 0], chest: [P.chest[0], 6, 2], shake: 8, sn: 1.6 }, { t: .5, shake: -9 }, { t: .74, shake: 9 }, { t: .98, shake: -6 }, { t: 1.2, shake: 0 }], { out: .45, rate: 1 }) }, // and never do that again
 }
 
@@ -65,7 +73,7 @@ export class Fingers {
     const f = this.f, h = this.h; if (!f) return; const dt = Math.max(1, t - f.t), dx = x - f.x, dy = y - f.y; if (!dx && !dy) return; const q = Math.min(1, dt / 24); f.vx += (dx / dt - f.vx) * q; f.vy += (dy / dt - f.vy) * q
     if (f.turn(x)) f.turns = [...f.turns.filter(t => h.time - t < 1.3), h.time]
     if (f.mode === 'pull' && f.turns.length >= 3) { h.body.tug = null; f.mode = 'swipe'; f.in = true } // back and forth is no pulling: he is being tickled
-    if (!f.mode) { const far = Math.hypot(x - f.x0, y - f.y0); if (far < SLOP) { f.t = t; f.x = x; f.y = y; return } f.mode = f.hit && Math.hypot(f.vx, f.vy) < .45 ? 'pull' : 'swipe'; if (f.mode === 'swipe') { f.x = f.x0; f.y = f.y0 } else this.grab() }
+    if (!f.mode) { const far = Math.hypot(x - f.x0, y - f.y0); if (far < SLOP) { f.t = t; f.x = x; f.y = y; return } f.mode = f.hit && !h.flip && Math.hypot(f.vx, f.vy) < .45 ? 'pull' : 'swipe'; if (f.mode === 'swipe') { f.x = f.x0; f.y = f.y0 } else this.grab() }
     if (f.mode === 'swipe') this.stroke(f.x, f.y, x, y); f.x = x; f.y = y; f.t = t
   }
   up(lost) {
@@ -82,7 +90,7 @@ export class Fingers {
     this.buzz(8 + 14 * k); h.mouse.x = x; h.mouse.y = y; h.mouse.in = true; h.mouse.moved = h.time; h.event('touch', { part: hit.part, x, y })
     const steep = Math.abs(f.vy) > 1.6 * Math.abs(f.vx), can = !B.lock && !h.calm() && !B.hiding && body && sp > .7
     if (steep && can) { B.anger = Math.min(B.top - 1, B.anger + 9); B.input = B.lastPoke = B.t; B.calmT = 0; return this.play(f.vy < 0 ? 'hop' : 'squash', k) }
-    B.poke(hit, v, { x, y }); if (h.tall && h.body.late) h.body.late.x = clamp(h.body.late.x, -.24, .24) /* he stays on the page */; if (h.calm() || h.broken) return
+    B.poke(hit, h.along(v), { x, y }); if (h.tall && h.body.late) h.body.late.x = clamp(h.body.late.x, -.24, .24) /* he stays on the page */; if (h.calm() || h.broken) return
     const p = h.body.push, s = pan(f.vx) * k * Math.min(1, Math.abs(f.vx) / (sp || 1)); p.spine.v[1] += s * 4.5; p.neck.v[1] += s * (kind(hit.part) === 'head' ? 13 : 6); h.shake.v[0] += s * 60 // his trunk goes round with it
   }
   letter(x, y) {
@@ -95,7 +103,7 @@ export class Fingers {
   spot(part) { const r = this.h.rig, s = part.slice(-1), k = kind(part); return r.at(k === 'arm' ? 'hand_' + s : k === 'leg' ? 'shin_' + s : k === 'shoulder' ? 'upperarm_' + s : k === 'head' ? 'head' : 'spine_03') }
   grab() { const f = this.f, B = this.brain, h = this.h; if (B.script && !B.lock) B.stop(); f.part = f.hit.part; f.from = this.spot(f.part); f.gap = sub(f.hit.p, f.from); this.known(); this.buzz(6); h.mouse.x = f.x; h.mouse.y = f.y }
   drag(dt) {
-    const f = this.f, h = this.h, B = this.brain, b = h.body; if (!this.free) { this.f = b.tug = null; return } const to = h.point(f.x, f.y, f.hit.p[2]), now = this.spot(f.part); let o = sub(sub(to, f.gap), now); o[2] = 0; const l = len(o), m = .55; if (l > m) o = mul(o, m / l); f.pull = o; f.far = Math.min(l, m); const low = b.push.hip.v[1]
+    const f = this.f, h = this.h, B = this.brain, b = h.body; if (!this.free || h.flip) { this.f = b.tug = null; return } const to = h.point(f.x, f.y, f.hit.p[2]), now = this.spot(f.part); let o = sub(sub(to, f.gap), now); o[2] = 0; const l = len(o), m = .55; if (l > m) o = mul(o, m / l); f.pull = o; f.far = Math.min(l, m); const low = b.push.hip.v[1]
     const leg = kind(f.part) === 'leg', arm = kind(f.part) === 'arm'; if (arm) { const p = sub(to, f.gap), T = b.tug; b.tug = { s: f.part.slice(-1), p: [p[0], p[1], f.from[2] + .12], k: Math.min(.95, (T?.k || 0) + dt * 5) }; f.far = Math.min(m, Math.hypot(p[0] - f.from[0], p[1] - f.from[1])); /* the hand goes along, so what counts is how far it is from home */ b.shove('shoulder_' + f.part.slice(-1), now, mul(o, dt * 6)) } else b.shove(leg ? 'belly' : f.part, now, mul(o, dt * (leg ? 5 : 15))); if (leg) b.fold = 0; b.push.hip.v[0] -= o[0] * dt * 9; b.push.hip.v[1] = low + o[1] * dt * 9; /* a blow makes him sink by a fixed amount, a pull must not do that sixty times a second */ b.push.dip.v[0] = Math.max(b.push.dip.v[0], -.6); B.input = B.t; B.idleFor = Math.max(B.idleFor, 1.5); B.calmT = 0; B.focus ??= 'pointer'
     if (f.far > .16 && !f.tight) { f.tight = true; B.emit('strain', { strength: .4 }); this.buzz(10) } f.long = f.far > .38 ? (f.long || 0) + dt : 0; if (f.long > .3) { f.long = 0; b.stagger(o[0] * .3, 0, 1.6) }
   }
@@ -114,7 +122,9 @@ export class Fingers {
     if (h.calm()) return; h.shake.v[0] += way * 170 * k; h.shake.v[1] += 90 * k; if (B.close) return; h.letters?.l.forEach((l, i) => { if (l.mode === 'fix') h.letters.hit(i, { x: way * 1.1 * k, y: -h.rand.in(.1, .9) * k, r: h.rand.in(-60, 60) * k }) }); if (B.lock > 1) return
     b.shove('chest', add(b.rig.at('spine_03'), [0, .1, .2]), [way * .75 * k, .1, -.1]); b.stagger(way * .30 * k, 0, .8, .05); if (B.now === 'rattled' || B.now === 'ceiling') return; h.event('clank', { strength: .3 + .4 * k }); B.anger = Math.min(B.top - 1, B.anger + 4); B.lastPoke = B.t; if (this.jolts.length >= 3 && !B.lock && !B.hiding) this.play('rattled') }
   // ---------- one step of life
-  tick(dt) { this.hang(dt); const f = this.f; if (f && !f.mode && f.hit && this.h.time - f.born > HOLD) { f.mode = 'pull'; this.grab() } if (f?.mode === 'pull') this.drag(dt)
+  tick(dt) {
+    const F = this.h.flip; if (F) { if (this.brain.now !== 'ceiling') this.h.flip = null; else if (F.t < F.air) { F.t = Math.min(F.air, F.t + dt); const u = F.t / F.air; F.a = mix(F.a0, F.a1, mix(u, smooth(u), .6)); F.y = mix(F.y0, F.y1, u * u) } } // he falls: slowly at first
+    this.hang(dt); const f = this.f; if (f && !f.mode && f.hit && !this.h.flip && this.h.time - f.born > HOLD) { f.mode = 'pull'; this.grab() } if (f?.mode === 'pull') this.drag(dt)
     const h = this.h, H = this.hintT ??= 3.5; if (H > 0 && (this.hintT = H - dt) <= 0) { if (this.brain.seen.of('swipe') < 1 && matchMedia('(pointer: coarse)').matches && !h.power.off && !this.brain.close) this.hint(true); this.hintT = -1 } if (this.hinted && (this.hinted -= dt) <= 0) this.hint(false) }
   hint(on) { const e = document.querySelector('.fingers'); this.hinted = on && e ? 9 : 0; if (!on) this.hintT = -1; if (e) { if (on) e.textContent = this.shakes ? 'Swipe him, shake your phone, turn it over' : 'Swipe him, tickle him, pull him'; e.classList.toggle('on', on) } }
 }
