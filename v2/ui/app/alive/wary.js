@@ -27,9 +27,10 @@ export class Wary {
     const reach = mix(.10, .20, clamp(T.jumpy * .7 + .3 * clamp(1 - this.sp / 3))) + (this.near ? .06 : 0)
     if (top) { this.gone = 0; if (this.near !== 'above') this.panic = this.sp > 2.6; this.near = 'above' } else if (best && bd < reach) { this.gone = 0; if (!this.near) this.panic = this.sp > 2.6; this.near = best } else if (this.near && (this.gone += dt) > .22) this.near = null
     const k = this.near && this.m[this.near]; if (k && m.type !== 'touch') { k.trust += dt * (this.sp < .5 ? 1 : .15); if (k.trust > mix(4.5, 8, T.jumpy) && br.t - k.t > 4) { const g = this.near; this.forget(g); this.near = null; br.emit('trust', { part: g, strength: .5 }); return br.run(trusting.call(br, g), { name: 'trust' }) } }
-    if (this.near && !this.busy && !this.rest && !br.must && !br.b.clip && !(br.sore > br.t)) { // a fast finger is noticed late
+    if (this.near && !this.busy && !this.rest && !br.must && !br.b.clip && !(br.sore > br.t) && !br.cues.some(c => c.re)) { // a reaction that is on its way comes first // a fast finger is noticed late
       this.wait = (this.wait ?? (this.panic ? br.r.in(.10, .20) : br.r.in(.02, .10))) - dt; if (this.wait > 0) return; this.wait = null
-      br.cues = br.cues.filter(c => !c.re); br.run((w.calm() ? glanceAside : DODGE[this.near.split('_')[0]]).call(br, this, this.near.split('_')[1]), { name: 'dodge' }); this.busy = true; this.dodges++; br.nerve += .5 }
+      this.ducks = (this.ducks || []).filter(t => br.t - t < 90); if (br.r() > 1 / (1 + this.ducks.length) ** 2) { this.rest = br.r.in(5, 9); return } this.ducks.push(br.t) // ducking away again and again is no fun either: every time makes the next one rarer
+      br.run((w.calm() ? glanceAside : DODGE[this.near.split('_')[0]]).call(br, this, this.near.split('_')[1]), { name: 'dodge' }); this.busy = true; this.dodges++; br.nerve += .5 }
     else if (!this.near) this.wait = null
   }
   // a finger that comes down on him from above: how low it is, 0 (over his head) to 1 (where his chest was). One shove, anywhere, is enough to make him careful

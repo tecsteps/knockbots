@@ -17,6 +17,7 @@ export function wants(br) {
   if (br.threw) return false; let n = br.tops = (br.tops || 0) + 1; try { n = +(sessionStorage.getItem(TOP) || 0) + 1; sessionStorage.setItem(TOP, n) } catch { /* no storage: this visit counts for itself */ }
   const c = br.seen.of('throw'); if (!(n > 1 && br.r() < Math.max(.09, .34 / (1 + 1.5 * c)) && choices(br.w).length > 0)) return false; br.seen.add('throw'); return true // never seen: one in three; later rarer and rarer
 }
+export const canThrow = br => !br.threw && choices(br.w).length > 0 // how often it comes is decided by the memory in brain.js
 // letters he can take down standing: the lower edge between his belt and his chin, he himself still in the picture
 function choices(w) {
   const S = w.wallS, e = [w.edge(-1, -.5) + .55, w.edge(1, -.5) - .55]; return (w.glyphs || []).map((g, i) => { const x = (g.x + g.w / 2 - w.wx) / S, h = g.cap / S, y = (w.wy - g.y - g.cap) / S, wide = g.w / S; return { i, x, y, h, wide, ch: g.ch } })

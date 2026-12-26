@@ -10,7 +10,7 @@ import { flee } from './flee.js'
 import { colour } from './colour.js'
 import { walk } from './walk.js'
 import { whistle, innocence, lightsOut } from './finale.js'
-import { fling, ashamed, wants } from './throw.js'
+import { fling, ashamed, wants, canThrow } from './throw.js'
 import { enrol, isNew, along } from './more.js'
 
 enrol(SHOW, PUZZLED, ANNOYED) // the ten newer scenes (more.js, more2.js) join the pools
@@ -22,7 +22,7 @@ const BURST = { ...OUTBURST, *colour() { yield* colour.call(this) } }, ALL = () 
 
 // how often this visitor has seen what
 class Seen {
-  constructor() { try { this.n = JSON.parse(localStorage.getItem('knockbots2.seen')) || {} } catch { this.n = {} } }
+  constructor() { try { this.n = JSON.parse(localStorage.getItem('knockbots2.seen')) || {} } catch { this.n = {} } if (this.n.confront == null && this.n.tantrum) this.n.confront = Math.max(...Object.values(this.n)) /* who has been here before has seen him at the glass often enough */ }
   of(k) { return this.n[k] || 0 }
   add(k, d = 1) { this.n[k] = Math.max(0, this.of(k) + d); try { localStorage.setItem('knockbots2.seen', JSON.stringify(this.n)) } catch { /* no storage: it counts for this visit */ } }
 }
@@ -56,7 +56,7 @@ export class Brain {
   // shuffle bag: everything comes once before anything comes twice, and never the same twice in a row
   // luck with a memory, also from one visit to the next: what has been seen becomes less likely, what has never been seen comes first
   draw(bag, list, bias = {}) { const key = (x, i) => typeof x === 'string' ? x : bag + '#' + i, K = list.map(key), n = K.map(k => this.seen.of(k)), low = Math.min(...n), last = this.last[bag], many = new Set(K).size > 1
-    const w = K.map((k, i) => many && k === last ? 0 : (bias[k] ?? 1) / (1 + (n[i] - low)) ** 2.6); let x = this.r() * w.reduce((a, b) => a + b, 0), i = 0; while (i < w.length - 1 && (x -= w[i]) >= 0) i++; while (!w[i]) i = (i + w.length - 1) % w.length
+    const w = K.map((k, i) => many && k === last ? 0 : (bias[k] ?? 1) / (1 + (n[i] - low)) ** 5); let x = this.r() * w.reduce((a, b) => a + b, 0), i = 0; while (i < w.length - 1 && (x -= w[i]) >= 0) i++; while (!w[i]) i = (i + w.length - 1) % w.length
     this.last[bag] = K[i]; this.seen.add(K[i]); this.drawn = K[i]; return list[i] }
   // ---------- coming and going
   names() { return [...Object.keys(ALL()), 'sulk', 'lesson', 'straighten', 'whistle', 'innocent', 'throw', 'doubleTake', 'triumph', 'flee:edge', 'flee:letters', 'dodge:head', 'dodge:above', 'dodge:body', 'dodge:arm_L', 'dodge:arm_R', 'dodge:leg_L', 'dodge:leg_R', 'parry:head', 'parry:leg', 'parry:chest', ...['breath', 'flinch', 'wipe', 'shakeOff', 'shutter', 'dodge', 'rap', 'lean', 'butt', 'counter', 'bluff', 'punch', 'blinks', 'beaten', 'wins', 'enough'].map(n => 'duel:' + n), 'part:head', 'part:chest', 'part:belly', 'part:shoulder_L', 'part:shoulder_R', 'part:arm_L', 'part:arm_R', 'part:leg_L', 'part:leg_R'] }
@@ -162,11 +162,20 @@ export class Brain {
   react(sure) {
     const l = this.level, T = this.temper; this.must = false; this.shown = l; this.emit('mood', { name: LEVELS[l][0], strength: l / 4 })
     if (this.w.calm()) { if (l > 2) { this.anger = 55; if (sure === undefined && (this.tried = (this.tried || 0) + 1) > 2) { this.tried = 0; if (wants(this)) return this.run(fling.call(this), { name: 'throw', lock: 2 }); return this.run(lightsOut.call(this), { name: 'lightsOut', lock: 2 }) } } const n = this.draw('quiet', Object.keys(QUIET)); return this.run(QUIET[n].call(this), { name: n }) }
-    if (l === 4) { this.raged = this.letterRage = false; this.taps = 0 } if (l === 4 && wants(this)) return this.run(fling.call(this), { name: 'throw', lock: 2 }); if (l === 4) return this.run(confront.call(this), { name: 'confront', lock: 2 })
-    // or he has had it and is off. How likely that is depends on the day he is having
-    if (!sure && l > 1 && this.taps < this.fuse - 6 && this.t - (this.fled ?? -99) > 25 && this.r() < (this.seen.of('edge') + this.seen.of('letters') ? 0 : .15) + .08 + .34 * T.jumpy - .10 * T.brave + .04 * Math.min(6, this.nerve)) { this.fled = this.t + 12; return this.run(flee.call(this), { name: 'flee', lock: 1 }) }
-    const set = [PUZZLED, WARN, { ...ANNOYED, colour: BURST.colour }, BURST][l], hit = this.hurtAt && this.t - this.hurtAt.t < 4 ? this.hurtAt.part.split('_')[0] : ''; if (l === 3) { this.burstAt = this.t; this.raged = true } const n = l === 3 ? this.rage || this.outburst() : l === 0 && FIRST[hit] ? this.draw('at' + hit, FIRST[hit]) : this.draw('l' + l, Object.keys(set)); if (l === 3) { this.rage = null; this.letterRage = /tantrum|spinner/.test(n); this.letterHit = null } this.run(set[n].call(this), { name: n, lock: l === 3 || n === 'colour' ? 1 : 0 }) }
-  outburst() { return this.draw('burst', ['tantrum', 'spinner', 'colour', 'swat'], { swat: .5, colour: 1.4 }) }
+    if (l === 4) { this.raged = this.letterRage = false; this.taps = 0; const n = this.ending(); this.ends = n === 'confront' ? 0 : (this.ends ?? 0) + 1
+      if (n !== 'confront' && n !== 'throw') this.anger = 24; return this.act(n) }
+    // one bag with every reaction he has, whatever his mood: pure luck, and what has been shown becomes a rare guest until the others have had their turn
+    const all = { ...PUZZLED, ...WARN, ...ANNOYED, ...BURST }, hit = this.hurtAt && this.t - this.hurtAt.t < 4 ? this.hurtAt.part.split('_')[0] : '', bias = this.odds(); for (const n of FIRST[hit] || []) bias[n] = 2
+    if (this.anger < 30 * this.scale) bias.throw = 0 // the long one with the letter needs a little more than a single tap
+    const n = l === 3 ? this.rage || this.outburst() : this.draw('react', [...Object.keys(all), 'flee', 'throw'], bias); if (l === 3) this.raged = true; this.rage = null; this.act(n, all) }
+  act(n, all = BURST) {
+    if (n === 'throw' || n === 'confront') this.seen.add(n, 3) // the two long scenes count four times, so they stay something special
+    if (n === 'throw') return this.run(fling.call(this), { name: n, lock: 2 }); if (n === 'confront') { this.frontAt = this.t; return this.run(confront.call(this), { name: n, lock: 2 }) } if (n === 'flee') { this.fled = this.t + 12; return this.run(flee.call(this), { name: n, lock: 1 }) }
+    if (BURST[n]) { this.burstAt = this.t; this.letterRage = /tantrum|spinner/.test(n); this.letterHit = null } this.run(all[n].call(this), { name: n, lock: BURST[n] ? 1 : 0 }) }
+  odds() { return { throw: canThrow(this) ? 1 : 0, colour: this.mess || this.t - (this.paintAt ?? -99) < 40 ? 0 : 1.5, flee: this.t - (this.fled ?? -99) > 25 ? 1 : 0, confront: this.frontAt == null || this.t - this.frontAt > 180 && this.ends >= 2 ? 1 : 0 } }
+  // his patience is at an end. To the glass he comes rarely: three minutes and two other endings lie between two visits there
+  ending() { return this.draw('end', ['confront', 'throw', 'colour', 'tantrum', 'spinner', 'swat', 'flee'], this.odds()) }
+  outburst() { if (this.paintAt == null) { this.seen.add('colour'); return 'colour' } return this.draw('burst', ['tantrum', 'spinner', 'colour', 'swat'], this.odds()) }
   // ---------- a broken letter: his duty, whatever else happens
   get broken() { return damaged(this.w.letters).length > 0 }
   vandal(i, what) { this.input = this.t; this.said = 0; this.smashed = this.t; this.calmT = 0; this.lastPoke = this.t; const again = this.now === 'repair'; this.anger = Math.min(this.top * 1.1, this.anger + (again ? 13 : 7) * this.r.in(.8, 1.2)); this.emit('vandal', { what, i, strength: again ? 1 : .6 })
@@ -184,7 +193,8 @@ export class Brain {
     this.close?.tick(dt); this.visit(dt); this.watch(dt); if (!this.script) { const g = b.eye.goal, a = clamp(this.anger / 100), s = this.temper.sleepy > .7 ? .14 : 0; g.lid = [mix(.12, .30, a) + s, mix(.05, .16, a) + s * .5, mix(0, 9, a)]; g.heat = 0 }
   }
   get untaught() { return !this.seen.of('lesson') && !this.w.calm() } // he shows it once in a visitor's life, and only to somebody who has not found out by himself
-  idle() { if (this.lesson) { this.lesson = false; if (this.untaught && this.w.letters) return this.run(lesson.call(this), { name: 'lesson' }) } const n = this.pickShow(); this.run(SHOW[n].call(this), { name: n }) }
+  // the stomp that breaks the colour also comes without anybody touching him: early in every visit, then every minute and a half or so
+  idle() { if (!this.lesson && this.w.tint && this.t > (this.paintNext ??= this.t + this.r.in(6, 22))) { this.seen.add('colour'); return this.run(colour.call(this, 'idle'), { name: 'colour', lock: 1 }) } if (this.lesson) { this.lesson = false; if (this.untaught && this.w.letters) return this.run(lesson.call(this), { name: 'lesson' }) } const n = this.pickShow(); this.run(SHOW[n].call(this), { name: n }) }
   pickShow() { const v = this.temper.vain > .7 ? 1.5 : 1; return this.shows = this.draw('show', Object.keys(SHOW), { admire: v, flex: v, polish: v, selfie: v, grab: this.pointer() ? 1 : 0, statue: this.pointer() ? 1 : 0 }) }
   // what goes on with the visitor: is he there, does he do anything
   visit(dt) {

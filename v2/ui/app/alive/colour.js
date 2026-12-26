@@ -7,7 +7,7 @@ export const WRONG = { pink: '#ff94c2', mint: '#5fe3b4', sky: '#6fcbff', lilac: 
 
 export function* colour(mode) {
   const br = this, B = this.b, w = this.w, r = this.r, g = B.eye.goal, names = Object.keys(WRONG); let last = 0, broken = null
-  const set = (c, name) => { if (w.calm() && last) { /* reduced motion: one soft fade and one back */ if (c) return } last = this.t; broken = c; w.tint(c, w.calm()); this.mess = c ? { name, t: this.t } : null }
+  const set = (c, name) => { if (w.calm() && last) { /* reduced motion: one soft fade and one back */ if (c) return } last = this.t; broken = c; if (c) { this.paintAt = this.t; this.paintNext = this.t + this.r.in(75, 110) } w.tint(c, w.calm()); this.mess = c ? { name, t: this.t } : null }
   const pick = () => { const n = this.draw('paint', names); return [WRONG[n], n] }, slam = (s = 'R', high = 1) => { const o = s === 'R' ? 'L' : 'R', q = s === 'R' ? 1 : -1, stand = B.standKey(o), f = B.standKey(s); return (t, hit) => [
     { t: t, ['f' + s]: [f[0] + .06, f[1], .32 * high, f[3], 10], ['f' + o]: stand, hip: [0, q * .10, .01], pel: [0, -4, -q * 5], chest: [q * 6, -7, q * 8], hL: ['c', .10, .58, s === 'L' ? .30 : -.20], hR: ['c', .10, .58, s === 'R' ? .30 : -.20], gL: FIST, gR: FIST, uL: [0, 12], uR: [0, 12] },
     { t: t + .16, m: 'hit', ['f' + s]: [f[0] + .06, f[1], 0, f[3], 0], ['f' + o]: stand, hip: [0, 0, -.16], pel: [0, 8, 0], chest: [0, 21, 0], head: [0, 12, 0], hL: ['c', .18, .52, -.46], hR: ['c', .18, .52, -.46], sn: 2.3 }, { t: t + .46, ['f' + s]: [f[0] + .06, f[1], 0, f[3], 0], ['f' + o]: stand, hip: [0, 0, -.13], chest: [0, 17, 0], sn: 1 }] }
@@ -16,7 +16,7 @@ export function* colour(mode) {
   function* wait(t) { const e = br.t + t; while (br.t < e) { if (watch() && user >= luck) return true; yield 0 } return false } // the user's own click may be the one that repairs it
   const luck = mode === 'user' ? 1 : r() < .45 ? 1 : r() < .5 ? 2 : 3
   try {
-    this.focus = 'user'; g.lid = [.45, .2, 20]; g.heat = 1; B.take('front', -86); yield () => this.settled; this.emit('rage', { strength: .8 }); const [c0, n0] = pick(), S = slam('R')
+    this.focus = 'user'; if (mode !== 'idle') { g.lid = [.45, .2, 20]; g.heat = 1 } B.take('front', -86); yield () => this.settled; if (mode !== 'idle') this.emit('rage', { strength: .8 }); /* without anger he only shows how strong he is */ const [c0, n0] = pick(), S = slam('R')
     // two angry beats of the fists, then the big one
     yield* this.play([{ t: .25, hL: ['c', .2, .54, -.1], hR: ['c', .2, .54, -.1], gL: FIST, gR: FIST, chest: [0, 14, 0], hip: [0, 0, -.1] }, { t: .37, m: 'hit', hL: ['c', .2, .5, -.4], hR: ['c', .2, .5, -.4] }, ...S(.80)], { hold: 1, until: 1.22, rate: 1, on: [[.93, () => { boom(1); set(c0, n0); this.emit('colourBreak', { name: n0, strength: 1 }) }]] })
     // nobody moves. Down. Round. The user.
@@ -44,7 +44,7 @@ export function* colour(mode) {
     }
     set(null); this.emit('colourFixed', { name: 'self', strength: 1 }); yield* relief.call(this)
   } finally { if (this.mess) { w.tint(null, w.calm()); this.mess = null } B.life = 1 }
-  this.anger = 30
+  this.anger = Math.min(this.anger, 30)
 }
 // deep breath out, dusts his hands, and there was never anything wrong here
 function* relief() {
