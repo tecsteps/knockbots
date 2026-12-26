@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Knockbots</title>
+<title>Knockbots: free 3D robot fighting game in your browser</title>
+<script>document.documentElement.classList.add('js')</script>
 <meta name="theme-color" content="#ffbb0e">
 <link rel="icon" href="/assets/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Knockbots">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/ring/ring.css">
@@ -21,8 +28,9 @@
 <div id="shroud" aria-hidden="true"></div>
 <main id="ui" tabindex="-1"></main>
 <div id="boot" role="status"><i class="third" aria-hidden="true"></i><p id="bootText">Loading</p></div>
+<!--about-->
 <div id="fps" hidden></div>
-<noscript><p class="plain">Knockbots needs JavaScript.</p></noscript>
+<noscript><p class="plain">The game itself needs JavaScript. Switch it on and reload the page to play.</p></noscript>
 <script type="module" src="/main.js"></script>
 </body>
 </html>

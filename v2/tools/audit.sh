@@ -14,7 +14,7 @@ LIMIT = dict(all=40 * MB, own=20 * MB, packed=14 * MB, file=1 * MB, changed=3 * 
 BIG = {'v2/engine/third_party/basis_universal/zstd/zstd.c': 'one-file release of zstd, needed by the cooker',
        'v2/engine/third_party/basis_universal/transcoder/basisu_transcoder.cpp': 'the texture transcoder',
        'v2/ui/app/lib/build/three.core.js': 'three.js r187, the pages do not start without it'}
-KINDS = set('gitignore md txt py sh js mjs html css json c cc cpp h hh hpp inl inc wgsl table npz dds woff2 svg'.split()); NAMES = {'LICENSE', 'NOTICE', 'VERSION'}
+KINDS = set('gitignore md txt py sh js mjs html css json c cc cpp h hh hpp inl inc wgsl table npz dds woff2 svg'.split()); NAMES = {'LICENSE', 'NOTICE', 'VERSION', 'manifest.webmanifest'}
 NEVER = re.compile(r'(^|/)(build(?!/three\.)|gen|dist|out|export|runs|review|takes|casting|__pycache__|node_modules|\.cache|shorts)(/)|INTERNAL|\.DS_Store|(^|/)\.env|\.dev\.vars|\.pem$|\.key$')
 THIRD = re.compile(r'^v2/(engine/third_party|ui/app/lib)/')
 

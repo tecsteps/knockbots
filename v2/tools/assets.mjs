@@ -9,7 +9,7 @@ const hash = b => createHash('sha256').update(b).digest('hex'), sha = f => hash(
 const plain = b => b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b
 // folder under v2 -> address, the reverse of find() in ui/tool/serve.mjs; the more special folder first
 const PLACES = [['engine/web/gen/', '/gen/'], ['engine/assets/', '/assets/'], ['audio/mix/dist/', '/audio/fight/'], ['audio/home/dist/', '/audio/home/'], ['ui/app/', '/']]
-const SOURCE = /^ui\/app\/.*\.(js|css|html|json|svg|woff2)$/          // what the repository has itself
+const SOURCE = /^ui\/app\/.*\.(js|css|html|json|svg|woff2|webmanifest)$/          // what the repository has itself
 if (what === 'list') {
   const base = path.join(where, 'v2'), files = []
   for (const f of fs.readdirSync(base, { recursive: true }).map(f => f.split(path.sep).join('/')).sort()) {

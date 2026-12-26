@@ -59,6 +59,17 @@ node ui/tool/gamecheck.mjs                        # the whole game in Chrome, ne
 node engine/test/run.mjs                          # the picture, on the real graphics card
 ```
 
+## Pages for people and search engines who do not play yet
+
+`/about`, `/how-to-play`, `/robots` and `/robots/<name>` are plain HTML without scripts. `ui/tool/pages.mjs` writes them, the text of the home page (`/#about`), the head data, `sitemap.xml` and `llms.txt` from the game's own lists (`ui/app/data.js` and others), so a changed move or a new arena appears there by itself. A new robot also needs its lines in that file. `ui/tool/serve.mjs` shows the pages while you work, the release writes them as files.
+
+```sh
+node ui/tool/pictures.mjs            # after new stills or faces: the small and the sharing pictures, ui/app/pictures
+node ui/tool/pagecheck.mjs ADDRESS   # titles, canonical links, structured data, links, sizes. Part of the release check
+```
+
+On a phone the game can be put on the home screen (`ui/app/manifest.webmanifest`, `ui/app/icons`). It then starts in full screen, without the bars of the browser; an iPhone keeps its own status line while it is upright. The icons come from `assets/icon.svg`: `node ui/tool/icons.mjs`.
+
 ## Licences
 
 - Code: MIT. Libraries in `engine/third_party` and `ui/app/lib` (three.js, MIT) keep their licences, which lie beside them.

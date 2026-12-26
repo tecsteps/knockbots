@@ -37,6 +37,8 @@
 !ui/app/fonts/*.woff2
 !engine/web/fonts/*.woff2
 !ui/app/assets/icon.svg
+# the game as an installed app
+!ui/app/manifest.webmanifest
 # points of each robot's armour, so that animations can be solved without building the robots (80 KB each)
 !art/anim/rigs/*.npz
 # codes of the chosen reference take of Volt's voice (4 KB)

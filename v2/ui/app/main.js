@@ -16,7 +16,7 @@ import { init as initKeys, action, label } from './keymap.js'
 import { controls } from './controls.js'
 import { count } from './count.js'
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement
-const ui = $('#ui'), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), pad = n => String(n).padStart(2, '0')
+const ui = $('#ui'), about = $('#about'), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), pad = n => String(n).padStart(2, '0')
 const store = { get: k => { try { return JSON.parse(localStorage.getItem('knockbots2.' + k)) } catch { return null } }, set: (k, v) => { try { localStorage.setItem('knockbots2.' + k, JSON.stringify(v)) } catch {} } }
 const last = { p1: 'volt', p2: 'ronin', arena: 'neon_heights', level: 'normal', parts: 'break', ...store.get('solo') }
 if (!ARENAS.some(a => a.id === last.arena && a.ready)) last.arena = 'neon_heights'
@@ -60,7 +60,7 @@ const kept = r => { const q = new URLSearchParams(r.q); for (const k of ['level'
 const fightUrl = (r, sub = '', more = '') => `/fight/${r.p1.id}/${r.p2.id}/${r.arena.id}${sub}?level=${r.level.id}${r.parts.id === 'whole' ? '&parts=whole' : ''}${more}${kept(r)}`
 let depth = history.state?.depth || 0 // how many addresses of ours lie behind this one
 // home: into Settings from a pause or the practice room: how deep the page lies one came from, whatever tabs and keys were opened since
-function go(url, replace, again) { if (url !== location.pathname + location.search) { const at = history.state, here = location.pathname + location.search, set = /^\/settings\//.test(url), home = !set ? undefined : /^\/settings\//.test(here) ? at?.home : replace ? undefined : { depth, url: here }; if (!replace) depth++; history[replace ? 'replaceState' : 'pushState']({ depth, from: replace ? at?.from : here, home }, '', url) } render(again) }
+function go(url, replace, again) { if (url !== location.pathname + location.search + location.hash) { const at = history.state, here = location.pathname + location.search, set = /^\/settings\//.test(url), home = !set ? undefined : /^\/settings\//.test(here) ? at?.home : replace ? undefined : { depth, url: here }; if (!replace) depth++; history[replace ? 'replaceState' : 'pushState']({ depth, from: replace ? at?.from : here, home }, '', url) } render(again) }
 // out of a pause the way one came in, so that Back never leads into an old pause
 function resume(url) { const h = history.state?.home; if (h && h.depth < depth && !url.startsWith('/settings/') && h.url.split('?')[0] === url.split('?')[0]) return history.go(h.depth - depth); if (history.state?.from?.split('?')[0] === url.split('?')[0]) history.back(); else go(url, true) }
 addEventListener('popstate', () => { depth = history.state?.depth || 0; render() })
@@ -140,10 +140,10 @@ function versus(r, top, turn, t, fresh, tone) {
 }
 const views = {
   home: {
-    title: () => 'Knockbots',
-    html: () => `<h1 class="sr">Knockbots</h1><button class="switch" data-power>Switch Volt off</button>
+    title: () => 'Knockbots', // the heading of this page is the one of #about, which lies beside #ui
+    html: () => `<button class="switch" data-power>Switch Volt off</button>
       <nav class="third" aria-label="Main menu">${NAV.map((n, i) => `<a href="${n.url()}" data-nav data-i="${i}" class="cell"><b>${n.name}</b><span>${n.sub()}</span></a>`).join('')}</nav>
-      <footer class="foot">${LEGALNAV.replace('</nav>', github(' data-nav') + '</nav>')}<button class="full" data-act="full" data-nav>Full screen</button></footer>`,
+      <footer class="foot">${LEGALNAV.replace('">', '"><a href="/#about" data-nav>About<span> the game</span></a>').replace('</nav>', github(' data-nav') + '</nav>')}<button class="full" data-act="full" data-nav aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10"/></svg><span>Full screen</span></button></footer>`,
     enter() { const i = this.at ?? 0; mark($$('.cell')[i], this.been); this.been = true }, // coming back, the last used entry has the focus again
     show() {
       const me = star(), bar = $('.third').getBoundingClientRect().top
@@ -154,7 +154,7 @@ const views = {
     },
     leave() { home.leave() },
     focus(el) { if (!el.dataset.i) return; this.at = +el.dataset.i; home.menu(el.getBoundingClientRect(), ['play', 'online', 'moves', 'settings'][this.at]) },
-    esc() { home.esc() },
+    esc: () => open() ? resume('/') : void home.esc(),
   },
 
   // select: the choice page, pick/view.js (below)
@@ -262,16 +262,24 @@ function render(again) {
   const r = parse(location.pathname, location.search); if (r.redirect) return go(r.redirect, true)
   const live = r.name === 'fight' || r.name === 'result' && fight.phase === 'end' || over(r)
   if (!live && !stage.ready) { if (r.name !== 'moves' || r.p1.id === 'volt' && !base.on && view !== views.moves) return void menus(); stage.prep(); if (W && !stage.bots) stage.cast([]); $('#boot').hidden = true } // the menus need their own robot; a fight does without it, and the practice room fetches its own (dojo/view.js)
+  if (r.name === 'home' && view === views.home && about && about.classList.contains('open') !== (location.hash === '#about')) { route = r; return tell_(r) } // only the sheet opens or closes: he goes on with what he does
   if (view === views.result && r.name === 'fight') again = true
   if (/select|arena/.test(r.name) && fight.host.supported) fight.want({ ...r, arena: by(ARENAS, last.arena) }).catch(() => {}) // the fight loads while one chooses
   const v = views[r.name], cast = x => [x.p1?.id, x.p2?.id, x.arena?.id, x.level?.id, x.parts?.id].join(), other = r.name === 'fight' && route?.name === 'fight' && cast(r) !== cast(route), fresh = view !== v || other || r.name === 'result' && [cast(r), r.won].join() !== [cast(route), route.won].join(); if (other) fight.stop(true) // another pair: another fight
   if (fresh) { view?.leave?.(route, r); if (!/select|arena|fight|result/.test(r.name) && !over(r)) { fight.host.release(); fight.sound.release() } ui.innerHTML = v.html(r); document.body.dataset.view = r.name; $('#shroud').className = '' }
   if (fresh) lost = route?.name === 'result' && route.won === '2'; clearTimeout(ahead); if (r.name === 'home') ahead = setTimeout(() => fight.host.fetchAhead(last.arena), 4000)
   if (fresh && r.name === 'moves') tell('practice', { you: r.p1.id })
-  route = r; view = v; document.title = r.name === 'home' ? 'Knockbots' : v.title(r) + ' | Knockbots'; if (fresh) v.enter?.(r); v.show(r, fresh, again === true); edge(); wide.sync()
+  route = r; view = v; document.title = r.name === 'home' ? HOMETITLE : v.title(r) + ' | Knockbots'; if (fresh) v.enter?.(r); v.show(r, fresh, again === true); edge(); tell_(r); wide.sync()
   if (fresh && T(1)) for (const e of $$('.third,.foot,.roster,.set,.sheet,.moves,.tip,.back,.seat small')) e.animate({ transform: [`translate${e.matches('.sheet,.moves') ? 'X(-60px)' : e.matches('.back,small') ? 'Y(-24px)' : 'Y(70px)'}`, 'none'], opacity: [0, 1] }, { duration: 460, easing: 'cubic-bezier(.16,.84,.2,1)', delay: 90, fill: 'backwards' })
 }
 let ahead = 0
+// What the game is, in words: /#about, a sheet over the home page. The text comes with the page (ui/tool/pages.mjs), so it can be read without JavaScript, too. Other pages take it out: each has its own heading
+const HOMETITLE = 'Knockbots: free 3D robot fighting game in your browser' // as in index.html and ui/tool/pages.mjs
+const open = () => route?.name === 'home' && location.hash === '#about' && !!about
+function tell_(r) {
+  if (!about) return; if (r.name !== 'home') { ui.inert = false; about.classList.remove('open'); return about.remove() } if (!about.isConnected) ui.after(about)
+  const on = open(), was = about.classList.contains('open'); if (on === was) return; about.classList.toggle('open', on); ui.inert = on; if (on) { about.scrollTop = 0; mark($('.shut', about), true) } else $('.foot a[href="/#about"]')?.focus({ preventScroll: true, focusVisible: lastInput === 'keys' })
+}
 // the list of a text page fades at its lower edge while there is more below
 function edge() { const b = $('.sheet .body'); b?.classList.toggle('more', b.scrollHeight - b.clientHeight - b.scrollTop > 6) }
 document.addEventListener('scroll', edge, { capture: true, passive: true })
@@ -289,8 +297,8 @@ function hover(e) {
   if (el.matches('.cell')) { mark(el); view.focus?.(el) } else if (view.hover && el.dataset.arena) el.focus({ preventScroll: true, focusVisible: false })
 }
 document.addEventListener('pointerover', hover); document.addEventListener('pointermove', hover, { passive: true })
-document.addEventListener('pointerdown', e => { lastInput = e.pointerType; pointer = e; if (home?.room) home.poke(e); else if (home?.active && e.button === 0 && !e.target.closest('a,button')) home.poke(e) })
-document.addEventListener('mousedown', e => { if (home?.active && !e.target.closest('a,button,.sheet')) e.preventDefault() }) // a shove takes the focus from no menu entry
+document.addEventListener('pointerdown', e => { lastInput = e.pointerType; pointer = e; if (home?.room) home.poke(e); else if (home?.active && e.button === 0 && !e.target.closest('a,button,#about')) home.poke(e) })
+document.addEventListener('mousedown', e => { if (home?.active && !e.target.closest('a,button,.sheet,#about')) e.preventDefault() }) // a shove takes the focus from no menu entry
 addEventListener('pointermove', e => { pointer = e; if (home?.active) home.move(e) }, { passive: true }); document.documentElement.addEventListener('pointerleave', () => home?.gone()); addEventListener('blur', () => home?.gone())
 document.addEventListener('click', e => {
   const a = e.target.closest('a,button'); if (!a) return
@@ -309,7 +317,7 @@ function badge(text) { const e = $('#badge') || document.body.appendChild(Object
 function save() { store.set('settings', prefs); dispatchEvent(new Event('kb-volume')); $('#fps').hidden = !prefs.fps; root.classList.toggle('calm', prefs.calm); if (stage) stage.quality = stage.want = prefs.quality }
 const GROUP = '.roster,.level', chosen = e => e.matches('.cur,.on') // on the choice page: many entries, one choice
 function move(dx, dy) { // nearest control in that direction
-  lastInput = 'keys'; const list = $$('[data-nav]', $('.ask:not([hidden])') || $('.pause:not([hidden])') || ui).filter(e => e.offsetParent && !e.disabled), cur = list.includes(document.activeElement) ? document.activeElement : $('.cell.on') || null
+  lastInput = 'keys'; const list = $$('[data-nav]', $('.ask:not([hidden])') || $('.pause:not([hidden])') || (open() ? about : ui)).filter(e => e.offsetParent && !e.disabled), cur = list.includes(document.activeElement) ? document.activeElement : $('.cell.on') || null
   if (!cur) return list[0]?.focus({ focusVisible: true }); if (document.activeElement !== cur) cur.focus({ focusVisible: true }); const c = cur.getBoundingClientRect(); let best, score = 1e9
   const group = cur.closest(GROUP), all = group && $$('[data-nav]', group), next = group && dx && all[all.indexOf(cur) + dx]; if (next) return next.dataset.f ? go(next.dataset.try, true) : next.focus({ focusVisible: true }) // inside a group Left and Right go one on; only here the arrows choose a robot
   for (const e of list) if (e !== cur && !group?.contains(e)) { const r = e.getBoundingClientRect(), x = dx ? (dx > 0 ? r.left - c.right : c.left - r.right) : Math.max(0, r.left - c.right, c.left - r.right), y = dy ? (dy > 0 ? r.top - c.bottom : c.top - r.bottom) : Math.max(0, r.top - c.bottom, c.top - r.bottom)
@@ -327,6 +335,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape' || e.code === 'Backspace') { const u = view.esc?.(route); if (u) { e.preventDefault(); go(u) } return }
   if (e.code === 'Enter' && route.name === 'home' && document.activeElement === document.body) return $('.cell.on').click()
   const d = ARROWS[e.code]; if (d && d[1] < 0 && route.name === 'home' && document.activeElement.closest('.foot')) { e.preventDefault(); return [...document.querySelectorAll('.third .cell')].at(-1)?.focus({ focusVisible: true }) } // up from the small links: back to the menu
+  if (d && d[1] && open()) { e.preventDefault(); return about.scrollBy(0, d[1] * 90) }
   if (d && !(e.target.type === 'range' && d[0])) { e.preventDefault(); move(...d) }
 })
 addEventListener('keyup', e => { fight?.up(e); view?.up?.(e) }); addEventListener('blur', () => { fight?.release(); view?.blur?.(); rest() }); document.addEventListener('visibilitychange', () => document.hidden && rest())
@@ -382,7 +391,7 @@ async function menus() {
   resize(); render(); b.hidden = true; kb.ready = true
 }
 const boot = p => { W = type.W = innerWidth; H = innerHeight; drawFont(); const t = title($('#boot .third').getBoundingClientRect().top); type.set(t.lines.map(([text, x, y, w, cap]) => ({ id: 'home', text, x, y, w: w * (.34 + .66 * p), cap, ink: star().ink })), 0); $('#bootText').textContent = `Loading ${Math.round(p * 100)} %` }
-function sorry(title, text) { type?.set([], 0); const b = $('#boot'); b.hidden = false; const h = document.createElement('h1'), t = document.createElement('p'), r = document.createElement('button'); b.className = 'stop'; h.textContent = title; t.textContent = text; r.className = 'btn'; r.textContent = 'Try again'; r.onclick = () => location.reload(); b.replaceChildren(h, t, r); if (/browser/.test(title)) b.append(Object.assign(document.createElement('a'), { className: 'btn', href: '/classic/', textContent: 'Play Knockbots 1' })); r.focus() }
+function sorry(title, text) { type?.set([], 0); const b = $('#boot'); b.hidden = false; const h = document.createElement(about ? 'h2' : 'h1'), t = document.createElement('p'), r = document.createElement('button'); b.className = 'stop'; h.textContent = title; t.textContent = text; r.className = 'btn'; r.textContent = 'Try again'; r.onclick = () => location.reload(); b.replaceChildren(h, t, r); if (about && !/^\/legal/.test(location.pathname)) { if (!about.isConnected) ui.after(about); root.classList.remove('js'); root.classList.add('stopped') } /* no game: then at least the text about it */ if (/browser/.test(title)) b.append(Object.assign(document.createElement('a'), { className: 'btn', href: '/classic/', textContent: 'Play Knockbots 1' })); r.focus() }
 save()
 document.fonts.load('900 100px Archivo').then(async () => {
   if (location.pathname.startsWith('/check/')) return import('/check.js').then(m => m.open()) // what the graphics card can do: a page of its own, without the game

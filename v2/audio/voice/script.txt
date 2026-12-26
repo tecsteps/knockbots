@@ -327,6 +327,7 @@ set_low_1 | whisper | I can do quiet. |0.5~| Listen. | Low and proud. The last w
 set_mup_1 | friendly | My knee likes this one. | A little report from below. Relaxed, on the beat.
 set_vmax_2 | order | This is my outdoor voice. | Huge and slow, across a valley, very clear.
 set_emax_1 | noble | Dinner is ready. | A butler after the gong. Dead calm.
+set_max_1 | plain | That is all there is. |0.6~| I asked. | States a fact, pause, then explains how he knows.
 set_max_2 | order | What? |0.4~| I said: what? | Too loud, like someone with ringing ears. The same again, slower.
 set_sea_1 | hurt | Stop. |0.3~| Please. |0.45~| I just had oil. | Weak and seasick, every word costs him. Polite nevertheless.
 set_down_3 | offended | I was not shouting. |0.5~| I am built like this. | Defends himself mildly, pause, then explains.
