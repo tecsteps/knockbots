@@ -86,11 +86,11 @@ def idle():
         c.ch[ch] = []
     c.k(0, **b)
     for f in range(0, n, 3):
-        p = TAU * f / 48; a = 1.0 + .35 * gate(f, 6, 24, 28, 44); w = lambda ph, m=1: (math.sin(m * p - ph) + math.sin(ph)) * a
-        jerk = -.030 * gate(f, 21, 26, 26.5, 38); h = gate(f, 46, 57, 76, 90)
-        c.k(f, hip=add(b['hip'], (.044 * w(0) + jerk, .020 * w(.5), -.016 * (1 - math.cos(2 * p)) * a - .020 * h)), pel=add(b['pel'], (2.5 * w(.2), 1.8 * w(.4), 2.6 * w(0))),
-            chest=add(b['chest'], (-5.5 * w(.8) + 5 * h, 3.6 * w(.9) + 200 * jerk + 3 * h, -4.5 * w(.6) - 4 * h)), hL=add(b['hL'], (.034 * w(1.4), .010 * w(1.2), .016 * w(1.3, 2))), uL=add(b['uL'], (2 * w(1.2), 3 * w(1.3, 2))), uR=add(b['uR'], (2 * w(1.4), 3 * w(1.6, 2))),
-            jaw=5 * gate(f, 98, 112, 126, 140) + 3 * gate(f, 22, 26, 30, 40))
+        p = TAU * f / 48; a = 1.0 + .75 * gate(f, 4, 20, 28, 45) + .55 * gate(f, 93, 106, 128, 143.9); u = gate(f, 98, 104, 107, 113) + gate(f, 114, 120, 123, 130); w = lambda ph, m=1: (math.sin(m * p - ph) + math.sin(ph)) * a
+        jerk = -.062 * gate(f, 21, 26, 26.5, 38); h = gate(f, 46, 57, 76, 90)
+        c.k(f, hip=add(b['hip'], (.044 * w(0) + jerk, .020 * w(.5), -.016 * (1 - math.cos(2 * p)) * a - .020 * h - .022 * u)), pel=add(b['pel'], (2.5 * w(.2), 1.8 * w(.4) + 3 * u, 2.6 * w(0))),
+            chest=add(b['chest'], (-5.5 * w(.8) + 5 * h, 3.6 * w(.9) + 230 * jerk + 3 * h - 5 * u, -4.5 * w(.6) - 4 * h)), hL=add(b['hL'], (.034 * w(1.4), .010 * w(1.2), .016 * w(1.3, 2))), uL=add(b['uL'], (2 * w(1.2), 3 * w(1.3, 2) + 11 * u)), uR=add(b['uR'], (2 * w(1.4), 3 * w(1.6, 2) + 13 * u)),
+            jaw=9 * u + 3 * gate(f, 98, 112, 126, 140) + 3 * gate(f, 22, 26, 30, 40))
         if not 46 < f < 92:
             c.k(f, hR=add(b['hR'], (.030 * w(1.7), .012 * w(1.4), .014 * w(1.6, 2))))
     for f, x, y, z in SCRAPE:
@@ -98,7 +98,7 @@ def idle():
     c.k(46, eR=b['eR'], tR=b['tR'], gR=b['gR'], bR=b['bR']); c.k(58, eR=(-.6, 1, .1), tR=(62,), gR=(.34,), bR=(16, 0)); c.k(74, eR=(-.6, 1, .1), tR=(62,), gR=(.30,), bR=(12, 0)); c.k(92, eR=b['eR'], tR=b['tR'], gR=b['gR'], bR=b['bR'])
     c.k(58, gL=.30); c.k(100, gL=.26); c.k(106, gL=.62); c.k(112, gL=.20); c.k(124, gL=.26)
     a, p, r = b['head']                                                           # never away from you, only the angle changes
-    for f, *v in ((0, 0, 0, 0), (20, 1, 2, 2), (27, -2, -6, -3), (44, 0, 0, 0), (60, 2, 5, 4), (78, 2, 4, 5), (92, 0, 0, 0), (104, -1, -2, -11), (126, -1, -2, -12), (138, 0, 0, 0)):
+    for f, *v in ((0, 0, 0, 0), (20, 1, 4, 3), (27, -4, -13, -6), (33, 2, 5, 2), (44, 0, 0, 0), (60, 2, 5, 4), (78, 2, 4, 5), (92, 0, 0, 0), (104, -5, -2, -15), (126, -6, -3, -17), (138, 0, 0, 0)):
         c.k(f, head=(a + v[0], p + v[1], r + v[2]))
     for s in 'LR':
         c.foot[s] = []
@@ -272,6 +272,9 @@ def tread(fn, back):
             p = TAU * f / n; q = 2 * p
             c.k(f, hL=cs(.52 + .11 * d * math.cos(p - .9), .395, -.200 + .020 * math.cos(q - 1.8)), hR=cs(.48 - .11 * d * math.cos(p - 1.0), .420, -.290 + .020 * math.cos(q - 2.0)),
                 head=(-7 + 2 * math.cos(p - .6), 5 + 2.6 * math.cos(q - 1.7), -2 + 3.5 * math.sin(p - .2)))
+        low = lambda f: .066 + .016 * math.cos(2 * TAU * (f / n) - 1.1)
+        c.ch['hip'] = [(f, (v[0] - .010 * d, v[1] * 1.35, v[2] - low(f)), m) for f, v, m in c.ch['hip']]
+        c.ch['chest'] = [(f, (v[0] * 1.0 + 7 * d * math.sin(TAU * f / n - .5), v[1] + 11 + 4.0 * math.cos(2 * TAU * f / n - 1.9), v[2] + 6.5 * math.sin(TAU * f / n - .35)), m) for f, v, m in c.ch['chest']]
         for f, e, v in list(c.events):
             if e.startswith('step'):
                 c.ring(f, 'hip', (0, 0, -.007), 7, .30).ring(f + 1, 'chest', (0, 1.6, .6), 8, .22)
@@ -312,6 +315,7 @@ def hunch(fn, lean):
 
 
 K.PATCH = patch
+K.UNLIKE = hunch, claw
 import strikes                                                                    # noqa: E402  its own blows, signature and one-leg hops
 
 for n_ in list(K.CLIPS):
@@ -324,6 +328,7 @@ for n_ in list(K.CLIPS):
     elif n_.startswith(('roundhouse', 'sweep', 'dive', 'airjab', 'jump', 'land', 'one_leg', 'hit_', 'guard_break')) and not n_.endswith('_add') and n_ != 'hit_launch':
         K.CLIPS[n_] = hunch(K.CLIPS[n_], 0)
 
+import manner                                                                     # noqa: E402,F401  how it takes a blow, falls and gets up
 
 if __name__ == '__main__':
     import export_clips as X

@@ -50,7 +50,11 @@ def solve(n):
         for k in range(3):
             j[k] += jolt(t, f, amp[k] * v, k * .8)
     close = np.ones(m + 1)
-    if c.loop: j[:] = 0
+    if n == 'idle':      # the blow on his own door, then the machine starts: the ridge clatters
+        j[:] = 0
+        for f, v in ((194, .9), (199, 1.3)):
+            for k in range(3): j[k] += jolt(t, f, amp[k] * v, k * .8)
+    elif c.loop: j[:] = 0
     elif c.has['end']: close = 1 - gate(t, m - 5, m)
     if c.has['start'] and not n.startswith(('hit_', 'guard_break', 'land', 'block')): close = close * gate(t, 0, 2)
     for k in range(3):
@@ -63,7 +67,7 @@ def solve(n):
     if n == 'ko': b = np.where(t < 5, REST - 7 * gate(t, -1, 0), 0) + 24 * gate(t, 50, 58)
     elif n.startswith('ko'): b = 24 * gate(t, 40, 54)
     if n == 'intro': b = REST + 5 * gate(t, 18, 26, 46, 52) + 17 * gate(t, 55, 57, 58, 62)
-    if n == 'idle': b = REST + 5 * gate(t, 18, 24, 107, 112) + 17 * (gate(t, 118, 120, 121, 124) + gate(t, 8, 10, 11, 14))
+    if n == 'idle': b = REST + 5 * gate(t, 18, 24, 90, 95) + 17 * (gate(t, 118, 120, 121, 124) + gate(t, 8, 10, 11, 14) + gate(t, 216, 218, 219, 223)) - 7 * gate(t, 163, 166, 172, 178) + 7 * gate(t, 180, 186, 205, 212)
     if n == 'select': b = REST - 7 * gate(t, 22, 28, 46, 52) + 5 * gate(t, 54, 60, 92, 98) - 7 * gate(t, 98, 102, 136, 144) + 17 * gate(t, 160, 162, 163, 167)
     if n == 'taunt': b = REST - 7 * gate(t, 8, 13, 50, 54) + 6 * gate(t, 52, 55, 58, 64)
     if n == 'win_a': b = REST + 17 * gate(t, 59, 62, 64, 69) - 7 * gate(t, 72, 76, 112, 118)
@@ -76,6 +80,9 @@ def solve(n):
     if n in ('sig_cold_snap', 'sig_cold_near'): w = 300 * gate(t, 0, 10, 26, 43)
     if n.startswith('throw_lift'): w = 40 * gate(t, 0, 8, m - 12, m - 2)
     if n == 'guard_break': w = -70 * gate(t, 0, 3, 14, max(20, m - 4))
+    if n in ('hit_high', 'hit_mid', 'hit_heavy', 'hit_low'):      # a hard blow knocks the wheel round, it runs back by itself
+        turn = dict(hit_high=60, hit_mid=80, hit_heavy=170, hit_low=35)[n]; w = turn * gate(t, 0, 5) * np.exp(-np.maximum(t - 6, 0) / 7) * close
+    if n == 'idle': w = 130 * gate(t, 161, 166) - 130 * gate(t, 198, 203)      # the wheel falls shut as the compressor cuts out, and is thrown open as it starts: heard as 'lid' (audio/mix/moves.mjs)
     o['x_valve_L'] = w
     if c.loop:
         for v in o.values():

@@ -18,10 +18,10 @@ halo   beam head      .135 1.87 .00   1 -.14 -.10   0.66 0.90 1.00   104 9 24 .8
 halo   mirror -       1.27 0.79 0.33   1.0 .22 .05
 halo   glow head      .05 2.06  .16   .60 .90 1.0   .80 2.0 .080 head
 halo   last spine_03  .28 1.25  .20   .45 .80 1.0   3.5  2.7
-titan  beam pauldron_R .19 1.66 .42   1 -.10 -.16   1.00 0.66 0.30   135 6 21 .85 pauldron_R
+titan  beam pauldron_R .21 1.86 .47   1 -.10 -.16   1.00 0.66 0.30   135 6 21 .85 pauldron_R
 titan  mirror -       0.39 0.76 1.15   1.0 .62 .10
-titan  glow head      .215 1.718 .06   1.0 .52 .14   .50 1.6 .055 head
-titan  last spine_03  .36 1.15  .22   1.0 .42 .10   3.9  2.7
+titan  glow head      .270 1.930 .12   1.0 .52 .14   .50 1.6 .055 head
+titan  last spine_03  .40 1.29  .25   1.0 .42 .10   3.9  2.7
 viper  beam head      .19 1.826 .04   1 -.12 -.08   0.52 1.00 0.26   113 6 21 .85 head
 viper  mirror -       0.47 0.90 1.37   1.0 .62 .10
 viper  glow spine_03  .18 1.55  .14   .40 1.0 .20   .25 1.4 .050 core
@@ -44,6 +44,6 @@ brass  glow spine_03  .44 1.12  .04   1.0 .47 .14   .80 1.6 .050 core
 brass  last hips      .30 1.00  .20   1.0 .34 .06   4.2  2.7
 onyx   beam pauldron_R .21 1.653 .352   1 -.12 -.14   1.00 0.34 0.13   204 6 21 .85 pauldron_R
 onyx   mirror -       0.26 0.50 0.75   1.0 .62 .10
-onyx   glow spine_03  .28 1.32  .00   1.0 .26 .05   .65 1.8 .070 core
+onyx   glow spine_03  .30 1.40  .00   1.0 .27 .05   1.30 2.0 .090 core
 onyx   last spine_03  .28 1.15  .20   1.0 .18 .04   3.9  2.7
 )TABLE"

@@ -28,73 +28,73 @@
  "late": {
   "ronin": [
    [
-    "fighters/ronin_c_838bf3ac980b.ktx2",
-    "fighters/ronin_late_c_06b94b7d055c.ktx2",
-    860817
+    "fighters/ronin_c_a69f1484822a.ktx2",
+    "fighters/ronin_late_c_cb23b73bc610.ktx2",
+    892221
    ],
    [
-    "fighters/ronin_n_9b240d33d8fb.ktx2",
-    "fighters/ronin_late_n_524776e02568.ktx2",
-    796957
+    "fighters/ronin_n_922a1dd88833.ktx2",
+    "fighters/ronin_late_n_61b951e5fb21.ktx2",
+    800926
    ],
    [
-    "fighters/ronin_o_ab052e998925.ktx2",
-    "fighters/ronin_late_o_27cd94bb00d2.ktx2",
-    1095517
+    "fighters/ronin_o_d4b11684c14b.ktx2",
+    "fighters/ronin_late_o_bca36f14c219.ktx2",
+    1114351
    ],
    [
-    "fighters/ronin_c_d37f61aebbec.ktx2",
-    "fighters/ronin_late_c_08a906480c04.ktx2",
-    958551
+    "fighters/ronin_c_7fbeaaaf8b89.ktx2",
+    "fighters/ronin_late_c_8d43a555c9fb.ktx2",
+    971597
    ],
    [
-    "fighters/ronin_n_9655161836df.ktx2",
-    "fighters/ronin_late_n_a866920e6a78.ktx2",
-    846039
+    "fighters/ronin_n_d8f141416115.ktx2",
+    "fighters/ronin_late_n_92807b886921.ktx2",
+    843091
    ],
    [
-    "fighters/ronin_o_cef96f319bed.ktx2",
-    "fighters/ronin_late_o_3e22b4f2202d.ktx2",
-    1200201
+    "fighters/ronin_o_b746368b18b4.ktx2",
+    "fighters/ronin_late_o_c83da65ab384.ktx2",
+    1201662
    ]
   ],
   "halo": [
    [
-    "fighters/halo_c_92f79e8c1865.ktx2",
-    "fighters/halo_late_c_e05923c6a6fe.ktx2",
-    692180
+    "fighters/halo_c_d485b7231fec.ktx2",
+    "fighters/halo_late_c_43f112279b8e.ktx2",
+    758377
    ],
    [
-    "fighters/halo_n_8349474351e0.ktx2",
-    "fighters/halo_late_n_a8573d8aed83.ktx2",
-    731555
+    "fighters/halo_n_9a6a69ff6f09.ktx2",
+    "fighters/halo_late_n_90e7301febe3.ktx2",
+    848860
    ],
    [
-    "fighters/halo_o_35679204761d.ktx2",
-    "fighters/halo_late_o_5a092230bc4e.ktx2",
-    924117
+    "fighters/halo_o_dbaacb808bc8.ktx2",
+    "fighters/halo_late_o_7437bab1efa2.ktx2",
+    975754
    ],
    [
-    "fighters/halo_c_dd46f1eee885.ktx2",
-    "fighters/halo_late_c_63fe62e16273.ktx2",
-    872379
+    "fighters/halo_c_8ba13dc7bc0b.ktx2",
+    "fighters/halo_late_c_f4733bc399e9.ktx2",
+    970255
    ],
    [
-    "fighters/halo_n_0fc3b003c5aa.ktx2",
-    "fighters/halo_late_n_126436bff551.ktx2",
-    797089
+    "fighters/halo_n_53a68be6878e.ktx2",
+    "fighters/halo_late_n_ac7b3cfcdbe3.ktx2",
+    886135
    ],
    [
-    "fighters/halo_o_8096303e499b.ktx2",
-    "fighters/halo_late_o_e59e9a533594.ktx2",
-    1088532
+    "fighters/halo_o_eac136e3f3d0.ktx2",
+    "fighters/halo_late_o_e6adbf9c921f.ktx2",
+    1158741
    ]
   ],
   "viper": [
    [
-    "fighters/viper_c_56d79c8551d3.ktx2",
-    "fighters/viper_late_c_c29d82bce63d.ktx2",
-    888190
+    "fighters/viper_c_a928e3c20561.ktx2",
+    "fighters/viper_late_c_19becf9c5516.ktx2",
+    956483
    ],
    [
     "fighters/viper_n_d0e07745d588.ktx2",
@@ -102,14 +102,14 @@
     1007154
    ],
    [
-    "fighters/viper_o_85506581a1f1.ktx2",
-    "fighters/viper_late_o_297ac707048f.ktx2",
-    1099451
+    "fighters/viper_o_6dc035694a1e.ktx2",
+    "fighters/viper_late_o_01075687f11b.ktx2",
+    1040692
    ],
    [
-    "fighters/viper_c_8a233cf83614.ktx2",
-    "fighters/viper_late_c_be79de6fdcc5.ktx2",
-    995750
+    "fighters/viper_c_c009b1fe1510.ktx2",
+    "fighters/viper_late_c_efd770799d9d.ktx2",
+    1037542
    ],
    [
     "fighters/viper_n_e3cf874a33db.ktx2",
@@ -117,16 +117,16 @@
     1056623
    ],
    [
-    "fighters/viper_o_0dfa77391ef2.ktx2",
-    "fighters/viper_late_o_0501fc8437ec.ktx2",
-    1201560
+    "fighters/viper_o_d39d5adefcaf.ktx2",
+    "fighters/viper_late_o_410d2127fac4.ktx2",
+    1140285
    ]
   ],
   "frost": [
    [
-    "fighters/frost_c_0fef477b663a.ktx2",
-    "fighters/frost_late_c_f1c49f07ce33.ktx2",
-    947465
+    "fighters/frost_c_91c185981f59.ktx2",
+    "fighters/frost_late_c_2605ec03657a.ktx2",
+    1002044
    ],
    [
     "fighters/frost_n_3a1d365ab10b.ktx2",
@@ -134,14 +134,14 @@
     938254
    ],
    [
-    "fighters/frost_o_496d0be1cf5f.ktx2",
-    "fighters/frost_late_o_e76f0baf480b.ktx2",
-    1143584
+    "fighters/frost_o_57612d9cf7ad.ktx2",
+    "fighters/frost_late_o_2a909a52212c.ktx2",
+    1156497
    ],
    [
-    "fighters/frost_c_13f06530d9d3.ktx2",
-    "fighters/frost_late_c_698cb937de3a.ktx2",
-    881694
+    "fighters/frost_c_c48d019aefdc.ktx2",
+    "fighters/frost_late_c_fc160ce9e8ac.ktx2",
+    944107
    ],
    [
     "fighters/frost_n_8ed7158448da.ktx2",
@@ -149,9 +149,9 @@
     878928
    ],
    [
-    "fighters/frost_o_33ff9419b0ab.ktx2",
-    "fighters/frost_late_o_689b74249efd.ktx2",
-    1074742
+    "fighters/frost_o_c38819d83267.ktx2",
+    "fighters/frost_late_o_6038399459a6.ktx2",
+    1080123
    ]
   ],
   "volt": [
@@ -188,34 +188,34 @@
   ],
   "anubis": [
    [
-    "fighters/anubis_c_e7eb653f239c.ktx2",
-    "fighters/anubis_late_c_af6975656c17.ktx2",
-    867452
+    "fighters/anubis_c_98e82381eba6.ktx2",
+    "fighters/anubis_late_c_94203c729894.ktx2",
+    876357
    ],
    [
-    "fighters/anubis_n_d82c7ad07216.ktx2",
-    "fighters/anubis_late_n_2abb1aba2263.ktx2",
-    786889
+    "fighters/anubis_n_ad4cc90b3462.ktx2",
+    "fighters/anubis_late_n_4e62891952db.ktx2",
+    805365
    ],
    [
-    "fighters/anubis_o_feec9e5abea3.ktx2",
-    "fighters/anubis_late_o_33b86fc3efb3.ktx2",
-    1072661
+    "fighters/anubis_o_a7316ca4fdfc.ktx2",
+    "fighters/anubis_late_o_95c878ad80f6.ktx2",
+    1081571
    ],
    [
-    "fighters/anubis_c_8f85c43ce25a.ktx2",
-    "fighters/anubis_late_c_7f71d3ff7076.ktx2",
-    933049
+    "fighters/anubis_c_e452ae6f18f6.ktx2",
+    "fighters/anubis_late_c_126844d8f756.ktx2",
+    950524
    ],
    [
-    "fighters/anubis_n_8c44b433007b.ktx2",
-    "fighters/anubis_late_n_9339fee7a6c8.ktx2",
-    764834
+    "fighters/anubis_n_9859de935a76.ktx2",
+    "fighters/anubis_late_n_5fd76b530143.ktx2",
+    796842
    ],
    [
-    "fighters/anubis_o_782b6406afad.ktx2",
-    "fighters/anubis_late_o_eecb2fb19e69.ktx2",
-    1130251
+    "fighters/anubis_o_4f8328b2b19f.ktx2",
+    "fighters/anubis_late_o_e7ebff38d9b9.ktx2",
+    1136196
    ]
   ],
   "titan": [
@@ -252,34 +252,34 @@
   ],
   "echo": [
    [
-    "fighters/echo_c_d7d28cf091c8.ktx2",
-    "fighters/echo_late_c_7ec74911afbf.ktx2",
-    839571
+    "fighters/echo_c_4a25137ce845.ktx2",
+    "fighters/echo_late_c_f11fa794eadb.ktx2",
+    1000075
    ],
    [
-    "fighters/echo_n_e784bd5ebad6.ktx2",
-    "fighters/echo_late_n_51d4a66de208.ktx2",
-    882128
+    "fighters/echo_n_74182e41de0b.ktx2",
+    "fighters/echo_late_n_fc46d1dc540b.ktx2",
+    928756
    ],
    [
-    "fighters/echo_o_31e21d107ca2.ktx2",
-    "fighters/echo_late_o_fa7f95ecb465.ktx2",
-    1068025
+    "fighters/echo_o_8a9013a20168.ktx2",
+    "fighters/echo_late_o_a523e6a779b2.ktx2",
+    1147125
    ],
    [
-    "fighters/echo_c_bda1fc8eee2f.ktx2",
-    "fighters/echo_late_c_78dc22d8e9a8.ktx2",
-    757364
+    "fighters/echo_c_04a12a6a001c.ktx2",
+    "fighters/echo_late_c_98117cc38f41.ktx2",
+    909709
    ],
    [
-    "fighters/echo_n_153647fcab4f.ktx2",
-    "fighters/echo_late_n_5267f46f3194.ktx2",
-    854363
+    "fighters/echo_n_6de997c884f3.ktx2",
+    "fighters/echo_late_n_1c832aefbe20.ktx2",
+    885736
    ],
    [
-    "fighters/echo_o_cae0c41c7dc0.ktx2",
-    "fighters/echo_late_o_9d1357b19154.ktx2",
-    1015427
+    "fighters/echo_o_81e435898bd5.ktx2",
+    "fighters/echo_late_o_0034ef0a43d5.ktx2",
+    1081038
    ]
   ],
   "brass": [

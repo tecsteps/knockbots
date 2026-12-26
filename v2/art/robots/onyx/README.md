@@ -101,3 +101,11 @@ After a bake the parts have too similar brightness. `python3 values.py export` r
 ## Licence
 
 Everything is made by these scripts. No foreign models, textures or fonts.
+
+## Fire, blows and sound (second pass)
+
+- `wider.py` (once, on `export/onyx.glb`; it marks itself) and `wider.cpp` (the same warp on the cooked `.kbm`) open the tear in the chest by up to 22 mm and the eye slits by up to 6 mm. No point is added.
+- Embers in the joint gaps, the bright ground edges and the dark seat on the left are in `engine/shaders/mesh.wgsl` (Onyx block, `emberAt`). How the fire breathes, draws in before a blow, jumps after a hit, goes yellow below 42 % and dies last is in `engine/src/app/own.h`.
+- `manner.py`, loaded by `own.py`: how he takes a blow (`hit_high`, `hit_mid`, `hit_heavy`, `guard_break`) and gets up over all fours (`tripped`). `hit_heavy` must first carry the chest behind the boots: `src/anim/test.py launch` checks it.
+- Clips go into the pack one by one; the shared throws in it belong to others, so the whole pack is not cooked again.
+- Sound: `onyx()` in `audio/mix/tools/make_robots.py` and `make_moves.py`. Bellows breath, hammered plate, then the fire up a third, claws in threes. Weight below 120 Hz stays.

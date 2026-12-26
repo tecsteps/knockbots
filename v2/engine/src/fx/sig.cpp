@@ -53,12 +53,20 @@ void finale(const Cue& c, Kit& k) {
 void blade(const Cue& c, Kit& k, float level) {
   if (level < .01f || c.g.wear[c.side].right >= 28) return; const vec3 a = k.on(c.side, "x_fang_blade_R", vec3(-.066f, 1.052f, .528f)), z = k.on(c.side, "x_fang_blade_R", vec3(-.128f, 1.407f, .327f));
   const vec3 hue = mix(vec3(1, .20f, .04f), vec3(1, .62f, .30f), smooth(level)); Burst& b = wire(c, k, a, z, .0055f + .003f * level, hue, .5f + 1.2f * level + 3.4f * level * level, .15f + .85f * level); b.grow = 1.5f;
-  k.lamp(mix(a, z, .3f + .3f * level) + vec3(0, .05f, .16f), .8f + .5f * level, hue * (.08f + .55f * level * level));
+  k.lamp(mix(a, z, .3f + .3f * level) + vec3(0, .05f, .16f), .8f + .9f * level, hue * (.08f + .75f * level * level));
   if (level > .45f) ticks(c, [&](uint32_t n, float t) { if (n % 4 == 0) ember(k, mix(a, z, hash(n, 31)), t, 1, vec3(0, 1, .1f), .5f, .1f, .4f); });
 }
 void bladeLight(const Cue& c, Kit& k) {
   const float held = c.s.hold > 0 ? std::min(1.f, c.s.hold / float(rules::kRoninHold)) : 0, start = float(rules::kMoves[17].startup);
-  blade(c, k, follow(c, Level, c.frame < start + 3 ? .16f * smooth((c.frame - 3) / 6) + .84f * held : 0.f, 15, 12));
+  const float level = follow(c, Level, c.frame < start + 3 ? .16f * smooth((c.frame - 3) / 6) + .84f * held : 0.f, 15, 12); blade(c, k, level);
+  if (held <= 0 || !c.stands || c.g.wear[c.side].right >= 28) return;
+  // The cut that is not made yet: the light runs on past the point, longer with every tick he waits; the dust of the floor and the glow of the steel are drawn to it.
+  const vec3 a = k.on(c.side, "x_fang_blade_R", vec3(-.066f, 1.052f, .528f)), z = k.on(c.side, "x_fang_blade_R", vec3(-.128f, 1.407f, .327f)), d = glm::normalize(z - a); const float grown = smooth(saturate(level * 1.25f - .25f));
+  if (grown > .02f) { Burst& b = wire(c, k, z - d * .02f, z + d * (.62f * grown), .0040f + .0030f * grown, mix(vec3(1, .06f, .02f), vec3(1, .24f, .08f), grown), 2.2f * grown, .5f + .5f * grown); b.grow = 2; }
+  ticks(c, [&](uint32_t n, float t) {
+    for (int i = 0; i < 2; i++) if (hash(n, uint32_t(i) + 41) < .35f + .65f * held) { const float turn = 6.2832f * hash(n, uint32_t(i) + 43), far = .65f + .75f * hash(n, uint32_t(i) + 47); const vec3 in(-std::cos(turn), 0, -.55f * std::sin(turn));
+      Burst& p = k.puff(vec3(c.me.x - in.x * far, .035f, .10f - in.z * far), t, 1, k.soil(), .14f + .10f * held, .06f, .55f, in + vec3(0, .06f, 0), .9f + 1.5f * held); p.drag = 1.2f; p.grow = 2.2f; }
+    if (held > .3f && n % 2 == 0) { const vec3 off(hash(n, 51) - .5f, hash(n, 52) - .3f, hash(n, 53) * .4f); ember(k, mix(a, z, hash(n, 54)) + off * .5f, t, 1, -off, .15f, .5f, 1.0f); } });
 }
 // Ronin: a blow has glanced off the sword (c.s.stage == 2, c.s.hold below 0 while he waits). Steel runs along steel, from the root to the tip; nothing bursts.
 void turnedAside(const Cue& c, Kit& k) {
@@ -145,7 +153,7 @@ void palm(const Cue& c, Kit& k) {
   // Held before his chest the pull sits in the free air between his hands (ahead).
   const int r = fist(c); const float face = c.me.face, hit = float(rules::kMoves[23].startup), held = c.stands || c.s.hold > 0 ? std::min(1.f, c.s.hold / float(rules::kAnubisHold)) : 0; const bool push = c.s.stage == 2; const char* hand = pick(r, "hand_L", "hand_R"); vec3 n = flip(vec3(0, -.53f, -.848f), r), well = k.on(c.side, hand, flip(vec3(0, .9988f, .5605f), r), &n);
   if (c.memory[Then] < 0) c.memory[Start] = c.clock; const float ahead = (well.x - c.me.x) * face; const vec3 p = well + n * .11f + vec3(face * std::max(0.f, .66f - ahead), 0, .04f); const float level = follow(c, Level, c.frame >= 2 && c.frame < hit + 5 ? 1.f : 0.f, 9, 5), turned = follow(c, Second, push ? 1.f : 0.f, 6, 6), v = level * (.72f + .28f * held); if (level < .01f) return;
-  Burst& x = k.put(WarpLens, p); x.birth = c.clock - 1e-3f; x.s1 = .20f + .26f * v; x.gain = (turned > .5f ? 44 : 36) * v * x.s1 / .46f * (1 - 2 * turned); x.param = v * (1 - turned); x.cone = turned; x.color = vec3(1, .60f, .16f) * (2.6f * v);      // push: the picture bulges outwards and nothing is swallowed
+  Burst& x = k.put(WarpLens, p); x.birth = c.clock - 1e-3f; x.s1 = .24f + .32f * v; x.gain = (turned > .5f ? 44 : 36) * v * x.s1 / .56f * (1 - 2 * turned); x.param = v * (1 - turned); x.cone = turned; x.color = vec3(1, .60f, .16f) * (2.6f * v);      // push: the picture bulges outwards and nothing is swallowed
   Burst& y = k.put(Orbit, p); y.v0 = .16f; y.v1 = .42f + .34f * v; y.s0 = .009f; y.s1 = .040f; y.count = 90 + 40 * held; y.life0 = 1.2f; y.life1 = 4; y.birth = c.memory[Start] - .05f; y.color = k.slab(); y.param = v * (1 - .5f * turned);
   k.lamp(p + vec3(0, .05f, .30f), 1.3f, mix(k.energy(c.side), vec3(1), .55f) * .17f * v);
   if (c.g.freeze > 0) return; const float reach = std::clamp(std::fabs(c.foe.x - c.me.x), 1.f, 3.4f);
@@ -154,9 +162,14 @@ void palm(const Cue& c, Kit& k) {
       vec3 g(c.me.x + face * (.5f + (reach - .4f) * hash(h, 71, uint32_t(i))), .04f, (hash(h, 72, uint32_t(i)) - .5f) * .9f); const float far = glm::length(p - g);
       Burst& d = k.puff(g, t, 2, k.soil() * 1.25f, .42f, .12f, .30f + .14f * far, p - g, 1.4f + 1.3f * far); d.cone = .06f; d.drag = 1.5f; d.grow = 1.2f; d.param = 1;
       Burst& f = k.add(Flake, g, t, 2); aim(f, p - g, .08f, 1.3f + far, 1.8f + 1.4f * far, .4f, 0); last(f, .28f, .46f); size(f, .010f, .034f); f.color = k.slab(); f.param = .2f; }
+    // The scale tips: a rope of golden sand, twisted round the line between them, is drawn off the other one's breast into the palm; it needs the whole gap, so the reach can be seen.
+    if (c.frame >= 2 && c.frame <= hit + 3 && !push) { const vec3 from = k.at(1 - c.side, "spine_03"), way = p - from; const float far = glm::length(way); if (far > .30f && far < 4.2f) { const vec3 d = way / far, u = glm::normalize(glm::cross(d, vec3(0, 1, .2f))), w = glm::cross(d, u);
+      for (uint32_t i = 0; i < 6; i++) { const float q = hash(h, 81, i) * .82f, turn = q * 9.f - float(c.now) * .085f + float(i % 3) * 2.094f, wide = (.05f + .30f * (1 - q) * (1 - q)) * (.8f + .4f * hash(h, 82, i)), pace = 2.6f + 3.2f * q; const vec3 at = from + way * q + (u * std::cos(turn) + w * std::sin(turn)) * wide;
+        Burst& g = k.add(Oil, at, t, 7); aim(g, (p - at) * 1.4f + (w * std::cos(turn) - u * std::sin(turn)) * wide * 2.f, .035f, pace * .85f, pace * 1.15f, .1f, 0); const float whole = glm::length(p - at) / pace; last(g, std::min(whole, .20f), std::min(whole, .42f), .016f); size(g, .0030f, .0085f); g.color = vec3(1.f, .68f, .26f); g.gain = .55f + .45f * v; } } }
     if (held > 0 && c.stands && h % 4 == 0) { const vec3 foot = k.at(1 - c.side, h % 8 ? "foot_L" : "foot_R"); if (foot.y < .25f) k.dust(vec3(foot.x, 0, foot.z), t, .14f, .06f, vec3(-face, 0, 0)); }      // his feet are drawn over the floor
     if (push && c.frame >= hit - 6 && c.frame <= hit + 5) { vec3 g(p.x + face * .1f, p.y + (hash(h, 73) - .5f) * .3f, p.z); Burst& d = k.puff(g, t, 3, k.soil(), .24f, .11f, .50f, vec3(face, -.10f, 0), 5.5f); d.cone = .34f; d.drag = 3; d.param = 1; Burst& f = k.add(Flake, g, t, 12); aim(f, vec3(face, .05f, .05f), .42f, 3, 9, 1.6f, 3); last(f, .3f, .8f); size(f, .008f, .032f); f.color = k.slab(); f.param = .2f; } });
-  if (push && came(c, hit - 1)) { Burst& w = k.add(WarpRing, p, c.clock, 1); w.dir = vec3(face, 0, 0); w.s0 = .10f; w.s1 = 1.05f; w.life1 = .24f; w.gain = 11; w.stretch = 1; const vec3 rear = k.at(c.side, "foot_L"); k.dust(vec3(c.me.x + face * .7f, 0, 0), c.clock, .8f, .30f, vec3(face * 1.2f, 0, 0)); k.dust(vec3(rear.x, 0, rear.z), c.clock, .35f, .12f, vec3(-face, 0, 0)); }
+  if (push && came(c, hit - 1)) { for (uint32_t i = 0; i < 14; i++) { const float q = (float(i) + hash(c.now, 84, i)) / 14 * 6.283f; const vec3 o(face * .35f, .95f * std::sin(q), .55f * std::cos(q)); Burst& g = k.add(Oil, p + o * .12f, c.clock, 16); aim(g, vec3(face * 1.6f, 0, 0) + o * .5f, .10f, 5.5f, 9.f, 1.8f, 2); last(g, .22f, .50f); size(g, .0030f, .0090f); g.color = vec3(1.f, .68f, .26f); g.gain = .9f; }      // the rope bursts and goes back
+    Burst& w = k.add(WarpRing, p, c.clock, 1); w.dir = vec3(face, 0, 0); w.s0 = .10f; w.s1 = 1.45f; w.life1 = .32f; w.gain = 13; w.stretch = 1; const vec3 rear = k.at(c.side, "foot_L"); k.dust(vec3(c.me.x + face * .7f, 0, 0), c.clock, .8f, .30f, vec3(face * 1.2f, 0, 0)); k.dust(vec3(rear.x, 0, rear.z), c.clock, .35f, .12f, vec3(-face, 0, 0)); }
   if (came(c, hit + 5)) { Burst& f = k.add(Flake, p, c.clock, 26); aim(f, vec3(face * .4f, .4f, .2f), 1.4f, .5f, 2.6f, .9f, 9.8f); last(f, 5, 9); size(f, .006f, .018f); f.color = k.slab(); f.param = .35f; }      // what circled falls down
 }
 // Brass: steam and gauge, c.s.charge 0 to 5 in the fight, c.s.hold the pressure while the blow runs. The five marks of the dial light up one by one; the valves open one after the other:

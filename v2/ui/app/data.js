@@ -52,7 +52,7 @@ export const MOVES = [
 export const by = (list, id, or = 0) => list.find(x => x.id === id) || list[or]
 FIGHTERS.forEach((f, n) => { f.n = n }) // the engine's number
 // How much room a robot takes on the result poster over his whole winning move: left, right and up from the middle of his feet, in metres; draw: standing. Measured by ui/tool/winbox.mjs
-export const WINBOX = { volt: [-.74, .68, 2.35], ronin: [-.65, .47, 2.16], halo: [-.66, .59, 2.03], titan: [-.61, .96, 1.84], viper: [-.59, .55, 1.86], echo: [-.57, .62, 2.4], frost: [-.69, .69, 2.02], anubis: [-.53, .43, 2.24], brass: [-.97, .88, 2], onyx: [-.77, 1.03, 1.95], draw: [-.78, 1.08, 2.32] }
+export const WINBOX = { volt: [-.74, .68, 2.35], ronin: [-.65, .47, 2.16], halo: [-.66, .59, 2.03], titan: [-.71, 1.09, 2.06], viper: [-.59, .55, 1.86], echo: [-.57, .62, 2.4], frost: [-.69, .69, 2.02], anubis: [-.53, .43, 2.24], brass: [-.97, .88, 2], onyx: [-.77, 1.03, 1.95], draw: [-.78, 1.08, 2.32] }
 // One line per fighting style (ai/robots.js), shown when a fight begins
 export const STYLES = {
   volt: 'In and out: two jabs, one step back, and a pose for you.', ronin: 'Waits for a long time. Then one blow.', halo: 'Keeps far away, flies in with a kick and leaves again.',

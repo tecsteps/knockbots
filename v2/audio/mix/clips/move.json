@@ -137,36 +137,24 @@
   "impact/plastic_drum_04",
   "spring/release_01",
   "spring/scissor_spring_01",
-  "spring/scissor_spring_02",
-  "spring/scissor_spring_03",
-  "spring/scissor_spring_04",
   "stress/ship_hinge_01"
  ],
  "mix/move/echo_go_2": [
   "impact/plastic_drum_04",
   "spring/release_01",
   "spring/scissor_spring_02",
-  "spring/scissor_spring_03",
-  "spring/scissor_spring_04",
-  "spring/scissor_spring_05",
   "stress/ship_hinge_01"
  ],
  "mix/move/echo_go_3": [
   "impact/plastic_drum_04",
   "spring/release_01",
-  "spring/scissor_spring_01",
   "spring/scissor_spring_03",
-  "spring/scissor_spring_04",
-  "spring/scissor_spring_05",
   "stress/ship_hinge_01"
  ],
  "mix/move/echo_go_4": [
   "impact/plastic_drum_04",
   "spring/release_01",
-  "spring/scissor_spring_01",
-  "spring/scissor_spring_02",
   "spring/scissor_spring_04",
-  "spring/scissor_spring_05",
   "stress/ship_hinge_01"
  ],
  "mix/move/echo_lid_1": [
@@ -188,45 +176,44 @@
   "impact/plastic_drum_04",
   "spring/release_01",
   "spring/scissor_spring_01",
-  "spring/scissor_spring_03"
+  "sweep/stick_03"
  ],
  "mix/move/echo_own_2": [
   "impact/plastic_drum_04",
   "spring/release_01",
   "spring/scissor_spring_02",
-  "spring/scissor_spring_04"
+  "sweep/stick_01"
  ],
  "mix/move/echo_own_3": [
   "impact/plastic_drum_04",
   "spring/release_01",
   "spring/scissor_spring_03",
-  "spring/scissor_spring_05"
+  "sweep/stick_02"
  ],
  "mix/move/echo_scuff_1": [
   "impact/plastic_drum_04",
+  "stress/braking_metal_01",
   "stress/ship_hinge_01"
  ],
  "mix/move/echo_scuff_2": [
   "impact/plastic_drum_04",
+  "stress/braking_metal_01",
   "stress/ship_hinge_01"
  ],
  "mix/move/echo_stop_1": [
   "impact/plastic_drum_04",
   "spring/release_01",
-  "spring/scissor_spring_01",
-  "spring/scissor_spring_02"
+  "spring/scissor_spring_01"
  ],
  "mix/move/echo_stop_2": [
   "impact/plastic_drum_04",
   "spring/release_01",
-  "spring/scissor_spring_02",
-  "spring/scissor_spring_03"
+  "spring/scissor_spring_02"
  ],
  "mix/move/echo_stop_3": [
   "impact/plastic_drum_04",
   "spring/release_01",
-  "spring/scissor_spring_03",
-  "spring/scissor_spring_04"
+  "spring/scissor_spring_03"
  ],
  "mix/move/frost_go_1": [
   "ice/crack_03",
@@ -339,6 +326,7 @@
   "glass/bottles_rattle_03",
   "glass/bottles_rattle_04",
   "glass/bottles_rattle_05",
+  "glass/clink_01",
   "impact/jar_bang_03",
   "jet/liftoff_flyby_01"
  ],
@@ -352,6 +340,7 @@
   "glass/bottles_rattle_03",
   "glass/bottles_rattle_04",
   "glass/bottles_rattle_05",
+  "glass/clink_01",
   "impact/jar_bang_03",
   "jet/liftoff_flyby_01"
  ],
@@ -365,6 +354,7 @@
   "glass/bottles_rattle_03",
   "glass/bottles_rattle_04",
   "glass/bottles_rattle_05",
+  "glass/clink_01",
   "impact/jar_bang_03",
   "jet/liftoff_flyby_01"
  ],
@@ -438,19 +428,22 @@
   "chain/drop_01",
   "chain/drop_02",
   "fire/torch_ignition_03",
-  "impact/metal_bang_04"
+  "impact/metal_bang_04",
+  "scrape/on_stone_01"
  ],
  "mix/move/onyx_own_2": [
   "chain/drop_01",
   "chain/drop_02",
   "fire/torch_ignition_01",
-  "impact/metal_bang_04"
+  "impact/metal_bang_04",
+  "scrape/on_stone_02"
  ],
  "mix/move/onyx_own_3": [
   "chain/drop_01",
   "chain/drop_02",
   "fire/torch_ignition_03",
-  "impact/metal_bang_04"
+  "impact/metal_bang_04",
+  "scrape/on_stone_04"
  ],
  "mix/move/onyx_scuff_1": [
   "impact/metal_bang_04",
@@ -689,16 +682,30 @@
   "steam/hiss_02"
  ],
  "mix/move/viper_lid_1": [
+  "impact/gate_close_01",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_02",
+  "impact/sheet_hit_03",
   "impact/sheet_hit_04",
+  "impact/sheet_hit_05",
+  "impact/sheet_hit_06",
   "ratchet/wrench_click_02",
   "ratchet/wrench_click_07",
   "ratchet/wrench_click_08",
   "ratchet/wrench_click_10",
   "ratchet/wrench_click_11",
+  "ratchet/wrench_click_12",
   "steam/silo_release_01"
  ],
  "mix/move/viper_lid_2": [
+  "impact/gate_close_02",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_02",
+  "impact/sheet_hit_03",
   "impact/sheet_hit_04",
+  "impact/sheet_hit_05",
+  "impact/sheet_hit_06",
+  "ratchet/wrench_click_02",
   "ratchet/wrench_click_07",
   "ratchet/wrench_click_08",
   "ratchet/wrench_click_10",
@@ -707,8 +714,15 @@
   "steam/silo_release_02"
  ],
  "mix/move/viper_lid_3": [
+  "impact/gate_close_01",
+  "impact/sheet_hit_01",
+  "impact/sheet_hit_02",
+  "impact/sheet_hit_03",
   "impact/sheet_hit_04",
+  "impact/sheet_hit_05",
+  "impact/sheet_hit_06",
   "ratchet/wrench_click_02",
+  "ratchet/wrench_click_07",
   "ratchet/wrench_click_08",
   "ratchet/wrench_click_10",
   "ratchet/wrench_click_11",
@@ -717,24 +731,33 @@
  ],
  "mix/move/viper_own_1": [
   "impact/sheet_hit_04",
+  "ratchet/wrench_click_02",
+  "ratchet/wrench_click_07",
+  "ratchet/wrench_click_08",
+  "ratchet/wrench_click_10",
+  "ratchet/wrench_click_11",
   "scrape/on_stone_01",
-  "scrape/on_stone_03",
-  "scrape/on_stone_04",
-  "steam/hiss_02"
+  "scrape/on_stone_06"
  ],
  "mix/move/viper_own_2": [
   "impact/sheet_hit_04",
-  "scrape/on_stone_02",
-  "scrape/on_stone_03",
-  "scrape/on_stone_05",
-  "steam/hiss_02"
+  "ratchet/wrench_click_07",
+  "ratchet/wrench_click_08",
+  "ratchet/wrench_click_10",
+  "ratchet/wrench_click_11",
+  "ratchet/wrench_click_12",
+  "scrape/on_stone_01",
+  "scrape/on_stone_02"
  ],
  "mix/move/viper_own_3": [
   "impact/sheet_hit_04",
-  "scrape/on_stone_01",
+  "ratchet/wrench_click_02",
+  "ratchet/wrench_click_08",
+  "ratchet/wrench_click_10",
+  "ratchet/wrench_click_11",
+  "ratchet/wrench_click_12",
   "scrape/on_stone_04",
-  "scrape/on_stone_05",
-  "steam/hiss_02"
+  "scrape/on_stone_06"
  ],
  "mix/move/viper_scuff_1": [
   "impact/sheet_hit_04",
@@ -838,5 +861,57 @@
   "impact/box_hit_04",
   "impact/thump_low_14",
   "pneumatic/air_burst_02"
+ ],
+ "mix/move/brass_laugh_1": [
+  "impact/barrel_boom_01",
+  "impact/barrel_drum_01",
+  "impact/barrel_drum_02",
+  "impact/barrel_drum_03",
+  "impact/barrel_drum_04",
+  "impact/barrel_drum_05",
+  "pneumatic/exhaust_cycle_01"
+ ],
+ "mix/move/brass_laugh_2": [
+  "impact/barrel_boom_01",
+  "impact/barrel_drum_02",
+  "impact/barrel_drum_03",
+  "impact/barrel_drum_04",
+  "impact/barrel_drum_05",
+  "pneumatic/exhaust_cycle_01"
+ ],
+ "mix/move/brass_laugh_3": [
+  "impact/barrel_boom_01",
+  "impact/barrel_drum_03",
+  "impact/barrel_drum_04",
+  "impact/barrel_drum_05",
+  "impact/barrel_drum_06",
+  "pneumatic/exhaust_cycle_01"
+ ],
+ "mix/move/brass_own_1": [
+  "glass/clink_01",
+  "impact/barrel_drum_05",
+  "impact/pot_dull_01",
+  "impact/thump_low_13",
+  "ratchet/wrench_click_02",
+  "ratchet/wrench_click_08",
+  "ratchet/wrench_click_10"
+ ],
+ "mix/move/brass_own_2": [
+  "glass/clink_01",
+  "impact/barrel_drum_05",
+  "impact/pot_dull_01",
+  "impact/thump_low_04",
+  "ratchet/wrench_click_07",
+  "ratchet/wrench_click_10",
+  "ratchet/wrench_click_11"
+ ],
+ "mix/move/brass_own_3": [
+  "glass/clink_01",
+  "impact/barrel_drum_05",
+  "impact/pot_dull_01",
+  "impact/thump_low_14",
+  "ratchet/wrench_click_08",
+  "ratchet/wrench_click_11",
+  "ratchet/wrench_click_12"
  ]
 }

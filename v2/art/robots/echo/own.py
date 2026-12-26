@@ -105,38 +105,62 @@ def leghop(c, s, hops, x=None, y=None, yaw=None, heel=None, step=2, tuck=24, end
         c.fk(s, f, x, y, SOLE + h * (1.0 if s == 'L' else .92), yaw, heel + tuck * max(sm(h / .035), e))
 
 
-HOP3 = [(8, 21, .050), (27, 40, .055), (47, 63, .085)]
+HOP3 = [(8, 20, .085), (26, 38, .092), (44, 60, .155)]
+MORE = [(123, 131, .012), (150, 161, .070), (165, 177, .095), (246, 256, .060), (268, 276, .012)]
+ALONE, QUIET = (lambda f: sm((f - 56) / 14) * (1 - sm((f - 114) / 9))), (lambda f: sm((f - 188) / 20) * (1 - sm((f - 242) / 5)))
 
 
 def idle():
-    """Hop, hop, hop. After the third one the left boot stays up there. She looks left, looks up, looks around;
-    then she notices, looks down at it, and puts it away quickly."""
-    n = 144; b = STANCE
-    c = S.Clip('idle', n, loop=True, cells=12, note='loop: three hops, lands on the right boot at 63, left boot forgotten until 118')
+    """Hop, hop, hop. After the third one the left boot stays up there. She looks left, looks up, looks around; then she notices, looks
+    down at it, and puts it away quickly. Two more hops, louder. Nobody joins in: she stops, sinks a little, taps with her toe, puts a
+    hand to her ear and listens whether anybody is still there. Startles, hops, and begins again."""
+    n = 288; b = STANCE
+    c = S.Clip('idle', n, loop=True, cells=12, note='loop: three hops, lands on the right boot at 60, left boot forgotten until 118; two hops, silence from 188, hand to the ear 204 to 240, startles at 243')
     for ch in c.ch:
         c.ch[ch] = []
     c.k(0, **b)
-    tail = [(123, 131, .012)]
-    y = hopping(c, HOP3 + tail, b, per=True)
-    one = lambda f: sm((f - 56) / 16) * (1 - sm((f - 114) / 9))                      # 1 while she stands on the right boot alone
-    for ch, d in (('hip', (-.085, -.045, .028)), ('pel', (6, -2, 5)), ('chest', (4, -3, -6))):
-        c.ch[ch] = [(f, tuple(p + one(f) * q * (1 + .10 * math.sin((f - 70) / 5.0)) for p, q in zip(v, d)), m) for f, v, m in c.ch[ch]]
-    for ch, d in (('hL', (-.03, .05, .03)), ('hR', (.02, -.05, .05))):
-        c.ch[ch] = [(f, tuple(p + one(f) * q for p, q in zip(v, d)), m) for f, v, m in c.ch[ch]]
+    hopping(c, HOP3 + MORE, b, per=True, deep=.052)
+
+    def lean(one, **d):
+        for ch, v in d.items():
+            c.ch[ch] = [(f, tuple(p + one(f) * q * (1 + .10 * math.sin((f - 70) / 5.0)) for p, q in zip(v0, (*v, 0))) + v0[len(v) + 1:], m) for f, v0, m in c.ch[ch]]
+    lean(ALONE, hip=(-.085, -.045, .028), pel=(6, -2, 5), chest=(4, -3, -6), hL=(-.03, .09, .10), hR=(.02, -.09, .07))      # both arms out: she balances
+    lean(QUIET, hip=(-.020, -.030, -.034), pel=(8, 4, 4), chest=(16, 9, 5), hL=(-.05, -.02, -.03))
+    c.ch['hR'] = [q for q in c.ch['hR'] if not 200 < q[0] < 246]; c.ch['uR'] = [q for q in c.ch['uR'] if not 200 < q[0] < 246]
+    c.k(211, hR=cs(-.10, .30, .285), uR=(0, 12)); c.k(222, hR=cs(-.118, .298, .304)); c.k(234, hR=cs(-.105, .30, .300)); c.k(240, hR=cs(-.11, .30, .300), uR=(0, 12)); c.k(204, eR=(-.70, .9, -.6), gR=.86, tR=14.); c.k(211, eR=(-1.3, 1.5, -.55), gR=.15, tR=60.); c.k(240, eR=(-1.3, 1.5, -.55), gR=.15, tR=60.); c.k(248, eR=(-.70, .9, -.6), gR=.86, tR=14.)
     a, p, r = b['head']
-    for f, *v in ((0, 0, 0, 0), (12, 2, 0, 0), (20, 26, -3, 4), (38, 26, -3, 4), (48, -4, 0, 0), (62, -6, 2, 0), (72, 30, -12, 9), (86, 32, -12, 10), (93, -34, -6, -8), (103, -34, -6, -8), (108, 6, 24, 4), (116, 6, 27, 4), (124, 0, -5, 0), (134, 0, 0, 0)):
+    for f, *v in ((0, 0, 0, 0), (12, 2, 0, 0), (20, 26, -3, 4), (38, 26, -3, 4), (46, -4, 0, 0), (60, -6, 2, 0), (72, 30, -12, 9), (86, 32, -12, 10), (93, -34, -6, -8), (103, -34, -6, -8), (108, 6, 24, 4), (116, 6, 27, 4), (124, 0, -5, 0), (148, 0, 0, 0), (164, -8, -4, -6), (180, 0, 0, 0),
+                   (194, 2, 6, 2), (208, -14, 3, 15), (222, -16, 1, 18), (228, -4, 3, 13), (238, -4, 4, 14), (243, 6, -12, -3), (254, 2, -2, 0), (266, 0, 0, 0)):
         c.k(f, head=(a + v[0], p + v[1], r + v[2]))
-    leghop(c, 'R', HOP3 + tail, per=True)
-    q = FEET['L']; c.foot['L'] = []
-    for f in range(0, 56, 2):
-        h = arc(f, HOP3); e = max(math.exp(-((f - g[0]) / 2.2) ** 2) for g in HOP3)
+    hops = HOP3 + MORE; leghop(c, 'R', hops, per=True)
+    q = FEET['L']; c.foot['L'] = []; two = [h for h in MORE if h[0] > 140]
+    for f in [*range(0, 56, 2), *range(142, n, 2)]:
+        h = arc(f, hops); e = max(math.exp(-((f - g[0]) / 2.2) ** 2) for g in HOP3 + two)
         c.fk('L', f, q[0], q[1], SOLE + h, q[2], HEELUP['L'] + 24 * max(sm(h / .035), e))
-    for f, x, yy, z, pit in ((60, .20, .105, .115, 26), (68, .17, .110, .165, 30), (78, .185, .112, .150, 22), (90, .170, .112, .172, 28), (102, .185, .112, .152, 22), (109, .178, .112, .160, 24), (115, .20, .108, .120, 16)):
+    for f in (199, 207, 215):                                                        # the toe stays, the heel taps: is this thing on?
+        for d, u in ((-3, 0), (-1, 24), (1, 26), (3, 0)):
+            g = 2 * round((f + d) / 2); c.fk('L', g, q[0], q[1], SOLE, q[2], HEELUP['L'] + u)
+    for f, x, yy, z, pit in ((58, .20, .105, .135, 26), (66, .17, .110, .195, 30), (78, .185, .112, .170, 22), (90, .170, .112, .200, 28), (102, .185, .112, .172, 22), (109, .178, .112, .180, 24), (115, .20, .108, .130, 16)):
         c.fk('L', f, x, yy, SOLE + z, q[2] + 6, pit)
     c.fk('L', 121, q[0], q[1], SOLE, q[2], HEELUP['L'], m='hit')
     for f in (126, 134):
         c.fk('L', f, q[0], q[1], SOLE, q[2], HEELUP['L'])
-    c.events += [(21, 'step_R', .3), (40, 'step_R', .3), (63, 'step_R', .5), (121, 'step_L', .5)]
+    c.events += [(20, 'step_R', .3), (38, 'step_R', .3), (60, 'step_R', .5), (121, 'step_L', .5), (161, 'step_R', .3), (177, 'step_R', .4), (256, 'step_R', .3)]
+    return c
+
+
+def hurt():
+    """Idle under 35 % health, same clock. The springs give little: two small hops and one that hardly comes off, the landing goes too deep;
+    one hand holds the ribs, the other hangs. Boots go where those of idle go."""
+    c = idle(); n = c.n; c.name = 'hurt_idle'; b = dict(STANCE, hip=(-.040, -.012, -.150), pel=(-40, 13, 3), chest=(-30, 32, 6), head=(-9, 26, 7), hL=cs(.17, .13, -.36), hR=cs(.20, .31, -.53))
+    y = bounce([(a, q, h * (.42 if h < .1 else .30)) for a, q, h in HOP3 + MORE], n, .075, True); v = np.gradient(y); at = lambda a, f: float(a[f % n]); eL, eR = (-.5, 1, -.35), (-.7, .9, -.4)
+    for ch in ('hip', 'pel', 'chest', 'head', 'hL', 'hR', 'eL', 'eR', 'uL', 'uR', 'gL', 'gR', 'tL', 'tR'):
+        c.ch[ch] = []
+    for f in range(0, n, 2):
+        z, w = at(y, f), at(v, f - 3); s = math.sin(TAU * f / 48); one, quiet = ALONE(f), QUIET(f); tremble = one * math.sin(TAU * (f - 60) / 14); sag = .055 * sum(math.exp(-((f - a) / 4.5) ** 2) for a in (65, 181, 260))
+        c.k(f, hip=add(b['hip'], (-.06 * one + .006 * tremble, -.04 * one + .010 * tremble, z - sag - .035 * quiet + .006 * s)), pel=add(b['pel'], (0, 120 * sag, 4 * one + 3 * tremble)), chest=add(b['chest'], (0, 110 * w + 210 * sag + 2.5 * s + 6 * quiet, -5 * one - 4.5 * tremble)),
+            head=add(b['head'], (10 * one, 150 * sag + 4 * s + 6 * quiet, 7 * quiet + 3 * tremble)), hL=add(b['hL'], (0, 0, -.8 * w + .008 * s)), hR=add(b['hR'], (0, 1.2 * abs(w) + .16 * one, -2.6 * w + .10 * one)))
+    c.k(0, eL=eL, eR=eR, uL=(4, -4), uR=(-2, -6), gL=.45, gR=.5, tL=20., tR=20.)
     return c
 
 
@@ -171,6 +195,65 @@ def walk(name, d):
     for ch in ('eL', 'eR', 'tL', 'tR', 'bL', 'bR', 'gL', 'gR', 'kL', 'kR', 'kfL', 'kfR', 'nL', 'nR', 'jaw', 'loose'):
         c.k(0, **{ch: STANCE[ch]})
     return c
+
+
+# ------------------------------------------------------------------ struck
+def flung(c, *hops, x=None):
+    """A blow takes her off both boots: she rides it backwards in hops. hops: (take-off, landing, height), clip frames."""
+    for s in 'LR':
+        q = FEET[s]; o = .8 if s == 'L' else 0; at = lambda f: min(f, c.n)
+        for i, (a, b, h) in enumerate(hops):
+            end = c.n if i == len(hops) - 1 else b; dx = (x or (0,) * len(hops))[i]
+            c.hold(s, a + o, heel=HEELUP[s] + 26); c.fk(s, (a + b) / 2 + o, q[0] + dx, q[1] * 1.15, SOLE + h, q[2], HEELUP[s] + 40, ref=end if i else b); c.fk(s, b + o, q[0] + dx, q[1], SOLE, q[2], HEELUP[s] + 10, ref=end, m='hit'); c.hold(s, at(b + o + 2.5), heel=HEELUP[s] + 2)
+        c.hold(s, c.n, heel=HEELUP[s])
+    c.events += [(b, 'step_' + 'RL'[i % 2], .5 + 4 * h) for i, (a, b, h) in enumerate(hops)]
+
+
+BACK = dict(eL=(-.5, .9, -.7), eR=(-.6, .9, -.6))
+
+
+def hit_high():
+    """A blow to the jaw: the head goes, the waist springs let the trunk whip after it, both boots leave the floor. She lands,
+    sinks, comes up too far, and hops into place as if it had been a ride."""
+    c = K._react('hit_high', 'hit_by_jab', 11); B = STANCE
+    c.k(0, hip=(-.040, -.012, -.105), pel=(-33, 1, -3), chest=(-14, 0, 9), head=(26, -18, 20), hL=cs(.40, .28, -.18), hR=cs(.30, .34, -.20), jaw=8, eL=(-.3, 1, -.5), eR=(-.4, 1, -.5))
+    c.k(2.6, head=(50, -46, 32)); c.k(3.8, chest=(6, -40, 16), hip=(-.13, -.02, -.015)); c.k(5, pel=(-22, -16, -6)); c.k(6, hL=cs(.36, .56, .14), hR=cs(.26, .62, .16), uL=(6, 12), uR=(6, 12), gL=.2, gR=.2, eL=(-.2, 1, -.3), eR=(-.2, 1, -.3))
+    c.k(7.4, head=(36, -30, 20), chest=(-4, -26, 8)); c.k(11.4, hip=(-.13, -.02, -.215), pel=(-35, 14, 1), chest=(-26, 34, 2)); c.k(13, head=(-4, 40, -4), hL=cs(.42, .30, -.50), hR=cs(.32, .34, -.52), uL=(0, -8), uR=(0, -8), jaw=0)
+    c.k(17.4, hip=(-.06, -.012, -.010), pel=(-39, -2, 0), chest=(-34, -9, -3)); c.k(19.4, head=(-10, -16, -4), hL=cs(.34, .46, -.12), hR=cs(.24, .50, -.14), uL=(4, 6), uR=(4, 6)); c.k(23.4, hip=(-.02, -.01, -.125), pel=(-38, 9, 0), chest=(-33, 23, 0)); c.k(25, head=(-9, 12, 3), hL=cs(.36, .30, -.42), hR=cs(.25, .34, -.46), gL=.86, gR=.86, **BACK)
+    flung(c, (1.4, 10, .085), (14.6, 21.5, .050)); c.k(27, loose=1); c.ring(1, 'head', (4, -6, 6), 7, .16); return c
+
+
+def hit_mid():
+    """A blow to the body folds her round it like a dropped ball: knees up, both arms forward; she bounces off the floor twice."""
+    c = K._react('hit_mid', 'hit_by_low', 11)
+    c.k(0, hip=(-.070, -.012, -.115), pel=(-41, 24, 0), chest=(-31, 42, 2), head=(-7, 10, 0), hL=cs(.52, .22, -.20), hR=cs(.42, .26, -.22), jaw=8)
+    c.k(3, hip=(-.20, -.02, -.020), pel=(-43, 42, 0)); c.k(4, chest=(-28, 70, 3)); c.k(5, head=(-5, 26, 6), hL=cs(.60, .26, -.02), hR=cs(.54, .30, -.04), eL=(-.1, 1, -.5), eR=(-.1, 1, -.5), uL=(16, 2), uR=(16, 2), gL=.2, gR=.2, jaw=10)
+    c.k(10.8, hip=(-.15, -.02, -.235), pel=(-41, 30, 0), chest=(-34, 62, 0), head=(-8, 48, -3)); c.k(13, hL=cs(.36, .24, -.52), hR=cs(.30, .28, -.54), jaw=0, uL=(2, -8), uR=(2, -8))
+    c.k(17, hip=(-.05, -.012, -.005), pel=(-39, -3, 0), chest=(-34, -6, 0), head=(-10, -12, 5)); c.k(18.6, hL=cs(.36, .46, -.10), hR=cs(.26, .50, -.12), uL=(4, 6), uR=(4, 6)); c.k(23, hip=(-.02, -.01, -.130), pel=(-38, 10, 0), chest=(-33, 25, 0), head=(-9, 10, 3)); c.k(25, hL=cs(.36, .30, -.43), hR=cs(.25, .34, -.46), gL=.86, gR=.86, **BACK)
+    flung(c, (1.2, 9.6, .10), (14, 21, .050)); c.k(27, loose=1); c.ring(10, 'chest', (0, 5, 0), 7, .16); return c
+
+
+def hit_low():
+    """The lead boot is kicked away. No matter, she has another one: two hops on the right leg, arms out, and the left comes back."""
+    c = K._react('hit_low', 'hit_by_low', 11); q, r = FEET['L'], FEET['R']
+    c.k(0, hip=(-.03, -.03, -.115), pel=(-42, 8, 12), chest=(-32, 20, 2), head=(-6, 20, -2), hL=cs(.40, .34, -.18), hR=cs(.28, .42, -.14), jaw=5)
+    c.k(4, hip=(-.12, -.10, -.070), pel=(-34, 0, 17), chest=(-28, 12, -16), head=(-4, 24, -10), hL=cs(.26, .66, .10), hR=cs(.16, .68, -.12), eL=(-.2, 1, -.3), eR=(-.2, 1, -.3), uL=(0, 14), uR=(0, 6), gL=.2, gR=.2)
+    c.k(9.5, hip=(-.15, -.10, -.200), pel=(-35, 10, 10), chest=(-30, 30, -4)); c.k(11, head=(-8, 34, 4), hL=cs(.30, .62, -.24), hR=cs(.18, .62, .06), jaw=0); c.k(14.5, hip=(-.12, -.08, -.045), chest=(-32, 0, -9)); c.k(19.5, hip=(-.08, -.05, -.150), pel=(-37, 9, 4), chest=(-33, 24, -2), head=(-9, 14, 0), hL=cs(.34, .46, -.30), hR=cs(.22, .48, -.28)); c.k(25, hip=(-.02, -.01, -.085), hL=cs(.36, .30, -.38), hR=cs(.25, .34, -.42), gL=.86, gR=.86, **BACK)
+    c.fk('L', 0, q[0] - .05, q[1] + .06, SOLE + .04, 6, -8, 8); c.fk('L', 3.6, q[0] + .02, q[1] + .20, SOLE + .24, 24, -6, 14); c.fk('L', 10, q[0] - .02, q[1] + .12, SOLE + .17, 14, 26, 6); c.fk('L', 16, q[0], q[1] + .04, SOLE + .18, 0, 34, ref=30); c.fk('L', 21.5, q[0], q[1], SOLE, q[2], HEELUP['L'] + 6, ref=30, m='hit'); c.hold('L', 30, heel=HEELUP['L'])
+    c.hold('R', 1.2, heel=44); c.fk('R', 5, r[0] + .10, r[1] * .7, SOLE + .065, r[2], 56, ref=9); c.fk('R', 9, r[0] + .12, r[1] * .6, SOLE, r[2], 28, ref=9, m='hit'); c.hold('R', 12, heel=24); c.fk('R', 15.4, r[0] + .06, r[1] * .8, SOLE + .055, r[2], 52, ref=30); c.fk('R', 19.4, r[0], r[1], SOLE, r[2], HEELUP['R'] + 10, ref=30, m='hit'); c.hold('R', 30, heel=HEELUP['R'])
+    c.events += [(9, 'step_R', .8), (19.4, 'step_R', .5), (21.5, 'step_L', .5)]; c.k(27, loose=1); return c
+
+
+def hit_heavy():
+    """Boot or signature in the chest: shot off like a stone over water. Three hops backwards, each one shorter, arms like windmills;
+    the last landing goes deep into the springs, and they throw her up again."""
+    c = K._react('hit_heavy', 'hit_by_boot', 19)
+    c.k(0, hip=(-.08, -.01, -.110), pel=(-35, 6, 0), chest=(-28, 4, 3), head=(-6, 26, 4), hL=cs(.60, .28, -.10), hR=cs(.50, .32, -.12), eL=(-.1, 1, -.7), eR=(-.2, 1, -.7), jaw=9, uL=(12, 2), uR=(12, 2))
+    c.k(2.2, chest=(-20, -30, 6), head=(-4, 42, 5), hL=cs(.68, .28, .10), hR=cs(.62, .32, .08), gL=.15, gR=.15); c.k(3.4, hip=(-.24, -.02, .010)); c.k(4.4, pel=(-28, -30, -3))
+    c.k(5.6, chest=(-12, -52, 8), head=(2, -28, 10)); c.k(6.6, hL=cs(.36, .60, .34), hR=cs(.50, .54, .10), eL=(-.1, 1, .0), eR=(-.1, 1, -.2), uL=(6, 16), uR=(6, 12)); c.k(8.6, hip=(-.24, -.02, -.135), pel=(-31, -10, -1), chest=(-18, -22, 3)); c.k(9.4, head=(6, -44, 8), hL=cs(.02, .72, .24), hR=cs(.30, .62, .36))
+    c.k(12, hip=(-.21, -.02, -.020), chest=(-26, -6, -5), pel=(-33, -6, 2), head=(0, 0, -4), hL=cs(.10, .66, -.22), hR=cs(.00, .74, .22)); c.k(15, hip=(-.17, -.02, -.150), hL=cs(.44, .52, -.16), hR=cs(.06, .66, -.24)); c.k(16.5, chest=(-32, 16, 2), pel=(-37, 6, 0), head=(-8, 22, 4), hL=cs(.38, .56, .14), hR=cs(.42, .50, -.18))
+    c.k(20.6, hip=(-.08, -.014, -.265), pel=(-40, 18, 0), chest=(-36, 42, 0)); c.k(21.8, head=(-10, 36, 0), hL=cs(.36, .34, -.52), hR=cs(.26, .38, -.54), jaw=0, uL=(0, -8), uR=(0, -8)); c.k(25.4, hip=(-.02, -.01, -.030), pel=(-38, 1, 0), chest=(-33, 0, 0), head=(-9, -4, 3), hL=cs(.36, .38, -.20), hR=cs(.25, .42, -.24), gL=.86, gR=.86, uL=(3, 3), uR=(3, 3), **BACK)
+    flung(c, (.8, 7.6, .11), (9.6, 14, .055), (15.6, 19.2, .035)); c.k(27, loose=1); c.ring(1, 'head', (0, -6, 4), 8, .18); return c
 
 
 TUCK = dict(L=(.30, .05, -.36, 40), R=(.24, .05, -.40, 56))
@@ -343,8 +426,9 @@ def sig_rebound(dist=1.72):
 
 
 RB, RP = (.542, .97), -116
-for f_ in (idle, intro, select, win_a, win_b, sig_rebound):
+for f_ in (idle, intro, select, win_a, win_b, sig_rebound, hit_high, hit_mid, hit_low, hit_heavy):
     K.CLIPS[f_.__name__] = f_
+K.CLIPS['hurt_add'] = lambda: K._additive('hurt_add', (lambda c: (c, S.solve(c)))(hurt()), K.solved('idle'))
 K.CLIPS['win_a_hold'] = lambda: hold('win_a_hold', WIN_A, 'win_a')
 K.CLIPS['win_b_hold'] = lambda: hold('win_b_hold', WIN_B, 'win_b')
 K.CLIPS['walk_f'] = lambda: walk('walk_f', 1)

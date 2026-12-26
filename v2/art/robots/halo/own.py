@@ -54,44 +54,119 @@ def hang(c, f, lift, m='', legs=HANG, **b):
 
 
 def idle():
-    """Rises off her toes, hangs a hand's width above the floor, lets herself down, thinks better of it, and
-    only then stands. One rise in 144 frames; nothing sways."""
-    n = 144; b = STANCE
-    c = S.Clip('idle', n, loop=True, cells=12, note='loop: hovers 10 cm above the floor from 40 to 96, almost lands at 116, lands at 136')
+    """Stands as if standing were optional, and never does the same thing twice in a row. 432 frames:
+    0    rises off her toes, hangs a hand's width above the floor, lets herself down toe first, and stands
+    150  two fingers brush something off the other forearm, twice; she looks at the speck, not at you
+    250  the feathers stretch one after the other. The bent one sticks; she glances at it and turns that side away
+    336  one toe tests the floor in front of her, twice, and is taken back. Then nothing at all"""
+    n = 432; b = STANCE; cs = lambda a, b_, cc: (a, b_, cc, 1)
+    c = S.Clip('idle', n, loop=True, cells=12, note='loop: hovers 10 cm above the floor from 40 to 96, lands at 127; brushes her forearm at 172 and 186; feathers 250 to 320; toe test 350 to 392')
     for ch in c.ch:
         c.ch[ch] = []
     c.k(0, **b)
-    way = ((0, 0), (9, -.014), (22, .030), (40, .098), (56, .108), (74, .100), (92, .106), (104, .070), (114, .016), (119, .014), (127, .036), (137, .002), (141, -.010))
-    y = 1.45 * S.curve([(f, (v,), '') for f, v in way] + [(144, (0,), '')], np.arange(145.))[:, 0]
+    way = ((0, 0), (9, -.014), (22, .030), (40, .098), (56, .108), (74, .100), (92, .106), (106, .074), (118, .030), (127, .004), (132, -.012), (141, -.003), (149, .0))
+    y = np.concatenate([1.45 * S.curve([(f, (v,), '') for f, v in way] + [(156, (0,), '')], np.arange(157.))[:, 0], np.zeros(n - 156)])
+    bump = lambda f, a0, a1, b0, b1: sm((f - a0) / (a1 - a0)) * (1 - sm((f - b0) / (b1 - b0)))
+    air = lambda f, ph, m=1: math.sin(TAU * m * (f - 30) / 44 - ph)                 # she rides on the air: a slow roll from the hips, shins and hands swing after it
     for f in range(0, n, 3):
-        p = TAU * f / n; w = lambda ph, m=1: math.sin(m * p - ph) + math.sin(ph); h = max(0, y[f]) / .145
-        c.k(f, hip=add(b['hip'], (.010 * w(.4), .006 * w(1.0), y[f])), pel=add(b['pel'], (1.2 * w(.3), -1.5 * h, .5 * w(.8))),
-            chest=add(b['chest'], (-1.6 * w(.6), -2.5 * h, -.6 * w(.5))),
-            hL=add(b['hL'], (-.010 * h, .030 * h, -.012 * h)), hR=add(b['hR'], (-.012 * h, .036 * h, -.006 * h)),
-            gL=b['gL'][0] - .10 * h, gR=b['gR'][0] - .12 * h, bL=(b['bL'][0] - 10 * h, 0), bR=(b['bR'][0] - 10 * h, 0))
-    # the gaze: one slow look down at what is standing there, and back above it
+        p = TAU * f / 144; w = lambda ph, m=1: math.sin(m * p - ph) + math.sin(ph); h = max(0, y[f]) / .145
+        q = bump(f, 156, 168, 190, 204); g = bump(f, 268, 284, 304, 324); t = bump(f, 336, 350, 388, 404); calm = 1 - .6 * max(q, g, t)
+        c.k(f, hip=add(b['hip'], (.010 * w(.4) * calm - .012 * t, .006 * w(1.0) * calm + .004 * q - .034 * t, y[f] + .016 * h * air(f, 0, 2) - .010 * q + .012 * g)), pel=add(b['pel'], (1.2 * w(.3) * calm + 5 * g + 4 * q - 4 * h * air(f, .8), -1.5 * h - 3 * h * air(f, 0) - 1.0 * g, .5 * w(.8) * calm + 2.0 * t)),
+            chest=add(b['chest'], (-1.6 * w(.6) * calm + 15 * g + 7 * q + 5 * h * air(f, 1.2), -2.5 * h + 4 * h * air(f, .5) + 3.5 * q - 3.5 * g + 2 * t, -.6 * w(.5) * calm - 1.5 * t)))
+    # the gaze: down at what is standing there, at the speck, at the feather, at the toe; always back above it
     a, p, r = b['head']
-    for f, *v in ((0, 0, 0, 0), (36, 0, 0, 0), (50, 2, 5, 0), (84, 2, 5, 0), (96, 0, -1, 0), (143, 0, 0, 0)):
+    for f, *v in ((0, 0, 0, 0), (36, 0, 0, 0), (50, 2, 5, 0), (84, 2, 5, 0), (96, 0, -1, 0), (154, 0, -1, 0), (164, 24, 26, 5), (190, 24, 25, 5), (203, 0, -2, 0), (256, 0, -2, 0), (266, 44, 5, -5), (290, 46, 6, -5), (303, 0, -3, 0), (338, 0, 0, 0), (350, 9, 27, 3), (384, 9, 27, 3), (398, 0, -2, 0), (n - 1, 0, 0, 0)):
         c.k(f, head=(a + v[0], p + v[1], r + v[2]))
+    # hands: they rise a little with her, then the right one brushes along the left forearm and flicks it away
+    for f in range(0, 156, 6):
+        h = max(0, y[f]) / .145
+        c.k(f, hL=add(b['hL'], (-.010 * h, .060 * h, -.012 * h + .034 * h * air(f, 1.4))), hR=add(b['hR'], (-.012 * h, .066 * h, -.006 * h - .034 * h * air(f, 1.8))), gL=b['gL'][0] - .10 * h, gR=b['gR'][0] - .12 * h, bL=(b['bL'][0] - 10 * h, 0), bR=(b['bR'][0] - 10 * h, 0))
+    still = ('hL', 'hR', 'eL', 'eR', 'tL', 'tR', 'bL', 'bR', 'gL', 'gR')
+    c.k(156, **{k: b[k] for k in still}); fore = dict(hL=cs(.40, .16, -.17), eL=(-.1, .9, -.75), tL=(16,), gL=.10, bL=(-4, 0))
+    c.k(166, **fore); c.k(192, **fore)
+    for t0 in (168, 183):
+        c.k(t0, hR=cs(.37, .10, -.12), eR=(-.2, 1, -.4), tR=(24,), bR=(18, 0), gR=.10); c.k(t0 + 6, hR=cs(.43, .04, -.10), eR=(-.2, 1, -.4), tR=(18,), bR=(-20, 0), gR=.03)
+    c.k(176, hR=cs(.40, .09, -.05), bR=(4, 0)); c.k(194, hR=cs(.40, .22, -.16), eR=(-.3, 1, -.5), tR=(4,), bR=(-26, 0), gR=.0)
+    for f in (208, 262, n - 1):
+        c.k(f, **{k: b[k] for k in still})
+    c.k(284, hL=add(b['hL'], (-.05, .05, .03)), hR=add(b['hR'], (.02, .03, .01)), gL=.04, gR=.06, bL=(-18, 0), bR=(-14, 0)); c.k(304, hL=add(b['hL'], (-.05, .05, .03)), hR=add(b['hR'], (.02, .03, .01)), gL=.04, gR=.06, bL=(-18, 0), bR=(-14, 0)); c.k(328, **{k: b[k] for k in still})
+    c.k(352, hL=add(b['hL'], (-.02, .05, -.01)), hR=add(b['hR'], (.0, .05, .0)), gL=.05, gR=.05, bL=(-22, 0), bR=(-22, 0)); c.k(386, hL=add(b['hL'], (-.02, .05, -.01)), hR=add(b['hR'], (.0, .05, .0)), gL=.05, gR=.05, bL=(-22, 0), bR=(-22, 0)); c.k(406, **{k: b[k] for k in still})
+    toe = [(0, 0, 0), (338, 0, 0), (346, .5, .060), (353, 1, .030), (358, 1, .0), (363, 1.05, .034), (369, 1.05, .0), (380, .86, .0), (388, .55, .050), (397, 0, .0), (n, 0, 0)]
+    path_ = S.curve([(f, (u, v), '') for f, u, v in toe], np.arange(n + 1.))
     for s in 'LR':
         c.foot[s] = []; q = FEET[s]; late = 0 if s == 'L' else 2.2
         for f in range(0, n, 3):
-            h = float(np.interp(f - late, np.arange(145), np.maximum(y, 0)))
-            c.fk(s, f, q[0] * (1 - 3.4 * h), q[1] * (1 - 1.2 * h), SOLE + h * .70, q[2], HEELUP[s] + 34 * sm(h / .12))
+            h = float(np.interp(f - late, np.arange(n + 1), np.maximum(y, 0))); u, v = path_[f] if s == 'L' else (0, 0); u, v = max(u, 0), max(v, 0)
+            k = sm(h / .145 * 1.7 - .7) * math.sin(TAU * (f - 30) / 44 - (1.3 if s == 'L' else 2.5))
+            c.fk(s, f, q[0] * (1 - 3.4 * h) + .10 * u + .040 * k, q[1] * (1 - 1.2 * h) - .012 * u, SOLE + h * .70 + v + .010 * max(k, 0), q[2] + 4 * u, HEELUP[s] + 34 * sm(h / .12) + 26 * min(1, u) - 10 * k)
+    c.events += [(127, 'step_L', .15), (171, 'brush', .4), (186, 'brush', .4), (358, 'step_L', .15), (369, 'step_L', .15)]
     return c
+
+
+# ------------------------------------------------------------------ being hit
+# The blow itself has full weight: hips, ribs and feet are those of the shared clips, the knees give and catch her. Hers is what the
+# rest does with it: open hands that trail like the wings instead of fists, heels that never touch the floor, and the gaze. While
+# the other one still watches her face she already looks at the place that was touched; then she stops dead, where others swing out.
+AJAR = dict(eL=(-.4, .9, -.7), eR=(-.5, .9, -.6), tL=(-24,), tR=(-24,), bL=(-20, 0), bR=(-20, 0), gL=.05, gR=.05)
+ARMS = [a + s for a in 'hetbgu' for s in 'LR']
+cs = lambda a, b, c: (a, b, c, 1)
+
+
+def hers(name, arms, gaze, stop, toes=26):
+    """The shared reaction with her arms, her gaze from frame `gaze[0][0]` on, her toes, and a dead stop at frame `stop`."""
+    c = SHARED[name]()
+    for ch in ARMS + ['jaw']:
+        c.ch[ch] = []
+    c.k(0, **{**{k: STANCE[k] for k in ARMS}, 'jaw': 0, **AJAR, **arms[0][1]})
+    for f, v in arms[1:]:
+        c.k(f, **v)
+    c.ch['head'] = [k for k in c.ch['head'] if k[0] < gaze[0][0]]
+    for f, v in gaze:
+        c.k(f, head=v)
+    for ch in ('pel', 'chest', 'hip'):
+        c.ch[ch] = [k for k in c.ch[ch] if k[0] < stop - 2]
+    c.k(stop, **{k: STANCE[k] for k in ARMS + ['pel', 'chest']}); c.k(stop - 1, hip=add(STANCE['hip'], (0, 0, .003))); c.k(stop + 2, head=STANCE['head'], loose=1)
+    for s in 'LR':
+        c.foot[s] = [(f, (*x[:4], max(x[4], toes), *x[5:]), m) for f, x, m in c.foot[s]]
+    return c
+
+
+def hit_high():
+    """The face is driven aside, the knees give. The head comes back only half way: first she looks at the hand that did it, and two fingers go to her cheek."""
+    return hers('hit_high', [(0, dict(hL=cs(.44, .26, -.22), hR=cs(.28, .36, -.24))), (4, dict(hL=cs(.36, .46, -.20), hR=cs(.18, .54, -.18))), (9, dict(hL=cs(.34, .34, -.34), hR=cs(.26, .34, -.14))),
+                             (14, dict(hR=cs(.27, .16, .10), eR=(-.3, .8, -1), tR=(10,), bR=(-10, 0))), (17, dict(hR=cs(.28, .17, .08), hL=cs(.36, .30, -.32)))], [(11, (20, 22, 6)), (16, (16, 19, 5))], 22)
+
+
+def hit_mid():
+    """Folds deep over the fist. Then the head hangs a moment longer: is it scratched? One flat hand wipes the place."""
+    return hers('hit_mid', [(0, dict(hL=cs(.50, .26, -.26), hR=cs(.38, .32, -.28))), (4, dict(hL=cs(.50, .46, -.16), hR=cs(.38, .54, -.14))), (10, dict(hL=cs(.36, .38, -.36), hR=cs(.29, .04, -.36), eR=(-.4, .9, -.5), tR=(0,))),
+                            (14, dict(hR=cs(.29, .22, -.38), bR=(-24, 0))), (17.5, dict(hR=cs(.30, .42, -.36)))], [(9, (-10, 42, 2)), (15, (-10, 38, 0))], 22)
+
+
+def hit_low():
+    """The leg is knocked out from under her; she sinks over it with both arms out like a bird that lost its branch, looks down at the shin, and rises without a hand on the floor."""
+    return hers('hit_low', [(0, dict(hL=cs(.44, .28, -.24), hR=cs(.28, .40, -.24))), (4.6, dict(hL=cs(.30, .58, -.16), hR=cs(.10, .64, -.02))), (9, dict(hL=cs(.26, .60, -.22), hR=cs(.08, .64, -.04))),
+                            (14, dict(hL=cs(.32, .46, -.34), hR=cs(.16, .52, -.26)))], [(8, (-6, 36, 6)), (14, (-6, 36, 2)), (18, (-8, 24, 0))], 23)
+
+
+def hit_heavy():
+    """Thrown back in one long bow, wings and arms wide; the wings brake, the knees take the rest. She looks at the plate before she looks at you."""
+    return hers('hit_heavy', [(0, dict(hL=cs(.56, .30, -.14), hR=cs(.46, .36, -.16), uL=(12, 2), uR=(12, 2))), (2.4, dict(hL=cs(.62, .32, .02), hR=cs(.56, .36, .0))), (6, dict(hL=cs(.44, .54, .16), hR=cs(.36, .58, .14), eL=(-.3, 1, -.4), eR=(-.3, 1, -.4), uL=(8, 10), uR=(8, 10), bL=(-26, 0), bR=(-26, 0))),
+                              (9.5, dict(hL=cs(.18, .66, .10), hR=cs(.08, .68, .08))), (14, dict(hL=cs(.18, .60, -.20), hR=cs(.08, .62, -.22), uL=(3, -4), uR=(3, -4))), (19, dict(hL=cs(.32, .42, -.36), hR=cs(.20, .46, -.40)))], [(14, (-8, 40, 0)), (19, (-9, 36, 0)), (22, (-8, 20, 0))], 25)
 
 
 def straight(fn, d):
     """The shared walk without the crouch: long legs on a narrow line, toes first, a still trunk.
-    The swinging foot goes round the standing one."""
+    The swinging foot goes round the standing one, and at every step the hip drops over the free leg: the weight is seen there and
+    nowhere above it."""
     def make():
         c = fn(); B = STANCE
-        c.ch['hip'] = [(f, (v[0], v[1] * .35, -.026 + .40 * (v[2] + .152)), m) for f, v, m in c.ch['hip']]
-        c.ch['pel'] = [(f, (v[0], v[1] * .35 - 2, v[2] * .55), m) for f, v, m in c.ch['pel']]
-        c.ch['chest'] = [(f, (-34 + (v[0] + 33) * .55, (v[1] - 17) * .30 - (2 if d > 0 else 5), v[2] * .35), m) for f, v, m in c.ch['chest']]
+        c.ch['hip'] = [(f, (v[0], v[1] * .75, -.034 + .85 * (v[2] + .152)), m) for f, v, m in c.ch['hip']]
+        c.ch['pel'] = [(f, (v[0], v[1] * .35 - 2, v[2] * 1.25), m) for f, v, m in c.ch['pel']]
+        c.ch['chest'] = [(f, (-34 + (v[0] + 33) * .55, (v[1] - 17) * .45 - (2 if d > 0 else 5), v[2] * .75), m) for f, v, m in c.ch['chest']]
         c.ch['head'] = [(f, (-10, -2, 0), m) for f, v, m in c.ch['head']]
         for h, u in (('hL', 1), ('hR', -1)):
-            c.ch[h] = [(f, (B[h][0] + (.055 * u * d) * math.cos(TAU * f / 26 - 1.1), B[h][1] - .03 * u, B[h][2] + .012 * math.cos(TAU * f / 13 - 2)), m) for f, v, m in c.ch[h]]
+            c.ch[h] = [(f, (B[h][0] + (.095 * u * d) * math.cos(TAU * f / 26 - 1.1), B[h][1] - .03 * u, B[h][2] + .020 * math.cos(TAU * f / 13 - 2)), m) for f, v, m in c.ch[h]]
         for s, u in (('L', 1), ('R', -1)):
             c.ch['u' + s] = [(f, (2, -3), m) for f, v, m in c.ch['u' + s]]
             c.foot[s] = [(f, (x[0], u * (.040 + .048 * min(1., max(0., x[2] - SOLE) / .035)), x[2] + (.012 if x[2] > SOLE + .02 else 0), x[3] * .6, max(x[4] + 12, 12 + 6 * (s == 'R')) if d > 0 else max(x[4], 16), x[5]), m) for f, x, m in c.foot[s]]
@@ -247,7 +322,8 @@ patch(sigs, 'sig_ascension', ("tR=40, hL=cs(.36, -.10, .02), eL=(.1, .7, -.8))",
       ("hR=cs(.16, .52, .22), hL=cs(.14, .54, .02)", "hR=cs(.10, .60, .12), hL=cs(.10, .60, .02)"), ("gL=.4, gR=.5", "gL=.05, gR=.1"), ("gL=.8, gR=.8", "gL=.1, gR=.1"), ("gL=1, gR=1, uR=(3, 2)", "uR=(3, 2)"),
       ("hL=(.36, .13, -.14), hR=(.11, -.19, -.13), eL=(-.1, .6, -1), eR=(-.25, .6, -1),", "hL=cs(.34, .34, -.32), hR=cs(.16, .42, -.40), eL=(-.3, .9, -.7), eR=(-.5, .9, -.5),"))
 
-for f_ in (idle, intro, select, win_a, win_b):
+SHARED = {n: K.CLIPS[n] for n in ('hit_high', 'hit_mid', 'hit_low', 'hit_heavy')}
+for f_ in (idle, intro, select, win_a, win_b, hit_high, hit_mid, hit_low, hit_heavy):
     K.CLIPS[f_.__name__] = f_
 K.CLIPS['win_a_hold'] = lambda: hold('win_a_hold', WIN_A, 'win_a')
 K.CLIPS['win_b_hold'] = lambda: hold('win_b_hold', WIN_B, 'win_b')
@@ -281,6 +357,15 @@ for n_, kicks_ in (('ko', (('39', '.13'), ('50.6', '.09'))), ('ko_floor', ()), (
     patch(K, n_, ('v0=', 'mu=1.1, v0='), *((f'{f_}: {v_}', f'{f_}: {LIGHT.format(v_)}') for f_, v_ in kicks_))
 
 
+# the knockout: no stagger. She comes up on her toes, folds everything, looks at the place, bows her head over it, and goes down inside her own height
+patch(K, 'ko', ("c.k(3.6, hip=(-.17, -.02, -.130), pel=(-24, -14, -3), chest=(-2, -36, 9), head=(28, -58, 18), hL=cs(.50, .40, -.02), hR=cs(.38, .46, -.06), eL=(-.3, 1, -.5), eR=(-.3, 1, -.5), gL=.4, gR=.4)",
+                 "c.k(3.6, hip=(-.13, -.02, STANCE['hip'][2] + .022), pel=(-28, -8, -2), chest=(-14, -20, 6), head=(20, -26, 14), hL=cs(.36, .46, -.20), hR=cs(.24, .52, -.22), eL=(-.4, .9, -.6), eR=(-.4, .9, -.6), gL=.05, gR=.05)"),
+      ("c.k(8, hip=(-.36, -.03, -.205), pel=(-28, -10, 1), chest=(-12, -22, 7), head=(12, -20, 14), hL=cs(.40, .54, -.10), hR=cs(.28, .60, -.14), jaw=4)",
+       "c.k(8, hip=(-.24, -.03, STANCE['hip'][2] - .020), pel=(-31, 0, 0), chest=(-24, 4, 3), head=(0, 28, 5), hL=cs(.26, .34, -.44), hR=cs(.16, .36, -.46), gL=.12, gR=.12)"),
+      ("c.k(12, hip=(-.52, -.03, -.300), pel=(-28, -12, 1), chest=(-14, -20, 7), head=(8, 0, 12), hL=cs(.36, .60, -.16), hR=cs(.24, .66, -.20))",
+       "c.k(12, hip=(-.32, -.03, -.200), pel=(-32, 2, 0), chest=(-28, 14, 3), head=(-6, 44, 4), hL=cs(.24, .32, -.46), hR=cs(.14, .34, -.48))"))
+
+
 import sigs_a                                                                     # noqa: E402, F401  the added clips of the signature with a decision
 sigs_a.hook()
 
@@ -290,6 +375,5 @@ if __name__ == '__main__':
     if len(sys.argv) > 3:
         X.names = lambda body, want=tuple(sys.argv[3:]): list(want)
     X.main(sys.argv[2])
-    if len(sys.argv) == 3:
-        import report
-        report.main(sys.argv[2], os.path.dirname(os.path.abspath(sys.argv[2])))
+    import report
+    report.main(sys.argv[2], os.path.dirname(os.path.abspath(sys.argv[2])))                 # clipcook needs its events and roots, for single clips too

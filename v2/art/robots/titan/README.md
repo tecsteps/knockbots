@@ -9,6 +9,8 @@ W = a work folder outside the repo.
     TITAN_WORK=W/work v2/tools/blender.sh v2/art/robots/titan/make.py OUT 2048      build, bake, export (11 min on the loaded Mac)
     python3 rust.py W/work OUT/textures OUT/titan.glb                               paint only: new rust and paint in 15 s, no Blender
     python3 trim.py OUT/titan.glb                                                   wounds under 1,100 triangles
+    python3 refine.py OUT                                                           after make.py or rust.py: 1.12 times as large, big lamps that squint outwards with their brows, the tow chain on the turquoise crate
+    python3 mesh.py OUT W/mesh                                                      titan.kbm again without touching his pictures
     ./clips.sh OUT W/cl                                                             82 clips: own.py (stance, own clips), then gears.py (flaps, lids, spades, beacon)
     ./cook.sh OUT W/ck RUNTIME                                                      titan.kbm, titan.kba, 9 ktx2
 
@@ -39,6 +41,10 @@ Checks and pictures:
 
 `taunt` is an extra clip, nothing in the engine plays it yet.
 
+## Two sizes
+
+`refine.py` lets the finished model grow. Clips, throws and victories are still made with the body as it was (`art/anim/rigs/titan.json`; `clips.sh` takes it back with `refine.py --rest`), the engine scales every clip by the height of the hips. So `titan.kba` stays in the old size and single clips from the old rig can be put in with `clipedit`; only `export/titan_clips.glb`, which the menus play without the engine, is scaled to the model by `gears.py`. Points in metres that belong to the model (emitters in `fx.cpp`, lights, lens in `own.h`, `victory.txt`) are 1.12 times what they were.
+
 ## Files
 
 | File | Holds |
@@ -47,10 +53,14 @@ Checks and pictures:
 | `trunk.py`, `arms.py`, `legs.py`, `build.py` | the parts, skeleton, stumps |
 | `paint.cc`, `rust.py` | paint, rust, dirt, damage order |
 | `own.py`, `gears.py`, `pose.py` | stance, own clips, body volumes, moving parts |
+| `refine.py`, `mesh.py` | growth, lamps, chain; the mesh alone |
 | `engine_patch.py` | his finish and the three shader places |
 | `make.py`, `charts.py`, `pack.cc`, `detail.py`, `glow.py`, `metrics.py`, `slim.py`, `viewer.py`, `lodswap.py`, `poses.py`, `sheet.py`, `ras.cc`, `engine_shots.mjs` | copied from the other robots and adapted |
 
 ## Decisions
+
+- **Nothing throws him.** Hit, he stays over his boots and ploughs back on both soles; crates, brows and chain take the jolt. After a boot in the breastplate he leans into it with one spade down. Knocked out, he stands a moment, then goes over like a wardrobe.
+- **The old engine is a character.** Every ten seconds of peace it misses two beats: he sags, it catches with a jolt, soot flies out of both pipes, and he listens whether it stays.
 
 - **Three big masses:** wedge hull and two crates on the shoulders. The head sits low between them, the stacks break the outline. No round shell anywhere, that is Volt's.
 - **Every joint shows its drive:** ram at the elbow, chain wheel at the hip, wheel hub as knee, winch at the belt, rubber bellows at the waist, earth spades at the heels.
@@ -96,3 +106,7 @@ After a bake the parts have too similar brightness. `python3 values.py export` r
 ## Licence
 
 Everything is made by these scripts. No foreign models, textures or fonts.
+
+## His step, as sound
+
+`audio/mix/tools/make_robots.py`, `titan`: two beats (heel, then the plate slaps down), a slab that hums on, a hiss from the knee. The clips are levelled by peak: a louder slap makes the whole step thinner, so the slap stays small. His own gait puts a boot down every 18 ticks and not every 14, and lands softer on the forward walk; `STEP.titan` in `audio/mix/moves.mjs` (+3 dB) makes up for it. Judge the step in a recording of a fight, not in the single clip.

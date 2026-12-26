@@ -23,7 +23,7 @@ vec3 hung(vec3 d, float stand, float most) {
   const float a = glm::mix(out, from + (most - from) * (1 - std::exp(-(out - from) / (most - from))), stand), k = std::sin(a) / flat; return vec3(d.x * k, -std::cos(a), d.z * k);
 }
 struct Said { const char *robot, *stem; Kind kind; };
-const Said kSaid[] = {{"frost", "crest", Kind::Keyed}, {"frost", "valve", Kind::Keyed}, {"frost", "shutter", Kind::Keyed}, {"anubis", "ear", Kind::Soft}, {"anubis", "collar", Kind::Soft}, {"anubis", "loin", Kind::Soft}, {"anubis", "cape", Kind::Soft}, {"viper", "tail", Kind::Soft}, {"halo", "ring", Kind::Keyed}, {"brass", "stack", Kind::Keyed}, {"echo", "ear", Kind::Soft}, {"ronin", "scarf", Kind::Soft}, {"titan", "hook", Kind::Keyed} /* he takes it off its bar: art/anim/victory/titan.py */};
+const Said kSaid[] = {{"frost", "crest", Kind::Keyed}, {"frost", "valve", Kind::Keyed}, {"frost", "shutter", Kind::Keyed}, {"anubis", "ear", Kind::Soft}, {"anubis", "collar", Kind::Soft}, {"anubis", "loin", Kind::Soft}, {"anubis", "cape", Kind::Soft}, {"anubis", "eye", Kind::Keyed} /* turned in app/own.h */, {"viper", "tail", Kind::Soft}, {"halo", "ring", Kind::Keyed}, {"brass", "stack", Kind::Keyed}, {"echo", "ear", Kind::Soft}, {"ronin", "scarf", Kind::Soft}, {"titan", "hook", Kind::Keyed} /* he takes it off its bar: art/anim/victory/titan.py */};
 }  // namespace
 Kind kindOf(std::string_view n, std::string_view robot) {
   if (n.starts_with("x_")) { std::string_view m = n.substr(2); m = m.substr(0, m.find('_')); for (auto& k : kSaid) if (robot == k.robot && m == k.stem) return k.kind; }
@@ -50,9 +50,14 @@ void Secondary::set(const std::vector<anim::Bone>& b, std::string_view robot) {
       default: s.hz = b[i].name.starts_with("x_tail") || b[i].name.starts_with("x_rope") || b[i].name.starts_with("x_mane") ? 2.6f : 5; s.damping = s.hz < 3 ? .5f : .16f; s.gravity = s.hz < 3 ? 6.f : 0.f; s.limit = s.hz < 3 ? .7f : .40f; break;
     }
     if (chain) s.damping = std::max(s.damping, .4f);                       // links pass their swing on: light damping would grow along the chain
+    if (robot == "ronin" && b[i].name.starts_with("x_sode")) { s.hz = 3.3f; s.damping = .42f; s.limit = chain ? .22f : .46f; }      // three laced strips: they clap against the arm, they do not fly like flags
     if (b[i].name.starts_with("x_cape") && robot == "anubis") {      // a softer hinge from link to link: the swing runs down the strip and dies there
       const int last = chain ? simOf_[size_t(b[i].parent)] : -1; const float link = last < 0 ? 0 : sim_[size_t(last)].open + 1; s.trunk = last < 0 ? b[i].parent : sim_[size_t(last)].trunk;
-      s.open = link; s.hz = 4.4f - .45f * link; s.damping = .72f; s.limit = .33f + .05f * link; s.up = glm::transpose(mat3(rest[size_t(s.trunk)])) * vec3(0, 1, 0);
+      s.open = link; s.hz = 2.9f - .28f * link; s.damping = .40f; s.limit = .46f + .07f * link; s.up = glm::transpose(mat3(rest[size_t(s.trunk)])) * vec3(0, 1, 0);
+    }
+    if (robot == "titan") {      // crates of fifty kilos rock late and long, and the tow chain on the rear one hangs by its weight alone
+      if (kind == Kind::Armour) { s.hz = 4.6f; s.damping = .24f; s.limit = .085f; }
+      if (b[i].name.starts_with("x_chain")) { s.hz = 1.5f; s.damping = chain ? .50f : .46f; s.gravity = 15; s.limit = 1.3f; }
     }
     simOf_[i] = int(sim_.size()); sim_.push_back(std::move(s));
   }

@@ -33,6 +33,7 @@ AIR = dict(halfcheer=both('smoke', 28, 31, 0, 1.4, EX) + both('smoke', 34, 37, 0
            measure=both('smoke', 40, 43, 0, 1.1, EX) + both('smoke', 48, 51, 0, 1.1, EX) + both('leak', 82, 96, 0, 1, HA) + [('stamp', 90, 91, 0, .5, *FT['L'])], wristhold=[('smoke', f, f + 3, 0, .8, *EX[i % 2]) for i, f in enumerate((8, 17, 26, 35, 44))],
            sitdown=both('leak', 28, 62, 0, 1.1, HA) + both('stamp', 63, 64, 0, 1.2, [('hips', -.15, 0, -.3, 0, 1, 0), ('hips', -.15, 0, .3, 0, 1, 0)]) + [('cloud', 63, 73, 0, .7, 'hips', -.1, .5, 0, 0, .4, 1)], nodthanks=both('smoke', 27, 30, 0, 1.4, EX) + both('smoke', 65, 68, 0, 1.4, EX))
 BONES = {}
+AIR = {k: [(*e[:6], *(1.12 * x for x in e[6:9]), *e[9:]) for e in v] for k, v in AIR.items()}      # points of the rest pose: the game's body is 1.12 times the one the clips are made with (art/robots/titan/refine.py)
 
 
 def extra(eye):

@@ -39,7 +39,7 @@ export class Motion {
 }
 // The same numbers from the bones of a three.js body.
 const ARM = ['upperarm', 'forearm'], LEG = ['thigh', 'shin'], NAMES = [...['L', 'R'].map((s) => ARM.map((n) => n + '_' + s)), ...['L', 'R'].map((s) => LEG.map((n) => n + '_' + s)), ['spine_01', 'spine_02', 'spine_03'], ['head']]
-const LID = /^x_.*(lid|shutter|hatch|eye|hood|fang|jaw|valve|door|visor|grate|mask|hat|brace_[LR])/, OWN = /^x_.*(tail|wing|feather|ring|flap|horn|chain|ear_|damper|heel|tasset|sode|hook)/
+const LID = /^x_.*(lid|shutter|hatch|eye|hood|fang|jaw|valve|door|visor|grate|mask|hat|brace_[LR])/, OWN = /^x_(?!flywheel).*(tail|wing|feather|ring|flap|horn|chain|ear_|damper|heel|tasset|sode|hook|gauge)/
 export class Bones {
   constructor({ bones, rest, root }) {
     const all = Object.keys(bones); this.b = [...NAMES, all.filter((n) => LID.test(n)), all.filter((n) => OWN.test(n) && !LID.test(n))].map((l) => l.map((n) => bones[n]).filter(Boolean)); this.feet = ['L', 'R'].map((s) => ['foot_' + s, 'toe_' + s].map((n) => bones[n])); this.was = this.b.map((l) => l.map(() => null))

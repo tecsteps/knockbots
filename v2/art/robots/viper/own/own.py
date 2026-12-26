@@ -69,24 +69,51 @@ K.DUCK.update(hL=(.47, .24, -.36), hR=(.25, -.40, -.36))
 
 
 def idle():
-    """Two slow circles. Nothing in her is in a hurry; only the head corrects itself, twice, in two ticks."""
-    n = 144
-    c = S.Clip('idle', n, loop=True, cells=12, note='loop, two circles of 72 frames; the head stays level')
+    """Five slow circles of 72 frames: the weight rolls from foot to foot and only the head stays where it is.
+    Two small habits: the claws of one hand count along her own forearm (92 to 190), and a little later she sinks
+    a hand's width, points one claw low and tilts the head: that one? (232 to 312). Then the circles go on."""
+    n = 360
+    c = S.Clip('idle', n, loop=True, cells=12, note='loop, five circles of 72 frames; the head stays level; counting 92..190, asking 232..312')
     for ch in c.ch:
         c.ch[ch] = []
     b = STANCE
     c.k(0, **b)
-    weave(c, n, b, 72)
+    weave(c, n, b, 72, 1.9)
+    for ch in ('chest', 'pel'):                                                       # the ribs may turn towards the other one, hardly away from him: she never shows him her back
+        c.ch[ch] = [(f, (b[ch][0] + (v[0] - b[ch][0]) * (.9 if v[0] > b[ch][0] else .30), *v[1:]), m) for f, v, m in c.ch[ch]]
+    ask = lambda f: float(S.smooth(np.clip((f - 232) / 18, 0, 1)) * S.smooth(np.clip((312 - f) / 20, 0, 1)))
+    for ch in ('hip', 'pel', 'chest'):                                                # asking: lower and nearer, the ribs turn towards the claw
+        d = dict(hip=(.035, 0, -.060), pel=(-4, 5, 0), chest=(-10, 9, 3))[ch]
+        c.ch[ch] = [(f, add(v, tuple(x * ask(f) for x in d)), m) for f, v, m in c.ch[ch]]
+    cut = lambda ch, i, j: c.ch.__setitem__(ch, [q for q in c.ch[ch] if not i < q[0] < j])
+    for ch in ('hR', 'uR', 'eR', 'gR', 'tR'):
+        cut(ch, 86, 204)
+    for ch in ('hL', 'uL'):
+        cut(ch, 86, 204); cut(ch, 226, 318)
+    # counting: the left forearm comes across, the claws of the right hand walk from its wrist to the elbow, four taps, and once back
+    for f, g in ((90, .35), (104, .22), (196, .22), (206, .35)):
+        c.k(f, gR=g)
+    c.k(104, hL=(.40, .12, -.13, 1), eL=(-.4, 1, -.6), tL=50); c.k(188, hL=(.40, .12, -.13, 1), eL=(-.4, 1, -.6), tL=50)
+    for i in range(0, 8):
+        f = 106 + 10 * i
+        u = (0, .33, .66, 1, .75, .5, .25, 0)[i]
+        P = (.36 - .15 * u, .0 + .11 * u, .035 - .055 * u, 1)
+        c.k(f, hR=P, eR=(-.2, 1, .05), tR=75); c.k(f + 6, hR=(P[0], P[1], P[2] + .030, 1))
+    c.k(202, eL=b['eL'], eR=b['eR'], tL=b.get('tL', 0), tR=b.get('tR', 0))
+    # asking: one long claw points at the knee over there, twice
+    P = (.66, .10, -.10, 1)
+    c.k(230, eL=b['eL'], gL=b['gL']); c.k(248, hL=P, eL=(-.2, .9, -.7), gL=.12); c.k(262, hL=(.59, .11, -.14, 1)); c.k(270, hL=(.69, .10, -.09, 1), m='hit'); c.k(280, hL=(.60, .11, -.13, 1)); c.k(288, hL=P, eL=(-.2, .9, -.7), gL=.12)
+    c.k(312, eL=b['eL'], gL=b['gL'])
     y, p, r = b['head']
-    for f, *v in ((0, 0, 0, 0), (40, 0, 0, 0), (43, 0, 0, 9), (92, 0, 0, 9), (95, 3, 2, -7), (134, 3, 2, -7), (138, 0, 0, 0)):
+    for f, *v in ((0, 0, 0, 0), (40, 0, 0, 0), (43, 0, 0, 9), (84, 0, 0, 9), (88, 4, 6, -9), (182, 4, 6, -9), (188, 0, 0, 0), (240, 0, 0, 0), (247, 2, 5, 24), (296, 2, 5, 24), (304, 0, 0, 4), (330, 0, 0, 4), (334, 0, 0, 0)):
         c.k(f, head=(y + v[0], p + v[1], r + v[2]))
     for s in 'LR':
         c.foot[s] = []
     for f in range(0, n, 6):
         w = math.sin(TAU * f / 72)
-        c.place('L', f, heel=3 * max(0, -w))
-        c.place('R', f, heel=S.HEELUP['R'] + 5 * w)
-    return lamp(c)
+        c.place('L', f, heel=6 * max(0, -w))
+        c.place('R', f, heel=S.HEELUP['R'] + 8 * w)
+    return lamp(c, .92)
 
 
 COIL = dict(hip=(-.07, -.02, -.440), pel=(-58, 26, 3), chest=(-66, 50, 4), head=(-20, 14, 0), hL=(.30, .10, -.12, 1), hR=(.26, .14, -.16, 1), eL=(-.5, 1, -.5), eR=(-.5, 1, -.5), tL=20, tR=20, gL=.75, gR=.75, uL=(10, 6), uR=(10, 6))
@@ -199,16 +226,48 @@ def taunt():
     return c
 
 
-def low(fn, dz=-.075, dp=8):
-    """The shared walk on her own height: deeper, the ribs hang forward, less swing in the shoulders."""
+def glide(fn, d):
+    """Her way to walk: no step is heard in the hips. They stay on one height and swing from side to side, the ribs
+    answer a quarter of a turn later, the arms hang low and trail; the head hangs over it like a lamp."""
     def make():
         c = fn()
-        c.ch['hip'] = [(f, add(v, (0, 0, dz)), m) for f, v, m in c.ch['hip']]
-        c.ch['chest'] = [(f, (v[0] * .8 - 10, v[1] + dp, v[2]), m) for f, v, m in c.ch['chest']]
-        c.ch['head'] = [(f, (v[0], v[1] - 8, v[2]), m) for f, v, m in c.ch['head']]
+        n = c.n
+        mid = {ch: np.mean([v[k] for _, v, _ in c.ch[ch]]) for ch, k in (('hip', 2),)}
+        def bend(f):
+            p = TAU * f / n
+            return p, math.sin(p - .3), math.sin(p - 1.5), math.sin(p - 2.5)
+        c.ch['hip'] = [(f, (v[0] + .012 * math.sin(2 * bend(f)[0]), v[1] + .030 * bend(f)[1], mid['hip'] + .30 * (v[2] - mid['hip']) - .085), m) for f, v, m in c.ch['hip']]
+        c.ch['pel'] = [(f, (v[0] + 5 * d * bend(f)[2], v[1] + 3, v[2] - 5 * bend(f)[1]), m) for f, v, m in c.ch['pel']]
+        c.ch['chest'] = [(f, (v[0] * .9 - 12 - 9 * d * bend(f)[3], v[1] + 9, v[2] + 7 * bend(f)[2]), m) for f, v, m in c.ch['chest']]
+        c.ch['head'] = [(f, (v[0], v[1] - 8, v[2] - 3 * bend(f)[2]), m) for f, v, m in c.ch['head']]
+        for ch, ph in (('hL', 1.4), ('hR', 4.2)):
+            c.ch[ch] = [(f, (v[0] + .035 * math.sin(TAU * f / n - ph), v[1] + .02, v[2] - .05 + .02 * math.cos(TAU * f / n - ph), *v[3:]), m) for f, v, m in c.ch[ch]]
         for s, k in (('L', .022), ('R', -.022)):                                  # and wider: long feet pass each other
             c.foot[s] = [(f, (v[0], v[1] + k, *v[2:]), m) for f, v, m in c.foot[s]]
+        return lamp(c, .7)
+    return make
+
+
+def whip(fn, more=1.62, late=2.2, skull=1.55, arms=1.35):
+    """Her way to be hit: the blow runs through her. The ribs give further than anybody's, the skull follows late and is still
+    on its way when they are back; then the whole body slides in under it, lower and a little nearer than it was."""
+    def make():
+        c = fn()
+        z = {ch: STANCE[ch] for ch in ('chest', 'pel', 'head', 'hip')}
+        far = lambda ch, v, k: tuple(z[ch][i] + (v[i] - z[ch][i]) * k for i in range(3)) + tuple(v[3:])
+        c.ch['chest'] = [(f + (.7 if 2 < f < 17 else 0), far('chest', v, more if 1 < f < 14 else 1), m) for f, v, m in c.ch['chest']]
+        c.ch['head'] = [(f + (late if 2 < f < 17 else 0), far('head', v, skull if 1 < f < 14 else 1), m) for f, v, m in c.ch['head']]
+        c.ch['hip'] = [(f, add(v, (.085 * u, 0, -.095 * u)), m) for f, v, m in c.ch['hip'] for u in (float(S.smooth(np.clip((f - 8) / 6, 0, 1)) * S.smooth(np.clip((26 - f) / 8, 0, 1))),)]
+        wave = lambda f, late=0: math.sin(TAU * (f - 3 - late) / 15) * float(S.smooth(np.clip((f - 3 - late) / 3, 0, 1)) * S.smooth(np.clip((27 - f) / 9, 0, 1)))
+        for ch, lag, d in (('pel', 0, (7, 4, 9)), ('chest', 2.5, (-9, 6, -15)), ('head', 5, (6, 5, 10))):      # and an S runs up the spine after it: pelvis, ribs, skull, each turning against the one below
+            at = {round(f, 1) for f, *_ in c.ch[ch]} | {5, 8, 11, 14, 17.5, 21}
+            old = sorted(c.ch[ch], key=lambda q: q[0]); val = lambda f: tuple(float(np.interp(f, [q[0] for q in old], [q[1][i] for q in old])) for i in range(3))
+            keep = {round(q[0], 1): q for q in old}
+            c.ch[ch] = [(f, add((keep[f][1] if f in keep else val(f)), tuple(x * wave(f, lag) for x in d)), keep[f][2] if f in keep else '') for f in sorted(at)]
+        for ch in ('hL', 'hR'):                                                   # light arms are left behind and swing through
+            if ch in c.ch: c.ch[ch] = [(f + (1.2 if 2 < f < 17 else 0), far_arm(ch, v, arms if 1 < f < 14 else 1), m) for f, v, m in c.ch[ch]]
         return c
+    far_arm = lambda ch, v, k: tuple(STANCE[ch][i] + (v[i] - STANCE[ch][i]) * k for i in range(3)) + tuple(v[3:])
     return make
 
 
@@ -217,7 +276,34 @@ for f_ in (idle, intro, select, win_a, win_b, taunt):
 K.CLIPS['win_a_hold'] = lambda: hold('win_a_hold', WIN_A, (-2, 18, -16))
 K.CLIPS['win_b_hold'] = lambda: hold('win_b_hold', WIN_B, (-54, 4, -8))
 for q_ in ('walk_f', 'walk_b'):
-    K.CLIPS[q_] = low(K.CLIPS[q_])
+    K.CLIPS[q_] = glide(K.CLIPS[q_], 1 if q_ == 'walk_f' else -1)
+for q_ in ('hit_high', 'hit_mid', 'hit_low', 'hit_heavy'):
+    K.CLIPS[q_] = whip(K.CLIPS[q_], *((1.32, 2.0, 1.15, 1.10) if q_ == 'hit_heavy' else (1.12, 1.8, 1.2, 1.0) if q_ == 'hit_low' else (1.40, 2.0, 1.40, 1.0) if q_ != 'hit_high' else ()))      # the heavy one already bends her as far as her neck goes
+
+
+def strike(fn, low=1.0):
+    """Her way to strike: wound up further than anybody, like a spring, and after the contact she does not step back into the stance, she sinks under it and
+    comes up through the spine. The contact itself, from two frames before it until it is over, is the shared one to the millimetre."""
+    def make():
+        c = fn(); a, b = c.info['active'] if 'active' in c.info else c.active; e = c.n
+        for ch in ('hip', 'pel', 'chest'):
+            K_ = sorted(c.ch[ch], key=lambda q: q[0]); fs = [q[0] for q in K_]; val = lambda f, i: float(np.interp(f, fs, [q[1][i] for q in K_])); hit_ = [val(a, i) for i in range(3)]
+            wind = lambda f: float(S.smooth(np.clip(f / max(1, a * .45), 0, 1)) * S.smooth(np.clip((a - 1.5 - f) / max(1, a * .30), 0, 1)))
+            sink = lambda f: float(S.smooth(np.clip((f - b - .5) / max(2, (e - b) * .30), 0, 1)) * S.smooth(np.clip((e - 1.5 - f) / max(2, (e - b) * .42), 0, 1)))
+            turn = lambda f: math.sin(math.pi * np.clip((f - b) / max(1, e - 1.5 - b), 0, 1) * 2) * sink(f)
+            at = sorted({round(f, 1) for f in fs} | {round(a * .5, 1)} | {round(b + (e - b) * k, 1) for k in (.25, .4, .55, .7, .85)}); keep = {round(q[0], 1): q for q in K_}; out = []
+            for f in at:
+                v, m = (keep[f][1], keep[f][2]) if f in keep else (tuple(val(f, i) for i in range(3)), '')
+                if ch == 'hip': d = (-.035 * wind(f) * low, 0, (-.040 * wind(f) - .075 * sink(f)) * low)
+                else: d = tuple((v[i] - hit_[i]) * .30 * wind(f) for i in range(3)); d = add(d, tuple(x * turn(f) for x in ((6, 3, 8) if ch == 'pel' else (-9, 5, -13)))); d = add(d, (0, 7 * sink(f) * (ch == 'chest'), 0))
+                out.append((f, add(v, d), m))
+            c.ch[ch] = out
+        return c
+    return make
+
+
+for q_ in list(K.CLIPS):
+    if q_.startswith(('jab_', 'boot_', 'backfist_', 'upper')) or q_ in ('roundhouse', 'headbutt'): K.CLIPS[q_] = strike(K.CLIPS[q_], .45 if q_.startswith('upper') else 1.0)
 
 # the two failed restarts jerk through arms and chest only: on her light legs the shared kick ends with a foot in the air
 import inspect                                                                    # noqa: E402

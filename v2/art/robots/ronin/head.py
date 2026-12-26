@@ -37,12 +37,16 @@ def skull(r, S):
     r.add(lame(h, line(U([(.106, -.215), (.104, -.10), (.098, 0), (.104, .10), (.106, .215)]), U([(.106, .215), (.132, .205)]), U([(.132, .205), (.132, 0), (.132, -.205)]), U([(.132, -.205), (.106, -.215)]), r=.004), lift=.0045, thickness=.0065, rim=False), 'ink', b)
     # mask: two cheek plates over a chin guard, breathing slots
     ck = line(U([(.066, .012), (.070, .080), (.075, .150), (.077, .205)]), U([(.077, .205), (.050, .215), (.020, .190)]), U([(.020, .190), (.022, .130), (.036, .060), (.046, .012)]), U([(.046, .012), (.066, .012)]), r=.004)
-    r.add(lame(h, ck, lift=.0055, thickness=.0060, groove=(.0042, .0020, .0012)), 'mask', b, mirror=True)
+    r.add(lame(h, ck, lift=.0055, thickness=.0060, groove=(.0042, .0020, .0012)), 'menpo', b, mirror=True)
     ch = line(U([(.040, 0), (.030, .060), (.016, .130), (.012, .185)]), U([(.012, .185), (-.006, .160), (-.016, .080), (-.019, 0)]), U([(-.019, 0), (-.016, -.080), (-.006, -.160), (.012, -.185)]), U([(.012, -.185), (.016, -.130), (.030, -.060), (.040, 0)]), r=.004)
     r.add(lame(h, ch, lift=.0035, thickness=.0070, groove=(.0042, .0020, .0012)), 'mask', b)
     # nose guard: a keeled plate that ties the two cheeks together
     no, nz = column([(.094, dict(front=.107, back=.02, left=.030, nf=1.25, x=.004)), (.070, dict(front=.118, back=.02, left=.036, nf=1.2, x=.004)), (.046, dict(front=.127, back=.02, left=.043, nf=1.2, x=.004)), (.034, dict(front=.118, back=.02, left=.044, nf=1.25, x=.004))], F)
-    r.add(lame(no, line([(nz(.090), -.050), (nz(.091), 0), (nz(.090), .050)], [(nz(.090), .050), (nz(.064), .085), (nz(.044), .135)], [(nz(.044), .135), (nz(.040), .060), (nz(.036), 0), (nz(.040), -.060), (nz(.044), -.135)], [(nz(.044), -.135), (nz(.064), -.085), (nz(.090), -.050)], r=.004), lift=0, thickness=.0060, rim=False), 'mask', b)
+    r.add(lame(no, line([(nz(.090), -.050), (nz(.091), 0), (nz(.090), .050)], [(nz(.090), .050), (nz(.064), .085), (nz(.044), .135)], [(nz(.044), .135), (nz(.040), .060), (nz(.036), 0), (nz(.040), -.060), (nz(.044), -.135)], [(nz(.044), -.135), (nz(.064), -.085), (nz(.090), -.050)], r=.004), lift=0, thickness=.0060, rim=False), 'menpo', b)
+    # the moustache of the mask: two gilt blades from the nose outwards, read as a face from ten metres
+    q = [np.array(h.point(uz(z), v, o_)) for z, v, o_ in ((.0530, .028, .0260), (.0500, .060, .0190), (.0455, .100, .0150), (.0440, .140, .0140), (.0480, .172, .0120))]
+    c_ = curve([tuple(x) for x in q], 14 if Q.radial >= 1 else 5)
+    r.add(sweep(c_, [(-.0022, -.0052), (.0030, 0), (-.0022, .0052)], up=(0, 0, 1), scale=np.interp(np.linspace(0, 1, len(c_)), [0, .25, .7, 1], [.75, 1.1, .8, .12])), 'gold', b, mirror=True)
     # gilt lip along the upper edge of the mask
     for s in (1, -1):
         r.add(seam(h, U([(.0655, s * .060), (.0690, s * .085), (.0735, s * .150), (.0755, s * .200)]), .0036, .0122), 'gold', b)

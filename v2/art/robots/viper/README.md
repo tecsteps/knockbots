@@ -32,6 +32,17 @@ Without Blender (`dry/`, needs numpy, scipy, pillow, triangle, python-fcl and ma
 | `glow.py`, `charts.py`, `pack.cc`, `make.py`, `detail.py` | as for VOLT: emissive picture, UV charts, packer, bake and export, micro surface |
 | `pose.py` | test poses, and the controls `hood`, `fang`, `jaw`, `tail`, `claw` |
 
+After the bake, in this order: `../repaint.py viper` (coat 1 and 2), `thick.py` (stronger limbs), `coat.py` (third coat). Each runs once and leaves a mark. Then kbcook, `engine/tools/sharp.py viper`, `engine/src/anim/cook_shells.py`, `ui/tool/bodies.py viper`.
+Single new clips: `own/own.py ANIM SOLVED.glb clip ...`, `dry/moves.py SOLVED.glb NEW.glb`, `dry/merge.py export/viper_clips.glb NEW.glb clip ...` (writes into its FIRST argument, all other clips stay), `dry/side.py ANIM export/viper_clips.json clip ...`, then `clipcook` and `clipedit viper.kba viper.kba +clip=NEW.kba`.
+
+| | |
+|---|---|
+| Idle | 12 s, five slow circles, the head stays still. Habit 1 (92 to 190): she counts her claws along the forearm. Habit 2 (232 to 312): head tilted, first claw points at a knee, she is asking what it is made of |
+| Tail | lies on the floor and draws its line while she stands and walks; winds up and cracks in every blow, whips after a hit, sweeps twice more when she lies beaten (`crack` in `dry/moves.py`) |
+| Walk | level, hips swing, the wave runs through the spine, arms trail |
+| Blows, hits | `strike`: wound up further, after the contact she sinks under the blow and comes up through the spine; the contact is the shared one. `whip`: ribs further, skull late, an S runs up the spine |
+| Eye | a slit in `shaders/mesh.wgsl` (`gaze.w` 5 to 6), driven by `slit()` in `engine/src/app/own.h`: wide at rest, a line when she strikes; a steel lid from below |
+
 ## Controls of its own
 
 | Bones | Movement | Driven by |

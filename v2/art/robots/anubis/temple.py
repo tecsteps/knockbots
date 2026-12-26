@@ -489,10 +489,10 @@ def drum(rx, ry, z0, z1, c, bulge=.004, r=.010):
 
 
 # ------------------------------------------------------------------ materials
-def bronze(color=(.150, .108, .076), rough=.34, wear=.35, rim=1.0, wire=1.0, sand=.5, dust=.35, cuts=(), warm=(.58, .355, .155), gold=(.80, .52, .20), metal=.82, hits=.5, cloud=1.0, brush=0.0):
+def bronze(color=(.150, .108, .076), rough=.34, wear=.35, rim=1.0, wire=1.0, sand=.5, dust=.35, cuts=(), warm=(.58, .355, .155), gold=(.80, .52, .20), metal=.82, hits=.5, cloud=1.0, brush=0.0, green=0.0):
     """Black bronze: a dark patina over warm metal. rim: 1 = the edge is rubbed down to the metal; wire: 1 = the engraved
     line is inlaid with gold; sand: how much of it sits in the recesses; cloud: depth of the patina; brush: 1 = drawn along the limb, no patina."""
-    return dict(kind='anubis_bronze', color=color, rough=rough, wear=wear, rim=rim, wire=wire, sand=sand, dust=dust, cuts=cuts, warm=warm, gold=gold, metal=metal, hits=hits, cloud=cloud, brush=brush)
+    return dict(kind='anubis_bronze', color=color, rough=rough, wear=wear, rim=rim, wire=wire, sand=sand, dust=dust, cuts=cuts, warm=warm, gold=gold, metal=metal, hits=hits, cloud=cloud, brush=brush, green=green)
 
 
 def enamel(color=(.020, .070, .300), rough=.17, rim=1.0, gold=(.80, .52, .20), sand=.4, dust=.3, wear=.3, flecks=1.0):
@@ -575,6 +575,13 @@ def _bronze(n, s):
     occ = n.step(ao, .90, .24)
     cavity = n.sat(n.mul(n.add(n.mul(occ, .85), n.mul(cave, .55)), n.inv(wire)))
     c = n.mix(n.mul(cavity, .60), c, (.016, .012, .009))
+    if s.get('green'):                                                        # verdigris: water stood in the joints and ran down from them; dry, blue green, dead matt
+        run = n.noise(n.stretch(pos, (0, 0, 0), (75, 75, 5)), 1.0, 3, .6)
+        ver = n.mul(n.step(n.add(n.mul(cavity, .62), n.mul(n.step(run, .50, .74), .34)), .44, .80), n.step(n.add(mid, n.mul(n.noise(pos, 6.0, 2), .45)), .56, .78))
+        ver = n.sat(n.mul(n.mul(ver, n.inv(n.math('MAXIMUM', bare, groove))), s['green']))
+        c = n.mix(n.mul(ver, .80), c, n.mix(n.step(small, .3, .7), (.040, .120, .098), (.105, .255, .205)))
+    else:
+        ver = 0.0
     lie, du, grain = _sand(n, pos, cavity, mid, Z, s)
     sc = n.mix(n.step(grain, .3, .7), tuple(x * .62 for x in SAND), SAND)
     c = n.mix(n.mul(lie, .85), c, sc)
@@ -588,11 +595,15 @@ def _bronze(n, s):
     r = n.lerp(wire, r, .30)
     r = n.sat(n.lerp(n.math('MAXIMUM', lie, n.mul(du, .6)), r, .86))
     m = n.lerp(n.math('MAXIMUM', bare, wire), s['metal'], 1.0)
+    if s.get('green'):
+        r, m = n.lerp(ver, r, .84), n.mul(m, n.inv(ver))
     m = n.sat(n.mul(m, n.inv(n.math('MAXIMUM', lie, n.mul(du, .7)))))
     h = n.add(n.mul(n.inv(n.math('MAXIMUM', scr, n.mul(hair, .15))), .10), n.mul(n.inv(dent), .55))
     if s['cuts']:
         h = n.add(h, n.mul(n.inv(deep), .5))
     nrm = n.bump(h, .0014, 1.0)
+    if q >= .5 and not s['brush']:                                            # planished: every blow of the hammer left a shallow facet
+        nrm = n.bump(n.step(_cells(n, pos, 62.0, 12)[2], .05, .62), .00042 * q, .55, nrm)
     nrm = n.bump(n.noise(pos, 13.0, 2), .00045 * max(.15, q), .5, nrm)                       # cast and scraped by hand: long soft waves
     nrm = n.bump(n.noise(pos, 420.0, 2, .6), .00012, .5, nrm)
     wear, zone = _damage(n, pos, dist, groove)
@@ -670,9 +681,9 @@ BLACK, WARM, GOLD, LAPIS = (.050, .046, .045), (.215, .130, .062), (.640, .388, 
 CUTS = [((1, .100, 1.500), (1, .010, 1.370), .0014), ((1, .165, .470), (1, .100, .320), .0013), ((1, -.150, .800), (1, -.095, .660), .0012), ((-1, -.13, 1.50), (-1, -.05, 1.38), .0013)]
 PALETTE.clear()
 PALETTE.update(
-    armor=bronze(BLACK, .46, cuts=CUTS, metal=.70),                                     # black bronze: trunk, thigh, upper arm
-    armor2=bronze(tuple(x * .66 for x in BLACK), .56, wire=.0, cuts=CUTS, metal=.60),   # the darker plate below another one
-    warm=bronze(WARM, .42, wire=0.0, rim=.8, metal=.95, cloud=.5),                      # aged bronze: middle value between black and gold
+    armor=bronze(BLACK, .37, cuts=CUTS, metal=.84, green=.9, wear=.45, sand=.7),                                     # black bronze: trunk, thigh, upper arm
+    armor2=bronze(tuple(x * .66 for x in BLACK), .56, wire=.0, cuts=CUTS, metal=.70, green=1.0),   # the darker plate below another one
+    warm=bronze(WARM, .42, wire=0.0, rim=.8, metal=.95, cloud=.5, green=.9),                      # aged bronze: middle value between black and gold
     golden=bronze(GOLD, .41, wear=.45, rim=.55, warm=(.95, .70, .34), wire=0.0, metal=1.0, sand=.8, cloud=.0, brush=1.0, dust=.25),   # wide gold plates
     lapis=enamel(LAPIS, .15),
     lapis2=enamel(tuple(x * .8 for x in LAPIS), .24, rim=0.0),               # field without a rim

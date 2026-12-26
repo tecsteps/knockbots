@@ -55,7 +55,7 @@ export function mix(c) {
 
   // ---- Machines
   for (const r of Object.keys(R)) if (S[`${r}.latch`]) louder(`${r}.latch`, -5)       // the joint that locks at the end of a blow, under the contact
-  for (const [r, db] of [['halo', 3], ['brass', 2.5], ['volt', 2]]) for (const id of ['arm', 'leg']) loop(R[r], id).gain += db
+  for (const [r, db] of [['halo', 3], ['brass', 2.5], ['volt', 2], ['anubis', 2.5]]) for (const id of ['arm', 'leg']) loop(R[r], id).gain += db
   // ONYX: the steam in fault_1 to fault_4 comes from recordings whose Freesound page is gone (405754, 405755), so nobody can check the licence there any more. Own takes instead: tools/make_clips.py.
   for (const s of Object.values(S)) for (const l of s.layers) if (Array.isArray(l.clips) && l.clips.includes('onyx/fault_2')) l.clips = [...n('mix/onyx_fault', 5), 'onyx/fault_5']
 
@@ -93,6 +93,9 @@ export function mix(c) {
   for (const [e, l] of Object.entries(c.events)) if (l.includes('impact.weight')) c.events[e] = l.flatMap((x) => (x === 'impact.weight' ? ['impact.push', x] : [x]))
   for (const r of Object.keys(R)) if (S[`armour.${r}`]) S[`armour.${r}`].layers.push({ clips: H(`struct_${r}`, 5), gain: -5, gainRange: [-1.5, 1], pitchRange: [-1, 1], align: 'hit', wet: 0.4, by: { gain: at('energy', [0.2, -4], [0.33, -1], [0.6, 0], [1, 4]) } })
 
+  // ANUBIS is hollow bronze on stone: a heavy blow sets the whole figure humming, low and for a second, and nothing on him rattles (clips: tools/make_robots.py)
+  louder('anubis.step', 2); louder('anubis.effort', 1.5)      // was 3 dB softer than the lightest boxer, for the second heaviest walk
+  S['armour.anubis'].layers.push({ clips: n('mix/bot/anubis_toll', 3), gain: -7, gainRange: [-1.5, 1], pitchRange: [-1, 1], align: 'hit', wet: 0.5, when: { energy: [0.33, null] }, by: { gain: at('energy', [0.33, -5], [0.6, 0], [1, 3]) } })
   // "Armour gone" was one and the same pool of seven dry, hollow knocks for all ten robots, and most hits of a fight land on bare spots: two of them came from a shed door. They step back behind the robot's own body.
   for (const r of Object.keys(R)) for (const l of S[`armour.${r}`]?.layers ?? []) if (l.clips.frame) Object.assign(l, { clips: { ...l.clips, frame: l.clips.frame.filter((k) => !/_0[26]$/.test(k)) }, pitchRange: [-2, 2], gainRange: [-3, 1], gain: l.gain - 2 })
   louder('frost.latch', -5)
@@ -291,8 +294,17 @@ export function mix(c) {
   Object.assign(c.clips, { 'mix/hit/*': { kbps: 56 }, 'mix/hit/mass*': { kbps: 32 }, 'mix/hit/push*': { kbps: 32 }, 'mix/hit/struct*': { kbps: 40 }, 'mix/hit/parry*': { kbps: 64 }, 'mix/bot/*': { kbps: 48 }, 'mix/time_up': { kbps: 48 }, 'mix/blackout/*': { kbps: 48 }, 'mix/blackout/hall': { kbps: 28, trim: false }, 'mix/blackout/strain*': { kbps: 24 }, 'mix/blackout/knock*': { kbps: 24 }, 'mix/blackout/door*': { kbps: 32 }, 'mix/blackout/drop*': { kbps: 32 }, 'mix/blackout/ir': { kbps: 64, trim: false, level: false } })
   Object.assign(c.clips, { 'mix/life/*': { kbps: 40 }, 'mix/victory/*': { kbps: 48 } }); Object.assign(c.clips, { 'mix/life/stone*': { kbps: 22 }, 'mix/life/blow': { kbps: 22 }, 'mix/life/heron': { kbps: 22 } }); for (const k of ['slab', 'crane', 'pour', 'crawler', 'rover', 'engine']) c.clips[`mix/life/${k}`] = { kbps: 32, trim: false }
   for (const k of ['idle', 'sag', 'arm', 'leg', 'strain', 'spool', 'sick']) c.clips[`mix/bot/*_${k}`] = { kbps: k === 'sag' || k === 'sick' ? 40 : 48, trim: false }
+  Object.assign(c.clips, { 'mix/bot/anubis_*': { kbps: 40 }, 'mix/bot/anubis_toll*': { kbps: 28 }, 'mix/bot/anubis_land*': { kbps: 32 } }); for (const [k, v] of [['idle', 36], ['sag', 32], ['arm', 40], ['leg', 36], ['strain', 36], ['sick', 36]]) c.clips[`mix/bot/anubis_${k}`] = { kbps: v, trim: false }      // stone and low bronze: little above 5 kHz in them
   // The new clips cost 200 KB per fight. Paid by 12 % less bit rate for the short dry sounds; loops and music keep theirs.
   for (const [k, v] of Object.entries(c.clips)) if (v.kbps >= 52 && v.trim !== false && !k.startsWith('world')) v.kbps = v.kbps >= 64 ? 54 : 46
-  overdrive(c); moves(c); gaps(c); signatures(c); alone(c)
+  for (const k of ['light', 'heavy', 'latch', 'slam', 'effort', 'heave']) c.clips[`mix/bot/onyx_${k}_*`] = { kbps: 40 }      // nothing of his forge lies above 5 kHz
+  overdrive(c); moves(c); gaps(c)
+  {      // ECHO: her trainers and the springs in them were lost under the clicks of her own joints: a listener heard loose sheet metal. The joints step back, sole and spring come forward, and one hears her push off before she lands on somebody.
+    const S = c.sounds, up = (id, db, is = () => true) => S[id].layers.filter(is).forEach((l) => (l.gain = (l.gain ?? 0) + db)), her = (l) => l.clips?.[0]?.startsWith?.('mix/bot/echo_step')
+    up('echo.step', 6, her); up('echo.push', 3); up('echo.go', -7); up('echo.stop', -8); up('echo.own', 4); up('echo.land', 2)
+    up('armour.echo', 5, (l) => l.clips?.[0]?.startsWith?.('mix/hit/struct_echo'))
+    S['signature.echo.release'].layers.push({ clips: n('mix/bot/echo_jump', 3), gain: -2, gainRange: [-1, 1], pitchRange: [-1, 1] })
+  }
+  signatures(c); alone(c)
   const tidy = (o) => { for (const [k, v] of Object.entries(o)) if (typeof v === 'number') o[k] = Math.round(v * 1000) / 1000; else if (v && typeof v === 'object') tidy(v) }; tidy(c)
 }

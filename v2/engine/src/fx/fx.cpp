@@ -220,24 +220,38 @@ class Fx : public Effects {
     puff(p, t, 1, fire > .3f ? kSteam * .7f : kSmoke, .07f + .10f * fire, .035f, .055f, 1.1f, d, .35f, .8f, .2f, true);
   }
   // Titan's diesel (his sidecar, "emitters"): the stacks smoke, darker under load; his lids blow steam when he is badly hurt.
+  int blown_[2] = {-999, -999};
   void exhaust(int s, int k, float t, bool load, bool hurt, const Pose* P) {
-    if (k % (load ? 6 : 15) == 0) { float z = k / 3 % 2 ? -.135f : .135f; vec3 d(-.24f, .97f, 0), p = on(P, s, z < 0 ? "x_exhaust_L" : "x_exhaust_R", {-.228f, 1.88f, z}, &d); puff(p, t, 1, kSmoke, load ? .20f : .10f, .03f, .05f, load ? 1.4f : 1.0f, d, load ? .9f : .4f, load ? 1.5f : .8f, .2f, true); }
-    if (hurt && k % 24 < 9) { float z = k / 24 % 2 ? -.074f : .074f; vec3 d(0, 1, 0), p = on(P, s, "spine_03", {-.125f, 1.63f, z}, &d); puff(p, t, 1, kSteam * .8f, .14f, .03f, .05f, .8f, d, .8f, 1.7f, .25f, true); }
+    if (k % (load ? 6 : 15) == 0) { float z = k / 3 % 2 ? -.135f : .135f; vec3 d(-.24f, .97f, 0), p = on(P, s, z < 0 ? "x_exhaust_L" : "x_exhaust_R", {-.255f, 2.106f, z * 1.12f}, &d); puff(p, t, 1, kSmoke, load ? .20f : .10f, .03f, .05f, load ? 1.4f : 1.0f, d, load ? .9f : .4f, load ? 1.5f : .8f, .2f, true); }
+    // The rain flap over the pipe: when it flies open after two missed beats, the soot of those beats comes out at once.
+    if (float z = -.135f; !load && k - blown_[s] > 60) { vec3 a(0, 1, 0), b(0, 1, 0), p = on(P, s, "x_exhaust_L", {-.255f, 2.106f, z * 1.12f}, &a); on(P, s, "x_flap_L", {-.255f, 2.106f, z * 1.12f}, &b);
+      if (glm::dot(a, b) < .72f) { blown_[s] = k; for (float y : {z, -z}) { vec3 d(-.24f, .97f, 0), q = on(P, s, y < 0 ? "x_exhaust_L" : "x_exhaust_R", {-.255f, 2.106f, y * 1.12f}, &d); puff(q, t, 9, kSmoke * .35f, .85f, .045f, .10f, 1.7f, d, .8f, 2.6f, .22f, false); } } }
+    if (hurt && k % 24 < 9) { float z = k / 24 % 2 ? -.074f : .074f; vec3 d(0, 1, 0), p = on(P, s, "spine_03", {-.140f, 1.826f, z * 1.12f}, &d); puff(p, t, 1, kSteam * .8f, .14f, .03f, .05f, .8f, d, .8f, 1.7f, .25f, true); }
   }
   // He coughs: a dark puff between the teeth when he is hit, and one now and then. The spades at his heels throw up dust when they bite.
-  int cough_[2] = {-999, -999}; bool dug_[2][2] = {};
+  // Every step is 900 kg: the plates of the sole push the dust out to both sides, and a few crumbs of rust fall off the crate above that leg.
+  int cough_[2] = {-999, -999}; bool dug_[2][2] = {}; float high_[2][2] = {};
+  void tread(int s, float t, const BotState& b, const Pose* P) {
+    for (int f = 0; f < 2; f++) {
+      const int a = skel[s]->find(f ? "foot_R" : "foot_L"), c = skel[s]->find(f ? "toe_R" : "toe_L"); if (a < 0 || c < 0) continue;
+      const vec3 A(P[s].world[size_t(a)][3]), C(P[s].world[size_t(c)][3]); const float up = std::min(A.y - skel[s]->joints[size_t(a)].bind[3].y, C.y - skel[s]->joints[size_t(c)].bind[3].y); high_[s][f] = std::max(high_[s][f], up);
+      if (up > .014f || high_[s][f] < .035f) continue; const float k = std::min(1.f, high_[s][f] / .11f); high_[s][f] = 0; if (b.action() > Block && b.action() != Hit && b.action() != Boot && b.action() != Roundhouse) continue;
+      dust(vec3(C.x, 0, C.z), t, .30f + .42f * k, .12f, vec3(b.face * .8f, 0, 0)); dust(vec3(A.x, 0, A.z), t, .20f + .28f * k, .10f, vec3(-b.face * .8f, 0, 0));
+      if (const int q = skel[s]->find(f ? "pauldron_R" : "pauldron_L"); q >= 0) { Burst& r = chips(vec3(P[s].world[size_t(q)][3]) + vec3(0, -.18f, f ? .14f : -.14f), t, 1 + int(3 * k), vec3(.13f, .040f, .012f), 0, vec3(0, -1, .1f), .1f, .5f, .0025f, .0075f); last(r, 4, 7); }
+    }
+  }
   void grumble(int s, int k, float t, const BotState& b, bool head, const Pose* P) {
     const bool hit = b.action() == Hit && b.frame < 4; if (head && (hit ? k - cough_[s] > 40 : b.action() <= Block && k - cough_[s] > 300 && hash(uint32_t(k / 30), uint32_t(s) + 21) < .12f)) {
-      cough_[s] = k; vec3 d(.995f, -.10f, 0), p = on(P, s, "jaw", {.255f, 1.615f, 0}, &d); puff(p, t, hit ? 5 : 3, kSmoke, hit ? .30f : .22f, .035f, .07f, hit ? 1.2f : 1.5f, d, hit ? .9f : .4f, hit ? 2.2f : 1.0f, .35f, !hit); }
+      cough_[s] = k; vec3 d(.995f, -.10f, 0), p = on(P, s, "jaw", {.286f, 1.809f, 0}, &d); puff(p, t, hit ? 5 : 3, kSmoke, hit ? .30f : .22f, .035f, .07f, hit ? 1.2f : 1.5f, d, hit ? .9f : .4f, hit ? 2.2f : 1.0f, .35f, !hit); }
     for (int f = 0; f < 2; f++) {
-      const char *spade = f ? "x_brace_R" : "x_brace_L", *foot = f ? "foot_R" : "foot_L"; const float z = f ? .262f : -.262f; vec3 a(-1, 0, 0), up(0, 1, 0); on(P, s, spade, {-.265f, .07f, z}, &a); vec3 p = on(P, s, foot, {-.235f, .01f, z}, &up); const bool down = glm::dot(a, up) < -.75f && p.y < .06f;
+      const char *spade = f ? "x_brace_R" : "x_brace_L", *foot = f ? "foot_R" : "foot_L"; const float z = f ? .293f : -.293f; vec3 a(-1, 0, 0), up(0, 1, 0); on(P, s, spade, {-.297f, .078f, z}, &a); vec3 p = on(P, s, foot, {-.263f, .011f, z}, &up); const bool down = glm::dot(a, up) < -.75f && p.y < .06f;
       if (down && !dug_[s][f]) { dust(vec3(p.x, 0, p.z), t, .55f, .09f, vec3(-b.face * .9f, 0, 0)); } dug_[s][f] = down; }
   }
   // Anubis weighs sand (his sidecar, "emitters": palm_sand): while the upper palm is tipped over the other hand a thin stream runs over its rim.
   void sand(int s, float t, const Pose* P) {
     vec3 n(0, -.5299f, -.8480f), p = on(P, s, "hand_R", {0, .9988f, .5605f}, &n), q = at(P, s, HandL); if (p.y - q.y < .10f || glm::length(vec2(p.x - q.x, p.z - q.z)) > .24f || n.y > .82f || n.y < -.45f) return;
     vec3 rim = p + glm::normalize(vec3(0, -1, 0) + n * n.y) * .048f, to = on(P, s, "hand_L", {0, .9988f, -.5605f}); vec2 side(to.x - rim.x, to.z - rim.z); rim += vec3(side.x, 0, side.y) * .45f;      // it leaves over the fingers and lands in the other palm
-    float fall = std::sqrt(std::max(rim.y - to.y, .02f) / 4.9f); vec3 v = vec3(side.x, 0, side.y) * (.55f / fall) + vec3(0, -.12f, 0); Burst& g = oil(rim, t, 16, v, .05f, glm::length(v) * .9f, glm::length(v) * 1.1f, .03f); last(g, fall * .85f, fall, .03f); size(g, .0025f, .0050f); g.color = vec3(1.f, .95f, .74f); g.gain = 1; g.drag = .2f;     // grains: drops keep at least a pixel, puffs of this size vanish
+    float fall = std::sqrt(std::max(rim.y - to.y, .02f) / 4.9f); vec3 v = vec3(side.x, 0, side.y) * (.55f / fall) + vec3(0, -.12f, 0); Burst& g = oil(rim, t, 14, v, .13f, glm::length(v) * .9f, glm::length(v) * 1.1f, .03f); last(g, fall * .85f, fall, .03f); size(g, .0022f, .0058f); g.color = vec3(1.6f, 1.12f, .52f); g.gain = 1; g.drag = .2f;     // grains: drops keep at least a pixel, puffs of this size vanish
   }
   // Frost (his sidecar, "emitters", kind cold): the vapour falls, it never rises.
   bool cold(int s) const { return id[s] == 6 && skel[s] && skel[s]->find("x_crest_01") >= 0; }
@@ -504,7 +518,7 @@ class Fx : public Effects {
       }
       if (steam[s] && now != tick && now % 3 == 0) chimneys(s, now, float(now) / 60 - lag, g.result && b.hp <= 0 ? .1f : (1 - saturate(b.cooldown / 225.f)) * (.3f + .7f * b.hp / kMaxHp), poses);
       if (id[s] == 3 && own_[s] && now != tick && now % 3 == 0 && b.hp > 0) { Act a = b.action(); exhaust(s, now, float(now) / 60 - lag, a != Idle && a != Block && a != Duck, b.hp < kMaxHp * .28f, poses); }
-      if (id[s] == 3 && own_[s] && now != tick && b.hp > 0) grumble(s, now, float(now) / 60 - lag, b, g.parts[s].head < 32, poses);
+      if (id[s] == 3 && own_[s] && now != tick && b.hp > 0) grumble(s, now, float(now) / 60 - lag, b, g.parts[s].head < 32, poses); if (id[s] == 3 && own_[s] && now != tick && b.hp > 0 && b.y < .01f) tread(s, float(now) / 60 - lag, b, poses);
       if (sand_[s] && now != tick && b.hp > 0) sand(s, clock, poses);
       if (now != tick && now % 3 == 0 && b.hp > 0 && cold(s)) valves(s, now, float(now) / 60 - lag, poses);
       if (now != tick && now % 2 == 0 && b.hp > 0 && fire_[s]) scrape(s, float(now) / 60 - lag, poses);

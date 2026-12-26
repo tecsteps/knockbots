@@ -111,3 +111,10 @@ Pictures in `review/`: all views, details, torn joints, silhouettes, six poses, 
 - A cracked gauge glass and popped rivets on damage are not built: they need a damage switch in the engine.
 - The gauge knock sits in `select`, because the engine cannot pick a second idle clip.
 - The overlaps and measurements listed above.
+
+## His own way to move, his face in the fight
+
+- `art/anim/brass.py`: `OWN` holds the clips written for a boiler instead of the common ones: `idle` (480 frames: the load rolls from boot to boot, he drums on his belly, raps the glass of his gauge, breathes steam), `walk_f`, `walk_b`, `hit_high`, `hit_mid`, `hit_heavy`. `getup` is the end of `tripped`: he rocks up over his round back. A fist that raps or drums must touch: check the gap with the skinned mesh after a change of the chest.
+- Guard: both fists in front of the face (`styles.py`, `engine/src/anim/bearing.h`).
+- `engine/shaders/mesh.wgsl`, rows with `gaze.w == 6`: `boilerFace` (light in the eye tubes, fire behind the grate, as strong as the fire is), steel instead of black iron at the joints, temper colours and soot round the fire door, the bare spot where he drums.
+- Sound: `own` is the rap on the glass and the needle that ticks back (it follows `x_gauge_*`), `laugh` answers a good blow (`audio/mix/signatures.mjs`, `audio/mix/tools/make_moves.py`).

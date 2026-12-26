@@ -83,7 +83,8 @@ def idle():
     c.k(0, **b)
     for f in range(0, n, 6):                                                      # one slow breath per 90 frames, 3 mm
         w = math.sin(TAU * f / 90)
-        c.k(f, hip=add(b['hip'], (0, 0, .0016 * w)), chest=add(b['chest'], (0, -.35 * w, 0)))
+        q = (min(1, max(0, (f - 36) / 52)) ** 2 * (3 - 2 * min(1, max(0, (f - 36) / 52)))) * (1 - min(1, max(0, (f - 104) / 60)) ** 2 * (3 - 2 * min(1, max(0, (f - 104) / 60))))      # the sand has weight: with it the body goes over onto the left foot, and back when the hands part
+        c.k(f, hip=add(b['hip'], (.010 * q, .022 * q, .0016 * w - .006 * q)), pel=add(b['pel'], (0, 0, 1.6 * q)), chest=add(b['chest'], (0, -.35 * w, -1.2 * q)))
     R0, L0 = cs(*PALM), cs(*LOW)
     c.k(0, hR=R0, hL=L0); c.k(10, hR=R0, hL=L0)
     c.k(34, hR=OVER['R'], tR=(116,), gR=(.16,), bR=(-12, 0), eR=(-.3, 1, -.55)); c.k(30, hL=OVER['L'], tL=(112,), gL=(.20,), bL=(4, 0), eL=(-.35, .9, -.7))
@@ -91,6 +92,7 @@ def idle():
     c.k(46, hL=cs(.355, .085, -.330), tL=(113,)); c.k(88, hL=cs(.360, .090, -.392), tL=(113,), gL=(.24,))
     c.k(104, hR=cs(.385, .215, -.255), tR=(114,), bR=(-4, 0), gR=(.10,), eR=(-.45, .9, -.75)); c.k(104, hL=cs(.375, .170, -.262), tL=(116,), bL=(4, 0)); c.k(120, hL=cs(.375, .172, -.260), tL=(116,)); c.k(120, hR=cs(.385, .215, -.257))
     c.k(142, hL=L0, tL=b['tL'], bL=b['bL'], gL=b['gL'], eL=b['eL']); c.k(140, hR=R0, tR=b['tR'], bR=b['bR'], gR=b['gR'])
+    c.k(147, gR=.10); c.k(154, gR=.52, bR=(-10, 0)); c.k(161, gR=.30); c.k(167, gR=.50, bR=(-8, 0)); c.k(176, gR=b['gR'], bR=b['bR'])      # the fingers rub the last grains off the palm
     y, p, r = b['head']
     for f, *v in ((0, y, p, r), (28, y, p, r), (40, y - 3, p + 7, 0), (88, y - 3, p + 8, 0), (102, y, p + 1, 0), (138, y, p, 0), (148, y - 15, p - 1, 2), (162, y - 15, p - 1, 2), (174, y, p, r)):
         c.k(f, head=tuple(v))
@@ -314,6 +316,106 @@ def ko():
     k = next((i for i in range(33, 59) if z[i] < .55 and d[i] > -.02), 44)
     c.events += [(20, 'step_R', 1.0), (k, 'body', 1.0), (min(k + 4, 58), 'arms', .5), (31, 'power_down', 1.0)]
     return c, s
+
+
+def _struck(name, key, stun, hip, trunk, head, back, low=0.0, jaw=5, hands=(0, 0), n=30):
+    """How a pillar is hit. The blow moves him whole: hips, belly and chest go back together by a hand and stay upright, the skull alone is thrown off its
+    line. The feet catch it, one short step each. Then nothing moves but the head, which comes round to the other one last and without haste."""
+    c = K._react(name, key, stun, n=n); b = STANCE; hx, hz = hip; y, p, r = trunk
+    P = dict(eL=b['eL'], eR=b['eR'], tL=b['tL'], tR=b['tR'], bL=b['bL'], bR=b['bR'], gL=b['gL'], gR=b['gR'], uL=b['uL'], uR=b['uR'])
+    H = lambda f, dr, dl, **kw: c.k(f, **{**P, **kw}, hR=cs(PALM[0] + dr[0], PALM[1] + dr[1], PALM[2] + dr[2]), hL=cs(LOW[0] + dl[0], LOW[1] + dl[1], LOW[2] + dl[2]))
+    a, e = hands
+    c.k(0, hip=add(b['hip'], (hx * .30, 0, hz * .25)), pel=add(b['pel'], (y * .3, p * .4, r * .3)), chest=add(b['chest'], (y * .6, p * .7, r * .6)), head=add(b['head'], tuple(.55 * q for q in head)), jaw=jaw, loose=.6); H(0, (.02, .01, .03 * a), (.02, .01, .02 * a))
+    c.k(3, head=add(b['head'], head)); c.k(4, hip=add(b['hip'], (hx, -.006, hz * .5)), chest=add(b['chest'], (y, p, r)), jaw=jaw * .6); c.k(5, pel=add(b['pel'], (y * .6, p * .7, r * .6)))
+    H(5, (.03, .06 + .04 * a, .10 * a), (-.05, .06 + .05 * a, .10 * a), gR=.02, gL=.12)
+    c.k(9, head=add(b['head'], tuple(.92 * q for q in head)), hip=add(b['hip'], (hx * .85, -.006, hz)), chest=add(b['chest'], (y * .55, p * .35 + back * .4, r * .4)), pel=add(b['pel'], (y * .4, p * .3 + back * .3, r * .3)), jaw=0)
+    H(13, (-.02, .02, -.05 + .03 * a), (.0, .01, -.03), gR=.16, gL=.34)
+    c.k(15, hip=add(b['hip'], (hx * .40, -.004, hz * .7 - low)), chest=add(b['chest'], (y * .15, back, 0)), pel=add(b['pel'], (y * .12, back * .5, 0))); c.k(15, head=add(b['head'], tuple(.62 * q for q in head)))
+    H(20, (0, 0, .012), (0, 0, .008)); c.k(22, hip=add(b['hip'], (hx * .06, 0, hz * .12)), chest=add(b['chest'], (0, -.6, 0)), pel=add(b['pel'], (0, 0, 0)))
+    c.k(20, head=add(b['head'], tuple(.22 * q for q in head))); c.k(n - 4, head=b['head'], jaw=0, loose=1); c.k(n, **STANCE)
+    return c
+
+
+def hit_high():
+    """To the muzzle: only the skull goes, all the way round, and is turned back like the pointer of a scale."""
+    c = _struck('hit_high', 'hit_by_jab', 11, (-.085, -.030), (14, -7, 5), (58, -19, 20), 3, hands=(.4, 0))
+    c.hold('R', 1.5, heel=-2); c.step('R', 2, 8, lift=.040, peel=14, heel=2, x=FEET['R'][0] - .04, ref=12); c.hold('R', 15, heel=8); c.step('R', 19, 24, lift=.014, peel=14)
+    c.hold('L', 7.5, heel=-8); c.step('L', 8, 13.5, lift=.028, land='flat', peel=5); c.ring(2, 'head', (3, -3, 3), 9, .22)
+    return c
+
+
+def hit_snap():
+    """Skull on skull, straight back: he looks at the roof, the chest does not follow, and he lowers the eyes to the other one again."""
+    c = _struck('hit_snap', 'hit_by_headbutt', 16, (-.150, -.060), (0, -12, 0), (4, -50, 5), 6, hands=(.7, 0))
+    a = FEET; c.fk('L', 0, a['L'][0], a['L'][1], SOLE, -6, -6); c.fk('L', 4, .38, .11, SOLE + .02, -4, -20); c.fk('L', 9, .39, .11, SOLE, -5, -13); c.fk('L', 12.5, .40, .11, SOLE, -6, 0, ref=12.5); c.hold('L', 16); c.step('L', 16.5, 22, lift=.030, land='flat', peel=8); c.info['skid'] = [('L', 0, 12)]; c.events += [(1, 'skid_L', .7)]
+    c.hold('R', 2, heel=-4); c.step('R', 3, 10, x=-.40, y=-.18, yaw=-56, ref=13, lift=.060, peel=14, heel=2, land='heel'); c.hold('R', 16, heel=10); c.step('R', 20, 25.5, lift=.025, peel=20)
+    c.events += [(10, 'step_R', 1.0)]; c.ring(3, 'head', (0, -4, 2), 9, .2)
+    return c
+
+
+def hit_mid():
+    """To the belly plates: the ring packs give a hand's breadth, the hips go back under a trunk that bows once, stiffly, like a door on its hinge."""
+    c = _struck('hit_mid', 'hit_by_low', 11, (-.165, -.085), (4, 24, 2), (4, 17, 4), 17, low=.02, hands=(-.6, 0))
+    c.hold('R', 2, heel=10); c.step('R', 2.5, 9, lift=.040, peel=18, heel=6, x=FEET['R'][0] - .04, ref=12); c.hold('R', 16, heel=12); c.step('R', 18, 23.5, lift=.014, peel=18); c.hold('L', 6, heel=-4)
+    c.step('L', 6.5, 13, lift=.028, land='flat', peel=8); c.ring(2, 'chest', (0, 2, 0), 9, .26)
+    return c
+
+
+def hit_low():
+    """The lead knee gives: the pillar leans over it like a mast, all of a piece, one palm out for the balance, and is set upright again."""
+    c = _struck('hit_low', 'hit_by_low', 11, (-.055, -.235), (-4, 7, 13), (4, 4, -5), 9, low=.07, jaw=3, hands=(.7, 0)); a = FEET['L']
+    c.fk('L', 0, a[0] - .05, a[1] + .05, SOLE + .03, 6, -8, 8); c.fk('L', 4, .20, .25, SOLE + .05, 22, -12, 12); c.fk('L', 7.5, .24, .22, SOLE, 12, 0, 0, ref=9, m='hit'); c.hold('L', 14); c.step('L', 14.5, 20, lift=.030, land='flat', peel=10)
+    c.hold('R', 3, heel=16); c.step('R', 3.5, 9, x=-.38, lift=.028, peel=22, heel=16, ref=10); c.step('R', 19, 24.5, lift=.02, peel=20); c.ring(1, 'pel', (0, 0, 2), 9, .25)
+    return c
+
+
+def hit_heavy():
+    """A boot or a signature in the breastplate. The whole statue is moved: it slides back on the front heel with a straight back, the rear foot is set down
+    once, hard, and there it ends. The arms open a little and hang back into their places. The head comes round last."""
+    c = _struck('hit_heavy', 'hit_by_boot', 19, (-.200, -.085), (9, -17, 5), (30, -20, 12), 11, low=.05, jaw=9, hands=(1.5, 0)); a = FEET
+    c.fk('L', 0, a['L'][0], a['L'][1], SOLE, -6, -6); c.fk('L', 4, .40, .11, SOLE + .02, -4, -20); c.fk('L', 9, .39, .11, SOLE, -5, -12); c.fk('L', 13, .41, .11, SOLE, -6, 0, ref=13); c.hold('L', 16); c.step('L', 16.5, 22.5, lift=.035, land='flat', peel=9)
+    c.fk('R', 0, a['R'][0], a['R'][1], SOLE, -54, 4); c.fk('R', 3, -.24, -.16, SOLE + .06, -50, 22); c.fk('R', 7, -.42, -.17, SOLE + .07, -56, -6); c.fk('R', 10.5, -.47, -.17, SOLE, -58, -8, ref=12.5, m='hit'); c.hold('R', 12, heel=0); c.hold('R', 19, heel=14); c.step('R', 20, 26, lift=.022, peel=20)
+    c.events += [(1, 'skid_L', 1.0), (10.5, 'step_R', 1.0)]; c.ring(10.5, 'chest', (0, 2, 0), 10, .28); c.info['skid'] = [('L', 0, 13)]
+    return c
+
+
+def guard_break():
+    """The gate is pushed open: both wings of it swing out slowly with their weight and he stands there, wide open, before they fall shut."""
+    c = K._react('guard_break', 'hit_by_jab', 28, n=30); G_ = styles.STYLES['anubis']['guard']
+    c.rx = np.interp(np.arange(31) * 28 / 30, np.arange(29), -np.array([.068 * (1 - .84 ** k) / .16 for k in range(29)]))
+    c.k(0, **{**STANCE, **K.GUARD}); wing = dict(eL=(-.3, 1, -.6), eR=(-.3, 1, -.6), tL=(60,), tR=(60,), gL=(.3,), gR=(.3,))
+    c.k(0, hip=(-.105, -.012, -.095), pel=(-34, -3, 0), chest=(-26, -7, 0), head=(-6, -4, 0), hL=cs(.400, .235, .120), hR=cs(.380, .230, .110), loose=.5)
+    c.k(5, hip=(-.150, -.012, -.105), pel=(-36, -9, 0), chest=(-30, -15, 0), head=(-4, -13, 3), hL=cs(.265, .520, .030), hR=cs(.245, .520, .020), **wing, m='hit')
+    c.k(10, hip=(-.135, -.012, -.150), pel=(-38, -5, 0), chest=(-33, -9, 0), head=(-6, -5, 1), hL=cs(.215, .560, -.050), hR=cs(.195, .560, -.060))
+    c.k(17, hip=(-.095, -.012, -.150), pel=(-41, 2, 0), chest=(-37, 7, 0), head=(-9, 12, 0), hL=cs(.215, .420, -.330), hR=cs(.260, .400, -.300), gL=(.4,), gR=(.3,), loose=1)
+    c.k(24, hip=(-.055, -.012, -.085), pel=(-43, 0, 0), chest=(-39, 1, 0), head=(-10, 7, 0)); c.k(30, **STANCE)
+    c.hold('L', 2, heel=-8).hold('L', 6, heel=-6); c.step('L', 7.5, 13, lift=.026, land='flat', peel=6)
+    c.hold('R', 1.5, heel=4); c.step('R', 2, 7.5, x=-.33, lift=.045, peel=16, heel=4, ref=12); c.hold('R', 14, heel=12); c.step('R', 19, 24.5, lift=.02, peel=20); c.ring(7.5, 'chest', (0, 1.6, 0), 10, .28)
+    return c
+
+
+def risen(fn):
+    """Swept, he falls as every machine falls. He gets up as he does everything: the trunk is raised first and stays upright, the legs lift it."""
+    up = {7: dict(pel=(-42, -12, 16), chest=(-48, 4, 10), head=(-12, 6, 3)), 9.6: dict(pel=(-43, 7, 5), chest=(-41, 20, 3), head=(-10, 6, 0)), 12: dict(pel=(-43, 3, 0), chest=(-40, 7, 0), head=(-10, 5, 0))}
+
+    def getup(c, t0, _old=K._getup):
+        _old(c, t0)
+        for f, d in up.items():
+            for ch, v in d.items():
+                c.ch[ch] = [(q[0], v, *q[2:]) if abs(q[0] - t0 - f) < .01 else q for q in c.ch[ch]]
+
+    def make():
+        old, K._getup = K._getup, getup
+        try:
+            return fn()
+        finally:
+            K._getup = old
+    return make
+
+
+for f_ in (hit_high, hit_snap, hit_mid, hit_low, hit_heavy, guard_break):
+    K.CLIPS[f_.__name__] = f_
+K.CLIPS['tripped'] = risen(K.CLIPS['tripped'])
 
 
 for f_ in (idle, intro, select, win_a, win_b, taunt):

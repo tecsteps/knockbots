@@ -36,7 +36,7 @@ In `review.py`, run `silhouette` in a call of its own: it blacks out everything 
    - `src/physics/secondary.cpp`: ice ridge, handwheel and eyelid are keyed, no springs. Only the tags on the hip swing
    - `src/lights/robotlights.txt`: his beam starts in the lamp of the door, his glow in the eyes
    - `src/app/app.cpp`: `kSecondFrost`, signal red {.270, .028, .023, 1} for the second of two Frosts; the others keep `kSecond`
-   - `shaders/mesh.wgsl`: robots whose `key.w` is 1.25 (only his) see coloured light with 20 % of its saturation on the paint and 45 % in the reflections. That keeps the blue blue in Neon Heights and Blackout
+   - `shaders/mesh.wgsl`: robots whose `key.w` is 1.25 (only his) see pink and violet light with 20 % of its saturation on the paint and 45 % in the reflections: the blue stays blue in Neon Heights. Warm light (red over green over blue) he takes with 78 and 90 %, or he looks pasted into a sunset. **The patch still holds the older line without the warm part; do not run it over the present shader**
    - `src/fx/fx.cpp`: vapour that falls from his valves and out of his torn joints, at the emitter points of the sidecar
    - `assets/manifest.json`: `fighters/frost.kbm`
    - `assets/fighters/clips/shared.kba`: his bit (64) in the mask of the robots with clips of their own. Without it the engine never asks for `frost.kba`. If `shared.kba` is cooked again, add 64 to `--robots`
@@ -70,6 +70,13 @@ In `review.py`, run `silhouette` in a call of its own: it blacks out everything 
 - **Quilting is mostly in the normal map**, with weak seams: strong ones turned into noise at fight distance.
 - **Chips only where something can strike:** rims, corners, folds. A flat stays whole.
 - **Idle:** writes on the frosted forearm with one finger, reads it over. The fingertip is solved onto the plate, it does not hover. Intro: enters the time, looks up. Wins: both forearms level across the door, one over the other, and one nod; writes the result, stamps it with the fist and shows it. Taunt: flat hand, one finger. Ko: locks and falls backwards in one piece.
+- **Wear with a cause** (`repaint2.py`, the last coat, over `../repaint.py`): meltwater runs down from under the ice and leaves lime, or rust where it passed a bolt; oil under the joints; dirt from the hall on boots and shins; quilts off-white, not grey. Ice is blue and lets light through at its edges.
+- **The porthole at the temple** is the eye one sees from the side: the iris goes to where he looks (`porthole` in `engine/shaders/mesh.wgsl`). The two strips of the visor follow the gaze too (`lens` in `engine/src/app/own.h`).
+- **Idle, eight seconds:** writes, reads it over, moves his weight to the other boot in one piece, the compressor cuts out, he looks down and strikes his own door, it starts again with a kick. The handwheel falls shut and flies open with it: that is what the sound hears (`frost.lid` in `audio/mix/moves.mjs`).
+- **Under 35 %** (`hurt`) he holds the door shut with one hand and drops a hand's breadth whenever the compressor misses. The layer is as long as the idle; change both together.
+- **He does not bend, he tips.** A jab turns only the head; it is put straight again with a click. A blow on the door folds him at the hips, forearms shut. A boot sends him over onto his heels in one piece, he teeters and comes down on both soles. K.O.: he locks, a knee gives, he falls in the pose in which he stopped, and only the floor breaks him open.
+- **Guard:** two cupboard doors shut, a quarter of a metre lower than his stance.
+- **Walk:** a wardrobe that is walked over a floor, tipped onto the boot that stands.
 - **Cold Snap:** gathers high, then drops the hips and presses both palms towards the floor at frame 13, and stays there. The ice trail of the engine starts in front of them.
 - **Heavy blows:** in the six jabs and the uppercuts pelvis and shoulders turn as one block, the hips drop with the fist, and he needs three frames longer to stop.
 - **Shoulder throw:** he turns in beside the opponent, the left arm pulls, the right one lets go before it would have to reach through his own chest.

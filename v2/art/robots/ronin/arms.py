@@ -48,7 +48,13 @@ def upperarm(r, S):
     # sleeve: three long iron splints on the outside, one lacquered plate over the biceps
     for v0, v1 in ((.640, .705), (.720, .785), (.800, .865)):
         r.add(plate(a, rect(az(L * .20), az(L * .86), v0, v1, .006, .006), .0055, .001, .0020), 'iron', b)
-    r.add(lame(a, line([(az(L * .24), -.120), (az(L * .21), 0), (az(L * .24), .150)], [(az(L * .24), .150), (az(L * .78), .130)], [(az(L * .78), .130), (az(L * .82), 0), (az(L * .78), -.105)], [(az(L * .78), -.105), (az(L * .24), -.120)], r=.008), lift=.004), 'armor2', b)
+    r.add(lame(a, line([(az(L * .24), -.120), (az(L * .21), 0), (az(L * .24), .150)], [(az(L * .24), .150), (az(L * .47), .135)], [(az(L * .47), .135), (az(L * .51), 0), (az(L * .47), -.110)], [(az(L * .47), -.110), (az(L * .24), -.120)], r=.008), lift=.008), 'armor2', b)
+    # below the plate the two tendons that bend the arm: brass sleeves, bright rods
+    for v in (-.055, .070):
+        q = [np.array(a.point(az(L * t_), v, h_)) for t_, h_ in ((.40, .0040), (.62, .0085), (.70, .0100), (.86, .0130))]
+        r.add(pipe([tuple(q[0]), tuple(q[1]), tuple(q[2])], .0098, 'brass', 6), None, b)
+        r.add(pipe([tuple(q[1]), tuple(q[2]), tuple(q[3])], .0056, 'chrome', 6), None, b)
+        r.add(pipe([tuple(q[2] * .9 + q[3] * .1), tuple(q[2] * .75 + q[3] * .25)], .0118, 'steel', 4), None, b)
     r.add(P.actuator(S, 'elbow', .0110, .42), None)
     r.add(P.lug(S.acts['elbow'][0], F @ Vector((-.030, 0, L * .30)), .012, .010), None, b)
     # elbow: drum in a fork
@@ -56,6 +62,9 @@ def upperarm(r, S):
     r.add(pivot(.040, .098, b, e), xf=G @ J)
     for q in (J, JM):
         r.add(bracket([(-.020, -.092, .008), (.020, -.092, .008), (.028, -.010, .012), (.020, .018, .012), (-.020, .018, .012), (-.028, -.010, .012)], .008, .002), 'steel', b, xf=G @ q @ M((0, 0, .042)))
+    for s in (1, -1):                                                   # wheel on the forearm, pinion on the upper arm
+        r.add(gear(.0330, 14), None, e, xf=G @ look(Vector((0, s * .0570, 0)), (0, s, 0)))
+        r.add(gear(.0160, 8, .0066, 'steel', 0), None, b, xf=G @ look(Vector((-.011, s * .0572, -.0470)), (0, s, 0)) @ M(rot=(0, 0, 9)))
     r.add(P.lug(S.acts['elbow'][1], G @ Vector((-.022, 0, S.length('forearm_L') * .22)), .012, .010), None, e)
     r.add(hose([F @ Vector((.030, .034, L * .60)), F @ Vector((.048, .040, L * .82)), G @ Vector((.052, .040, .020)), G @ Vector((.034, .036, .070))], .0060, (b, e), 'braided'))
 

@@ -1387,6 +1387,8 @@ def _getup(c, t0):
     """14 frames from flat on the back to the stance. He rolls onto the camera-side hip,
     plants that glove behind him, pushes the hips off the floor between glove and lead
     boot, threads the rear leg back under and stands up into the guard."""
+    if S.BODY == 'brass' and c.name == 'tripped':                 # a barrel does not roll over its hip: it rocks (brass.py)
+        import brass; return brass.getup(c, t0)
     k = lambda f, **kw: c.k(t0 + f, **kw); n = t0 + 14; x = c.R(t0) - c.R(n) * 0
     k(1, pel=(-14, -92, 8), chest=(-18, -74, 10), head=(-8, -44, 0), hip=(.05, .0, -.762), hL=(.28, .53, .01), hR=(-.18, -.598, -.25), lie=(-4, -8, -4), eL=(-.4, 1, .2), eR=(-.8, .7, .1))
     k(4, pel=(-30, -56, 22), chest=(-46, -26, 18), head=(-12, -2, 4), hip=(.03, -.06, -.715), hL=(.48, .37, -.05), hR=(-.22, -.49, -.436), eR=(-.9, .5, .0), lie=(0, 0, 0), gL=.8, jaw=0)
@@ -2075,8 +2077,21 @@ def _additive(name, over, base):
     return c, s
 
 
-CLIPS['hurt_add'] = lambda: _additive('hurt_add', (lambda c: (c, S.solve(c)))(_hurt()), solved('idle'))
-CLIPS['limp_add'] = lambda: _additive('limp_add', (lambda c: (c, S.solve(c)))(_limp()), solved('walk_f'))
+def common(name):
+    """The clip a layer is measured against: the common one, also for Brass, whose own idle and walk are written anew (brass.OWN)."""
+    if S.BODY != 'brass':
+        return solved(name)
+    import brass; own, kept, brass.OWN = brass.OWN, _cache.pop(name, None), {}
+    try:
+        return solved(name)
+    finally:
+        brass.OWN = own; _cache.pop(name, None)
+        if kept:
+            _cache[name] = kept
+
+
+CLIPS['hurt_add'] = lambda: _additive('hurt_add', (lambda c: (c, S.solve(c)))(_hurt()), common('idle'))
+CLIPS['limp_add'] = lambda: _additive('limp_add', (lambda c: (c, S.solve(c)))(_limp()), common('walk_f'))
 PREVIEW = {'hurt_idle': _hurt, 'limp_walk': _limp}            # review only, not exported
 
 

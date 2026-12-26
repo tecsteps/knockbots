@@ -18,6 +18,8 @@ import solver as S
 
 C = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]])                                 # glTF to stage axes
 AXIS = dict(x_flap=(0, 1, 0), x_hatch=(0, 1, 0), x_visor=(0, 1, 0), x_brace=(0, -1, 0), x_beacon=(0, 0, 1))
+turn = lambda d: (math.sin(math.radians(d)), math.cos(math.radians(d)), 0)
+AXIS.update(x_visor_R=turn(27), x_visor_L=turn(-10))                                # the lamps squint outwards (refine.py), their lids with them
 LYING = ('ko', 'tripped', 'thrown', 'hit_launch', 'no_legs')
 sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
 
@@ -47,6 +49,8 @@ def solve(n):
     if n.startswith('throw_lift'): rev = gate(t, 0, 5, 14, 24)
     base = 0 if n in ('ko', 'ko_floor', 'ko_floor_over', 'ko_trip', 'ko_air') else 1
     run = np.full(m + 1, float(base)) if base else np.maximum(gate(t, -1, 0, 4, 30), .8 * gate(t, 38, 40, 41, 46))      # the engine dies, tries once more, dies
+    C = own.COUGH
+    if n == 'idle': run = run - gate(t, C, C + 3, C + 13, C + 14); rev = 1.3 * gate(t, C + 13, C + 15, C + 18, C + 44)      # two beats missed, flaps shut; then it blows them open
     o = {}
     for z, d in (('L', 0), ('R', 2.6)):
         p = np.abs(np.roll(q, int(round(d))) if whole else k(t + d)) if not c.loop or whole else np.abs(q)
@@ -59,6 +63,7 @@ def solve(n):
         if hit and n != 'sig_aftershock': lid = np.maximum(lid, bump(t, hit, 15))
         if n.startswith(('hit_', 'guard_break', 'block_hit', 'block_low_hit', 'land')): lid = np.maximum(lid, bump(t, -.5, 30 if 'block' not in n else 14))
         if n == 'sig_aftershock': lid = np.maximum(lid, 30 * gate(t, 26, 32, 40, 50) + 4 * np.abs(q) * gate(t, 26, 32, 40, 50))
+    if n == 'idle': lid = bump(t, C + 14, 34) * (1 - gate(t, C + 50, C + 62))
     if c.loop: lid = lid + (0 if not n.startswith('walk') else 0)
     close = np.ones(m + 1)
     if info.get('air') is None and not c.loop and c.has['end']: close = 1 - gate(t, m - 5, m)
@@ -68,6 +73,8 @@ def solve(n):
     if hit: b = 13 * gate(t, 0, hit * .6, hit + 6, max(hit + 12, m - 4))
     if n.startswith(('block', 'throw')): b = np.full(m + 1, 9.) if n.startswith('block') else 11 * gate(t, 0, 4, m - 14, m - 4)
     if n.startswith(('hit_', 'guard_break', 'trip', 'thrown', 'land_hard')): b = 26 * gate(t, -2, 0, 7, min(m - 3, 20))
+    if n == 'hit_high': b = 28 * gate(t, -2, 0, 5, 9) - 12 * gate(t, 10, 14, 19, 26)               # shut, then both brows up: who was that
+    if n == 'hit_low': b = b * (t < 9) - 8 * gate(t, 9, 13, 18, 25)
     if n.startswith('ko'): b = 27 * gate(t, -2, 0, 9, 20) + 22 * gate(t, 34, 52); tilt = 6 * gate(t, 34, 52)
     if n in ('win_a',): b = -17 * gate(t, 42, 54); tilt = -5 * gate(t, 42, 54)
     if n == 'win_a_hold': b = np.full(m + 1, -17.); tilt = np.full(m + 1, -5.)
@@ -76,11 +83,13 @@ def solve(n):
     if n == 'intro': b = 8 * gate(t, -1, 0, 30, 36) - 18 * gate(t, 36, 41, 50, 58)
     if n == 'select': b = -16 * gate(t, 50, 66, 140, 156) + 20 * (gate(t, 86, 88, 89, 92) + gate(t, 95, 97, 98, 101) + gate(t, 20, 22, 23, 26))
     if n == 'taunt': b = -9 * gate(t, 8, 14, 60, 70)
-    if n == 'idle': b = -8 * gate(t, 24, 30, 48, 56) + 18 * (gate(t, 68, 70, 71, 74) + gate(t, 78, 80, 81, 84))
+    if n == 'idle': b = -8 * gate(t, 24, 30, 48, 56) + 18 * (gate(t, 68, 70, 71, 74) + gate(t, 78, 80, 81, 84) + gate(t, 150, 152, 153, 157) + gate(t, 262, 264, 265, 268))
+    if n == 'idle': b = b + 11 * gate(t, C + 2, C + 9, C + 13, C + 15) - 15 * gate(t, C + 15, C + 18, C + 42, C + 54) - 7 * gate(t, 168, 176, 196, 206)
     if n.startswith('one_leg') or n.startswith('no_legs'): b = np.full(m + 1, 5.)
     o['x_visor_L'], o['x_visor_R'] = np.clip(b + tilt, -20, 30), np.clip(b * .85 - tilt, -20, 30)
     # spades
     sp = {'L': np.zeros(m + 1), 'R': np.zeros(m + 1)}
+    if n == 'hit_heavy': sp['R'] = 118 * gate(t, 6, 11, 18, 20)
     if n == 'sig_aftershock': sp['L'] = 128 * gate(t, 11, 17, 37, 39)
     if n == 'throw_lift': sp['L'] = sp['R'] = 0 * t
     o['x_brace_L'], o['x_brace_R'] = sp['L'], sp['R']
@@ -112,11 +121,16 @@ def main():
             continue
         m, o = solve(n); t = next(s['input'] for s in an['samplers'] if J['accessors'][s['input']]['count'] == m + 1)
         for b, a in o.items():
-            g = np.array(AXIS[b.rsplit('_', 1)[0]], float); ax = (C @ world(b)).T @ g; a = np.radians(np.asarray(a, float))
+            g = np.array(AXIS.get(b) or AXIS[b.rsplit('_', 1)[0]], float); ax = (C @ world(b)).T @ g; a = np.radians(np.asarray(a, float))
             q = pack.mul(np.array(node[b].get('rotation', [0, 0, 0, 1]))[None], np.concatenate([ax * np.sin(a / 2)[:, None], np.cos(a / 2)[:, None]], -1))
             for f in range(1, len(q)):
                 q[f] *= -1 if q[f] @ q[f - 1] < 0 else 1
             an['samplers'].append(dict(input=t, output=put(q), interpolation='LINEAR')); an['channels'].append(dict(sampler=len(an['samplers']) - 1, target=dict(node=base[b], path='rotation')))
+    grow = K['asset'].get('extras', {}).get('refined', 1)                          # the clips are made with the body before refine.py: hips and joints up to the size of the model
+    for x in J['nodes']:
+        if x['name'] in node and not x['name'].startswith('x_') and 'translation' in x: x['translation'] = [grow * v for v in x['translation']]
+    flat = b''.join(bins); hips = {an['samplers'][c['sampler']]['output'] for an in J['animations'] for c in an['channels'] if c['target']['path'] == 'translation'}
+    for i in sorted(hips): a = J['accessors'][i]; v = J['bufferViews'][a['bufferView']]; put(np.frombuffer(flat, '<f4', a['count'] * 3, v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, 3) * grow); n = J['accessors'].pop(); J['accessors'][i] = {**a, 'bufferView': n['bufferView'], 'byteOffset': 0}; a = None
     data = b''.join(bins); J.pop('skins', None); J['buffers'] = [dict(byteLength=len(data))]
     js = json.dumps(J, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
     with open(OUT, 'wb') as f:

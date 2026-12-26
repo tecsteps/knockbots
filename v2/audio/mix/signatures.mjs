@@ -31,6 +31,7 @@ export function signatures(c) {
   add('viper', 'choice', n('viper', 'through', 3), -7, { priority: 74, until: 'action', fadeOut: 0.1 })
   add('viper', 'side', n('viper', 'legs', 3), -7, { priority: 60 })
   add('viper', 'out', n('viper', 'up', 3), -10, { priority: 62 })
+  S['signature.viper.charge'].layers[0].clips = n('viper', 'charge', 3); S['signature.viper.release'].layers[0].clips = n('viper', 'release', 3)          // a row of belly plates over concrete instead of one evened-out scrape
   // ECHO
   add('echo', 'choice', n('echo', 'kick', 3), -1, { priority: 74 })
   add('echo', 'back', n('echo', 'back', 3), -3, { priority: 68 })
@@ -86,6 +87,14 @@ export function alone(c) {
   for (const id of ['break.wiring', 'break.hose']) for (const l of S[id].layers) back(l, 5)
   for (const r of names) {
     S[`loose.${r}`].layers.pop(); for (const l of S[`loose.${r}`].layers) { Object.assign(l, { gain: l.gain - 3, pitch: -3, lowpass: 4500, chance: (l.chance ?? 1) * 0.5 }); free(l) }
+    // BRASS laughs when he is hit well: a good blow warms him. Not when his fire is low, not behind a signature. Fewer kinds of scrap make room for the three takes.
+    // His steam was too much: it lay as a bright hiss over everything he does. It is damp now, the iron under it stays: a dull breath, not a spray.
+    if (r === 'brass') {
+      for (const [id, hz, db] of [['brass.go', 3200, 0], ['brass.effort', 3600, 0], ['brass.latch', 4200, 0], ['brass.air', 2200, -2], ['sig.brass.steam', 2400, -2], ['signature.brass.release', 5200, -1]]) for (const l of S[id].layers) Object.assign(l, { lowpass: Math.min(l.lowpass ?? 2e4, hz), gain: l.gain + db })
+      const idle = R.brass.loops.find((l) => l.id === 'idle'); idle.by.lowpass = { param: 'load', curve: [[0.1, 2600], [0.35, 4200], [1, 7000]] }
+    }
+    if (r === 'brass') { const loose = S['loose.brass']; for (const l of loose.layers) l.clips = l.clips.filter((k) => !/_0[35689]$/.test(k))
+      loose.layers.push({ clips: [1, 2, 3].map((k) => `mix/move/brass_laugh_${k}`), gain: -4, gainRange: [-1.5, 0.5], pitchRange: [-0.7, 0.7], delay: 0.2, delayRange: [0, 0.03], chance: 0.8, wet: 0.7, by: { gain: { param: 'energy', curve: [[0.3, -5], [0.6, 0], [1.1, 2]] } }, when: { energy: [0.3, null], critical: [null, 0.3], tail: [null, 0.5] } }) }
     S[`armour.${r}`].layers.forEach((l, i) => back(l, i < 2 ? 6 : 2)); for (const l of S[`${r}.latch`].layers) back(l, 9); for (const l of S[`body.${r}`].layers) back(l, 4)
   }
   E['attack.signature'] = E['attack.signature'].filter((x) => x !== '@self.drive_burst')          // the wind-up is a recording of its own, the usual burst of the drives lay over it

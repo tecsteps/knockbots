@@ -127,3 +127,12 @@ The textures of the build are painted over once more without Blender: `python3 .
 ## Licence
 
 Everything is made by these scripts. No foreign models, textures or fonts.
+
+## Pass of 26 December: beside VOLT
+
+- **Machine under the plates** (`lac.gear`, `legs.py`, `arms.py`): brass wheel train on the inner side of the thigh, wheels at knee and elbow that turn with the lower limb against a pinion on the upper one, brass tendons on the upper arm. Hubs and the ribs of the beam are only in the bake source; 117,733 visible triangles of 120,000.
+- **Wear with a cause**: from the rim of a plate inwards, not in its middle; wheels are old brass in oil (`wheel`), sunk under the strips. `WORN` (where he is hit and rubs) and `GREASE` (below every joint) in `lac.py`. The cheek plates are red `menpo` with gilt moustache; `repaint.py` leaves them red.
+- **Eye**: `lids()` in `engine/src/app/own.h` (narrow in guard and while he holds the blade, wide when hit, heavy under 35 % health, slow blink), drawn in the kind-2 branches of `engine/shaders/mesh.wgsl`. Not in the menus.
+- **Clips**: `idle` is 264 frames (breath, thumb pats and the blade trembles, weight to the rear leg, blade loosened by a thumb's width). `reed()` in `own.py` makes his seven hit clips from the shared ones; `_getup` is his in `tripped` only, the throw clips keep the shared one. Solve single clips with `art/anim/choice.sh ronin WORK CLIP...` (`KB_RULES=engine/src/gen/rules.h`), then `keep.py` puts them into the export.
+- **Signature**: the pose sinks and turns further the longer he holds it (`sig/volt_ronin_halo.h`), the light runs on past the point (`fx/sig.cpp`, `bladeLight`).
+- **Sound**: `audio/mix/tools/make_robots.py ronin()`: step, effort and idle with the weight below 200 Hz. The pats are heard through `move.lid`, because the blade moves.

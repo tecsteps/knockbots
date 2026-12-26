@@ -11,6 +11,7 @@ const scenes = R.listScenes().length, mine = new Set(R.listNodes()); mergeDocume
 for (const a of R.listAnimations()) for (const c of a.listChannels()) { const t = nodes.get(c.getTargetNode().getName()); if (t) c.setTargetNode(t); else { lost.add(c.getTargetNode().getName()); c.dispose() } }
 for (const n of R.listNodes()) if (!mine.has(n)) n.dispose(); R.listScenes().slice(scenes).forEach(s => s.dispose()); if (lost.size) console.log('no bone for', [...lost].join(' '))
 for (const t of R.listTextures()) t.setImage(fs.readFileSync(path.join(dir, t.getName() + '.webp'))).setMimeType('image/webp')
+for (const m of R.listMaterials()) { const f = path.join(dir, m.getName() + '_em.webp'); if (/_[ab]$/.test(m.getName()) && fs.existsSync(f)) m.setEmissiveTexture(doc.createTexture(m.getName() + '_em').setImage(fs.readFileSync(f)).setMimeType('image/webp')).setEmissiveFactor([1, 1, 1]) }      // light on the body itself (Brass)
 doc.createExtension(EXTTextureWebP).setRequired(true); R.setDefaultScene(R.listScenes()[0]); R.listScenes()[0].setExtras({ key })
 // clips: every second key (the menus play them at half speed), turns in 16 bit. Tangents: three.js works them out
 for (const m of R.listMeshes()) for (const q of m.listPrimitives()) q.setAttribute('TANGENT', null)

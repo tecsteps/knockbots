@@ -5,7 +5,7 @@ Tools, hulls and skins are the ones of design/machines/build, so new and old cli
 
 Every robot gets one mechanism that nobody else has, in steps, joints and drive, and its own rhythm there:
   volt  traction motor and contactors, mains hum     frost  one slow piston, stroke by stroke, gas that escapes
-  halo  a real jet: roar and fuel, never a tone       titan  rust: every joint sticks, groans and breaks free
+  halo  a small jet with one pure tone, glazed china       titan  rust: every joint sticks, groans and breaks free
   anubis stone that grinds on stone, bronze           onyx   furnace and bellows, claws
   ronin strips and pawls   viper joint after joint    echo   springs and dampers   brass  a chuff with every step"""
 import json, os, sys
@@ -58,9 +58,9 @@ def frost():
     r.loop('sick', lambda: fail(mix(comp(5.8, -5), bed('pneumatic/compressor_cycle_01', 5.8, .65, 2.9, pitch=-6, lpf=2500) * g(-2)), 3.4, 8, 9, (.2, .6), -30, lambda i: puff(i, -9, 1), lambda i: mix(puff(i, -5, 3), (decay(hit('impact/oil_tank_parts_0' + str(1 + i % 8), 0, .5, pitch=-6, lpf=1800), .3), 0), (gas(i, .5, -4), .01)), mix(bed('steam/hiss_03', 3.4, hpf=700, pitch=-3) * g(-6), extend(rec('scrape/rock_01', .1, .9, pitch=-8, lpf=2800), 3.4, seed=2))), None)
 
 def halo():
-    r = Robot('halo', SKIN['halo']); quiet = lambda x: bell(bell(bell(x, 416, -9, 5), 1389, -12, 6), 2637, -12, 6)                     # the three tones of the F-22's fans go down: what stays is air
+    r = Robot('halo', SKIN['halo']); quiet = lambda x: bell(bell(bell(x, 416, -9, 5), 1389, -12, 6), 2637, -12, 6)                     # the tones of the F-22's fans go down: what stays is air and, in the drives that run by themselves, the lowest one. One pure tone is hers
     def jet(dur, p=0, seed=1, **k): return quiet_at(bed('jet/idle_01', dur, pitch=p, **k), p)
-    def quiet_at(x, p): return bell(bell(bell(bell(x, 416 * st(p), -9, 5), 1389 * st(p), -12, 6), min(2637 * st(p), 9000), -16, 5), min(4070 * st(p), 12000), -20, 4)
+    def quiet_at(x, p): return bell(bell(bell(bell(x, 416 * st(p), -9 + 7 * (p >= 0), 5), 1389 * st(p), -12, 6), min(2637 * st(p), 9000), -16, 5), min(4070 * st(p), 12000), -20, 4)
     burn = lambda dur, a=6.0, p=0, **k: bell(flat(rec('jet/liftoff_flyby_01', a, a + dur * st(p), pitch=p, fin=0, fout=0, **k), .9, .1), 4780, -10, 4)     # an afterburner at work
     shell = lambda i, p=-6, db=0: decay(hit('debris/pots_0' + '15324'[i % 5], pitch=p), .05) * g(db); pop = lambda i, db=0: decay(hit('fire/forge_ignition_0' + '13'[i % 2], 0, .4, pitch=2 + i % 3, lpf=5000), .14) * g(db)
     def burst(at, tail, i, p=0, db=0):      # fuel in, the roar opens, cut at the blow
@@ -74,8 +74,9 @@ def halo():
     r.loop('strain', lambda: mix(burn(3.2, 5.0, 1, hpf=150, lpf=8000), jet(3.2, 5, hpf=400) * g(-4)), 3)
     r.takes('effort', 5, lambda i: burst(A, .4, i, 1 - i % 3)); r.takes('heave', 3, lambda i: burst(H, .6, i + 2, -2 + i))
     r.takes('jump', 3, lambda i: mix(burst(.12, .75, i, -1 + i, 0), (shell(i, -9, -8), .01), dur=.95))
-    r.takes('joint', 4, lambda i: mix(env(burn(.3, 4.5 + i, 3, hpf=500, lpf=9000), (0, -30), (.03, 0), (.1, -5), (.3, -34)), (shell(i, -5, -5), .12 + .02 * i), (decay(hit('ratchet/drill_click_0' + '1425'[i], 0, .2, pitch=-2), .05) * g(-9), .02), dur=.36))      # a steering nozzle opens, the flap stops on its shell
-    r.takes('step', 5, lambda i: mix(low(i, 5 - i % 3, 1, .16, (1, 5, 2, 4, 3)), (shell(i, -10 + i % 3, -3), 0), (decay(hit('scrape/on_stone_0' + '12435'[i], 0, .2, pitch=-3, lpf=7000), .05) * g(-12), .004), (env(burn(.34, 4.2 + .8 * i, 2, hpf=350, lpf=9000), (0, -30), (.05, 0), (.14, -7), (.34, -36)) * g(-6), .075), dur=.44))      # hard blade, then a short push of the calf thruster
+    cup = lambda i, p=0, db=0, t=.16: decay(hit('glass/clink_01', 0, .45, pitch=-5 + p, hpf=700, lpf=11000), t) * g(db); saucer = lambda i, p=0, db=0: decay(hit('debris/pots_0' + '15324'[i % 5], 0, .4, pitch=4 + p, hpf=500), .09) * g(db)
+    r.takes('joint', 4, lambda i: mix(env(burn(.3, 4.5 + i, 3, hpf=500, lpf=9000), (0, -30), (.03, 0), (.1, -5), (.3, -34)), (shell(i, -5, -5), .12 + .02 * i), (cup(i, 7 - i, -13, .07), .125 + .02 * i), (decay(hit('ratchet/drill_click_0' + '1425'[i], 0, .2, pitch=-2), .05) * g(-9), .02), dur=.36))      # a steering nozzle opens, the flap stops on its shell
+    r.takes('step', 5, lambda i: mix(low(i, 6 - i % 3, -2, .13, (1, 5, 2, 4, 3)), (saucer(i, i % 3 - 1, 0), 0), (cup(i, (0, 2, -1, 1, 3)[i], -5), .003), (saucer(i + 2, 3, -8), .055 + .006 * i), (shell(i, -8 + i % 3, -5), .004), (env(burn(.34, 4.2 + .8 * i, 2, hpf=350, lpf=9000), (0, -30), (.05, 0), (.14, -7), (.34, -36)) * g(-6), .075), dur=.36))      # a cup set down on a saucer: the toe, a breath later the heel, then a short push of the calf thruster
     r.takes('stall', 3, lambda i: mix(env(warp(jet(2.4, 1, hpf=120), [(0, 0), (.3, -4), (1.1, -12)])[:n(1.1)], (0, 0), (.4, -8), (.55, -3), (1.1, -36)), *[(pop(i + j, 2 - 2 * j), t) for j, t in enumerate([.02, .14, .31, .42])], dur=1.15))
     r.add('up', lambda: mix(*[(decay(hit('electric/spark_ignition_0' + str(1 + j)), .05) * g(-11), .02 + .11 * j) for j in range(3)], (pop(1, -2), .36), (env(warp(mix(jet(6, 0, hpf=90), bed('steam/torch_flow_01', 6, hpf=300, db=-9)), [(0, -12), (1.6, 0), (9, 1)])[:n(2.6)], (0, -22), (.3, -8), (1.6, 0), (2.6, -12)), .36), dur=3.0), b=.4)
     r.add('down', lambda: mix(pop(0, 0), (env(warp(jet(5, 0, hpf=60), [(0, 0), (2.2, -14), (9, -14)])[:n(2.2)], (0, 0), (1.2, -10), (2.2, -38)), 0), (shell(2, -12, -5), 1.5), dur=2.3), b=.4)
@@ -106,23 +107,51 @@ def anubis():
     slab = lambda dur, p=-3, seed=1, db=0: grains('debris/rocks_bag_01', dur, None, 40, (.03, .07), seed=seed, pitch=(p - 2, p + 2), hpf=300, lpf=4500) * g(db)
     bell_ = lambda i, p=0, db=0, t=.4: decay(shelf(hit(['bell/temple_otagi_01', 'bell/temple_otagi_04', 'bell/temple_otagi_03'][i % 3], 0, 1.2, pitch=p), 400, -5), t) * g(db); block = lambda i, p=-5, db=0: decay(hit(['impact/on_concrete_02', 'impact/concrete_slam_02', 'impact/on_concrete_03', 'impact/on_concrete_01', 'impact/concrete_slam_01'][i % 5], 0, .5, pitch=p, lpf=4500), .2) * g(db)
     hold = lambda x, at, tail, back=-24: env(x[:n(at + tail)], (0, -12), (.05, -5), (at - .02, 0), (at + .04, back), (at + tail, -44))
-    r.loop('arm', lambda: mix(stone(3.4, -6, 3), slab(3.4, -2, 4, -8), bed('hum/wind_generator_mechanics_01', 3.4, pitch=-9, hpf=50, lpf=500, db=-7)), 6)
-    r.loop('leg', lambda: mix(stone(3.6, -12, 5), slab(3.6, -7, 6, -7), bed('hum/wind_generator_mechanics_01', 3.6, pitch=-12, hpf=45, lpf=400, db=-5)), 6)
+    toll = lambda i, p=-14, db=0, t=.9: decay(shelf(hit(['bell/temple_otagi_02', 'bell/gong_sabi_01', 'bell/gong_sabi_02'][i % 3], 0, 1.7, pitch=p, lpf=2400), 900, -5), t) * g(db)      # a hollow pillar of bronze, struck and left alone: it hums, it does not ring
+    sand = lambda dur, seed=1, db=0: grains('debris/rocks_bag_01', dur, None, 26, (.02, .05), seed=seed, pitch=(3, 7), hpf=2200, lpf=8000) * g(db)                                    # what runs through the joints
+    deep = lambda dur, db=0, seed=1: bed('hum/substation_01', dur, pitch=-3, hpf=38, lpf=170) * g(db)                                    # the floor of him: what three hundred kilos of hollow bronze do to a room
+    r.loop('idle', lambda: mix(bed('hum/wind_generator_mechanics_01', 5.9, pitch=-11, hpf=40, lpf=420), deep(5.9, 0, 1), bed('scrape/gong_01', 5.9, 1, 5.5, pitch=-12, hpf=60, lpf=700) * g(-9), stone(5.9, -16, 11, -15), sand(5.9, 12, -25), (env(stone(.8, -12, 21), (0, -20), (.3, 0), (.8, -32)) * g(-2), 1.5), (toll(1, -17, -13, .9), 1.55), (env(stone(.5, -10, 22), (0, -18), (.2, 0), (.5, -30)) * g(-5), 4.1)), 2)      # the mass itself hums, sand runs in it; twice in six seconds a joint of stone settles. No motor
+    r.takes('land', 3, lambda i: mix(block(i + 1, -9 + i, 4), (low(i, -4, 4, .55, (9, 7, 10)), 0), (toll(i, -13 + i, -8, .8), .004), (env(slab(.7, -5, 80 + i), (0, -4), (.08, 0), (.7, -34)) * g(-5), .05), (block(i + 3, -11, -5), .16 + .02 * i), dur=1.1))      # a pillar is set down, tips once onto its edge, dust runs out
+    r.takes('toll', 3, lambda i: mix(toll(i, -12 - i, 0, 1.0), (low(i, -5, -4, .3), 0), dur=1.25))                                                                  # a heavy blow against him: the whole figure answers
+    r.loop('arm', lambda: mix(stone(3.4, -6, 3), slab(3.4, -2, 4, -8), bed('hum/wind_generator_mechanics_01', 3.4, pitch=-9, hpf=50, lpf=500, db=-6), deep(3.4, -1)), 6)
+    r.loop('leg', lambda: mix(stone(3.6, -12, 5), slab(3.6, -7, 6, -7), bed('hum/wind_generator_mechanics_01', 3.6, pitch=-12, hpf=45, lpf=400, db=-4), deep(3.6, 1)), 6)
     r.loop('strain', lambda: mix(stone(3.2, -14, 7), slab(3.2, -10, 8, -5)), 6)
     r.takes('joint', 4, lambda i: mix(env(stone(.36, -9 + i, 20 + i), (0, -10), (.05, 0), (.24, -3), (.36, -30)), (block(i, -4 + i, -3), .27 + .02 * i), (bell_(i, -5 + i, -13, .3), .28 + .02 * i), dur=.6))
-    r.takes('effort', 5, lambda i: mix(hold(stone(.9, -7 + i, 30 + i), A, .4), (hold(slab(.9, -3, 40 + i), A, .35) * g(-7), 0), (block(i, -3, -10), .02)))
-    r.takes('heave', 3, lambda i: mix(hold(stone(1.3, -12 + i, 50 + i), H, .5), (hold(slab(1.3, -7, 60 + i), H, .45) * g(-5), 0), (low(i, -2, -8, .3), .02)))
-    r.takes('step', 5, lambda i: mix(block(i, -7 + i % 3, 3), (low(i, -2, 2, .34, (4, 9, 2, 7, 4)), 0), (bell_(i, [-7, -4, -5, -2, -9][i], -10, .55), .003), (env(stone(.2, -4, 70 + i), (0, -14), (.04, 0), (.2, -30)) * g(-9), .2), dur=.5))      # a block set down, a bell held by a hand, the heel drags
+    r.takes('effort', 5, lambda i: mix(hold(stone(.9, -7 + i, 30 + i), A, .4), (hold(deep(.9, 1), A, .4), 0), (hold(slab(.9, -3, 40 + i), A, .35) * g(-7), 0), (block(i, -3, -10), .02)))
+    r.takes('heave', 3, lambda i: mix(hold(stone(1.3, -12 + i, 50 + i), H, .5), (hold(deep(1.3, 2), H, .5), 0), (hold(slab(1.3, -7, 60 + i), H, .45) * g(-5), 0), (low(i, -2, -8, .3), .02)))
+    r.takes('step', 5, lambda i: mix(block(i, [-9, -4, -7, -3, -10][i], [4, 2, 3, 1, 4][i]), (low(i, [-5, -1, -3, 0, -6][i], 6, .42, (4, 9, 2, 7, 4)), 0), (bell_(i, [-7, -4, -5, -2, -9][i], -4, .9), .003), (env(stone(.26, [-6, -2, -9, -4, -7][i], 70 + i), (0, -14), (.04, 0), (.26, -30)) * g([-6, -10, -8, -13, -5][i]), [.17, .21, .19, .22, .16][i]), dur=.5))      # a block set down, a bell held by a hand, the heel drags
     r.loop('sick', lambda: fail(mix(stone(5.8, -8, 9), bed('hum/wind_generator_mechanics_01', 5.8, pitch=-6, lpf=900, db=-3)), 3.4, 12, 8, (.2, .55), -30, lambda i: block(i, -8, 3), lambda i: mix(block(i, -2, 3), (bell_(i, -11, -3, .25), 0), (env(slab(.3, 0, i), (0, 0), (.3, -26)) * g(-2), .01)), extend(rec('scrape/disk_on_concrete_02', .3, 1.3, pitch=-9, lpf=3200), 3.4, seed=4)), None)
 
 def onyx():
-    r = Robot('onyx', SKIN['onyx']); fire = lambda dur, p=3, db=0, a=0.: bed('fire/furnace_roar_01', dur, a, pitch=p, hpf=45, lpf=6000) * g(db); plate = lambda i, p=0, db=0: decay(shelf(hit(['impact/metal_boom_01', 'impact/metal_bang_01', 'impact/hung_metal_07', 'impact/metal_bang_02'][i % 4], 0, .9, pitch=p), 2200, -8), .4) * g(db)
-    claw = lambda i, p=-6, db=0: decay(hit('scrape/on_stone_0' + '12435'[i % 5], 0, .4, pitch=p, lpf=5500), .16) * g(db); whoomp = lambda i, p=-3, db=0: rec('fire/torch_ignition_0' + '313'[i % 3], *[(0, .9), (0, .8), (.12, .9)][i % 3], pitch=p, fin=.001, fout=.4) * g(db)
+    # Four fifths of the first version lay below 120 Hz: on a laptop an empty hum. Fire, forged plate and claws now also fill 150 to 2500 Hz. The weight below stays: without it a listener heard a hollow crate.
+    robots.HULL['onyx'] = [(56, 4, 1), (250, 1, .8), (760, 3, .8), (5000, -5, .6)]
+    r = Robot('onyx', SKIN['onyx']); fire = lambda dur, p=3, db=0, a=0.: bed('fire/furnace_roar_01', dur, a, pitch=p, hpf=45, lpf=6000) * g(db)
+    flame = lambda dur, p=7, db=0, a=0.: level(mix(sat(bed('fire/furnace_roar_01', dur, a, pitch=p, hpf=130, lpf=5000), 9), bed('steam/torch_flow_01', dur, pitch=p - 13, hpf=250, lpf=2600) * .5), -18) * g(db)      # the same furnace, its tongues instead of its rumble
+    forged = lambda i, p=0, db=0, t=.3: decay(mix(hit(['impact/hung_metal_09', 'impact/hung_metal_01', 'impact/hung_metal_08', 'impact/hung_metal_07', 'impact/hung_metal_03'][i % 5], 0, .9, pitch=p - 4, hpf=110, lpf=2600), hit(f'anvil/hot_steel_0{i % 3 + 1}', 0, .7, pitch=p - 15, hpf=200, lpf=3200) * g(-3)), t)[:n(2.4 * t)] * g(db)      # hammer on thick hot steel: short, dark, no bell
+    plate = lambda i, p=0, db=0: decay(shelf(hit(['impact/metal_boom_01', 'impact/metal_bang_01', 'impact/hung_metal_07', 'impact/metal_bang_02'][i % 4], 0, .9, pitch=p), 2200, -8), .4) * g(db)
+    claw = lambda i, p=-6, db=0: decay(sat(hit('scrape/on_stone_0' + '12435'[i % 5], 0, .4, pitch=p - 5, lpf=5000), 8), .13) * g(db - 1); whoomp = lambda i, p=-3, db=0: rec('fire/torch_ignition_0' + '313'[i % 3], *[(0, .9), (0, .8), (.12, .9)][i % 3], pitch=p, fin=.001, fout=.4) * g(db)
+    link = lambda i, p=-8, db=0: decay(hit('chain/drop_0' + '12'[i % 2], pitch=p, lpf=4500), .16) * g(db); coal = lambda i, d, db=0: rec('fire/coal_01', .02 + .09 * (i % 4), .02 + .09 * (i % 4) + d, pitch=-3, hpf=400, lpf=6000, fout=d * .5) * g(db)
+    def draw(d, p=-9, db=0):      # leather and air: the lungs fill, thinner and higher towards the end
+        x = extend(rec('pneumatic/suction_vent_01', .3, 1.6, pitch=p, hpf=180, lpf=2400), d); return env(sweepband(x, [(0, 330), (d, 950)], 1.1), (0, -26), (d * .35, -9), (d * .9, 0), (d, -30)) * g(db)
+    def rip(i, d, db=0, p=-8): return mix(*[(claw(i + j, p + (j % 3) - j * .4, -1.1 * j), d * j / 4) for j in range(4)]) * g(db)
     def bellows(rate, dur, p, db=0):      # the fire is fanned: air in, flame up, again and again
-        x = fire(dur, p); t = np.arange(len(x)) / SR * rate % 1; e = np.interp(t, [0, .12, .45, .8, 1], [-14, 0, -3, -12, -14]); k = np.interp(t, [0, .12, .5, 1], [.1, 1, .3, .1]); return (lp(x, 700) + hp(x, 700) * k) * g(e) * g(db)
+        x = mix(fire(dur, p), flame(dur, p + 4, 1)); t = np.arange(len(x)) / SR * rate % 1; e = np.interp(t, [0, .12, .45, .8, 1], [-14, 0, -3, -12, -14]); k = np.interp(t, [0, .12, .5, 1], [.1, 1, .3, .1]); return (lp(x, 700) + hp(x, 700) * k) * g(e) * g(db)
+    def rest():      # the furnace with the door half shut: he drags air in, the lid falls, the fire answers; the second breath is the shorter one, and the chain settles
+        L = 5.2; o = [fire(L, 2, 0), env(flame(L, 5, 0), (0, -24), (1.05, -22), (1.22, 4), (1.7, -4), (2.5, -17), (3.45, -22), (3.6, 6), (4.05, -1), (4.8, -22), (L, -22))]
+        for at, d, i in ((.05, 1.05, 0), (2.7, .8, 1)): o += [(draw(d, -9 + i, 5), at), (forged(i + 1, -9, -5, .16), at + d + .01), (low(i, 1, -8, .2), at + d + .01), (coal(i, .5, -3), at + d + .1), (coal(i + 2, .4, -6), at + d + .45), (link(i, -10, -7), at + d + .62), (link(i + 1, -8, -10), at + d + .75)]
+        return mix(*o, dur=L)
+    r.loop('idle', lambda: cyc(rest(), 4.8, .3), None)
     r.loop('arm', lambda: cyc(mix(bellows(3.2, 3.76, 5), bed('fan/extractor_01', 3.76, 2.6, 6.9, pitch=-5, lpf=900, db=-7)), 1 / 3.2, .2), None)
     r.loop('leg', lambda: cyc(mix(bellows(2.2, 4.1, 0), bed('fan/extractor_01', 4.1, 2.2, 6.9, pitch=-8, lpf=700, db=-6)), 1 / 2.2, .2), None)
-    r.takes('step', 5, lambda i: mix(low(i, -3 + i % 3, 3, .34, (12, 16, 11, 12, 16)), (plate(i, -6 + i, -2)[:n(.3)], .002), *[(claw(i + j, -5 - j, -7 - 2 * j), .012 + .028 * j + .004 * i) for j in range(3)], (whoomp(i, -5, -11)[:n(.35)], .11), dur=.48))      # three claws bite one after the other, the fire answers
+    r.takes('step', 5, lambda i: sat(mix(low(i, -2 + i % 3, 5, .34, (12, 16, 11, 12, 16)), (plate(i, -7 + i, 1)[:n(.35)], .001), (forged(i, -8 + i % 3, -1, .2)[:n(.3)], .003), *[(claw(i + j, -5 - j, 0 - 1.5 * j), .014 + .034 * j + .004 * i) for j in range(3)], (whoomp(i, -3, -8)[:n(.35)], .11), (link(i, -9, -8), .15 + .01 * i), dur=.48), 5))      # three claws bite one after the other, the fire answers, the chain falls back
+    # Before a blow the bellows drag air in, and in; at the blow the door flies open.
+    def blow(at, tail, i, p, db): return mix((draw(at, -8 + i % 3, 6), 0), (env(fire(at + tail, 3 + i % 3, 4), (0, -14), (.06, -8), (at, 0), (at + tail, -34)), 0), (low(i, -1, 0, .3), at - .02), (env(flame(tail + .06, p, 2, .5 * i), (0, -14), (.05, 0), (tail * .4, -6), (tail, -34)), at - .05), (forged(i, -6, -2, .16), at - .02), (coal(i, .3, -9), at + .06)) * g(db)
+    r.takes('effort', 5, lambda i: blow(A, .42, i, 8 - i % 3, 0)); r.takes('heave', 3, lambda i: blow(H, .54, i + 1, 5 - i, 1))
+    r.takes('latch', 5, lambda i: mix(plate(i, -5 + i % 3, 2), (forged(i, -6 + i % 3, 0, .22), .001), (low(i, 0, 3, .3), 0), (rip(i, .08, 2), .004), (whoomp(i, -2 + i % 3, -4)[:n(.5)], .03)))
+    r.takes('slam', 3, lambda i: mix(plate(i, -8 + i, 3), (forged(i + 2, -10 + i, 1, .45), .001), (low(i, -2, 5, .45), 0), (rip(i + 1, .12, 3, -10), .004), (env(flame(.8, 5, 0, i), (0, -12), (.06, 0), (.8, -34)), .03), (coal(i, .5, -8), .1)))
+    # Struck: a hammered plate, then the fire goes up a third. No flinch in it, nothing rattles.
+    def struck(i, t, tail, p): return mix(plate(i + int(p) % 3, p - 6, 3), (forged(i, p - 5, 1, t), .001), (low(i, p / 2, 4, t + .1), 0), (draw(tail * .6, -5 + p, -4), .16), (env(mix(flame(tail, 5, 1, .4 * i)[:n(.09)], (flame(tail, 9, 2, .4 * i + 1), .06)), (0, -20), (.05, -9), (.12, 0), (tail * .5, -7), (tail, -36)), .035), (coal(i, .3, -10), .09), dur=tail + .06)
+    r.takes('light', 7, lambda i: sat(struck(i, .2, .42, [0, 3, -3, 1, 5, -5, 2][i]), 5)); r.takes('heavy', 6, lambda i: sat(struck(i + 1, .42, .72, [-3, 0, -6, -1, 2, -4][i]), 6))
     r.loop('sick', lambda: fail(mix(bellows(4.1, 5.8, 2), bed('fan/extractor_01', 5.8, 2.2, 6.9, pitch=-2, lpf=1500, db=-2)), 3.4, 14, 10, (.2, .6), -32, lambda i: plate(i, -9, 1), lambda i: mix(whoomp(i, 0, 5)[:n(.4)], (plate(i + 1, -3, 1), 0)), extend(rec('scrape/disk_01', .2, 1.4, pitch=-12, lpf=2600), 3.4, seed=6)), None)
 
 def ronin():
@@ -139,19 +168,29 @@ def ronin():
 def viper():
     r = Robot('viper', SKIN['viper'])
     def zip_(j, p, db=0, d=.075): s = .2 + .045 * (j % 8); return mix(env(rec('servo/lens_focus_0' + '678'[j % 3], s, s + d * 1.3, pitch=p, hpf=300, lpf=6500), (0, -8), (d * .3, 0), (d * 1.1, -22)), (decay(rec('ratchet/wrench_click_' + ['02', '04', '06', '08', '09', '11'][j % 6], hpf=300, lpf=5000, pitch=-6), .04) * g(-6), d * .8)) * g(db)
-    r.takes('step', 5, lambda i: mix(decay(hit('foot/paving_run_0' + '27648'[i], 0, .3, pitch=i % 3, lpf=5000), .11), (low(i, 5, -1, .15, (4, 5, 6, 4, 5)), .001), (decay(hit('foot/paving_run_0' + '53186'[i], 0, .3, pitch=3, lpf=4500), .08) * g(-4), .035 + .004 * i), *[(zip_(i + 2 * j, -5 + 2 * j, -9 - j), .09 + .066 * j) for j in range(5)], dur=.46))      # two soft quick contacts, then the wave runs up the spine
+    r.takes('step', 5, lambda i: mix((low(i, 1, 3, .2, (4, 5, 6, 4, 5)), 0), (decay(hit('impact/hollow_thud_0' + '14314'[i], 0, .4, pitch=-3 + i % 3, lpf=1800), .10), 0), (decay(hit('impact/steel_on_steel_0' + '13524'[i], 0, .3, pitch=-7 + i, hpf=250, lpf=5000), .05) * g(-7), .003),
+        *[(decay(hit('impact/sheet_hit_0' + '246135'[(i + j) % 6], 0, .3, pitch=-1 + 2 * j, hpf=300, lpf=7000), .055 - .01 * j) * g(-4 - 2 * j), .022 + (.024 + .003 * i) * j) for j in range(3)], (low(i + 2, 5, -5, .10, (4, 5, 6, 4, 5)), .045 + .004 * i), *[(zip_(i + 2 * j, -6 + 2 * j, -9 - j), .11 + .066 * j) for j in range(4)], dur=.46))      # 200 kg on a sprung aluminium shin: heel and floor, then the scales of the leg settle one after the other, then the wave runs up the spine. Two shoes on paving, as it was, could have been anybody
     r.loop('sick', lambda: fail(bed('motor/drill_run_slow_02', 5.8, pitch=-3, hpf=90, lpf=3500), 3.2, 4, 7, (.1, .4), -34, lambda i: mix(*[(zip_(i + j, -9 - j, 0, .05), .045 * j) for j in range(4)]), lambda i: rec('servo/receipt_printer_01', .35 + .5 * (i % 6), .6 + .5 * (i % 6), hpf=400, pitch=-4, fout=.08), bed('servo/printer_axis_01', 3.2, 1.55, 6.9, pitch=-5, hpf=200, lpf=5000) * g(-2)), None)
 
 def echo():
     r = Robot('echo', SKIN['echo']); body = lambda i, p=-7, t=.14: decay(hit('impact/tank_machine_0' + '35782'[i % 5], 0, .5, pitch=p, lpf=1500), t)      # what the coil is bolted to: without it every coil was a small, plasticky ratchet
     snap = lambda i, p=-11, db=0, t=.25: mix((decay(hit('spring/scissor_spring_0' + str(1 + i % 5), 0, .5, pitch=p - 4, lpf=3600), t), 0), (body(i, p / 2 - 2, min(.14, t * 1.3)) * g(-3), .001)) * g(db)
     twang = lambda i, p=-8, db=0: decay(hit('spring/release_01', .6, .95, pitch=p + i % 3), .4) * g(db); gum = lambda i, p=0, db=0: decay(hit(['mechanism/toolcase_02', 'impact/car_door_02', 'impact/car_door_01', 'impact/car_door_03', 'mechanism/toolcase_01'][i % 5], 0, .4, pitch=p - 3, lpf=2400), .13) * g(db)
-    r.takes('step', 5, lambda i: mix(gum(i, 1, 1), (low(i, 4, 0, .16, (5, 4, 3, 6, 5)), 0), (twang(i, -9, -5), .05), (snap(i, -11, -12, .16), .15 + .01 * i), (snap(i + 2, -9, -18, .1), .27 + .012 * i), dur=.44))      # sole, coil gives, swings twice
+# Trainers on springs: a fat rubber slap, the sole squeaks when it turns, and the boot spring is heard giving way and coming back, twice, the second time smaller and higher. Nobody else swings after a step.
+    chirp = lambda i, db=0, p=0: env(warp(rec('stress/braking_metal_01', .6 + .9 * (i % 4), 1.1 + .9 * (i % 4), hpf=500, lpf=4200), [(0, 4 + p), (.04, 7 + p + i % 3), (.15, 3 + p), (.6, 3 + p)]), (0, -20), (.015, 0), (.07, -4), (.13, -34)) * g(db)
+    boing = lambda i, p=0, db=0, t=.34: mix((decay(warp(hit('spring/release_01', .56, .95, lpf=5500), [(0, p - 11), (.05, p - 5), (.16, p - 8), (.5, p - 9)]), t), 0), (decay(warp(hit('spring/scissor_spring_0' + '1243'[i % 4], 0, .5, lpf=5000), [(0, p - 12), (.07, p - 7), (.5, p - 11)]), t * .7) * g(-3), .004)) * g(db)
+    r.takes('step', 5, lambda i: mix((gum(i, 0, 3), 0), (decay(hit('impact/box_hit_0' + '14141'[i], 0, .3, pitch=1 + i % 3, lpf=2600), .07) * g(-4), .001), (low(i, 4, 1, .15, (5, 4, 3, 6, 5)), 0), (chirp(i, (-11, -40, -14, -9, -40)[i]), .012), (boing(i, i % 3 - 1, -1), .035), (boing(i + 1, 4 + i % 2, -9, .2), .17 + .012 * i), (snap(i + 2, -7, -17, .1), .30 + .01 * i), dur=.46))
+    r.takes('land', 3, lambda i: mix((gum(i, -4, 4), 0), (gum(i + 1, -2, 1), .022), (low(i, 1, 3, .26, (5, 4, 3)), 0), (chirp(i + 1, -9, -3), .03), (boing(i, -6, 3, .55), .03), (boing(i + 1, 0, -4, .4), .26), (boing(i + 2, 5, -11, .24), .44), (snap(i, -9, -16, .14), .58), dur=.8))
+    r.takes('jump', 3, lambda i: mix(*[(snap(i + j, -15 + 3 * j, -9 + 2 * j, .06), .034 * j) for j in range(4)], (chirp(i, -14, 2), .10), (boing(i, 0, 4, .5), .14), (gum(i, 3, -4), .14), (rec('pneumatic/air_burst_02', .05, .33, hpf=500, lpf=6000, fout=.2) * g(-12), .15), dur=.62))
     # Arms and legs: the old ones held a sweeping whirr that was taken for an aircraft. Now the coils close one after the other over a dry gear.
     coils = lambda dur, step, p, seed: (lambda q: mix(*[(snap(int(q.integers(9)), p + q.uniform(-2, 2), -q.uniform(0, 7), .07), .02 + step * j + q.uniform(-.02, .02)) for j in range(int(dur / step))], dur=dur))(rng(seed))
     r.loop('arm', lambda: mix(bed('motor/industrial_cycle_03', 4.2, 2.0, 6.7, pitch=3, hpf=140, lpf=3500), coils(4.2, .21, -9, 3) * g(0)), None)
     r.loop('leg', lambda: mix(bed('motor/industrial_cycle_03', 4.4, 2.0, 6.7, pitch=-3, hpf=70, lpf=2600), coils(4.4, .29, -13, 5) * g(1)), None)
-    r.takes('joint', 4, lambda i: mix(*[(snap(i + j, -14 + 2 * j, -6 + 2.5 * j, .16), (0, .1, .19)[j]) for j in range(3)], (twang(i, -8, -4), .3), (gum(i, 2, -6), .3), dur=.55))
+    r.takes('joint', 4, lambda i: mix(*[(snap(i + j, -14 + 2 * j, -6 + 2.5 * j, .16), (0, .1, .19)[j]) for j in range(3)], (boing(i, -2 + i, -3, .22), .26), (gum(i, 2, -6), .3), dur=.55))
+    # At rest: her fan, and a rack of loaded coils that never quite come to rest over it. The old bed was a ventilation shaft, any robot could have stood there.
+    def rack(dur):
+        q = rng(29); t = np.cumsum(q.exponential(.17, 80) + .035); return mix(*[(decay(snap(int(q.integers(9)), q.choice([-13, -10, -8, -15]), 0, .12), .1) * g(-q.uniform(6, 20)), x) if j % 4 else (boing(j, q.uniform(-7, -3), -q.uniform(9, 17), .3), x) for j, x in enumerate(t[t < dur - .4])], dur=dur)
+    r.loop('idle', lambda: mix(bed('ambience/paper_factory_01', 5.05, pitch=2, hpf=140, lpf=2200), bed('motor/industrial_whirr_01', 5.05, .1, 2.3, pitch=-3, hpf=90, lpf=1500) * g(-6), rack(5.05) * g(1)))
     r.loop('sick', lambda: fail(bed('motor/industrial_cycle_04', 5.8, pitch=-4, hpf=70, lpf=3500), 3.4, 7, 8, (.15, .5), -32, lambda i: mix(snap(i, -15, 3, .4), (snap(i + 1, -11, -1), .06)), lambda i: mix(twang(i, -12, 4), (snap(i + 2, -13, 1), .05), (snap(i, -9, -4), .15)), bed('motor/industrial_whirr_01', 3.4, .1, 2.3, pitch=-8, lpf=3000) * g(-1)), None)
 
 def brass():

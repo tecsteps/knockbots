@@ -121,5 +121,18 @@
  "robots/anubis/loose_06": "mix/tamed/robots_anubis_loose_06",
  "robots/anubis/loose_07": "mix/tamed/robots_anubis_loose_07",
  "robots/anubis/loose_08": "mix/tamed/robots_anubis_loose_08",
- "robots/anubis/loose_09": "mix/tamed/robots_anubis_loose_09"
+ "robots/anubis/loose_09": "mix/tamed/robots_anubis_loose_09",
+ "robots/onyx/light_01": "mix/bot/onyx_light_1",
+ "robots/onyx/light_02": "mix/bot/onyx_light_2",
+ "robots/onyx/light_03": "mix/bot/onyx_light_3",
+ "robots/onyx/light_04": "mix/bot/onyx_light_4",
+ "robots/onyx/light_05": "mix/bot/onyx_light_5",
+ "robots/onyx/light_06": "mix/bot/onyx_light_6",
+ "robots/onyx/light_07": "mix/bot/onyx_light_7",
+ "robots/onyx/heavy_01": "mix/bot/onyx_heavy_1",
+ "robots/onyx/heavy_02": "mix/bot/onyx_heavy_2",
+ "robots/onyx/heavy_03": "mix/bot/onyx_heavy_3",
+ "robots/onyx/heavy_04": "mix/bot/onyx_heavy_4",
+ "robots/onyx/heavy_05": "mix/bot/onyx_heavy_5",
+ "robots/onyx/heavy_06": "mix/bot/onyx_heavy_6"
 }

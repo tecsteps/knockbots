@@ -18,6 +18,13 @@ Clips, on her own skeleton (W = work folder, A = a copy of `art/anim`, next to i
     python3 HALO/sheet.py GLB poses.npz OUT.jpg side ko:10,20,30 size=300x390               contact sheet without Blender
     python3 HALO/viewer.py EXPORT A EXPORT/halo_clips.glb show.glb idle walk_f jab_R        plain GLB for a web viewer
 
+Single clips only (the usual way; the engine pack also holds `sig_encore`, `sig_encore_land` and `throw_lift_halo`, never cook it as a whole):
+
+    KB_RULES=v2/engine/src/gen/rules.h python3 HALO/own.py A W/base/halo_clips.glb idle hit_high      then wingclips.py ... W/new.glb
+    clipcook W/new.kba W/new.glb W/base/halo_clips.json --robots 4; clipedit halo.kba halo.kba +idle=W/new.kba +hit_high=W/new.kba
+    python3 HALO/merge_clips.py EXPORT/halo_clips.glb W/new.glb EXPORT/halo_clips.glb          for the menus (`ui/tool/bodies.py`)
+
+Finished maps: `../repaint.py halo`, then `coat.py` (relief, inlay, wear; once each), then `engine/tools/sharp.py halo`.
 Runtime files (`export/runtime`): `python3 slim.py EXPORT/halo.glb slim.glb` (smaller maps for emission and wear), `kbcook model slim.glb halo.kbm --mode xuastc6 --quality 30` and `clipcook halo.kba halo_clips.glb halo_clips.json --robots 4`.
 `python3 lodswap.py halo.kbm OUT.kbm 1` puts LOD1 in the place of LOD0, to look at it in the engine.
 `node engine_shots.mjs OUT ENGINE_COPY arena arena_jab` takes the engine pictures.
@@ -29,6 +36,8 @@ Runtime files (`export/runtime`): `python3 slim.py EXPORT/halo.glb slim.glb` (sm
 | `trunk.py`, `wings.py`, `arms.py`, `legs.py` | the parts |
 | `wound.py` | torn joints: porcelain rim, titanium lattice, hot core |
 | `own.py` | her stance and own clips (idle, walk, intro, wins, dives, Ascension), patched in memory over a copy of `art/anim` |
+| `coat.py` | third coat on the finished maps, no Blender: barbs and shafts of the feathers, inlaid gold threads, cuts with sunk screws, bellows, scale of the ring, polished rams, dust, soot, heat colours |
+| `merge_clips.py` | puts single clips into `halo_clips.glb` |
 | `dry.py`, `sheet.py`, `ras.cc` | previews without Blender |
 | `wingclips.py` | keys for wings, ring brace, ring and calf flaps, searched so that no blade enters the floor or the body |
 | `forms.py`, `glow.py`, `charts.py`, `pack.cc`, `make.py`, `detail.py`, `metrics.py` | copied from VOLT and adapted |
@@ -43,7 +52,11 @@ Runtime files (`export/runtime`): `python3 slim.py EXPORT/halo.glb slim.glb` (sm
 - **Hands:** shells on two joints, bare titanium claws on the last, a striking bar over the knuckles.
 - **She does not box.** Upright, half hovering, open hands; she closes the fist only for the blow. She comes down from above in the intro and turns her back on the camera when she has won.
 - **New, the glaze is almost clean:** fine crazing, broad change of gloss and of warm and cool white. White is .63: brighter flattens in Neon Heights.
-- **Damage is broken porcelain,** not scratched paint: cracks first, then whole shards fall out and show dark titanium, soot sits in the seams.
+- **Damage is broken porcelain,** not scratched paint: fine straight cracks first, soonest round the blows, then whole shards fall out. The edge shows the raw body, behind it lies a ribbed titanium lattice (`shards` in `engine/shaders/mesh.wgsl`).
+- **The eye** is an iris with a slit pupil behind the visor. It looks where she looks, wanders a little, rests, and shuts for a moment every five seconds (`slitEye`).
+- **Idle, 14 s:** hovers, rolls slowly on the air, comes down toe first; two fingers brush something off the forearm; the feathers stretch one after the other, the bent one comes late and she turns that side away; one toe tests the floor.
+- **Struck,** hips, ribs and feet are those of the shared clips, because the blow needs their weight (an upright, floating version looked unhurt). Hers: open hands that trail like wings, heels that never touch the floor, a dead stop, and she looks at the place that was touched. High: two fingers go to the cheek. Middle: one flat hand wipes the plate.
+- **Knocked out:** she folds the wings first and sinks inside her own height; the floor pushes the blades open like a fan.
 - **Marks are cast onto the finished shell** (`settle` in `build.py`), so no letter sinks in.
 
 ## Moving parts

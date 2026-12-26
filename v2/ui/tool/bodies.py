@@ -30,7 +30,9 @@ def maps(name, k, d):
     hue = c / np.maximum(c.max(-1, keepdims=True), 1e-3) - K / K.max(); same = (1 - step(.34, .60, np.linalg.norm(hue, axis=-1))) * paint[..., 0] * step(.004, .02, luma(c))
     if own[3]: g = np.maximum(c[..., 0], 1e-3); c = c * (1 + (np.array([1.45, 1.05, .5]) - 1) * (own[3] * step(.22, .45, (c[..., 0] - c[..., 2]) / g) * step(.3, .7, m))[..., None])
     o = image(t + 'orm.png', 1024); p = image(t + 'wm.png', 1024)[..., 2]; o[..., 2] *= 1 - .7 * own[1] * p; o[..., 1] += (np.maximum(o[..., 1], .42) - o[..., 1]) * own[1]
-    return {f'{name}_{k}_bc': png(np.dstack([srgb(c), .5 + .5 * same])), f'{name}_{k}_orm': png(o), f'{name}_{k}_nm': png(image(t + 'nm.png', 1024))}
+    glow = {}
+    if name == 'brass': import bodies_brass; c, o, e = bodies_brass.wear(f'{d}/{name}.glb', k, c, o); glow = {f'{name}_{k}_em': png(srgb(e))}      # his own rows of mesh.wgsl
+    return {f'{name}_{k}_bc': png(np.dstack([srgb(c), .5 + .5 * same])), f'{name}_{k}_orm': png(o), f'{name}_{k}_nm': png(image(t + 'nm.png', 1024)), **glow}
 
 
 for name in sys.argv[1:] or ['brass', 'viper', 'halo', 'titan', 'echo', 'ronin', 'frost', 'anubis', 'onyx']:
@@ -38,7 +40,7 @@ for name in sys.argv[1:] or ['brass', 'viper', 'halo', 'titan', 'echo', 'ronin',
     with tempfile.TemporaryDirectory() as tmp:
         for k in 'ab':
             for n, b in maps(name, k, d).items():
-                open(f'{tmp}/{n}.png', 'wb').write(b); q = {'bc': 88, 'nm': 86, 'orm': 78}[n.split('_')[-1]]
+                open(f'{tmp}/{n}.png', 'wb').write(b); q = {'bc': 81 if name == 'viper' else 88, 'nm': 86, 'orm': 78, 'em': 80}[n.split('_')[-1]]      # Viper: 13 rows of scratched scales, or her file grows by a quarter MB
                 subprocess.run(['cwebp', '-quiet', '-m', '6', '-q', str(q), '-alpha_q', '80', '-exact', '-sharp_yuv', f'{tmp}/{n}.png', '-o', f'{tmp}/{n}.webp'], check=True)
         for f in os.listdir(d + '/textures'):
             if f.endswith('em.png'): subprocess.run(['cwebp', '-quiet', '-m', '6', '-q', '86', '-sharp_yuv', f'{d}/textures/{f}', '-o', f'{tmp}/{f[:-4]}.webp'], check=True)

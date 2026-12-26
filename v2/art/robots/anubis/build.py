@@ -10,7 +10,7 @@ from temple import *
 from temple import PALETTE          # noqa: F401  part of the contract
 from arms import arms, palm_frame
 from trunk import trunk, collar_frame, leaf_length, LEAVES
-from head import head, EAR, EAR_DIR, EAR_L
+from head import head, eye_axis, EAR, EAR_DIR, EAR_L
 from legs import legs
 from wound import stump, neck
 
@@ -30,6 +30,11 @@ def skeleton():
     sec_ = []
     h = P0.head('head') + Vector(EAR)
     sec_.append(('x_ear_L', 'head', h, h + Vector(EAR_DIR).normalized() * EAR_L, Vector((math.cos(.72), math.sin(.72), 0))))      # the cups look 41 degrees outwards: broad from the front and from the side
+    c, ax = eye_axis(P0)                                                 # eyes: a ball bearing each, two lids that turn about the line from corner to corner
+    side = Vector((1, 0, 0)); side = (side - ax * side.dot(ax)).normalized()
+    sec_.append(('x_eye_L', 'head', c, c + ax * .030, Vector((0, 0, 1))))
+    for n_ in ('x_shutter_01_L', 'x_shutter_02_L'):
+        sec_.append((n_, 'head', c, c + side * .030, Vector((0, 0, 1))))
     for i in range(LEAVES):
         a = math.pi * (i + .5) / LEAVES
         m = collar_frame(P0, a)

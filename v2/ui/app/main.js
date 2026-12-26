@@ -110,7 +110,7 @@ function title(bar) {
   return { lines, robot }
 }
 // Two robots, their colours and their names above `top`: the selection, and the card while a fight loads
-const WIDE = { titan: .84, onyx: .86, brass: .78, frost: .74, halo: .92, volt: .7 } // half the room a robot takes beside his feet, in metres
+const WIDE = { titan: .94, onyx: .86, brass: .78, frost: .74, halo: .92, volt: .7 } // half the room a robot takes beside his feet, in metres
 // turn: whose robot is being chosen, 0 or 1; -1 nobody's
 function versus(r, top, turn, t, fresh, tone) {
   const m = M(), card = $('.card'), pick = turn === 1, side = !card && !tall() && !short() // side: the choice page on a wide screen: in both halves the words stand on the left and the robot on the right, so that no word lies on a shadow

@@ -14,8 +14,11 @@ import struct
 import sys
 import numpy as np
 
-ANIM, MODEL, SIDE, SRC, OUT = [os.path.abspath(a) for a in sys.argv[1:6]]
-ONLY = sys.argv[6:]
+a_ = sys.argv[1:]
+if not a_[2].endswith('.json'):                                                    # called by art/anim/choice.sh: without the sidecar
+    a_.insert(2, a_[1][:-4] + '.json')
+ANIM, MODEL, SIDE, SRC, OUT = [os.path.abspath(a) for a in a_[:5]]
+ONLY = a_[5:]
 os.chdir(ANIM)
 sys.path[:0] = [ANIM, ANIM + '/tools']
 os.environ['KB_ANIM_DIR'] = ANIM
@@ -31,11 +34,13 @@ R = S.RIG
 HAT, FANG = 'x_brace_hat', 'x_fang_blade_R'
 DRAWN = 172.
 # (frame, degrees)
-BLADE = {'sig_turned': [(0, DRAWN), (7, DRAWN), (11.5, 0), (14, 0)],            # art/anim/sigs_a.py: the blow lies on the drawn blade, then it snaps home
+TREMBLE = [k for p in own.PATS for k in ((p - 1, 0), (p, 6), (p + 1, 0), (p + 2, 2), (p + 3, 0))]      # the thumb pats the rail: the blade in it answers
+BLADE = {'idle': sorted([(0, 0), *TREMBLE, (own.LOOSEN[0], 0), (own.LOOSEN[1], 15), (own.LOOSEN[2], 15), (own.LOOSEN[3], 0), (264, 0)]),
+         'sig_turned': [(0, DRAWN), (7, DRAWN), (11.5, 0), (14, 0)],            # art/anim/sigs_a.py: the blow lies on the drawn blade, then it snaps home
          'sig_crimson_arc': [(0, 0), (11, 0), (13.4, DRAWN), (31, DRAWN), (37, 0), (46, 0)], 'taunt': [(0, 0), (14, 0), (16, 18), (42.5, 18), (44, 0), (72, 0)],
          'win_a': [(0, 0), (12, 0), (19, DRAWN), (60, DRAWN), (68, 0), (150, 0)]}
 # degrees the brim goes up (+) or down (-)
-WISH = {'idle': [(0, 0), (110, 0), (116, 5), (136, 5), (143, 0)], 'select': [(0, -2), (52, -2), (62, 9), (96, 9), (108, -2), (180, -2)], 'taunt': [(0, 0), (18, 0), (26, 8), (42, 8), (50, 0), (72, 0)],
+WISH = {'idle': [(0, 0), (84, 0), (91, 6), (116, 6), (124, 0), (164, 0), (172, -4), (194, -4), (201, 2), (214, 0), (218, 0), (225, 6), (252, 6), (263, 0)], 'select': [(0, -2), (52, -2), (62, 9), (96, 9), (108, -2), (180, -2)], 'taunt': [(0, 0), (18, 0), (26, 8), (42, 8), (50, 0), (72, 0)],
         'win_b': [(0, 0), (58, 0), (66, -10), (150, -10)], 'win_b_hold': [(0, -10), (120, -10)], 'block': [(0, -6), (72, -6)], 'block_in': [(0, -9), (10, -6)], 'block_low': [(0, -6), (72, -6)],
         'ko': [(0, 0), (3, 16), (9, 12), (12, 2), (60, 0)]}
 
@@ -122,7 +127,10 @@ MOVE = ((GRID[:, None] - GRID[None]) ** 2).sum(-1) / 16 ** 2 + 400 * (np.sqrt(((
 report = {}
 
 
-def spring(A, loop, wish):
+SWING = {n: 1.0 for n in ('hit_high', 'hit_snap', 'hit_mid', 'hit_low', 'hit_turn_out', 'hit_turn_in', 'hit_heavy')}; LAG = {n: 20 for n in SWING}      # a blow leaves the hat behind
+
+
+def spring(A, loop, wish, name=''):
     """The hat is heavy and its joint is damped: it lags behind the head by a few degrees."""
     n = len(A); e = np.zeros((n, 2)); s = np.zeros(2); v = np.zeros(2)
     w = np.zeros((n, 3)); D = np.einsum('fji,fjk->fik', A[:-1], A[1:]); w[1:] = np.stack([D[:, 2, 1] - D[:, 1, 2], D[:, 0, 2] - D[:, 2, 0], D[:, 1, 0] - D[:, 0, 1]], 1) / 2       # turn per frame, head space
@@ -131,15 +139,15 @@ def spring(A, loop, wish):
     for k in range(3 if loop else 1):
         for f in range(n):
             for _ in range(4):
-                a = np.degrees(np.array([w[f] @ lat, -(w[f] @ fwd)])) * .55; v += (a - s * .10 - v * .42) / 4; s += v / 4
-            e[f] = np.clip(s, -9, 9)
+                a = np.degrees(np.array([w[f] @ lat, -(w[f] @ fwd)])) * SWING.get(name, .55); v += (a - s * .10 - v * .42) / 4; s += v / 4
+            e[f] = np.clip(s, -LAG.get(name, 9), LAG.get(name, 9))
     return e
 
 
 def solve(n):
     c, s = clips.solved(n); G, X = s['G'], s['X']; m = c.n; loop = bool(c.loop)
     A = G @ S.T(R.R); t = X - S.mv(A, R.h); h = R.i['head']; Ah, th = A[:, h], t[:, h]
-    w = np.zeros((m + 1, 2)); w[:, 0] = keys(WISH.get(n, [(0, 0), (m, 0)]), m); e = spring(Ah, loop, w); f = np.arange(m + 1)
+    w = np.zeros((m + 1, 2)); w[:, 0] = keys(WISH.get(n, [(0, 0), (m, 0)]), m); e = spring(Ah, loop, w, n); f = np.arange(m + 1)
     if not loop:                                                                       # starts and ends where the neighbours are
         a = c.has['start']; b = c.has['end']; e *= (np.clip(f / 4, 0, 1) if a else 1)[:, None] if a else 1; e *= np.clip((m - f) / 6, 0, 1)[:, None] if b else 1
     w += e

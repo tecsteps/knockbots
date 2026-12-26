@@ -59,15 +59,26 @@ def titan():
     r.takes('stride', 3, lambda i: mix((env(rec('hydraulic/loader_relief_0' + '121'[i], .1, .6, pitch=-5 + i, lpf=2800), (0, -12), (.12, 0), (.27, -4), (.42, -30)), 0), (env(rec(['stress/rusty_gate_01', 'stress/spring_door_01', 'stress/closet_door_01'][i], [.55, .2, .2][i], [.95, .6, .6][i], pitch=-9, hpf=120, lpf=2200), (0, -14), (.14, 0), (.4, -30)) * g(-6), .03), (thud('ratchet/hoist_pawl_0' + '121'[i], -7, .12, -5, 4000), .02), dur=.48))
 
 def viper():
+    """What slides is a row of forty belly plates over concrete, so that is what is heard: plate after plate drops into the floor, fast while she is fast, further and further apart as she
+    stops. Under it the weight of the hip, dragged, level and brightness as a hand would do it: no evened-out surface, no stretched stroke. That was the old one, and it was called artificial."""
     r = Robot('viper', SKIN['viper'])
-    plate = lambda i, d, p: extend(rec('scrape/metal_strokes_02', [1.61, .47, 2.77][i], [2.1, .92, 3.2][i], pitch=p, hpf=80, lpf=5000, fin=.002, fout=.01), d)[:n(d)]      # one real stroke of metal on metal; another far lower the weight on it
-    drag = lambda i, d, p=0, db=0: mix(flat(plate(i % 3, d, p), .4, .1), lp(plate((i + 1) % 3, d, -10 + p), 350) * g(-4), flat(rec('debris/rocks_bag_01', .4 + .9 * i, .4 + .9 * i + d * st(-8), pitch=-8, hpf=90, lpf=1200, fin=0, fout=0)[:n(d)], .4, .1) * g(-10)) * g(db)
+    plate = lambda j, p=0, db=0: mix(decay(hit('impact/sheet_hit_0' + '246135'[j % 6], 0, .2, pitch=6 + p, hpf=500, lpf=8000), .022), (decay(hit('scrape/on_stone_0' + '13524'[j % 5], 0, .2, pitch=-5 + p, hpf=180, lpf=4000), .035) * g(-3), .002)) * g(db)
+    def scutes(i, d, slow0, slow1, seed, db=(0, 0), first=0.):      # slow0, slow1: seconds between two plates at the start and at the end
+        q = np.random.default_rng(seed); t, out, j = first, [], 0
+        while t < d:
+            u = (t - first) / max(.01, d - first); out.append((plate(i + j, 1.5 - 3 * u + q.uniform(-1.2, 1.2), db[0] + (db[1] - db[0]) * u + q.uniform(-5, 0) - (4 if j % 3 else 0)), t)); t += (slow0 + (slow1 - slow0) * u ** 1.6) * q.uniform(.75, 1.3); j += 1
+        return mix(*out, dur=d + .06)
+    ground = lambda i, d, p=-6: flat(rec(['scrape/disk_on_concrete_01', 'scrape/disk_on_concrete_03', 'scrape/disk_on_concrete_02'][i % 3], .5 + .5 * i, .5 + .5 * i + d * st(p), pitch=p, hpf=60, lpf=1500, fin=0, fout=0), .7, .09)      # one uncut stretch of a heavy steel disc on concrete, dark: the hip
+    hip = lambda i, db=0: mix((thud('impact/hollow_thud_0' + '143'[i % 3], -2 + i, .11, 0, 1600), 0), (low(i, 3, 0, .13), 0), (thud('impact/pan_0' + '121'[i % 3], -5, .05, -9, 5000), .004)) * g(db)
     catch = lambda i, p=-6, db=0: thud('scrape/on_stone_0' + '13524'[i % 5], p - 3, .06, db - 2, 2600, .25)
+    L0 = T(20)      # from the press to the contact, from the rules
+    r.takes('charge', 3, lambda i: mix(*[(click(i + j, -8 + 2 * j, -9 - j, .03), .016 * j) for j in range(4)], (hip(i, -7), .10), (env(ground(i, L0 + .2), (0, -40), (.10, -14), (.2, -3), (L0, 0), (L0 + .12, -24)), 0), (scutes(i, L0 + .10, .030, .017, 60 + i, (-6, 1), .13), 0), dur=L0 + .16))      # the servos fold her down one after the other, the hip lands, she is away
+    r.takes('release', 3, lambda i: mix((env(ground(i + 1, .95), (0, 0), (.25, -5), (.6, -14), (.92, -40)), 0), (scutes(i + 2, .86, .020, .105, 70 + i, (0, -11)), 0), (catch(i, -7, -7), .84), dur=1.0))      # the plates count her down until she lies still
     def through(i):
-        L = THROUGH; return mix((env(drag(i, L + .15), (0, -10), (.05, -1), (L * .45, 0), (L * .85, -6), (L + .1, -30))[:n(L + .1)], 0), (catch(i, -9, -7), .06 + .05 * i), (puff('pneumatic/exhaust_vent_0' + '234'[i % 3], 0, .16, -6, -10, 200, 2500), 0))      # low on the hip under him, one unbroken slide; the edge catches once
+        L = THROUGH; return mix((env(ground(i + 2, L + .12), (0, -8), (.05, -1), (L * .45, 0), (L * .85, -6), (L + .1, -34)), 0), (scutes(i + 4, L + .04, .018, .032, 80 + i, (0, -4)), 0), (catch(i, -9, -6), .06 + .05 * i), (puff('pneumatic/exhaust_vent_0' + '234'[i % 3], 0, .16, -6, -12, 200, 2500), 0))      # low on the hip under him, one unbroken slide; the edge catches once
     r.takes('through', 3, through)
     r.takes('legs', 3, lambda i: mix((rush('sweep/stick_0' + '213'[i], 0, .26, .08, -4, 90, 3500, 0), 0), (catch(i + 1, -4, -8), .07), (thud('impact/sheet_hit_0' + '246'[i], -4, .08, -13, 4500), .075), dur=.28))      # the shins go by on both sides
-    r.takes('up', 3, lambda i: mix((env(drag(i + 1, .16, -2), (0, 0), (.16, -26)) * g(-3), 0), (catch(i, -8, 0), .03), (puff('pneumatic/air_burst_01', .1 + .3 * i, .26, 1, -4, 600, 7500), .06), *[(click(i + j, -3 + 2 * j, -6 + j, .04), .08 + .05 * j) for j in range(4)], dur=.36))      # sole catches, joint after joint comes up
+    r.takes('up', 3, lambda i: mix((env(ground(i, .2), (0, -2), (.16, -30)) * g(-2), 0), (catch(i, -8, 0), .03), (puff('pneumatic/air_burst_01', .1 + .3 * i, .26, 1, -7, 600, 7500), .06), *[(click(i + j, -3 + 2 * j, -6 + j, .04), .08 + .045 * j) for j in range(6)], dur=.40))      # sole catches, joint after joint comes up
 
 def echo():
     r = Robot('echo', SKIN['echo']); coil = lambda i, p=0, db=0, t=.35: decay(rec('spring/release_01', .56, .93, pitch=p, hpf=150, lpf=7000, fout=.1), t) * g(db) if i % 2 else decay(hit('spring/scissor_spring_0' + '124'[i // 2 % 3], 0, .5, pitch=p - 6, lpf=7000), t * .7) * g(db)

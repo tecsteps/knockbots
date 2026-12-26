@@ -63,13 +63,17 @@ struct RoninMove : None {
   }
   static void shape(const Cue& q, const Rig& r, PoseData& p) {
     if (!q.on || q.stage == 2 || q.held <= 0) return;
-    const float full = smooth(saturate(q.held / float(rules::kRoninHold))), breath = full * (1 - ramp(q.frame, 10.2f, 13)), cut = full * ramp(q.frame, 14, 19) * (1 - ramp(q.frame, 27, 40)); if (breath + cut < .002f) return;
+    const float full = smooth(saturate(q.held / float(rules::kRoninHold))), breath = full * (1 - ramp(q.frame, 10.2f, 13)), drawn = smooth(saturate(q.held / float(rules::kRoninHold) * 1.35f - .35f)) * (1 - ramp(q.frame, 10.2f, 13)), cut = full * ramp(q.frame, 14, 19) * (1 - ramp(q.frame, 27, 40)); if (breath + cut < .002f) return;
     const float z = q.g.wear[q.side].right >= 28 && q.g.wear[q.side].left < 28 ? -1.f : 1.f, k = r.hipHeight / .9f;
-    p.hips.y -= (.085f * breath + .045f * cut) * k; p.hips.x -= .035f * breath * k; Bend b(r, p);
-    b.turn(Spine2, kUp, z * (-10 * breath + 7 * cut)); b.turn(Spine3, kUp, z * (-10 * breath + 8 * cut)); b.turn(Spine2, kAcross, -4 * breath - 5 * cut); b.turn(Spine3, kAcross, 3 * breath); b.turn(Neck, kAcross, -6 * breath); b.turn(Head, kUp, z * (18 * breath - 12 * cut));
+    p.hips.y -= (.125f * breath + .045f * cut) * k; p.hips.x -= .060f * breath * k; Bend b(r, p);      // the longer he waits, the deeper and the further round behind the hip
+    const float shiver = .7f * drawn * std::sin(q.held * 2.3f);                                                    // the strips begin to sing on their cords
+    b.turn(Spine2, kUp, z * (-15 * breath + 7 * cut + shiver)); b.turn(Spine3, kUp, z * (-15 * breath + 8 * cut)); b.turn(Spine2, kAcross, -4 * breath - 5 * cut); b.turn(Spine3, kAcross, 3 * breath); b.turn(Neck, kAcross, -7 * breath); b.turn(Head, kUp, z * (27 * breath - 12 * cut)); b.turn(Head, kAcross, -9 * drawn);      // brim down until only the slit is left
+    { const quat H = b.s.delta(Hips); auto lift = [&](const char* n, vec3 ax, float deg) { if (const int i = r.find(n); i >= 0) b.s.turn(i, glm::angleAxis(glm::radians(deg), H * ax)); };      // skirt and scarf rise as if the air were drawn to the blade
+      const float s = drawn * (1 + .12f * std::sin(q.held * 1.1f)); lift("x_tasset_F", kAcross, 13 * s); lift("x_tasset_B", kAcross, -24 * s); lift("x_tasset_L", vec3(1, 0, 0), 20 * s); lift("x_tasset_R", vec3(1, 0, 0), -20 * s);
+      lift("x_scarf_01", kAcross, -26 * s); lift("x_scarf_03", kAcross, -16 * s); lift("x_scarf_05", kAcross, -14 * s * std::sin(q.held * .8f)); }
     if (const int e = r.find("x_fang_blade_R"); e >= 0) {            // a hand's width of steel out of the sheath
       const vec3 F = glm::normalize(r.restT[size_t(r.id[HandR])] - r.restT[size_t(r.id[ForearmR])]), back = -glm::normalize(vec3(1, 0, 0) - F * F.x), ax = glm::normalize(glm::cross(-F, back)); const quat R = r.restR[size_t(e)];
-      b.s.q[size_t(e)] = glm::normalize(b.s.q[size_t(e)] * (glm::conjugate(R) * glm::angleAxis(glm::radians(26 * breath), ax) * R));
+      b.s.q[size_t(e)] = glm::normalize(b.s.q[size_t(e)] * (glm::conjugate(R) * glm::angleAxis(glm::radians(20 * breath + 26 * drawn), ax) * R));
     }
   }
 };

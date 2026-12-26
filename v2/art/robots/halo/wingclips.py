@@ -127,7 +127,7 @@ def wish(n, c, s):
     f = np.arange(m + 1); wave = lambda a, b, r=1, ph=0.: a + b * np.sin(2 * np.pi * r * f / m + ph)
     act = c.contacts[0]['frame'] if c.contacts else None
     # ground blows: wings stay behind the shoulder plane, tight against the turning back; the opening follows the blow
-    if n == 'idle': K = A((0, -.10), (12, -.22), (40, .34), (60, .30), (92, .32), (108, .02), (118, -.08), (128, .06), (m, -.10))
+    if n == 'idle': K = A((0, -.10), (12, -.22), (40, .34), (60, .30), (92, .32), (108, .14), (122, -.04), (134, -.16), (146, -.10), (166, -.22), (196, -.22), (204, -.02), (212, -.16), (246, -.10), (284, .62), (300, .60), (311, -.34), (322, -.10), (346, .06), (384, .06), (402, -.10), (m, -.10))
     elif n.startswith('walk'): return wave(-.45, .05, 2), .12 * np.sin(4 * np.pi * f / m)
     elif n == 'duck_in': K = A((0, -.10), (m, -.6))
     elif n == 'duck': return wave(-.6, .03), None
@@ -149,6 +149,7 @@ def wish(n, c, s):
     elif n == 'guard_break': K = A((0, -.9), (5, .8), (m * .6, .2), (m, -.10))
     elif n == 'hit_launch': K = A((0, -.10), (5, .8), (m, .6))
     elif n.startswith('hit_'): K = A((0, -.10), (3, .32), (9, -.45), (m * .75, -.05), (m, -.10))
+    elif n == 'ko': K = A((0, -.10), (m * .14, -.9), (m * .27, -.8), (m * .44, .95), (m * .62, .85), (m, .5))           # folds the wings first and sinks with them shut; when she sits, the floor pushes the long blades up and out, and they sink to it like a fan
     elif n in ('ko', 'ko_trip', 'ko_air', 'ko_floor', 'ko_floor_over'): K = A((0, .5), (m, .5)) if 'floor' in n else A((0, -.10 if n in ('ko', 'ko_trip') else -.5), (m * .14, -.9), (m * .30, -.1), (m * .42, .5), (m, .5))     # folds the wings first; as she falls they give way and lie as a fan on the floor beside her
     elif n in ('tripped',): K = A((0, -.10), (4, .4), (12, -.7), (m - 8, -.4), (m, -.10))
     elif n == 'throw_lift_halo': K = A((0, -.10), (2.5, .85), (7, -.85), (11, .55), (15, .85), (18, .30), (22, 1), (29, 1), (34, .2), (m, -.10))      # up, one strong beat that lifts both, then spread; she sinks on them
@@ -170,6 +171,22 @@ def wish(n, c, s):
         q = (f >= x[i]) & (f <= x[i + 1]); u = np.clip((f[q] - x[i]) / max(x[i + 1] - x[i], 1e-6), 0, 1); o[q] = y[i] + (y[i + 1] - y[i]) * (u * u * (3 - 2 * u))
     d = np.gradient(o)
     return o, np.clip(-6 * d, -.45, .45)                                  # the long blades trail the short ones
+
+
+def ripple(n, m, q):
+    """Degrees that each single blade adds to the common fan, (m + 1, 6). The wing is no board: the blades leave one after the other, the bent third one on the left comes late, sticks out and has to be shaken in."""
+    f = np.arange(m + 1.)[:, None]; i = np.arange(6.)[None]; o = np.zeros((m + 1, 6)); bent = np.array([0, 0, 1., 0, 0, 0])[None] * (q > 0); up = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
+    beat = lambda t0, amp, hz, d: np.where(f > t0, amp * np.exp(-np.maximum(f - t0, 0) / d) * np.sin(2 * np.pi * hz * np.maximum(f - t0, 0) / 30), 0)
+    if n == 'idle':
+        w = f - 5.5 * i; o += 13 * up(w, 246, 262) * (1 - up(w, 266, 286))                                      # the wave runs through the open fan
+        o += bent * (-16 * up(f, 262, 274) * (1 - up(f, 316, 320)) + beat(318, 11, 5.5, 4.0))                      # stays behind when the others close
+        o += beat(127, 3.0, 5, 5) * (.6 + .1 * i) + beat(204, 4.0, 5, 4) * (1 - .1 * i) + bent * (beat(60, 2.6, 4, 9) + beat(127, 4, 6, 5)); o += 1.4 * np.sin(2 * np.pi * f / 72 + .9 * i) - 1.4 * np.sin(.9 * i)
+    elif n.startswith('walk'): o += 2.6 * np.sin(4 * np.pi * f / m - .75 * i) + bent * 2.2 * np.sin(8 * np.pi * f / m)
+    elif n.startswith('hit_') and n != 'hit_launch': a = dict(hit_heavy=1.5, hit_low=.7).get(n, 1.); o += a * (beat(1 + .5 * i, 9., 5.5, 5.5) * (1 - 2 * (np.arange(6) % 2))[None] * (.55 + .12 * i) + bent * beat(3, 9, 7, 5)) * (1 - up(f, m - 8, m))
+    elif n == 'ko': o += bent * 24 * up(f, m * .16, m * .30)
+    elif n == 'select': o += 5 * np.sin(2 * np.pi * f / m - .7 * i) + bent * 3 * np.sin(8 * np.pi * f / m); 
+    if m and n in ('idle', 'select') or n.startswith('walk'): o[-1] = o[0]
+    return o
 
 
 def spread(n, m, w):
@@ -212,6 +229,12 @@ MOVES = {len(T): move(T) for T in (STATES, LYING)}
 BR = np.radians(np.linspace(-56, 64, 31)); report = {}
 
 
+def stepped(u, k):
+    """Share of the turn: even in actions; in the idle in short moves with stops between them, like an instrument that takes bearings."""
+    if not k: return u
+    x = u * 4 * k; i = np.floor(x); r = np.clip((x - i) / .45, 0, 1); return (i + r * r * (3 - 2 * r)) / (4 * k)
+
+
 def solve(n):
     c, s = clips.solved(n); G, X = s['G'], s['X']; m = c.n; loop = bool(c.loop)
     A = G @ S.T(R.R); t = X - S.mv(A, R.h); M = np.concatenate([A, t[..., None]], -1)      # skin matrices
@@ -241,14 +264,14 @@ def solve(n):
         a = np.convolve(np.pad(d, 3, mode=md), np.ones(7) / 7, 'valid')
         k = smooth(w * (1 - a) + T[i, 0] * a, loop); y = smooth(ys * (1 - a) + T[i, 1] * a, loop); ti_ = smooth(T[i, 2] * a, loop); lg = lag * (1 - a); lg[[0, -1]] = lg[0] if loop else 0
         # last: a blade that still touches the floor turns on its own pivot until it is free
-        own = np.zeros((m + 1, 6)); D = np.arange(-120., 121., 4.); V = [None] * (m + 1)
+        own = ripple(n, m, q); D = np.arange(-120., 121., 4.); V = [None] * (m + 1)
         if ground:
             for f in range(m + 1):
-                h = lows(q, np.full(len(D), k[f]), np.full(len(D), y[f]), np.broadcast_to(M[f, sp], (len(D), 3, 4)), lg[f], np.full(len(D), ti_[f]), D[:, None])       # (D, 6)
+                h = lows(q, np.full(len(D), k[f]), np.full(len(D), y[f]), np.broadcast_to(M[f, sp], (len(D), 3, 4)), lg[f], np.full(len(D), ti_[f]), D[:, None] + own[f][None])       # (D, 6)
                 V[f] = np.where(h > .006, 0, 1 + 40 * (.006 - h))
             for b_ in range(6):
                 if max(v[len(D) // 2, b_] for v in V) > 0:
-                    cst = np.stack([v[:, b_] * 30 for v in V]) + (D / 40) ** 2; own[:, b_] = smooth(D[path(cst, (np.abs(D[:, None] - D[None]) / 22) ** 2 + 400 * (np.abs(D[:, None] - D[None]) > 26), loop)], loop, .7)
+                    cst = np.stack([v[:, b_] * 30 for v in V]) + (D / 40) ** 2; own[:, b_] += smooth(D[path(cst, (np.abs(D[:, None] - D[None]) / 22) ** 2 + 400 * (np.abs(D[:, None] - D[None]) > 26), loop)], loop, .7)
         lo = min(float(floor(q, k[f:f + 1], y[f:f + 1], M[f:f + 1, sp], lg[f], ti_[f:f + 1], own[f:f + 1])[1][0]) for f in range(m + 1)) if ground else 9
         hit = [float(inside(q, k[f:f + 1], y[f:f + 1], pts[f][None], lg[f], ti_[f:f + 1], own[f:f + 1])[0]) for f in range(m + 1)]
         out['LR'[q < 0]] = (k, y, lg, ti_, own); left['LR'[q < 0]] = dict(low_mm=round(lo * 1000), hit_frames=int(np.sum(np.array(hit) > .02)), worst=round(max(hit), 3), at=int(np.argmax(hit)))
@@ -271,11 +294,14 @@ def solve(n):
             k, y, lg, tl, own = out[z_]; v = float(inside(q, k[f:f + 1], y[f:f + 1], P_[None], lg[f], tl[f:f + 1], own[f:f + 1])[0])
             if v > rb: rb, rf = v, f
     left['ring'] = dict(low_mm=round(min(z) * 1000) if ground else None, hit_mm=round(max(h) * 1000), at=int(np.argmax(h)), brace_deg=[round(math.degrees(b.min())), round(math.degrees(b.max()))], blades=round(rb, 3), blades_at=rf)
-    out['turn'] = 2 * np.pi / 3 * (max(1, round(m / 72)) if m >= 18 else 0) * np.arange(m + 1) / m      # three equal segments: every clip ends on the picture it began with
+    out['turn'] = 2 * np.pi / 3 * (max(1, round(m / 72)) if m >= 18 else 0) * stepped(np.arange(m + 1) / m, max(1, round(m / 72)) if n in ('idle', 'select') else 0)      # three equal segments: every clip ends on the picture it began with
     # calf flaps: air out of the leg when it drives
     act = c.contacts[0]['frame'] if c.contacts else None; f = np.arange(m + 1); fl = np.zeros(m + 1)
     if n.startswith(('jump', 'dive', 'airjab')) or n in ('hit_launch', 'sig_encore'): fl[:] = .32
     if act and n.startswith(('boot', 'round', 'sweep', 'sig', 'upper')): fl = .40 * np.clip(1 - np.abs(f - act) / (.8 * act + 2), 0, 1) ** .7
+    if n == 'idle': fl = .30 * np.interp(f, (0, 8, 24, 100, 122, 130, 144, m), (0, .3, 1, .9, .6, .3, 0, 0)) * (1 + .12 * np.sin(f * .9)) + .10 * np.interp(f, (268, 276, 300, 312), (0, 1, 1, 0))          # they breathe while she hangs on them
+    if n.startswith('hit_') and n != 'hit_launch': fl = np.interp(f, (0, 3, 10, 18), (0, .34, .22, 0))
+    if n == 'select': fl = .22 + .06 * np.sin(2 * np.pi * f / m * 3)
     out['flap'] = fl; report[n] = left
     return m, out
 

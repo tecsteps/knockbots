@@ -73,7 +73,7 @@ def frost(A, t):
 def ronin(A, t):
     if t != 'a': return
     q = A[t]; p = q.pos; bc, orm = q.bc.copy(), q.orm.copy()
-    mask = part(q, lambda P: P['mesh'] == 'ronin_head' and P['bone'] == 'head' and P['cov'] < .1 and P['metal'] > .55 and P['lo'][0] > -.10 and P['rgb'][0] < .3) & q.ok
+    mask = part(q, lambda P: P['mesh'] == 'ronin_head' and P['bone'] == 'head' and P['cov'] < .1 and P['metal'] > .55 and P['lo'][0] > -.10 and P['rgb'][0] < .3 and P['rgb'][0] < 3 * P['rgb'][1]) & q.ok      # not the red lacquer of the cheeks
     mid = noise(p, 60, 4, 3)
     grain = np.clip((bc @ LUM) / .10, .55, 1.6)[..., None] ** .5
     edge = np.exp(-(q.rim / .0045) ** 2)

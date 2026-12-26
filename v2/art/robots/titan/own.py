@@ -81,33 +81,41 @@ def shake(f, a=1.0):
     return a * (math.sin(TAU * f / 9) + .45 * math.sin(TAU * f / 4.5 + 1.1))
 
 
+COUGH = 214                                                                      # the frame of the long idle on which the old engine misses two beats
+
+
 def idle():
-    """One slow roll of the weight in 144 frames. The engine shakes the loose left arm until the right hand comes
-    over, takes it by the wrist and keeps it still for a while; then he remembers that he is in a fight."""
-    n = 144; b = STANCE
-    c = S.Clip('idle', n, loop=True, cells=12, note='loop: the right hand holds the rattling left wrist from 52 to 104')
+    """Two rolls of the weight in 288 frames and two habits. First the engine shakes the loose left arm until the right
+    hand comes over, takes it by the wrist and keeps it still. Then the engine coughs: it misses two beats, 900 kg sag
+    into the knees, it catches again with a jolt that runs through crates and skull, and he listens to it for a moment."""
+    n = 288; b = STANCE; C = COUGH
+    c = S.Clip('idle', n, loop=True, cells=12, note='loop: the right hand holds the rattling left wrist from 52 to 104; the engine misses at %d and catches at %d' % (C, C + 14))
     for ch in c.ch:
         c.ch[ch] = []
     c.k(0, **b)
     env = lambda f: sm((f - 26) / 22) * sm((124 - f) / 18)                     # hands together
     lead = lambda f: sm((f - 20) / 20) * sm((128 - f) / 18)
+    dead = lambda f: sm((f - C) / 5) * sm((C + 16 - f) / 3)                    # no engine
+    back = lambda f: max(0., 1 - (f - C - 14) / 40.) ** 2 if f >= C + 14 else 0.   # it runs again, too fast at first
     HL, HR = c0(HOLD['hL'], 1), c0(HOLD['hR'], -1)
-    for f in range(0, n, 3):
-        p = TAU * f / n; w = lambda ph, m=1: math.sin(m * p - ph) + math.sin(ph); q = shake(f); h = env(f); g = lead(f); j = shake(f + 2) * (1 - h)
-        c.k(f, hip=add(b['hip'], (.012 * w(.2), .034 * w(.0), -.010 * w(.4, 2) - .012 * h + .0012 * q)),
-            pel=add(b['pel'], (2.4 * w(.3), .8 * w(.2, 2), 1.9 * w(.0))), chest=add(b['chest'], (-3.0 * w(.7) + 3 * h, 1.8 * w(.5, 2) + 2.5 * h + .28 * q, -2.0 * w(.5))),
-            hL=mix3(add(b['hL'], (.012 * w(.9) + .006 * j, .010 * w(.4), .010 * w(1.1, 2) + .005 * j)), HL, g), hR=mix3(add(b['hR'], (.012 * w(1.3), .010 * w(.7), .010 * w(1.4, 2) + .002 * j)), HR, h),
+    for f in sorted({*range(0, n, 3), *range(C - 2, C + 40, 2)}):
+        p = TAU * f / 144; w = lambda ph, m=1: math.sin(m * p - ph) + math.sin(ph); u = dead(f); v = back(f); q = shake(f) * (1 - u) * (1 + 2.2 * v); h = env(f); g = lead(f); j = shake(f + 2) * (1 - h) * (1 - u) * (1 + 1.6 * v)
+        t = f - C - 14; jolt = math.exp(-t / 7.) * math.cos(TAU * t / 11.) if t >= 0 else 0.
+        c.k(f, hip=add(b['hip'], (.014 * w(.2) - .012 * u, .050 * w(.0), -.013 * w(.4, 2) - .012 * h + .0012 * q - .046 * u + .030 * jolt)),
+            pel=add(b['pel'], (2.4 * w(.3), .8 * w(.2, 2) + 4 * u - 3 * jolt, 3.0 * w(.0))), chest=add(b['chest'], (-3.0 * w(.7) + 3 * h, 1.8 * w(.5, 2) + 2.5 * h + .28 * q + 11 * u - 7 * jolt, -2.6 * w(.5) + 1.5 * u + 2.5 * jolt)),
+            hL=mix3(add(b['hL'], (.012 * w(.9) + .006 * j, .010 * w(.4) + .03 * max(0, jolt), .010 * w(1.1, 2) + .005 * j - .03 * u + .05 * jolt)), HL, g), hR=mix3(add(b['hR'], (.012 * w(1.3), .010 * w(.7) + .03 * max(0, jolt), .010 * w(1.4, 2) + .002 * j - .03 * u + .04 * jolt)), HR, h),
             eL=mix3(b['eL'], HOLD['eL'], g), eR=mix3(b['eR'], HOLD['eR'], h), tL=b['tL'][0] + (35 - b['tL'][0]) * g, tR=b['tR'][0] + (75 - b['tR'][0]) * h, bL=(b['bL'][0] * (1 - g) + 2.2 * j, 1.2 * j), bR=(b['bR'][0] * (1 - h) + 8 * h, 0),
-            gL=b['gL'][0] + .21 * g, uL=add(b['uL'], (6 * g, 2 * w(.5))), uR=add(b['uR'], (8 * h, 2 * w(.9))))
-    for f, g in ((0, .40), (30, .30), (44, .16), (53, .62), (104, .62), (110, .14), (128, .40)):
+            gL=b['gL'][0] + .21 * g - .14 * u, uL=add(b['uL'], (6 * g, 2 * w(.5) - 4 * u + 5 * jolt)), uR=add(b['uR'], (8 * h, 2 * w(.9) - 4 * u + 5 * jolt)))
+    for f, g in ((0, .40), (30, .30), (44, .16), (53, .62), (104, .62), (110, .14), (128, .40), (C, .40), (C + 10, .24), (C + 15, .70), (C + 30, .40)):
         c.k(f, gR=g)
-    a, p, r = b['head']                                                           # looks at the rattling hand, then back at you, chin first
-    for f, *v in ((0, 0, 0, 0), (18, 0, 0, 0), (27, 4, 15, 3), (50, 4, 16, 3), (62, 0, 1, 0), (110, 0, 1, 0), (124, -2, 5, -2), (138, 0, 0, 0)):
+    a, p, r = b['head']                                                           # looks at the rattling hand, then back at you, chin first; later he listens to his own chest
+    for f, *v in ((0, 0, 0, 0), (18, 0, 0, 0), (27, 4, 15, 3), (50, 4, 16, 3), (62, 0, 1, 0), (110, 0, 1, 0), (124, -2, 5, -2), (138, 0, 0, 0), (166, 0, 0, 0), (176, 3, 2, 5), (196, 3, 2, 5), (206, 0, 0, 0),
+                  (C, 0, 0, 0), (C + 8, 1, 17, 2), (C + 13, 1, 20, 2), (C + 16, -1, -9, -4), (C + 21, 0, 4, 0), (C + 26, 5, 11, 7), (C + 46, 5, 11, 7), (C + 58, 0, 0, 0)):
         c.k(f, head=(a + v[0], p + v[1], r + v[2]))
     for s in 'LR':
         c.foot[s] = []
     for f in range(0, n, 6):
-        w = math.sin(TAU * f / n)
+        w = math.sin(TAU * f / 144)
         c.place('L', f, heel=0); c.place('R', f, heel=HEELUP['R'] + 4 * max(0, w))
     c.events += [(53, 'hand', .4)]
     return c
@@ -259,7 +267,141 @@ patch(sigs, 'sig_aftershock', ("c.k(22, hip=(.16, .0, -.420), pel=(-22, 40, 0), 
       ("c.settle(46, 1.3, 5)", "c.k(6, gL=1.0, gR=1.0); c.k(9, gL=1.02, gR=1.02); c.k(35, gL=1.02, gR=1.02); c.k(41, gL=1, gR=1)\n    c.settle(46, 1.3, 5)"))      # fists shut tight on the way down
 
 
-for f_ in (idle, intro, select, win_a, win_b, taunt):
+# --- how 900 kg are hit: the hull hardly moves, everything that hangs on it does. Nothing here throws him back, the engine's path does; both boots plough.
+def struck(name, key, stun):
+    c = K._react(name, key, stun); c.gain.update(pauldron=1.6)
+    return c
+
+
+def plough(c, a, b, L, R, yl=-2, yr=-32):
+    """Both soles stay flat on the floor and are pushed back with the body from frame a to b."""
+    for f in np.linspace(a, b, 5):
+        w = sm((f - a) / (b - a)); q = lambda g, h: g + (h - g) * w
+        c.fk('L', f, q(FEET['L'][0], L), FEET['L'][1], SOLE, yl, 0); c.fk('R', f, q(FEET['R'][0], R), FEET['R'][1], SOLE, yr, 0)
+    c.info['skid'] = [('L', a, b), ('R', a, b)]
+
+
+def hit_high():
+    """A fist in the visor: a gong. The skull turns a hand's breadth, the crates jump, and then he lowers his face to
+    see who knocked."""
+    c = struck('hit_high', 'hit_by_jab', 11)
+    c.k(0, hip=(-.040, -.012, -.120), pel=(-21, 7, -1), chest=(-13, 15, 4), head=(9, -7, 12), hL=cs(.36, .40, -.43), hR=cs(.26, .46, -.47), jaw=8, uL=(2, 8), uR=(2, 8))
+    c.k(2.4, head=(15, -13, 16), uL=(0, 12), uR=(0, 12)); c.k(3.6, chest=(-9, 9, 6), hip=(-.075, -.018, -.128)); c.k(5, pel=(-20, 7, -2), hL=cs(.42, .38, -.37), hR=cs(.33, .44, -.41), gL=.6, gR=.6)
+    c.k(6.5, head=(10, -6, 10), chest=(-12, 14, 4)); c.k(9, hip=(-.070, -.016, -.168), pel=(-23, 12, 0), uL=(4, -6), uR=(4, -6), jaw=0)
+    c.k(12, head=(-3, 14, -5), chest=(-17, 27, 0), hL=cs(.36, .42, -.47), hR=cs(.25, .48, -.51)); c.k(17, head=(-4, 15, -6), hip=(-.045, -.012, -.135), chest=(-17, 25, 0))
+    c.settle(22, .8, 2)
+    plough(c, 0, 9, .285, -.27); c.hold('L', 17); c.hold('R', 14)
+    c.step('R', 15, 21, lift=.022, peel=8, land='flat'); c.step('L', 20, 25.5, lift=.02, land='flat', peel=4)
+    c.ring(1, 'head', (2.5, -3, 3), 11, .16).ring(1, 'chest', (0, 1.6, .8), 10, .2); c.events += [(21, 'step_R', .5)]
+    return c
+
+
+def hit_mid():
+    """A fist in the winch: he folds round it no further than the plate lets him and looks at the place, more puzzled than hurt."""
+    c = struck('hit_mid', 'hit_by_low', 11)
+    c.k(0, hip=(-.070, -.012, -.135), pel=(-24, 17, 0), chest=(-17, 32, 2), head=(-4, 8, 0), hL=cs(.44, .34, -.42), hR=cs(.36, .38, -.44), jaw=7, uL=(10, -4), uR=(10, -4))
+    c.k(3.4, hip=(-.125, -.016, -.160), pel=(-25, 23, 0), chest=(-15, 43, 3)); c.k(5, head=(-3, 24, 3), hL=cs(.47, .27, -.45), hR=cs(.42, .30, -.47), uL=(14, -8), uR=(14, -8), gL=.7, gR=.7)
+    c.k(9.5, hip=(-.105, -.016, -.215), pel=(-25, 21, 0), chest=(-17, 44, 0), head=(-4, 25, 4)); c.k(15, head=(-3, 22, 5), chest=(-17, 38, 0), hip=(-.070, -.012, -.190), jaw=0)
+    c.k(20, hip=(-.045, -.012, -.140), pel=(-22, 13, 0), chest=(-17, 27, 0), head=(-5, 6, 0))
+    c.settle(23, .9, 0)
+    plough(c, 0, 9, .285, -.275); c.hold('L', 18); c.hold('R', 15)
+    c.step('R', 15.5, 21.5, lift=.022, peel=8, land='flat'); c.step('L', 20.5, 26, lift=.02, land='flat', peel=4)
+    c.ring(1, 'chest', (0, 3.0, 0), 9, .18); c.events += [(21.5, 'step_R', .5)]
+    return c
+
+
+def hit_low():
+    """The lead leg is struck. It does not fly, it gives: the hull tips over the knee, the left palm lands on the thigh and
+    pushes it straight again."""
+    c = struck('hit_low', 'hit_by_low', 11)
+    c.k(0, hip=(-.025, .020, -.165), pel=(-25, 11, 7), chest=(-17, 26, 4), head=(-5, 12, 0), hL=cs(.40, .32, -.44), hR=cs(.26, .50, -.40), jaw=5)
+    c.k(4, hip=(-.040, .045, -.262), pel=(-28, 17, 12), chest=(-22, 40, 10), head=(-8, 24, 6), hL=cs(.42, .24, -.53), hR=cs(.18, .60, -.26), eL=(-.4, 1, -.3), uR=(0, 10), uL=(8, -8), gL=.15)
+    c.k(9, hip=(-.050, .040, -.300), pel=(-28, 20, 11), chest=(-21, 45, 9), head=(-8, 27, 5), jaw=0); c.k(12, hL=cs(.41, .24, -.56), hR=cs(.17, .60, -.30))
+    c.k(17, hip=(-.045, .012, -.205), pel=(-24, 14, 4), chest=(-18, 32, 3), head=(-5, 12, 0), hL=cs(.39, .32, -.50), hR=cs(.22, .52, -.45), uL=(4, -2), uR=(4, -2))
+    c.settle(22.5, 1.0, 3)
+    c.fk('L', 0, .245, .285, SOLE + .010, 4, -4, 5); c.fk('L', 4, .200, .300, SOLE + .015, 12, -4, 7); c.fk('L', 7.5, .230, .290, SOLE, 8, 0, 0, ref=9, m='hit'); c.hold('L', 18)
+    c.step('L', 18.5, 24.5, lift=.024, land='flat', peel=5)
+    c.fk('R', 0, *FEET['R'][:2], SOLE, -32, 4); c.fk('R', 4, *FEET['R'][:2], SOLE, -32, 2); c.fk('R', 9, *FEET['R'][:2], SOLE, -32, 0, ref=9); c.hold('R', 24); c.step('R', 24.5, 28.5, lift=.012, peel=6, land='flat')
+    c.info['skid'] = [('R', 0, 9)]; c.events += [(7.5, 'step_L', .8)]
+    c.ring(1, 'pel', (0, 0, 2.0), 8, .22)
+    return c
+
+
+def hit_heavy():
+    """A boot or a signature in the breastplate. The plate goes back over the heels, skull and buckets swing past it, the
+    boots plough; then he leans INTO it, low, one spade in the floor, until there is no speed left."""
+    c = struck('hit_heavy', 'hit_by_boot', 19)
+    c.k(0, hip=(-.095, -.01, -.132), pel=(-22, 7, 0), chest=(-16, 9, 3), head=(-3, 13, 4), hL=cs(.52, .40, -.34), hR=cs(.44, .44, -.38), jaw=11, uL=(14, 4), uR=(14, 4))
+    c.k(2.8, hip=(-.205, -.014, -.140), pel=(-21, 0, 0), chest=(-14, -3, 5), head=(-2, 19, 6), hL=cs(.62, .40, -.14), hR=cs(.56, .44, -.18), gL=.15, gR=.15)
+    c.k(6.8, hip=(-.262, -.014, -.190), pel=(-21, -2, -1), chest=(-14, -8, 4), head=(-2, 8, 4), hL=cs(.54, .50, -.22), hR=cs(.46, .54, -.26), eL=(-.2, 1, -.3), eR=(-.3, 1, -.3), uL=(8, 6), uR=(8, 6), jaw=6)
+    c.k(9.6, hip=(-.200, -.010, -.262), pel=(-23, 14, 0), chest=(-17, 20, 1), head=(-3, 2, 0), uL=(6, 0), uR=(6, 0), jaw=3)
+    c.k(13, hip=(-.050, -.008, -.322), pel=(-23, 30, 0), chest=(-17, 55, 0), head=(-4, 4, 0), hL=cs(.36, .50, -.55), hR=cs(.28, .54, -.57), gL=.75, gR=.75)
+    c.k(16.5, hip=(-.015, -.008, -.330), pel=(-23, 32, 0), chest=(-17, 57, 0), head=(-4, 2, 0)); c.k(17.5, hL=cs(.35, .50, -.55), hR=cs(.27, .54, -.57))
+    c.k(21.5, hip=(-.035, -.010, -.205), pel=(-22, 17, 0), chest=(-17, 36, 0), head=(-5, 6, 0), jaw=0, gL=STANCE['gL'][0], gR=STANCE['gR'][0])
+    c.settle(25, 1.1, 4)
+    plough(c, 0, 14, .330, -.330, -4, -28); c.hold('L', 20); c.hold('R', 18)
+    c.step('R', 18.5, 24, lift=.03, peel=10, land='flat'); c.step('L', 22.5, 28, lift=.022, land='flat', peel=5)
+    c.events += [(1, 'skid_L', 1.0), (24, 'step_R', .7)]
+    c.ring(1, 'chest', (0, 3.5, 1), 8, .16).ring(13.5, 'hip', (0, 0, -.012), 7, .2).ring(13.5, 'chest', (0, 2, 0), 7, .2)
+    return c
+
+
+# The last blow does not throw him. He stands and looks down at himself, takes one short step back, the engine is off, and then he goes over
+# like a wardrobe: hips and knees keep a little stiffness on the way, so the whole hull arrives at once.
+patch(K, 'ko', ("hip=(-.06, -.01, -.175), pel=(-32, 0, 0), chest=(-20, -4, 5), head=(14, -30, 13), hL=cs(.50, .18, -.16), hR=cs(.36, .30, -.14)", "hip=(-.055, -.01, -.130), pel=(-22, 7, 0), chest=(-15, 13, 4), head=(6, -6, 10), hL=cs(.44, .40, -.40), hR=cs(.36, .46, -.42)"),
+      ("hip=(-.17, -.02, -.130), pel=(-24, -14, -3), chest=(-2, -36, 9), head=(28, -58, 18), hL=cs(.50, .40, -.02), hR=cs(.38, .46, -.06)", "hip=(-.11, -.02, -.120), pel=(-20, 2, -2), chest=(-12, 4, 5), head=(8, 4, 9), hL=cs(.40, .46, -.42), hR=cs(.32, .50, -.44)"),
+      ("hip=(-.36, -.03, -.205), pel=(-28, -10, 1), chest=(-12, -22, 7), head=(12, -20, 14), hL=cs(.40, .54, -.10), hR=cs(.28, .60, -.14)", "hip=(-.30, -.03, -.165), pel=(-22, -4, 1), chest=(-14, -4, 4), head=(-4, 22, 5), hL=cs(.26, .52, -.52), hR=cs(.18, .56, -.53)"),
+      ("hip=(-.52, -.03, -.300), pel=(-28, -12, 1), chest=(-14, -20, 7), head=(8, 0, 12), hL=cs(.36, .60, -.16), hR=cs(.24, .66, -.20)", "hip=(-.44, -.03, -.200), pel=(-22, -14, 1), chest=(-14, -14, 4), head=(-4, 18, 6), hL=cs(.24, .56, -.50), hR=cs(.16, .60, -.50)"),
+      ("lift=.07, peel=22, heel=4", "lift=.045, peel=12, heel=2"), ("{'': .4, 'thigh': .06, 'shin': .02, 'foot': .10, 'upperarm': .10}, 13: {'': .14, 'thigh': .03, 'shin': .01, 'upperarm': .04}", "{'': .5, 'thigh': .16, 'shin': .10, 'foot': .16, 'upperarm': .05}, 14: {'': .30, 'thigh': .10, 'shin': .05, 'upperarm': .03}"),
+      ("c.ring(1, 'head', (2, -6, 4), 8, .16)", "c.ring(1, 'head', (2, -3, 3), 11, .16)"))
+
+
+def _up(c, t0):
+    """14 frames from flat on the back to the stance, the way a loader gets out of a ditch. He heaves the hull off the floor and
+    it sinks back; the second heave has the right fist under it. Then he stays low, both fists on the ground, gathers
+    the boots, and the legs press the hull up last."""
+    k = lambda f, **kw: c.k(t0 + f, **kw); n = t0 + 14
+    k(1, pel=(-14, -90, 6), chest=(-18, -70, 8), head=(-8, -38, 0), hip=(.05, .0, -.662), hL=cs(.34, .56, .02), hR=cs(.02, .60, -.30), lie=(-4, -8, -4), eL=(-.4, 1, .2), eR=(-.8, .7, .1), gR=.9)
+    k(2.6, pel=(-22, -70, 12), chest=(-30, -40, 14), head=(-10, -10, 3), hip=(.045, -.02, -.650)); k(3.8, pel=(-22, -74, 12), chest=(-28, -47, 13), head=(-10, -22, 3))
+    k(6.6, pel=(-34, -20, 18), chest=(-42, 12, 13), head=(-10, 4, 3), hip=(.03, -.05, -.545), hL=cs(.46, .34, -.30), hR=cs(.10, .52, -.50), lie=(0, 0, 0), eR=(-.9, .7, .0), eL=(-.2, 1, -.5), gL=.9, jaw=0)
+    k(9.2, pel=(-36, 26, 8), chest=(-30, 58, 5), head=(-8, 16, 0), hip=(.00, -.03, -.410), hL=cs(.38, .36, -.52), hR=cs(.30, .42, -.54), gR=.95)
+    k(11.4, pel=(-26, 32, 0), chest=(-20, 60, 0), head=(-6, 14, 0), hip=(-.02, -.012, -.335), hL=cs(.37, .42, -.54), hR=cs(.28, .47, -.56))
+    k(14, **STANCE)
+    c.w['R'] = [q for q in c.w['R'] if q[0] < t0] + [(t0 + f, (c.R(n) - .30, -.48, .055), '') for f in (4, 7.2)] + [(t0 + 10.5, (c.R(n) + .06, -.44, .50), '')]
+    for f, w in ((3.2, 0), (5, 1), (7.4, 1), (9.4, 0)):
+        c.k(t0 + f, kR=w)
+    for s, Q in (('L', ((1.5, .20, .08, -.52, 24), (3, .12, .06, -.42, 40), (4.2, .06, .05, -.32, 52), (6, .06, .05, -.32, 38))), ('R', ((2, .40, .06, -.36, 6), (5, .36, .12, -.30, 6), (7, .20, .22, -.24, 16), (9, .02, .26, -.24, 16)))):
+        for f, *q in Q:
+            c.legkey(s, t0 + f, *q)
+        c.foot[s] = [q for q in c.foot[s] if q[0] < t0]
+    c.k(t0 + 1.6, kfL=1); c.k(t0 + 4.8, kfL=0); c.k(t0 + 6, kfR=1); c.k(t0 + 8.6, kfR=0)
+    c.fk('L', t0 + 4.8, *FEET['L'][:2], SOLE, FEET['L'][2], 0, ref=n); c.hold('L', n)
+    c.fk('R', t0 + 6.8, .02, -.44, .20, -40, 16, ref=n); c.fk('R', t0 + 8.6, -.17, -.36, .11, -38, 14, ref=n)
+    c.fk('R', t0 + 10.4, FEET['R'][0], FEET['R'][1], SOLE, -32, 10, ref=n, m='hit'); c.hold('R', n, heel=HEELUP['R'])
+    c.kpole['L'] = [(0, (1, .2, .2), ''), (n, (1, .2, .2), '')]; c.kpole['R'] = [(0, (1, .3, .2), ''), (n, (1, .3, .2), '')]
+    c.ring(t0 + 10.4, 'chest', (0, 2.0, .8), 7, .25)
+    c.events += [(t0 + 5, 'hand_R', .8), (t0 + 5, 'step_L', .7), (t0 + 10.4, 'step_R', .9)]
+
+
+def bar(cs_):
+    """The first of the two rolls of the idle: the layer for a badly hurt frame lies on that clock of 144."""
+    c, s = cs_; s = {k: v[:145] if isinstance(v, np.ndarray) and len(v) == 289 else v for k, v in s.items()}; return c, s
+
+
+K.CLIPS['hurt_add'] = lambda: K._additive('hurt_add', (lambda c: (c, S.solve(c)))(K._hurt()), bar(K.solved('idle')))
+_tripped = K.CLIPS['tripped']
+
+
+def tripped():
+    """The shared fall, his own way up. (_getup itself stays as it is: the throws use it.)"""
+    keep = K._getup; K._getup = _up
+    try:
+        return _tripped()
+    finally:
+        K._getup = keep
+
+
+for f_ in (hit_high, hit_mid, hit_low, hit_heavy, tripped, idle, intro, select, win_a, win_b, taunt):
     K.CLIPS[f_.__name__] = f_
 K.CLIPS['win_a_hold'] = lambda: hold('win_a_hold', WIN_A)
 K.CLIPS['win_b_hold'] = lambda: hold('win_b_hold', WIN_B)
@@ -280,9 +422,10 @@ def tread(fn, back):
         # every step arrives: the hips sink a little further, stop short, and a tremor runs up through hull and head before the next leg lets go
         for f, e, v in list(c.events):
             if e.startswith('step'):
-                c.ring(f, 'hip', (0, 0, -.011), 6, .30).ring(f + 1, 'chest', (0, 1.5, .5), 7, .22).ring(f + 2, 'head', (0, 1.8, 0), 7, .22)
+                o = -1 if e.endswith('L') else 1
+                c.ring(f, 'hip', (0, 0, -.021), 5, .26).ring(f + 1, 'chest', (0, 2.6, 1.3 * o), 6, .20).ring(f + 2, 'head', (0, 2.8, .8 * o), 7, .20).ring(f + 1, 'uL', (0, -4), 6, .2).ring(f + 1, 'uR', (0, -4), 6, .2)
         for s, k in (('L', .125), ('R', -.125)):
-            c.foot[s] = [(f, (v[0], v[1] + k, v[2] + (.014 if v[2] > SOLE + .03 else 0), *v[3:]), m) for f, v, m in c.foot[s]]
+            c.foot[s] = [(f, (v[0], v[1] + k, v[2] + ((.044 if v[2] > SOLE + .055 else .030) if v[2] > SOLE + .025 else 0), *v[3:]), m) for f, v, m in c.foot[s]]      # the boot is carried high and level, then the floor gets it
         return c
     return make
 
@@ -312,6 +455,5 @@ if __name__ == '__main__':
     if len(sys.argv) > 3:
         X.names = lambda body, want=tuple(sys.argv[3:]): list(want)
     X.main(sys.argv[2])
-    if len(sys.argv) == 3:
-        import report
-        report.main(sys.argv[2], os.path.dirname(os.path.abspath(sys.argv[2])))
+    import report
+    report.main(sys.argv[2], os.path.dirname(os.path.abspath(sys.argv[2])))

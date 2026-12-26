@@ -3,6 +3,7 @@
 E-05, the rabbit. Restless, cheeky, lonely. Satin magenta over white polymer and graphite, two big boots, a waist on springs, two radar ears that show her mood. Ice blue only in the visor and the soles.
 
     v2/tools/blender.sh v2/art/robots/echo/make.py [OUT 2048]                 build, bake, export to ./export (about 7 minutes)
+    python3 v2/art/robots/echo/wear.py [RAW]                                 after every make.py: paints the wear and the resting eyes, half a minute
     KB_POSES=poses.npz v2/tools/blender.sh v2/art/robots/echo/review.py GLB OUT hero,head,silhouette,clip:boot_R:12:-50 [samples] [scale]
     v2/tools/blender.sh v2/art/robots/echo/preview.py OUT game guard front34,head      quick look without a bake
     python3 v2/art/robots/echo/metrics.py ; python3 v2/art/robots/echo/attached.py export/echo.glb
@@ -18,7 +19,12 @@ Clips, on her own skeleton (W = work folder with an empty `base` in it, A = a co
     python3 ECHO/sheet.py EXPORT/echo.glb poses.npz OUT.jpg side ko:10,34,59 follow=1      contact sheet without Blender
     python3 ECHO/viewer.py EXPORT A EXPORT/echo_clips.glb show.glb idle walk_f boot_R      plain GLB for a web viewer
 
+Single clips (idle, hurt_add, the four hits) are cooked alone and put into the pack, all others stay byte for byte: `ride.py`, commands in its head.
+
 ## Cook
+
+Only pictures changed (make.py without new shapes, wear.py): `python3 tools/sharp.py echo` is enough.
+
 
 Paths from `v2/engine`; `slim.py` needs `textures/echo_{a,b}_wm.png` beside the GLB.
 
@@ -37,7 +43,7 @@ The result is already in `export/runtime`.
 2. `assets/manifest.json`, under `fighters`: `"echo": "fighters/echo.kbm"`.
 3. Add her bit (32) to the mask in `shared.kba`, otherwise the engine never asks for `echo.kba`. Do not cook `shared.kba` again for this (the export has moved on since): only the robot mask in its header changes, the uint32 at byte 32. In the game since 24 December; mask 316 = Halo, Titan, Viper, Echo, Brass.
 4. `src/physics/secondary.cpp`, `kSaid`: add `{"echo", "ear", Kind::Soft}`. The clips say what the ears mean, the engine lets the tips follow late. Without this line they are springs (`Spring`): they still work, but swing over the drawn mood.
-5. `src/app/own.h`, `finish`: `echo{{1, .70f, 1.1f, 0}, {.36f, .011f, .105f, 1}, {.95f, .95f, .95f}, 1.3f, .08f}` and return it for `"echo"`. The key makes the second paint change the magenta.
+5. `src/app/own.h`, `finish`: `echo{{1, .14f, .9f, 0}, {.36f, .011f, .105f, 1}, {.92f, .92f, .92f}, 1.3f, .08f}` (until December 26 the second number was .70: it dulled everything to at least .42 roughness and took the metal away) and return it for `"echo"`. The key makes the second paint change the magenta.
 6. Second paint for the mirror match: signal lime, linear `.33, .54, .010` (`#9BC31A`).
 7. `fx.cpp` has her values in `kLooks` already.
 
@@ -49,6 +55,8 @@ All seven steps were tried in a private copy of the engine; nothing in `v2/engin
 | `boots.py`, `legs.py`, `trunk.py`, `arms.py` | the parts; head and ears are in `trunk.py` |
 | `build.py` | skeleton, torn joints, marks |
 | `own.py` | stance and own clips: idle, walk, intro, both wins and their loops, select, Rebound; changed boots, sweep and vault; patched in memory over a copy of `art/anim` |
+| `ride.py` | the list of clips that are cooked on their own |
+| `wear.py`, `uvmap.cc` | wear painted over the clean bake: every texel knows where on her it lies |
 | `earclips.py` | ears, eyelids, heel springs, latches, the kicks and the raised ear after a defeat; also swings arms and airborne legs clear of her thick thighs |
 | `lodcut.cpp` | LOD1 and LOD2 part by part; keeps waist springs and eyes |
 | `silhouettes.py` | all robots as black shapes at fight size |
@@ -59,16 +67,18 @@ All seven steps were tried in a private copy of the engine; nothing in `v2/engin
 
 - **Everything heavy sits below the knee.** Boots at one and a quarter shoe size, thin springy waist, small fists. From far away: two ears, two boots.
 - **What drives what.** Coil and ram at the ankle, three leaf springs at the heel that open when the boot leaves the floor, a pressure ring and strike pad in the sole, four spring legs in the waist, a two-joint fork for each ear.
-- **Eyes are a dot matrix behind a dark visor;** two shutters close over them for blinks, hits and defeat.
+- **Eyes are a dot matrix behind a dark visor,** with a pupil that lies deeper and follows the opponent (`echoEye` in mesh.wgsl, only for her; the menus use the painted one); two shutters close over them for blinks, hits and defeat.
 - **Yellow tag on the right ear only.** Nobody knows why she keeps it.
-- **She never boxes.** Fists by the hips, weight on one leg. Idle: three hops, then she forgets the left boot in the air, looks around, notices, puts it down.
+- **She never boxes.** Fists by the hips, weight on one leg. Idle (288 frames, 9.6 s): three hops, then she forgets the left boot in the air, looks around, notices, puts it down; two hops, nobody joins in, the ears sink step by step, the toe taps, a hand goes to the ear and she listens; startles, begins again.
+- **Hurt, she does not breathe like a man:** the springs give little, the hops shrink, the third hardly comes off, one hand holds the ribs, the other hangs (`hurt_add`, on the clock of the idle).
+- **Struck, she rides the blow.** Both boots leave the floor, she lands, sinks, comes up too far and hops into place; a boot in the chest is three hops, each shorter. Kicked at the shin she hops on the other leg.
 - **She skips instead of walking,** with a moment in the air on every step.
 - **Entrance:** somersault, lands too far, windmills, hops back. **Win A:** jumps and claps, goes quiet, looks at the loser with both ears up. **Win B:** turns with a hop and waves her heel. **Beaten:** one boot kicks three more times, weaker each time, then one ear stands up and stays up, in every defeat.
 - **Rebound is a kick.** Knee at the chest at 9, leg stretched and sole in the target at 12, up and over at 15, the other leg folded. After the landing she is surprised that it worked: both ears up, eyes wide, a look at her own boot.
 - **Boots:** the hips stay 12 to 13 cm further back than in the shared clip, so the leg arrives stretched; the pelvis is tilted under it and the trunk falls back. The judge asked for the pelvis further forward; with a fixed contact point that would bend the knee more.
 - **Lids go down with effort** in every attack and open wide when it is over.
 - **Plates look built:** engraved border lines, screwed hatches, a ribbed panel on the thigh, bare steel collars and a steel strike blade on the shin. The upper arm is a cast beam between two half shells with straps, cable and ram. The waist has vertebrae with lugs and thick coils in steel seats.
-- **Wear:** scuffs at toes, soles and knees where she kicks, straight scrapes on thighs and shins, chips at rims. Damage opens torn flakes on the large plates, so heavy damage reads from the fight camera.
+- **Wear has a cause:** chips in clusters where she kicks, scrapes along the way of a kick, black rubber and the paint of others on shins and toes, grease under every edge, dust from the floor up, a test target and her tally on the thigh. Before: scuffs at toes, soles and knees where she kicks, straight scrapes on thighs and shins, chips at rims. Damage opens torn flakes on the large plates, so heavy damage reads from the fight camera.
 - White is `.48`, roughness .54: brighter burns out in Blackout.
 
 ## Moving parts
@@ -104,7 +114,7 @@ All seven steps were tried in a private copy of the engine; nothing in `v2/engin
 - `throw_lift_echo` (art/anim/throws.py): in the deepest crouch a shin touches the load for a frame or two.
 - LOD2 is 418 triangles over its target. Up close it loses lettering, the cup on the shoulder and the ankle coil (`review/engine_lods.jpg`).
 - The contact sheets colour whole triangles, so the thigh panel looks torn there. The renders and engine pictures are right.
-- `hurt_add` and `limp_add` are measured, not looked at.
+- `limp_add` is still the shared one, made for her stance; measured, not looked at.
 - The ten moves of VICTORY.md are a later stage.
 
 ## Licence

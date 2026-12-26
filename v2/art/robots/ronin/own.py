@@ -53,7 +53,8 @@ def patch(mod, name, *pairs):
 K.DUCK.update(hip=(-.055, -.012, -.420), pel=(-52, 12, 0), chest=(-48, 26, 0), head=(-7, 6, 0), hL=cs(.17, .235, -.325), hR=cs(.36, .16, -.33), eL=(-.8, .9, -.1), eR=(-.5, .9, -.5))
 K.GUARD_LOW.update({**K.DUCK, **dict(hip=(-.075, -.012, -.420), pel=(-40, 12, 0), chest=(-30, 26, 0), head=(-6, 8, 0), hR=cs(.41, .075, .03), hL=cs(.36, .135, -.06), eL=(.6, -.1, -1), eR=(.6, -.1, -1), tL=(50,), tR=(6,), gL=(.12,), gR=(.95,), bL=(0, 0), uL=(10, -4), uR=(11, 4))})
 
-PATS = (104, 118, 126)                                                            # frames of the thumb in the idle loop; layer.py moves the thumb there
+PATS = (92, 104, 111, 226, 236, 243, 249)                                         # frames of the thumb in the idle loop; layer.py moves the thumb there
+LOOSEN = (168, 172, 196, 199)                                                     # the blade leaves its rail by a thumb's width and goes home; layer.py turns it
 
 
 def pat(c, *frames):
@@ -62,19 +63,26 @@ def pat(c, *frames):
 
 
 def idle():
-    """Three and a half seconds of nothing. Then the thumb: pat. Pat, pat."""
-    n = 144; b = STANCE
-    c = S.Clip('idle', n, loop=True, cells=12, note='loop: still; the thumb pats the rail at 104, 118, 126')
+    """Three seconds of nothing but breath. The brim lifts, the thumb: pat. Pat, pat. He takes his weight onto the rear leg, loosens the
+    blade by a thumb's width, thinks better of it, click. And comes forward again. Then the thumb once more, and faster."""
+    n = 264; b = STANCE
+    c = S.Clip('idle', n, loop=True, cells=12, note='loop: breath; thumb at 92, 104, 111 and 226 to 249; weight back at 150; blade a thumb open 172 to 196')
     for ch in c.ch:
         c.ch[ch] = []
     c.k(0, **b)
-    for f in range(0, n, 6):                                                      # one breath per loop: 5 mm in the hips, one degree in the ribs
-        w = math.sin(TAU * f / n - 1.1) + math.sin(1.1)
-        c.k(f, hip=add(b['hip'], (0, 0, -.0028 * w)), chest=add(b['chest'], (0, .55 * w, 0)), hR=add(b['hR'], (0, 0, -.003 * w)))
+    # what lies over the breath: (frame, hip x y z, pelvis, chest yaw pitch, right hand)
+    over = lambda f, t: np.array([np.interp(f, [q[0] for q in t], [q[k] for q in t]) for k in range(1, len(t[0]))])
+    T = ((0, 0, 0, 0, 0, 0, 0, 0, 0, 0), (118, 0, 0, 0, 0, 0, 0, 0, 0, 0), (146, -.055, -.012, -.022, -7, -7, 1.0, 0, 0, 0), (158, -.050, -.012, -.018, -6, -5, 1.5, 0, 0, 0),
+         (170, -.050, -.012, -.018, -6, -3, 2.0, .075, .02, .060), (196, -.050, -.012, -.018, -6, -3, 2.0, .075, .02, .060), (202, -.050, -.012, -.022, -6, -5, 1.0, .02, .0, .0), (222, .004, .002, -.004, 0, 1, 1.0, 0, 0, 0), (232, 0, 0, 0, 0, 0, 0, 0, 0, 0), (264, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+    for f in range(0, n, 6):                                                      # three breaths per loop: a centimetre in the hips, two degrees in the ribs
+        w = math.sin(3 * TAU * f / n - 1.1) + math.sin(1.1); o = over(f, T) if f else np.zeros(9)
+        c.k(f, hip=add(b['hip'], (o[0], o[1], -.0052 * w + o[2])), pel=add(b['pel'], (o[3], 0, 0)), chest=add(b['chest'], (o[4], 1.15 * w + o[5], 0)))
+        c.k(f, hR=(b['hR'][0] + o[6], b['hR'][1] + o[7], b['hR'][2] - .0055 * w + o[8], *b['hR'][3:]))
     y, p, r = b['head']
-    for f, v in ((0, 0), (110, 0), (116, -4), (136, -4), (143, 0)):               # the brim lifts one finger's width
-        c.k(f, head=(y, p + v, r))
+    for f, a, v in ((0, 0, 0), (84, 0, 0), (91, 0, -6), (116, 0, -6), (124, 0, 0), (150, 5, 2), (164, 5, 2), (172, 9, 9), (194, 9, 9), (201, 3, -3), (214, 0, 0), (218, 0, 0), (225, 0, -6), (252, 0, -6), (263, 0, 0)):      # the brim lifts; with the blade he looks down at it, once
+        c.k(f, head=(y + a, p + v, r))
     pat(c, *PATS)
+    c.events += [(LOOSEN[0] + 2, 'click', .5), (LOOSEN[3], 'click', .7)]
     for s in 'LR':
         c.foot[s] = []; c.place(s, 0)
     return c
@@ -297,6 +305,56 @@ def fist(fn):
 for n_ in list(K.CLIPS):
     if n_.startswith(('jab_', 'low_', 'airjab', 'upper', 'backfist', 'boot', 'roundhouse', 'sweep', 'headbutt')):
         K.CLIPS[n_] = fist(K.CLIPS[n_])
+
+
+# ------------------------------------------------------------------ how he is hit: a reed
+VOLTS = dict(hip=(-.020, -.015, -.150), pel=(-36, 7, 0), chest=(-32, 15, 0), head=(-8, 6, 0))      # the stance the shared reactions are drawn around
+
+
+def reed(fn, hand=True, back=20., lean=1.0, fold=.38):
+    """The blow of the shared clip on his body: no arms in the air, no hunched stagger. The feet do what the way back asks for, above them he
+    gives way in one line from ankle to brim, further than anybody else, swings through once and stands on his mark, still, while others still shake.
+    hand: the left hand never leaves the rail. back: frame at which he is upright again. lean, fold: how much of the backward and the forward bend is his."""
+    def make():
+        r = fn(); c = r[0] if isinstance(r, tuple) else r; B = STANCE; n = c.n; q = c.ch
+        when = lambda f: f if f < 7 else 7 + (f - 7) * (back - 7) / 13.                             # the return is quicker than the shared one
+        def turn(ch, f, v):
+            d = [a - b for a, b in zip(v, VOLTS[ch])]; k = lean if d[1] < 0 else fold
+            return (B[ch][0] + d[0] * (.62 if ch != 'head' else .85), B[ch][1] + d[1] * k, d[2] * .7)
+        was = {ch: [x for x in q[ch] if x[0] <= 13.5] for ch in ('hip', 'pel', 'chest', 'head', 'hR')}
+        for ch in ('pel', 'chest', 'head'):
+            q[ch] = [(when(f), turn(ch, f, v), m) for f, v, m in was[ch]]
+        q['hip'] = [(when(f), (B['hip'][0] + (v[0] - VOLTS['hip'][0]) * 1.05, B['hip'][1] + (v[1] - VOLTS['hip'][1]) * .8, B['hip'][2] + (v[2] - VOLTS['hip'][2]) * (.45 if v[2] < VOLTS['hip'][2] else .8)), m) for f, v, m in was['hip']]
+        # one line: what the chest leans back the pelvis takes over by half
+        for f, v, m in list(q['chest']):
+            if v[1] < B['chest'][1] and f > 0:
+                c.k(f + .8, pel=(B['pel'][0] + (v[0] - B['chest'][0]) * .6, B['pel'][1] + (v[1] - B['chest'][1]) * .55, v[2] * .4))
+        q['pel'] = sorted({round(x[0], 2): x for x in q['pel']}.values(), key=lambda x: x[0])
+        for ch in ('hL', 'hR', 'eL', 'eR', 'tL', 'tR', 'bL', 'bR', 'gL', 'gR', 'uL', 'uR'):
+            q[ch] = [(0, B[ch], '')]
+        c.k(0, **RAILK)
+        if not hand:                                                                                # a kick tears it off the leather; it finds back without being looked for
+            c.k(2, hL=cs(.24, .30, -.34), eL=(-.6, 1, -.4), gL=(.45,)); c.k(6.5, hL=cs(.40, .34, -.20), eL=(-.3, 1, -.5), uL=(6, 4)); c.k(12, hL=cs(.30, .32, -.32)); c.k(17.5, **RAILK)
+        c.k(3.4, hR=cs(.40, .24, -.22), eR=(-.3, 1, -.6), gR=(.75,)); c.k(8, hR=cs(.36, .30, -.24)); c.k(14, hR=cs(.26, .22, -.38), eR=B['eR']); c.k(18, gR=B['gR'])      # the blade arm swings out in front as the counterweight
+        c.k(back - 1, hip=add(B['hip'], (.016, 0, -.010)), pel=add(B['pel'], (2, 2, 0)), chest=add(B['chest'], (2, 5, 0)), head=add(B['head'], (0, 9, 0)), hR=add(B['hR'][:3], (.02, 0, -.01)) + tuple(B['hR'][3:]))
+        c.k(back + 3.5, hip=B['hip'], pel=B['pel'], chest=add(B['chest'], (0, -1.2, 0)), head=add(B['head'], (0, -2, 0)), hR=B['hR'])
+        c.k(back + 6, chest=B['chest'], head=B['head']); c.k(n, hip=B['hip'], pel=B['pel'], chest=B['chest'], head=B['head'], hR=B['hR'])
+        c.add = []
+        c.ring(1, 'head', (0, -5, 0), 8, .3)
+        return (c, *r[1:]) if isinstance(r, tuple) else c
+    return make
+
+
+for n_, kw in dict(hit_high={}, hit_snap=dict(lean=.85), hit_mid=dict(fold=.55), hit_low=dict(fold=.6), hit_turn_out={}, hit_turn_in={}, hit_heavy=dict(hand=False, back=21.)).items():
+    K.CLIPS[n_] = reed(K.CLIPS[n_], **kw)
+# he rises over the knee with a straight back, the hand at the rail before he stands
+_shared = K._getup      # the throw clips keep the shared one
+patch(K, '_getup', ("k(7, pel=(-42, -8, 24), chest=(-52, 18, 16), head=(-12, 10, 4)", "k(7, pel=(-46, -14, 20), chest=(-56, -6, 12), head=(-10, 2, 3)"),
+      ("k(9.6, pel=(-42, 17, 8), chest=(-40, 45, 6), head=(-9, 10, 0), hip=(-.03, -.03, -.310), hL=(.5, .25, -.17)", "k(9.6, pel=(-56, 6, 5), chest=(-56, 10, 3), head=(-8, 6, 0), hip=(-.03, -.03, -.310), hL=(*RAIL_, 1)"),
+      ("k(12, pel=(-40, 10, 0), chest=(-35, 24, 1), head=(-7, 9, 0), hip=(-.03, -.012, -.185), hL=(.5, .24, -.18)", "k(12, pel=(-60, 4, 0), chest=(-58, 6, 0), head=(-8, 5, 0), hip=(-.02, -.012, -.185), hL=(*RAIL_, 1)")) if '_getup' in vars(K) else None
+K.RAIL_ = RAIL
+_own = K._getup
+K._getup = lambda c, t0: (_own if c.name == 'tripped' else _shared)(c, t0)
 
 
 S.STYLES_RAIL = RAIL

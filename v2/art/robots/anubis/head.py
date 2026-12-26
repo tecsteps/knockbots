@@ -17,6 +17,55 @@ def skull_form(o):
     return spine(P3, [(t, ring(0, a, b, w, nf=f, nb=k, k=22)) for t, (a, b, w, f, k) in rows], up=(0, 0, 1))
 
 
+EYE_R = .0212
+
+
+def eye_axis(S):
+    """Centre of the left eyeball and the way its pupil looks at rest: mostly sideways, where the fight camera stands, a third to the front."""
+    o = S.head('head')
+    h = skull_form(o)
+    X = np.linspace(0, 1, 200)
+    px = h.point(X, np.full(200, .25))[:, 0] - o.x
+    u = float(np.interp(EYE_AT[0], px, X))
+    p = np.array(h.point(np.array([u]), np.array([EYE_AT[1]]), 0.))[0]
+    q = np.array(h.point(np.array([u]), np.array([EYE_AT[1]]), .01))[0]
+    n = (q - p) / np.linalg.norm(q - p)
+    p[1], n[1] = abs(p[1]), abs(n[1])                                       # v < .5 lies on the right of the loft: the left eye is its mirror
+    ax = n + np.array([.42, 0, -.10]); ax /= np.linalg.norm(ax)
+    return Vector(p - n * EYE_IN), Vector(ax)
+
+
+EYE_AT, EYE_IN = (.066, .211), .0070                                       # metres before the head bone, place round the skull; how deep the centre sits
+
+
+def lid(S, a0, a1, s):
+    """A shell of an eyelid: part of a sphere round the eye. a0, a1: from the open edge to the root, radians off the pupil; s: +1 from above, -1 from below."""
+    c, ax = eye_axis(S)
+    ax = np.array(ax); side = np.array([1., 0, 0]) - ax[0] * ax; side /= np.linalg.norm(side); up = np.cross(ax, side); up *= np.sign(up[2]) * s
+    n, m = (40, 14) if Q.radial >= 1 else (12, 4)
+    V, W = [], []
+    for rad, tag in ((EYE_R + .0030, 0), (EYE_R + .0010, 1)):
+        for i in range(m):
+            a = a0 + (a1 - a0) * i / (m - 1)
+            for j in range(n):
+                t = -1.18 + 2.36 * j / (n - 1)                              # along the eye, corner to corner
+                a_ = a + (.16 * (t / 1.18) ** 2 if s > 0 else -.10 * (t / 1.18) ** 2) * (1 - i / (m - 1))      # the edge is a flat bow
+                d = side * math.sin(t) + math.cos(t) * (ax * math.cos(a_) + up * math.sin(a_))
+                V.append(np.array(c) + d * rad)
+    f = []
+    k = lambda q, i, j: q * m * n + i * n + j
+    for i in range(m - 1):
+        for j in range(n - 1):
+            f.append((k(0, i, j), k(0, i, j + 1), k(0, i + 1, j + 1), k(0, i + 1, j)))
+    for j in range(n - 1):
+        f.append((k(1, 0, j), k(1, 0, j + 1), k(0, 0, j + 1), k(0, 0, j)))
+    V = np.array(V); g = f[(m // 2) * (n - 1) + n // 2]
+    if np.cross(V[g[1]] - V[g[0]], V[g[2]] - V[g[1]]) @ (V[g[0]] - np.array(c)) < 0:
+        f = [q[::-1] for q in f]
+    o = Geo(V, f); o.edge = np.clip(1 - np.array([(v % (m * n)) // n for v in range(len(V))]) * EYE_R * (a1 - a0) / (m - 1) / RIM, 0, 1)
+    return o
+
+
 def skull(r, S):
     b, o = 'head', S.head('head')
     h = skull_form(o)
@@ -29,7 +78,7 @@ def skull(r, S):
     r.add(body(inner(h, .006), 0, 1, .004), 'leather', b)
     L = lambda e: [(U(x), v) for x, v in e]
     # crown: one calm plate per side from the nape to the brow, a gold crest between them
-    crown = line(L([(-.092, .026), (-.094, .110), (-.088, .200)]), L([(-.088, .200), (-.040, .232), (.004, .222), (.034, .190)]), L([(.034, .190), (.064, .168), (.098, .136)]), L([(.098, .136), (.106, .085), (.108, .022)]), L([(.108, .022), (.010, .022), (-.092, .026)]), r=.006)
+    crown = line(L([(-.092, .026), (-.094, .110), (-.088, .200)]), L([(-.088, .200), (-.040, .222), (.004, .206), (.034, .176)]), L([(.034, .176), (.064, .156), (.098, .130)]), L([(.098, .136), (.106, .085), (.108, .022)]), L([(.108, .022), (.010, .022), (-.092, .026)]), r=.006)
     with fine(10, .035, points=5):
         r.add(lame(h, crown, lift=.001, thickness=.0062), 'armor', b, mirror=True)
     # bridge of the muzzle: gold plane from brow to nose, the light runs along it
@@ -49,20 +98,32 @@ def skull(r, S):
     for s in (1, -1):                                                      # nostrils: a slanting black cut on each side of the tip, flush with the surface, nothing set on
         r.add(plate(nz, oval(.62, .885, s * .135 - .026, s * .135 + .026, 1.7, 26, skew=s * .050), .0005, -.0001, .0001, back=None), 'black', b)
     # cheek: the big plate over the hinge of the jaw
-    ck = line(L([(-.078, .245), (-.060, .330), (-.028, .372)]), L([(-.028, .372), (.030, .365), (.080, .320)]), L([(.080, .320), (.086, .285), (.084, .250)]), L([(.084, .250), (.030, .268), (-.030, .262), (-.078, .245)]), r=.006)
+    ck = line(L([(-.078, .245), (-.060, .330), (-.028, .372)]), L([(-.028, .372), (.030, .365), (.080, .320)]), L([(.080, .320), (.092, .298), (.094, .270)]), L([(.094, .270), (.066, .292), (.030, .284), (-.030, .264), (-.078, .245)]), r=.006)
     with fine(10, .035, points=5):
         r.add(lame(h, ck, lift=.0020, thickness=.0062), 'armor', b, mirror=True)
-    # eye: a long slot, lit from inside; the gold line runs round it and back to the ear
+    # eye: the inner corner of the slot is lit like a tear line and ends at the ball, so the iris stands alone; the gold line runs round it and back to the ear
     e0 = [(.1085, .166), (.088, .194), (.056, .218), (.018, .236)]            # its front end lies on the turn of the muzzle: both eyes read from the front
     path = _spline(np.linspace(0, 1, 4), np.array(e0), np.linspace(0, 1, 16 if Q.radial >= 1 else 8))
     uu = np.array([U(x) for x in path[:, 0]])
     P3 = h.point(uu, path[:, 1], .0026)
     r.lofts['eye'] = P3
-    r.add(glow.lamp(sweep(P3, [(-.0016, -.0056), (.0016, -.0056), (.0016, .0056), (-.0016, .0056)], up=(0, 0, 1), scale=np.interp(np.linspace(0, 1, len(P3)), [0, .10, .26, .70, 1], [.22, .72, 1.05, .88, .12])), P3, .0056), 'light', b, mirror=True)
-    lidu = line(L([(.1185, .147), (.092, .176), (.058, .200), (.014, .224)]), L([(.014, .224), (.012, .213)]), L([(.012, .213), (.050, .172), (.086, .142), (.116, .118)]), L([(.116, .118), (.1185, .147)]), r=.002)
+    r.add(glow.lamp(sweep(P3, [(-.0016, -.0056), (.0016, -.0056), (.0016, .0056), (-.0016, .0056)], up=(0, 0, 1), scale=np.interp(np.linspace(0, 1, len(P3)), [0, .08, .20, .32, .42, 1], [.16, .46, .60, .46, .07, .03])), P3, .0056), 'light', b, mirror=True)
+    # the eyeball: a dark ball bearing in the slot with a lit iris round a dark pupil. It turns to where he looks (x_eye_*); two gold
+    # shells on the same centre are his lids (x_shutter_01 upper, 02 lower), both run in under the brow and the cheek plate
+    c, ax = eye_axis(S)
+    F = look(c, ax, (0, 0, 1))                                            # Z out of the pupil, X up
+    R_ = EYE_R
+    cap = lambda rad, a0, a1, n: [(rad * math.sin(a), rad * math.cos(a)) for a in np.linspace(a0, a1, n)]
+    r.add(lathe([(0, -R_ * .5), *[(x, z) for x, z in cap(R_, 2.0, .86, 9)], (R_ * .70, R_ * .665), (R_ * .30, R_ * .80), (0, R_ * .80)], 44), 'dark', 'x_eye_L', module='head', xf=F)
+    r.add(glow.optic(lathe([(R_ * .705, R_ * .60), (R_ * .705, R_ * .690), (R_ * .62, R_ * .745), (R_ * .30, R_ * .860), (0, R_ * .860)], 40), R_ * .80), 'light', 'x_eye_L', module='head', xf=F)
+    r.add(lathe([(0, R_ * .80), (R_ * .20, R_ * .80), (R_ * .24, R_ * .93, .0004), (R_ * .16, R_ * .97, .0004), (0, R_ * .955)], 28), 'black', 'x_eye_L', module='head', xf=F)
+    r.add(lathe([(R_ * .69, R_ * .60), (R_ * .75, R_ * .74, .0003), (R_ * .83, R_ * .66, .0003), (R_ * .80, R_ * .55)], 44), 'gold', 'x_eye_L', module='head', xf=F)
+    for q, (nm, a0, a1) in enumerate((('x_shutter_01_L', .40, 1.50), ('x_shutter_02_L', .74, 1.62))):
+        r.add(lid(S, a0, a1, 1 if q == 0 else -1), 'golden' if q == 0 else 'warm', nm, module='head')
+    lidu = line(L([(.1185, .143), (.092, .168), (.058, .189), (.010, .214)]), L([(.010, .214), (.008, .203)]), L([(.008, .203), (.050, .160), (.086, .132), (.116, .114)]), L([(.116, .114), (.1185, .143)]), r=.002)
     with fine(8, .024, points=6):
-        r.add(lame(h, lidu, lift=.0050, thickness=.0066, groove=None), 'golden', b, mirror=True)        # brow: its inner corner is pulled down over the eye
-    k = [(.1130, .180), (.092, .211), (.058, .237), (.012, .249), (-.030, .240), (-.066, .222)]
+        r.add(lame(h, lidu, lift=.0062, thickness=.0066, groove=None), 'golden', b, mirror=True)        # brow: its inner corner is pulled down over the eye
+    k = [(.1130, .184), (.094, .222), (.062, .254), (.022, .262), (-.026, .246), (-.066, .222)]
     r.add(seam(h, [(U(x), v) for x, v in k], .0052, .0085, 40 if Q.radial >= 1 else 14), 'gold', b, mirror=True)
     # jaw bearing
     J_ = o + Vector((.004, .070, .086))

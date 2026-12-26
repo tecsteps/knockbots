@@ -186,6 +186,18 @@ fn lump(p: vec3f) -> f32 {
   let i = floor(p); let f = fract(p); let u = f * f * (3. - 2. * f); let e = vec2f(0., 1.);
   return mix(mix(mix(hash3(i), hash3(i + e.yxx), u.x), mix(hash3(i + e.xyx), hash3(i + e.yyx), u.x), u.y), mix(mix(hash3(i + e.xxy), hash3(i + e.yxy), u.x), mix(hash3(i + e.xyy), hash3(i + e.yyy), u.x), u.y), u.z);
 }
+// Scattered points, one per cell of a grid: the two nearest and how far it is to the wall between them.
+struct Shards { a: vec3f, b: vec3f, wall: f32 }
+fn shards(p: vec3f) -> Shards {
+  let i = floor(p); var o: Shards; var f = 9.; var g = 9.;
+  for (var k = 0; k < 27; k++) { let c = i + vec3f(f32(k % 3), f32(k / 3 % 3), f32(k / 9)) - 1.; let x = c + .04 + .92 * vec3f(hash3(c), hash3(c + 31.7), hash3(c + 77.1)); let e = x - p; let l = dot(e, e); if (l < f) { g = f; o.b = o.a; f = l; o.a = x; } else if (l < g) { g = l; o.b = x; } }
+  o.wall = (g - f) / (2. * max(distance(o.a, o.b), 1e-3)); return o;
+}
+// Halo's eye behind the slit: an iris that looks, wanders a little and rests, and a lid. Never quite open: she looks down at you. x: along the slit, y: up, both -1..1.
+fn slitEye(q: vec2f, gaze: vec2f, t: f32) -> f32 {
+  let n = floor(t / 1.7); let f = fract(t / 1.7); let go = smoothstep(0., .06, f); let a = hash3(vec3f(n - 1., 3.1, 7.7)) - .5; let b = hash3(vec3f(n, 3.1, 7.7)) - .5; let c = clamp(gaze.x * .55 + mix(a, b, go) * .34, -.62, .62);
+  let w = fract(t / 5.3); let shut = smoothstep(0., .012, w) * (1. - smoothstep(.026, .062, w)); let x = q.x - c; return max(.012 + .62 * exp(-pow(x * x / .085, 2.)) - .66 * exp(-x * x / .0075) + .07 * exp(-pow((abs(x) - .56) / .04, 2.)), .006) * mix(1., .01, shut);
+}
 // Fine scratches over the paint, two sizes, one per cell. Thinner than a pixel they get paler instead of flickering.
 fn scratches(uv: vec2f, fw: f32, d: f32) -> f32 {
   var s = 0.;
@@ -207,7 +219,35 @@ fn sideLight(l: vec3f, kind: f32) -> vec3f {
   let y = l.y - 1.7765 - .10 * max(.074 - l.x, 0.); let slit = exp(-pow(y / .0042, 2.)) * smoothstep(.030, .058, l.x) * smoothstep(.110, .090, l.x) * smoothstep(.040, .060, z);
   let q = l - vec3f(.088, 1.768, sign(l.z) * .064); return vec3f(1., .30, .045) * (slit * 2.2 + .035 * exp(-dot(q, q) / .0012));
 }
+// Frost's porthole at the temple, the only eye one sees from the side: a dark glass, a thin pale ring as in a gauge, and the light behind it, which goes to where he looks. The iris is as cold and dim as his visor.
+fn porthole(l: vec3f, gaze: vec2f) -> vec3f {
+  let q = l.xy - vec2f(.0065, 1.8725); let r = length(q); let eye = length(q - vec2f(.0045 + .0022 * clamp(abs(gaze.x), 0., 1.), .0050 * clamp(gaze.y, -1., 1.)));
+  return vec3f(.55, .80, 1.) * (step(.100, abs(l.z)) * step(r, .024) * (1.05 * smoothstep(.0105, .0070, eye) + .10 * exp(-eye * eye / .00016) + .30 * exp(-pow((r - .0185) / .0016, 2.))));
+}
+// Echo's eye: a picture of small lamps behind glass, with a pupil deeper down that looks where she looks. l: place on the head, slide: how far a deeper layer moves for one metre of depth.
+fn echoEye(l: vec3f, slide: vec3f, gaze: vec2f, grain: f32) -> vec3f {
+  let s = select(-1., 1., l.z > 0.); let at = vec2f(l.z - s * .0365, l.y - 1.751); let size = vec2f(.0205, .0262);
+  let q = at / size; let r = pow(pow(abs(q.x), 2.7) + pow(abs(q.y), 2.7), 1. / 2.7);
+  let p = (at - slide.zy * .009) / size - clamp(gaze * vec2f(.32, .30), vec2f(-.36), vec2f(.36)); let pr = length(p * vec2f(1., 1.12));
+  let c = (at - slide.zy * .004) / .0031; let g = fract(c) - .5; let dots = mix(.30 + 1.15 * smoothstep(.46, .26, length(g)), .92, smoothstep(.25, .8, grain / .0031));
+  let iris = smoothstep(.40, .50, pr) * (.34 + .40 * smoothstep(1.15, .45, pr) + .22 * smoothstep(.6, -.9, q.y)); let rim = smoothstep(.72, .90, r) * smoothstep(1.02, .94, r);
+  let spark = smoothstep(.20, .11, length(p - vec2f(-.16, .20))) * .9 + smoothstep(.12, .06, length(p - vec2f(.15, -.17))) * .35;
+  return (mix(vec3f(.05, .36, 1.), vec3f(.30, .78, 1.), smoothstep(1., .45, pr)) * iris * 1.9 + vec3f(.10, .50, 1.) * rim * 1.1) * dots + vec3f(.75, .95, 1.) * spark * 2.;
+}
+// Brass: a face that is alive from every side. The lamp fills its blackened tube and catches the brass lip and the hood over it (seen from the side the coil itself is hidden),
+// and the fire in his belly shows between the bars of the jaw, as strong as the fire is (who.own.x).
+fn boilerFace(l: vec3f, lamp: f32, fire: f32) -> vec3f {
+  let e = l - vec3f(.107, 1.806, sign(l.z) * .059); let d = normalize(vec3f(1., -.03, sign(l.z) * .17)); let a = dot(e, d); let r = length(e - a * d) / .037;
+  let tube = smoothstep(1.02, .93, r) * smoothstep(-.034, -.028, a) * smoothstep(.026, .018, a) * mix(.50, .07, smoothstep(-.024, .012, a)); let lip = smoothstep(.016, .022, a) * smoothstep(.037, .031, a) * smoothstep(1.32, 1.0, r) * step(.93, r) * smoothstep(.010, -.006, e.y) * .16;
+  let q = length(vec2f((l.x - .011) / .133, l.z / .121)); let bed = smoothstep(.955, .87, q) * smoothstep(.74, .78, q) * smoothstep(.035, .060, l.x) * smoothstep(1.648, 1.658, l.y) * smoothstep(1.730, 1.716, l.y);
+  let coal = .45 + .9 * lump(l * vec3f(90., 70., 90.)) * smoothstep(1.726, 1.664, l.y); return vec3f(.05, 1., .16) * ((tube + lip) * lamp) + vec3f(1., .235, .030) * (bed * coal * fire * 1.5);
+}
 const LAMP_BODY = .05; const LAMP_WALL = 1.2;
+// Onyx: how near a place of the rest pose lies to a joint his fire shines through (shoulder, elbow, wrist, hip, knee, ankle, neck, waist). q.z: distance from the middle.
+fn emberAt(q: vec3f) -> f32 {
+  let a = q - vec3f(0., 1.55, .29); let b = q - vec3f(0., 1.262, .47); let c = q - vec3f(0., .978, .648); let d = q - vec3f(0., .93, .128); let e = q - vec3f(.012, .53, .148); let f = q - vec3f(0., .125, .168); let g = q - vec3f(.05, 1.62, 0.); let h = q - vec3f(0., 1.13, .05);
+  return max(max(max(exp(-dot(a, a) * 100.), exp(-dot(b, b) * 150.)), max(exp(-dot(c, c) * 330.), exp(-dot(d, d) * 110.))), max(max(exp(-dot(e, e) * 150.), exp(-dot(f, f) * 280.)), max(.45 * exp(-dot(g, g) * 150.), .8 * exp(-dot(h, h) * 60.))));
+}
 @fragment fn fs(v: VOut, @builtin(front_facing) front: bool) -> @location(0) vec4f { return surface(v, front, 0.); }
 // Leaves in the 4x pass: the edge of the alpha, about two pixels wide, decides how many samples the leaf covers. Neighbouring pixels begin with another sample.
 struct Covered { @location(0) color: vec4f, @builtin(sample_mask) samples: u32 }
@@ -227,6 +267,7 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
   if (MASKED && cover < .5 && base.a < mat.cutoff) { discard; }
   if (BLEND && !LEAF && !MIRROR && !FIGHTER && v.uv.w > .999) { let z = textureLoad(tDepth, vec2i(v.pos.xy), 0); base.a *= v.uv.z * smoothstep(0., 1.4, view.proj.z / max(z, 1e-6) - view.proj.z / v.pos.z); }      // falls and foam: thin out at their ends and where they touch rock or water
   let grainUv = max(length(dpdx(uv)), length(dpdy(uv)));
+  let restX = dpdx(v.l); let restY = dpdy(v.l);
   var emissive = textureSample(tEmissive, sMat, uv).rgb * mat.emissive * v.c.z;
   if (WINDOWS) { emissive *= windowLight(uv, v.d.w); }
   if (LED) { emissive = ledAt(uv, v.p, mat.light.y); }
@@ -275,7 +316,10 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
     if (who.key.w > 0.) {          // its own body: the paint has its own colour, told by hue under the paint mask
       let paint = textureSampleLevel(tWear, sMat, uv, 1.).b; base = vec4f(base.rgb * mix(vec3f(1. - .45 * who.own.y), who.tone.rgb, paint), base.a);      // the machinery between the plates darker: it parts the limbs
       if (who.key.w > 1.36 && who.key.w < 1.5) {      // Onyx: everything that is not red is blackened steel. His model has shins, forearms and feet of a lighter one, white in the sun
-        let y = max(luma(base.rgb), 1e-4); let red = smoothstep(.30, .60, (base.r - max(base.g, base.b)) / max(base.r, 1e-3)); base = vec4f(base.rgb * mix(min(1., (.018 + .115 * y) / y), 1., red), base.a);
+        let y = max(luma(base.rgb), 1e-4); let red = smoothstep(.30, .60, (base.r - max(base.g, base.b)) / max(base.r, 1e-3)); let ground = smoothstep(.24, .46, y) * smoothstep(.44, .30, orm.g) * smoothstep(.5, .8, orm.b);      // plates stay black, only what the hammer or the floor has ground bare is bright: the edges draw him
+        let steel = mix(vec3f(.95, .99, 1.06), vec3f(1.10, 1., .88), smoothstep(.06, .26, y)) * min(1., (.012 + .125 * y + .32 * ground) / y);
+        let q = vec3f(v.l.xy, abs(v.l.z)); let near = max(emberAt(q), .0); let blued = smoothstep(.10, .34, near) * smoothstep(.75, .42, near) * (1. - red); let straw = smoothstep(.42, .80, near) * (1. - red);      // tempered by its own fire: blue, then straw towards the joint
+        base = vec4f(mix(base.rgb * steel, base.rgb, red), base.a); base = vec4f(base.rgb * mix(vec3f(1.), vec3f(.66, .86, 1.45), blued * .60) * mix(vec3f(1.), vec3f(2.1, 1.12, .52), straw * .70), base.a);
       }
       if (who.tint.w > 0.) {
         let c = base.rgb; let k = who.key.rgb * who.tone.rgb; let hue = c / max(max(c.r, max(c.g, c.b)), 1e-3) - k / max(k.r, max(k.g, k.b));
@@ -299,7 +343,7 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
   }
   var ice = 0.; var thick = 0.; var face = 0.; var glaze = 0.;      // Frost's ice and how deep it is; the face under Ronin's hat; Halo's porcelain
   if (FIGHTER) {
-    let wm = textureSample(tWear, sMat, uv); let who = fighters[max(v.d.y, 0)];
+    let wm = textureSample(tWear, sMat, uv); let who = fighters[max(v.d.y, 0)]; let px = dpdx(v.p); let py = dpdy(v.p); let lx = dpdx(v.l); let ly = dpdy(v.l);      // px .. ly: for Echo's eye
     let d = v.c.w; let china = who.gaze.w == 3.;
     // Every robot has its own spread of the wear order (tone.w), so the same share of the paint goes on all of them. Noise breaks the edge, a band of primer softens it.
     let used = select(smoothstep(0., .12, d), 0., china); var grain = .5; var blot = .5; var patchy = .5; var scar = 0.;
@@ -316,12 +360,17 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
     base = vec4f(mix(base.rgb, select(select(vec3f(.55, .53, .50), vec3f(.235, .205, .180), old), mix(vec3f(.80, .56, .30), vec3f(.72, .30, .16), blue), solid), bare) * (1. - d * .35 * wm.g), base.a);
     rough = mix(rough, .38, bare);
     metalV = mix(metalV, 1., bare);
-    if (china && d > .004) {      // porcelain does not wear, it breaks: hairlines first, then whole shards, soonest round the blows. The edge shows raw biscuit, here and there the gold below, then dark titanium
-      var near = 0.; for (var i = 0; i < i32(who.count.x); i++) { let at = fighters[max(v.d.y, 0)].dents[i].at; let q = v.l - at.xyz; let r = at.w * 2.2; near = max(near, exp(-dot(q, q) / (r * r))); }
-      let t = .60 - .135 * smoothstep(0., .9, d) - .24 * near * smoothstep(0., .25, d); let gone = smoothstep(t - .035, t + .035, wm.r) * wm.b; let rim = 4. * gone * (1. - gone);
-      let body = vec3f(.105, .112, .130) * (.70 + .6 * lump(v.l * 60.)); let flake = smoothstep(t - .17, t - .12, wm.r) * wm.b; let crack = 4. * flake * (1. - flake);
-      base = vec4f(mix(mix(base.rgb, vec3f(.40, .365, .325), flake * .8), vec3f(.085, .08, .08), crack * .8), base.a);
-      base = vec4f(mix(mix(base.rgb, body, gone), mix(vec3f(.80, .76, .70), vec3f(.50, .34, .12), smoothstep(.52, .62, patchy)), rim), base.a); rough = mix(mix(rough, .78, flake), .42, gone); metalV = mix(metalV, .85, gone * gone); glaze -= .9 * max(gone, flake);
+    if (china && d > .004) {      // porcelain does not wear, it breaks along straight cracks into whole shards, soonest round the blows. The edge shows the thickness of the raw body, behind it lies the ribbed titanium that carries her
+      let c = shards(vec3f(v.l.x + .35 * v.l.y, .68 * v.l.y, v.l.z - .30 * v.l.x) / .058); let low = textureSampleLevel(tWear, sMat, uv, 5.).r; var q = vec2f(0.);
+      for (var k = 0; k < 2; k++) { let e = select(c.b, c.a, k == 0) * .058; let sy = e.y / .68; let sx = e.x - .35 * sy; let seed = vec3f(sx, sy, e.z + .30 * sx); var near = 0.; for (var i = 0; i < i32(who.count.x); i++) { let at = fighters[max(v.d.y, 0)].dents[i].at; let o = seed - at.xyz; let r = at.w * 1.9; near = max(near, exp(-dot(o, o) / (r * r))); }
+        q[k] = d * (.60 + .7 * (low - .45)) + .95 * near * smoothstep(0., .22, d) - hash3(floor(seed * 9000.)); }
+      let gap = c.wall * .064; let px = max(length(abs(restX) + abs(restY)), 1e-5); let gone = step(0., q.x) * wm.b; let next = step(0., q.y); let sheet = wm.b * (1. - gone); let thin = min(1., .0011 / px);
+      let crack = sheet * smoothstep(-.26, -.06, max(q.x, q.y)) * (1. - smoothstep(.0004, .0004 + max(px, .0005), gap)) * (.30 + .70 * thin); let flake = sheet * smoothstep(-.09, -.05, q.x + (grain - .5) * .04 - .12 * smoothstep(.003, .010, gap));
+      let face_ = abs(normalize(cross(restX, restY) + vec3f(1e-9))); let g = vec2f(v.l.y, select(v.l.x, v.l.z, face_.x > face_.z)) / .017; let rib = min(min(abs(fract(g.x + .5) - .5), abs(fract(g.x * .5 + g.y * .866 + .5) - .5)), abs(fract(g.x * .5 - g.y * .866 + .5) - .5));
+      let bars = 1. - smoothstep(.05, .05 + max(px / .021, .05), rib); let edge = gone * (1. - next) * (1. - smoothstep(.0022, .0022 + max(px, .0006), gap)); let deep = gone * (1. - .80 * (1. - next) * (1. - smoothstep(.002, .0085, gap)));
+      base = vec4f(mix(base.rgb, vec3f(.44, .395, .34), flake * .85), base.a); base = vec4f(mix(base.rgb, vec3f(.050, .046, .044), crack * .9), base.a);
+      base = vec4f(mix(base.rgb, mix(vec3f(.020, .021, .025), vec3f(.30, .305, .32), bars) * deep, gone * (1. - edge)), base.a); base = vec4f(mix(base.rgb, vec3f(.66, .60, .50), edge), base.a);
+      rough = mix(mix(rough, .80, max(flake, edge)), mix(.75, .34, bars), gone * (1. - edge)); metalV = mix(metalV, bars * .95, gone) * (1. - edge); glaze -= 1.2 * max(gone, max(flake, crack));
     }
     if (china) { glaze = clamp(glaze + wm.b * smoothstep(.30, .50, base.g), 0., 1.); }
     var burnt = 0.;      // soot round the blows and where a part was torn off
@@ -335,6 +384,16 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
     if (who.gaze.w == 4.) {      // his ice is marked in the wear map: order 1 without paint; green says how thick it stands
       ice = smoothstep(.40, .70, wm.r) * smoothstep(.45, .20, wm.b); thick = wm.g; rough = mix(rough, clamp(orm.g, .06, .6), ice); metalV *= 1. - ice;
     }
+    if (who.gaze.w == 6.) {      // Brass: the black iron between the plates is drawn steel, so that hips, knees and elbows can be read, and he is worn where he is used
+      let top = max(base.r, max(base.g, base.b)); let iron = metalV * smoothstep(.45, .25, (top - min(base.r, min(base.g, base.b))) / max(top, 1e-3)) * smoothstep(.13, .06, top) * step(v.l.y, 1.62);
+      base = vec4f(mix(base.rgb, base.rgb * vec3f(1.75, 1.92, 2.15) + .012, iron), base.a); rough = mix(rough, rough * .82, iron);
+      let g = lump(v.l * 95.) * .5 + lump(v.l * 31.) * .5; let hub = v.l.yz - vec2f(1.14, 0.); let r = length(hub); let ahead = smoothstep(.24, .34, v.l.x);
+      let heat = ahead * smoothstep(.155, .165, r) * smoothstep(.245, .17, r + (g - .5) * .05);      // the shell round the fire door has been hot for sixty years: blue, then straw
+      base = vec4f(mix(base.rgb, luma(base.rgb) * mix(vec3f(1.55, 1.05, .42), vec3f(.62, .72, 1.35), smoothstep(.215, .175, r)), heat * .72), base.a); rough = mix(rough, .36, heat * .6);
+      let soot = ahead * smoothstep(.115, .02, abs(hub.y) - .10 * max(hub.x, 0.) + (g - .5) * .09) * smoothstep(.13, .19, hub.x) * smoothstep(.40, .20, hub.x);      // and every puff leaves soot above it
+      let rub = smoothstep(.72, .38, length((v.l - vec3f(.40, 1.215, .235)) * vec3f(.7, 1., 1.)) / .15 + (g - .5) * .7);      // where the big fist drums the paint is gone
+      let bare = rub * mix(1., smoothstep(.35, .55, g), .4); base = vec4f(mix(base.rgb * mix(1., .16, soot * .85), vec3f(.40, .262, .115) * (.55 + .8 * g), bare * .85), base.a); rough = mix(mix(rough, .82, soot * .8), .27, bare); metalV = mix(metalV * (1. - .6 * soot), 1., bare);
+    }
     if (who.gaze.w == 2.) { face = smoothstep(.152, .136, length(v.l.xz)) * smoothstep(1.655, 1.68, v.l.y) * smoothstep(1.835, 1.815, v.l.y); }
     if (who.gaze.z > 0. && v.l.y < .42) {      // rime from Frost's ice: thick on the boots, thin on the shins, first in the grain of the metal
       let g = lump(v.l * 140.) * .35 + lump(v.l * 47.) * .30 + lump(v.l * 14.) * .35; let r = who.gaze.z * smoothstep(.42, .06, v.l.y + (g - .5) * .16); let on = smoothstep(.98 - r * .66, 1.38 - r * .62, g * .75 + .30);
@@ -344,11 +403,38 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
       base = vec4f(.045, .043, .040, 1.); rough = .75; metalV = 0.;
     }
     if (who.eye.w > 0. && mat.light.x > .5 && mat.light.x < 1.5) { emissive = mix(emissive, who.eye.rgb * max(emissive.r, max(emissive.g, emissive.b)), who.eye.w); }
-    if (who.lens.w > 0. && mat.light.x > .5 && mat.light.x < 1.5) {      // the light moves in the lens to the side he looks to
-      let q = vec2f(v.l.z - select(-1., 1., v.l.z > 0.) * who.lens.y, v.l.y - who.lens.x) / who.lens.wz; let in_ = 1. - smoothstep(1.3, 1.6, max(abs(q.x), abs(q.y))); emissive *= mix(1., clamp(1. + dot(q, who.gaze.xy), .22, 1.8), in_);
+    if (who.gaze.w == 2. && mat.light.x > .5 && mat.light.x < 1.5) {      // Ronin: lids in front of the slits, the upper one does the work; behind them one bright point that looks where he looks
+      let z = abs(v.l.z); let y = (v.l.y - 1.7725 - .010 * clamp((z - .012) / .058, 0., 1.)) / .0055; let u = -1.35 + 3.0 * who.lens.z / .008; let x = (v.l.z - sign(v.l.z) * .042) / .026 - clamp(who.gaze.x * .22, -.55, .55);
+      emissive *= (.34 + 1.9 * exp(-x * x / .07)) * (1. - smoothstep(u - .25, u + .25, y));
+    } else if (who.gaze.w >= 5. && who.gaze.w < 6. && mat.light.x > .5 && mat.light.x < 1.5 && abs(v.l.y - who.lens.x) < .03 && v.l.x > .13) {      // Viper's eye: a slit that opens and closes, and a steel lid from below. gaze.w: 5 + (sixteenths: how narrow the slit is, rest: how far the lid is shut)
+      let k = (who.gaze.w - 5.) * 16.; let tight = floor(k) / 15.; let shut = fract(k) / .9;
+      let q = vec2f((v.l.x - .1585) / .0165, (v.l.y - who.lens.x) / .021) - vec2f(clamp(-who.gaze.x * .10, -.22, .22), clamp(who.gaze.y * .10, -.18, .18));
+      let r = length(q); let slit = mix(.40, .10, tight) * sqrt(max(0., 1. - q.y * q.y / .92)); let open_ = smoothstep(slit, slit + .13, abs(q.x));
+      let ray = .74 + .26 * sin(atan2(q.y, q.x) * 23. + 3. * sin(q.y * 7.)); let iris = mix(vec3f(1.30, .80, .05), vec3f(.62, .80, .05), smoothstep(.30, .95, r)) * ray * (1. - .55 * smoothstep(.70, 1.05, r)) + vec3f(.85, .62, .08) * exp(-pow((abs(q.x) - slit - .10) / .09, 2.));
+      let edge = (v.l.y - who.lens.x) / .021 - (-1.15 + 2.3 * shut) + .25 * q.x * q.x; let lid = smoothstep(.06, -.06, edge) * step(.01, shut);
+      emissive = mix(iris * open_ * 2.0 + vec3f(.010, .014, .004), vec3f(0.), lid); base = vec4f(mix(vec3f(.006, .008, .004), vec3f(.30, .29, .27) * (.6 + .9 * exp(-pow(edge / .10, 2.))), lid), 1.); rough = mix(.12, .38, lid); metalV = lid;
+    } else if (who.lens.w > 0. && mat.light.x > .5 && mat.light.x < 1.5) {      // the light moves in the lens to the side he looks to
+      let q = vec2f(v.l.z - select(-1., 1., v.l.z > 0.) * who.lens.y, v.l.y - who.lens.x) / who.lens.wz; let in_ = 1. - smoothstep(1.3, 1.6, max(abs(q.x), abs(q.y))); let eye = select(clamp(1. + dot(q, who.gaze.xy), .22, 1.8), slitEye(q, who.gaze.xy, view.life.x), china); emissive *= mix(1., eye, in_); if (china) { base = vec4f(base.rgb * mix(1., clamp(eye, .03, 1.), in_), base.a); }
     }
     if (mat.light.x > .5) { emissive *= select(select(who.tint.x, who.tint.y, mat.light.x > 1.5), who.own.x, mat.light.x > 2.5); }
-    if (who.gaze.w > 0. && who.gaze.w < 2.5 && v.l.y > 1.64 && mat.light.x < .5 && !MIRROR) { let c = sideLight(v.l, who.gaze.w); emissive += mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x; }
+    if (who.gaze.w > 0. && who.gaze.w < 2.5 && v.l.y > 1.64 && mat.light.x < .5 && !MIRROR) { let c = sideLight(v.l, who.gaze.w) * select(1., smoothstep(.0010, .0062, who.lens.z), who.gaze.w == 2.); emissive += mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x; }
+    if (who.gaze.w == 4. && v.l.y > 1.84 && abs(v.l.x - .0065) < .026 && abs(v.l.z) > .100 && !MIRROR && mat.light.x < .5) {      // Frost's porthole: glass over a lamp
+      let c = porthole(v.l, who.gaze.xy); let glass = smoothstep(.0225, .0205, length(v.l.xy - vec2f(.0065, 1.8725))); base = vec4f(mix(base.rgb, vec3f(.010, .016, .024), glass), base.a); rough = mix(rough, .10, glass); metalV *= 1. - glass;
+      emissive += mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x;
+    }
+    if (who.gaze.w == 15. && v.l.y > 1.70 && !MIRROR) {      // Echo: her eyes, and what they throw on the glass round them
+      if (mat.light.x > .5 && mat.light.x < 1.5) {
+        let k = vec3f(dot(px, px), dot(px, py), dot(py, py)); let to = vec2f(dot(V, px), dot(V, py)) / max(abs(dot(V, ng)), .35); let det = max(k.x * k.z - k.y * k.y, 1e-16);
+        let c = echoEye(v.l, clamp(((k.z * to.x - k.y * to.y) * lx + (k.x * to.y - k.y * to.x) * ly) / det, vec3f(-1.2), vec3f(1.2)), who.gaze.xy, max(length(lx), length(ly)));
+        emissive = mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x; rough = .07;
+      } else if (mat.light.x < .5 && v.l.x > .06) { let q = vec2f(abs(v.l.z) - .0365, v.l.y - 1.751); let c = vec3f(.05, .30, 1.) * .085 * exp(-dot(q, q) / .0011) * step(luma(base.rgb), .05); emissive += mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x; }
+    }
+    if (who.gaze.w == 6. && v.l.y > 1.64 && v.l.x > .02 && mat.light.x < .5 && !MIRROR) { let c = boilerFace(v.l, who.tint.x, who.own.x); emissive += mix(c, who.eye.rgb * luma(c), who.eye.w * step(c.r, c.g)); }
+    if (who.key.w > 1.36 && who.key.w < 1.5 && mat.light.x < .5) {      // Onyx: the furnace shows in the gaps of the joints and on the plates round the tear. own.x: how high it burns, lens.x: how badly hurt (red to yellow)
+      let q = vec3f(v.l.xy, abs(v.l.z)); let gap = 1. - smoothstep(.10, .42, orm.r); let coal = .16 + 1.2 * smoothstep(.40, .85, lump(v.l * 110.) * .6 + lump(v.l * 290.) * .4);      // embers with dark slag between them
+      let hot = mix(vec3f(1., .125, .010), vec3f(1., .44, .075), who.lens.x); let w = v.l - vec3f(.13, 1.47, -.022);
+      emissive += hot * who.own.x * select(1., 2.4, LAMPS) * (emberAt(q) * gap * coal * select(1., .12, v.l.z < 0. && q.z > .20 && v.l.y > 1.42) * .95 + .10 * exp(-w.y * w.y * 46. - w.z * w.z * 210.) * smoothstep(.02, .08, v.l.x) * orm.r);
+    }
     if (LAMPS && who.key.w > 1.36 && who.key.w < 1.5) { emissive *= 2.6; }      // its fire is the lamp of the dark arena
   }
   let metal = metalV;
@@ -365,7 +451,7 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
       base = vec4f(base.rgb * mix(1., g.a * 2., .55), base.a);
     }
   }
-  nxy *= 1. - .55 * ice;
+  nxy *= 1. - .72 * ice;
   var bump2 = vec3f(0.);
   if (FIGHTER && !MIRROR && frame.life.z > 0. && frame.flags.z > 0.) {
     let fw = max(length(dpdx(v.l)), length(dpdy(v.l))); let r = rainOn(v.l, v.down, fw); let open = smoothstep(.35, .8, ao) * min(frame.life.z * 1.6, 1.); let top = smoothstep(-.2, .8, ng.y);
@@ -414,7 +500,8 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
   rough = max(rough, .035);
   var a = sqrt(clamp(rough * rough * rough * rough + kernel, 0., 1.));
   rough = sqrt(a);
-  if (FIGHTER) { if (fighters[max(v.d.y, 0)].gaze.w == 5.) { let e = 1. - clamp(dot(n, V), 0., 1.); base = vec4f(base.rgb * mix(vec3f(1.), vec3f(.55, .95, 2.3), smoothstep(.25, .85, e) * smoothstep(.02, .09, base.g - base.r)), base.a); } }      // Viper: the scales turn from green to blue where they bend away
+  if (FIGHTER) { if (fighters[max(v.d.y, 0)].gaze.w >= 5. && fighters[max(v.d.y, 0)].gaze.w < 6.) { let e = 1. - clamp(dot(n, V), 0., 1.); base = vec4f(base.rgb * mix(vec3f(1.), vec3f(.55, .95, 2.3), smoothstep(.25, .85, e) * smoothstep(.02, .09, base.g - base.r)), base.a); } }      // Viper: the scales turn from green to blue where they bend away
+  if (FIGHTER) { if (fighters[max(v.d.y, 0)].gaze.w == 15.) { let e = 1. - clamp(dot(n, V), 0., 1.); base = vec4f(base.rgb * mix(vec3f(1.), mix(vec3f(1.16, 1., .92), vec3f(.50, .52, .92), smoothstep(.25, 1., e)), smoothstep(.04, .12, base.r - base.g) * (1. - metal)), base.a); } }      // Echo: candy paint, deep violet where it bends away
   let f0 = mix(vec3f(.04 + .075 * glaze) * (1. - wet * .5), base.rgb, metal);
   let albedo = base.rgb * (1. - metal);
   let nv = clamp(dot(n, V), select(.02, .30, LEAF), 1.);
@@ -516,9 +603,10 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
   }
   var rimOut = 1.; if (FIGHTER) { rimOut = .40 * smoothstep(.50, .95, ao); }      // the two thin edge lights: on every plate at full strength they made a robot of glass
   if (ice > .01 && !MIRROR) {      // light goes through: what lies behind, bent, and the key lamp when it stands behind him. The deeper the ice, the bluer
-    let deep = exp(-vec3f(2.3, .62, .34) * (.15 + 1.6 * thick)); var through = reflection(v.p, refract(-V, n, .77), .22).rgb * local; through = mix(through, vec3f(luma(through)), .5);
-    if (!LAMPS) { through += frame.key.color * (keyStatic * (.4 + .6 * mask.key) * frame.screenMask) * ltcRect(viewBasis(-n, V), frame.key, v.p) * .55; }
-    diffuse *= 1. - .45 * ice; emissive += through * deep * ice * smoothstep(.75, .12, orm.g) * mix(.35, 1., ao) * .55;
+    let deep = exp(-vec3f(2.4, .82, .30) * (.15 + 1.6 * thick)); var through = reflection(v.p, refract(-V, n, .77), .22).rgb * local; through = mix(through, vec3f(luma(through)), .25);
+    if (!LAMPS) { through += frame.key.color * (keyStatic * (.4 + .6 * mask.key) * frame.screenMask) * ltcRect(viewBasis(-n, V), frame.key, v.p) * mix(1.9, .7, thick); }
+    let clear = smoothstep(.75, .12, orm.g); let edge = pow(1. - clamp(dot(n, V), 0., 1.), 2.5);
+    diffuse *= 1. - mix(.30, .62, clear) * ice; emissive += through * (deep * .85 + vec3f(.34, .62, .85) * edge * .55) * ice * clear * mix(.35, 1., ao);
   }
   if (FIGHTER && frame.flags.y > 0.) {
     // The rim light stands for the glow of the city behind: it takes the colour of the light that arrives from there,
@@ -598,7 +686,10 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
       y = luma(spec + coatSpec); let hold = select(1., (.6 + (y - .6) / (1. + (y - .6) * 1.65)) / max(y, 1e-3), y > .6); spec *= hold; coatSpec *= hold;
     }
     let thin = 1. - mix(.6, .92, own.y) * smoothstep(mix(.06, .015, own.y), mix(.30, .12, own.y), kernel); spec *= thin; coatSpec *= thin * (1. - .5 * own.y);
-    if (abs(fighters[mine].key.w - 1.25) < .05) { diffuse = mix(diffuse, vec3f(luma(diffuse)), .80); spec = mix(spec, vec3f(luma(spec)), .55); }      // Frost: ice is as cold in pink neon as in a cold store
+    if (abs(fighters[mine].key.w - 1.25) < .05) {      // Frost: his paint stays blue under pink neon. Warm light (red over green over blue: a low sun, a furnace) he takes like everything else in the hall, or he looks pasted in
+      let warm = smoothstep(-.04, .13, (diffuse.g - diffuse.b) / max(diffuse.r, 1e-4)); let sheen = smoothstep(-.04, .13, (spec.g - spec.b) / max(spec.r, 1e-4));
+      diffuse = mix(diffuse, vec3f(luma(diffuse)), mix(.80, .22, warm)); spec = mix(spec, vec3f(luma(spec)), mix(.55, .10, sheen));
+    }
     if (fighters[mine].key.w > 1.5) { diffuse = mix(diffuse, vec3f(luma(diffuse)), .75); }      // rust and olive stay what they are under coloured neon: most of the hue of the light is taken back, never its strength
     let who = fighters[mine]; if (who.key.w > 1.36 && who.key.w < 1.5) { diffuse = mix(diffuse, vec3f(luma(diffuse)), .60); spec = mix(spec, vec3f(luma(spec)), .55) * .62; coatSpec = mix(coatSpec, vec3f(luma(coatSpec)), .35) * .70; }      // black steel stays black under coloured light
     if (glaze > 0.) { diffuse = mix(diffuse, vec3f(luma(diffuse)), .50 * glaze); }      // white stays white in a violet evening

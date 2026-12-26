@@ -57,14 +57,14 @@ inline void lift(const Rig& r, PoseData& p, float e, float f) {
   for (int q = 0; q < 2; q++) { const float s = q ? 1.f : -1.f; p.foot[q].ball.z += s * .06f * k * wide; } p.hips += vec3(-.05f, -.17f + .008f * std::sin(f * 2.1f), 0) * (k * w); Solve z; z.begin(r, p); trunk(z, vec3(.03f * std::sin(f * 1.7f), 0, .16f) * w, .4f); p.q = z.q;
 }
 // Stances and guards that have to read from far away. Titan stands wide and upright, arms off the body: the largest in the ring. In the guard Frost shuts both forearms
-// in front of his face and sinks behind them, Brass pulls his fists in over the gauges and rounds his back.
+// in front of his face and sinks behind them, Brass claps both fists together in front of his face; belly and knees stay open.
 inline void tall(const Rig& r, PoseData& p, float w, bool feet) {
   if (w <= .001f) return; const float k = size(r); if (feet) for (int q = 0; q < 2; q++) p.foot[q].ball += vec3(q ? -.05f : .06f, 0, q ? .10f : -.10f) * (k * w);
   p.hips.y += .035f * k * w; Solve z; z.begin(r, p); trunk(z, vec3(0, 0, .26f) * w, .55f); for (int h = 0; h < 2; h++) { const float s = h ? -1.f : 1.f; const int o = h * kSide; z.turn(r.id[ClavicleL + o], exp(vec3(s * .10f * w, 0, 0))); z.turn(r.id[UpperarmL + o], exp(vec3(s * .26f * w, 0, 0))); z.turn(r.id[ForearmL + o], exp(vec3(-s * .12f * w, 0, 0))); } p.q = z.q;
 }
 inline void guard(const Rig& r, PoseData& p, float w, int id, bool armL, bool armR) {
   if (w <= .001f || (id != 6 && id != 8)) return; const float k = size(r); const bool frost = id == 6, have[2] = {armL, armR}; p.hips += vec3(-.03f, frost ? -.10f : -.09f, 0) * (k * w);
-  Solve z; z.begin(r, p); trunk(z, frost ? vec3(0, -.26f, -.14f) * w : vec3(0, -.10f, -.34f) * w, .7f); const vec3 face = z.at(Head) + vec3(.33f, .02f, 0) * k, belly = z.at(Spine3) + vec3(.64f, .04f, 0) * k;
-  for (int h = 0; h < 2; h++) if (have[h]) { const float s = h ? 1.f : -1.f; hand(z, h, frost ? face + vec3(h ? 0.f : .06f, h ? -.02f : .03f, s * .085f) * k : belly + vec3(0, h ? .03f : -.03f, s * .13f) * k, w); } p.q = z.q;
+  Solve z; z.begin(r, p); trunk(z, frost ? vec3(0, -.26f, -.14f) * w : vec3(0, -.08f, -.14f) * w, .7f); const vec3 face = z.at(Head) + vec3(.33f, .02f, 0) * k, high = z.at(Head) + vec3(.40f, -.03f, 0) * k;
+  for (int h = 0; h < 2; h++) if (have[h]) { const float s = h ? 1.f : -1.f; hand(z, h, frost ? face + vec3(h ? 0.f : .06f, h ? -.02f : .03f, s * .085f) * k : high + vec3(h ? .03f : 0.f, h ? .02f : -.02f, s * .125f) * k, w); } p.q = z.q;
 }
 }  // namespace kb::anim::bearing

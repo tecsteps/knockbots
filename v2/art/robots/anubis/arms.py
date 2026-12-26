@@ -19,6 +19,10 @@ def shoulder(r, S):
         r.add(lame(d, o, lift=.007, thickness=.0066), 'armor', pb)
         o = line([(dz(.0485), .535), (dz(.0485), .75), (dz(.0485), .965)], [(dz(.0485), .965), (dz(.104), .955)], [(dz(.104), .955), (dz(.112), .85), (dz(.1135), .75), (dz(.112), .65), (dz(.104), .545)], [(dz(.104), .545), (dz(.0485), .535)], r=.008)
         r.add(lame(d, o, lift=.0015, thickness=.0066), 'golden', pb)
+    if Q.radial >= 1:                                                       # feathers of the wing go on over the dome, let in as gold wire
+        for i in range(5):
+            v0 = .610 + .056 * i
+            r.add(seam(d, [(dz(-.040), v0), (dz(.008), v0 + .006), (dz(.030), v0 + .028), (dz(.008), v0 + .050), (dz(-.040), v0 + .056)], .0024, .0139, 40), 'gold', pb)
     r.add(pins(d, [(dz(-.050), .690), (dz(-.050), .810), (dz(.010), .600), (dz(.010), .900)], d=.0068, h=.0136), None, pb)
     o = [(dz(.058), .575, .004), (dz(.058), .925, .004), (dz(.088), .925, .004), (dz(.088), .575, .004)]
     r.add(lame(d, o, lift=.0086, thickness=.0030, rim=False, bevel=.0008), 'lapis2', pb)

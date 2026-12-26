@@ -108,6 +108,12 @@ def layer(name, m, ex):
         o = dict(block=.62, block_low=.45, duck=.80, no_legs=.45, one_leg_L=.60, one_leg_R=.60, win_a_hold=.45, win_b_hold=1.0).get(name.rsplit('_', 1)[0] if name[-2:] in ('_f', '_b') and name[0] in 'on' else name, .95)
         H = o + breath(.045 if o < .9 else .05, 1 if m > 60 else 1)
         jaw = 3 + 1.5 * np.sin(2 * np.pi * t / (m - 1))
+        if name == 'idle':                                            # it breathes with every circle; while she counts the ribs sink one after the other, when she asks they stand up
+            H = .88 + .09 * np.sin(2 * np.pi * (t / 72)[:, None] - np.arange(3) * .9)
+            H = H - .42 * np.stack([track(m, [(0, 0), (90 + d, 0), (118 + d, 1), (176 + d, 1), (196 + d, 0), (m - 1, 0)]) for d in (0, 5, 10)], 1)
+            H = H + .12 * track(m, [(0, 0), (240, 0), (248, 1), (296, 1), (312, 0), (m - 1, 0)])[:, None]
+            fl = track(m, [(0, 0), (240, 0), (250, .9), (296, .5), (314, 0), (m - 1, 0)])
+            jaw = 3 + 1.2 * np.sin(2 * np.pi * t / 72) + 9 * track(m, [(0, 0), (242, 0), (250, 1), (286, .5), (304, 0), (m - 1, 0)])
     elif s:                                                           # shut for speed, open over the bite
         e, a = m - 1, s + act
         base = track(m, [(0, .95), (max(2, s * .7), .06), (s, .06), (s + 4, 1.0), (e, .95)])
@@ -168,6 +174,31 @@ def between(a, b, cap=None):
     return Quaternion(ax.normalized(), min(ang, cap) if cap else ang)
 
 
+# The tail is her second face. In a stance and on the move it lies on the floor and draws a slow line; in a blow it is the
+# counterweight: it winds up against the body and cracks after it, link by link; a hit runs out through it last.
+NOW = {}
+SWING = dict(idle=(2.6, 5), walk_f=(2.4, 1), walk_b=(2.4, 1), duck=(2.2, 1), block=(.9, 1), block_low=(.9, 1), select=(1.6, 2))     # how wide, how many lines in one loop
+
+
+def crack(name, m, ex):
+    """(yaw, pitch) of the tail in degrees at the tip, per frame."""
+    s, act = ex.get('kb_startup'), ex.get('kb_active')
+    if name in ('ko', 'ko_floor', 'ko_floor_over', 'ko_trip'):                           # the tail is the last part of her that gives up: two sweeps over the floor, each weaker
+        e = m - 1
+        return track(m, [(0, 0), (e * .55, 0), (e * .66, -34), (e * .78, 26), (e * .88, -11), (e, 0)]), track(m, [(0, 0), (e, 0)])
+    if name.startswith(('throw', 'sig_', 'ko')) or name.endswith('_add') or m < 8:
+        return None
+    side = -1 if name.endswith('_R') or name in ('roundhouse', 'sweep', 'upper') else 1
+    if s:
+        e, big = m - 1, 1.5 if name in ('roundhouse', 'sweep') or name.startswith(('backfist', 'boot', 'upper')) else 1.0
+        a = min(e - 2, s + 2)
+        return track(m, [(0, 0), (max(1, s * .7), -46 * side * big), (a, 70 * side * big), (a + max(1.0, (e - a) * .30), -34 * side * big), (a + max(2.0, (e - a) * .62), 14 * side * big), (e, 0)]), track(m, [(0, 0), (max(1, s * .7), 10), (a, 30 * big), (a + max(1.0, (e - a) * .35), -6), (e, 0)])
+    if name.startswith(('hit_high', 'hit_mid', 'hit_low', 'hit_heavy')):
+        k = 1.4 if name == 'hit_heavy' else 1.0
+        return track(m, [(0, 0), (5, -46 * k), (11, 66 * k), (18, -34 * k), (25, 12), (m - 1, 0)]), track(m, [(0, 0), (4, -8), (9, 34 * k), (17, 4), (m - 1, 0)])
+    return None
+
+
 def tail(arm, frames, m, loop, wave, hang):
     """Direction chase in stage space. frames: hips matrices of the clip. Each link looks at the hips a
     little later than the one before; the floor and a bend limit per joint are kept."""
@@ -178,6 +209,12 @@ def tail(arm, frames, m, loop, wave, hang):
     rest = [(b.tail_local - b.head_local).normalized() for b in B]
     LIM = (.082, .076, .068, .060, .052, .046, .046, .050)
     EL = np.radians([-26, -36, -38, -28, -14, -6, -3, -2])
+    name = NOW.get('n', '')
+    wide, lines = SWING.get(name, (1.0, 1))
+    low = name in SWING and name != 'select'
+    if low:
+        EL = np.radians([-58, -70, -72, -68, -54, -36, -18, -2])
+    hit = crack(name, m, NOW.get('ex', {}))
     out = {n: [] for n in names}
     hr = P['hips'].bone.matrix_local.to_quaternion()
     for f in range(m):
@@ -191,17 +228,23 @@ def tail(arm, frames, m, loop, wave, hang):
             back = q2 @ Vector((-1, 0, 0))
             flat = Vector((back.x, back.y, 0))
             up = (q2 @ Vector((0, 0, 1))).z                                             # 1 upright, 0 lying
-            yaw = math.radians(wave * (5 + 3.2 * i)) * math.sin(2 * math.pi * f / max(m - 1, 1) * (1 if m > 60 or not loop else 1) - .62 * i) if loop else math.radians(4) * math.sin(-.62 * i)
+            yaw = math.radians(wave * (5 + 3.2 * i)) * wide * math.sin(2 * math.pi * f / max(m - 1, 1) * lines - .55 * i) if loop else math.radians(4) * math.sin(-.62 * i)
             yaw *= .55
+            lift = 0.0
+            if hit is not None:                                                        # each link a little later than the one before it
+                kf = min(m - 1.0, max(0.0, f - .55 * i)); share = ((i + 1) / 8) ** .8 * math.sin(math.pi * min(1, (m - 1 - f) / max(1, (m - 1) * .25)) / 2)
+                yaw += math.radians(float(np.interp(kf, np.arange(m), hit[0]))) * share; lift = math.radians(float(np.interp(kf, np.arange(m), hit[1]))) * share
             if flat.length > .05:
                 flat.normalize()
                 flat = Quaternion((0, 0, 1), yaw) @ flat
-                w = flat * math.cos(EL[i]) + Vector((0, 0, math.sin(EL[i])))
+                w = flat * math.cos(EL[i] + lift) + Vector((0, 0, math.sin(EL[i] + lift)))
             else:
                 w = back
             own = R @ rest[i]
-            k_ = max(0.0, min(1.0, up * 1.6)) * (.45 if i == 0 else .8 if i == 1 else 1)
+            k_ = max(0.0, min(1.0, up * 1.6)) * ((.75 if low else .45) if i == 0 else (1 if low else .8) if i == 1 else 1)
             w = (own * (1 - k_) + w * k_).normalized()
+            if hit is not None and name.startswith('ko'):
+                w = Quaternion((0, 0, 1), math.radians(float(np.interp(max(0.0, f - .8 * i), np.arange(m), hit[0]))) * .22) @ w
             r = between(own, w, math.radians(17))
             d = (r @ own).normalized()
             # look ahead: descend only as steeply as the remaining links, bending by their limit, can level out above the floor
@@ -274,6 +317,10 @@ def claws(arm, name, s, f, m, fold):
         elif name == 'intro':
             t0 = (38 if s == 'L' else 45) + (3 - k) * 2
             u = 40 * float(1 - st(f, t0 - 6, t0) + .0) - 14 * float(st(f, t0 - 2, t0 + 3) * (1 - st(f, t0 + 6, t0 + 16)))
+        if name == 'idle' and s == 'R':                               # counting: they run in the time of the taps
+            w = float(st(f, 98, 108) * (1 - st(f, 186, 198))); u = u * (1 - w) + w * 30 * max(0, math.sin(2 * math.pi * (f / 10 - (3 - k) * .2))) ** 2
+        if name == 'idle' and s == 'L':                               # the long first claw points
+            w = float(st(f, 238, 250) * (1 - st(f, 296, 310))); u = u * (1 - w) + (-24 if k == 0 else 36) * w
         u += 30 * fold
         for j, a in ((1, .7), (2, 1.0), (3, .6)):
             b = arm.pose.bones[f'{n}_{j:02d}_{s}']
@@ -292,6 +339,7 @@ def add(C, name):
         return c
     m, ex = len(c['@hips']), C.anim[name].get('extras', {})
     H, fl, fa, jaw, wave = layer(name, m, ex)
+    NOW.update(n=name, ex=ex)
     P = arm.pose.bones
     own = [f'x_hood_{i:02d}_{s}' for i in (1, 2, 3) for s in 'LR'] + ['x_fang_L', 'x_fang_R', 'jaw'] + [f'{f}_{k:02d}_{s}' for f in FING for k in (1, 2, 3) for s in 'LR']
     if name in CLEAR:                                                 # shared pose against VIPER's longer forearms: swing the arm off the thigh

@@ -20,7 +20,7 @@ import styles                                                                   
 styles.STYLES['frost'].update(hip=(-.02, -.005, -.082), pel=(-13, 3, 0), chest=(-13, 6, 0), head=(-3, 3, 0),
                               hL=(.375, .385, -.345), hR=(.375, .385, -.345), eL=(-.45, 1, -.55), eR=(-.45, 1, -.55), tL=0., tR=0., bL=(0, 0), bR=(0, 0), gL=1., gR=1., uL=(2, 0), uR=(2, 0),
                               feet=dict(L=(.275, .222, -3), R=(-.165, -.232, -22)), heel=dict(L=0, R=0), beat=72, sway=.45, walk=(2, 7), tread=.8, bow=.16, lunge=.05,
-                              guard=dict(hip=(-.060, -.005, -.165), pel=(-12, 6, 0), chest=(-10, 11, 0), head=(-2, 13, 0), hL=(.470, .125, .085, 1), hR=(.470, .125, .085, 1), eL=(.45, .30, -1), eR=(.45, .30, -1),
+                              guard=dict(hip=(-.075, -.005, -.270), pel=(-12, 13, 0), chest=(-10, 20, 0), head=(-2, 9, 0), hL=(.400, .115, .235, 1), hR=(.400, .115, .235, 1), eL=(.55, .10, -1), eR=(.55, .10, -1),
                                          tL=(12,), tR=(12,), uL=(10, 8), uR=(10, 8)))
 import solver as S                                                                # noqa: E402
 
@@ -212,28 +212,68 @@ def base(c, n, b, amp=1.0, skip=()):
         c.k(f, **{a: v for a, v in k.items() if a not in skip})
 
 
+def compressor_stop(f, a=162, b=196):
+    """How hard the compressor shakes the cabinet: it runs, runs down, stands still, and comes back with a kick."""
+    if f < a: return 1.
+    if f < b: return max(0., 1 - (f - a) / 9)
+    return 1 + 2.2 * math.exp(-(f - b) / 7)
+
+
 def idle():
-    """The form: forearm up, three lines, reads them over, breathes on them, looks at you: noted. Back to duty."""
-    n = 144; b = STANCE; T = .8                                               # keys on a clock of 180, the set wants 144
-    c = S.Clip('idle', n, loop=True, cells=12, note='loop: writes from 34 to 78, reads to 93, breathes at 98, looks up at 112')
+    """On duty, eight seconds. He writes up what he sees and reads it over. The weight goes over to the other boot in one piece, like a
+    cupboard that is moved, and the ice cracks. Then the compressor cuts out: he waits, looks down at it, and strikes the door once with the flat fist.
+    It starts again with a kick that goes through all of him. Noted."""
+    n = 252; b = STANCE
+    c = S.Clip('idle', n, loop=True, cells=12, note='loop: writes from 26 to 62, looks up at 90, moves his weight at 104 and 146, the compressor stops at 162 and is struck at 194')
     for ch in c.ch:
         c.ch[ch] = []
     c.k(0, **b)
-    base(c, n, b)
-    c.k(8 * T, **{k: b[k] for k in ('hL', 'eL', 'tL', 'bL', 'uL', 'hR', 'eR', 'tR', 'bR', 'gR', 'uR')})
-    c.k(28 * T, **DESK); c.k(150 * T, **DESK)
-    c.k(170 * T, **{k: b[k] for k in ('hL', 'eL', 'tL', 'bL', 'uL', 'hR', 'eR', 'tR', 'bR', 'gR', 'uR')})
-    c.k(34 * T, **PEN); c.k(108 * T, **PEN); c.k(152 * T, **{k: b[k] for k in ('eR', 'tR', 'bR', 'uR')})
-    c.point = {'R': [(q * T, v) for q, v in ((0, 0), (20, 0), (32, 1), (128, 1), (146, 0), (180, 0))]}
-    L, f = lines(42, (6, 5, 4), dt=3.0)
-    L = [(36, -.050, .030, .030), *L, (104, .020, -.040, .055), (118, .030, -.050, .075)]
-    L += [(128, .034, -.020, .020), (131, .034, -.018, .001), (134, .034, -.020, .028)]                          # the full stop
-    y, p, r = b['head']                                                           # looks at the form, at you, at the form
-    for f, *v in ((0, 0, 0, 0), (14, 0, 0, 0), (28, 4, 25, 0), (98, 3, 27, 0), (104, 7, 26, 0), (116, 0, 27, 0), (122, 3, 33, 0), (127, 3, 31, 0), (134, 3, 26, 0), (141, 0, -1, 0), (150, 0, -1, 0), (155, 0, 6, 0), (160, 0, 0, 0), (178, 0, 0, 0)):
-        c.k(f * T, head=(y + v[0], p + v[1], r + v[2]))
+    # weight: -1 on the rear boot, +1 on the front one. It is moved, it does not drift
+    W = [(0, 0.), (16, 0.), (26, -.75), (94, -.75), (107, 1.), (143, 1.), (156, -.35), (190, -.35), (195, .25), (206, -.15), (228, 0.), (252, 0.)]
+    w = lambda f: float(smoothly(W, np.array([f]))[0, 0])
+    for f in range(0, n, 3):
+        q = compressor(f) * compressor_stop(f) if f else 0; v = w(f); br = math.sin(TAU * f / 63)
+        jolt = 2.6 * math.exp(-(f - 196) / 6) * math.cos((f - 196) * 1.1) if f >= 196 else 0
+        land = sum(math.exp(-(f - g) / 5) * math.sin((f - g) * .8) for g in (107, 156) if f >= g)
+        c.k(f, hip=add(b['hip'], (.082 * v + .002 * br, .046 * v, -.034 * abs(v) - .016 * land - .004 * br + .0012 * q)),
+            pel=add(b['pel'], (2.6 * v, .9 * br * .6, -2.6 * v)), chest=add(b['chest'], (2.2 * v + .5 * jolt, 1.1 * br + .25 * q + 1.4 * jolt - 2.6 * v + 1.6 * land, 4.2 * v - 1.4 * land)))
+    arm = ('hL', 'eL', 'tL', 'bL', 'uL', 'hR', 'eR', 'tR', 'bR', 'gR', 'uR')
+    c.k(6, **{k: b[k] for k in arm})
+    c.k(21, **DESK); c.k(92, **DESK)
+    c.k(108, **{k: b[k] for k in ('hL', 'eL', 'tL', 'bL', 'uL')})
+    c.k(26, **PEN); c.k(78, **PEN); c.k(104, **{k: b[k] for k in ('hR', 'eR', 'tR', 'bR', 'uR', 'gR')})
+    # the fist on the door: out, a beat, on it, and it rests there until the machine runs
+    c.k(176, **{k: b[k] for k in ('hR', 'eR', 'tR', 'bR', 'uR', 'gR')})
+    c.k(187, hR=cs(.50, .20, -.30), eR=(-.35, 1, -.3), tR=(64,), bR=(0, 0), gR=1., uR=(6, 5)); c.k(190, hR=cs(.51, .20, -.29), eR=(-.35, 1, -.3), uR=(6, 6))
+    c.k(194, hR=cs(.335, .10, -.335), eR=(-.35, 1, -.3), tR=(64,), uR=(7, 0), m='hit'); c.k(198, hR=cs(.365, .12, -.33), eR=(-.35, 1, -.3), uR=(6, 1)); c.k(207, hR=cs(.36, .13, -.335), eR=(-.35, 1, -.3), tR=(64,))
+    c.k(224, **{k: b[k] for k in ('hR', 'eR', 'tR', 'bR', 'uR', 'gR')})
+    c.point = {'R': [(0, 0), (14, 0), (24, 1), (90, 1), (102, 0), (252, 0)]}
+    L, f = lines(29, (6, 5), dt=2.6)
+    L = [(24, -.050, .030, .030), *L, (64, .020, -.040, .055), (76, .030, -.050, .070), (82, .034, -.020, .020), (84.5, .034, -.018, .001), (87, .034, -.020, .030)]          # the full stop
+    y, p, r = b['head']
+    for f, *v in ((0, 0, 0, 0), (12, 0, 0, 0), (22, 4, 25, 0), (62, 3, 27, 0), (67, 6, 27, 0), (74, 1, 30, 0), (80, 3, 26, 0), (87, 3, 24, 0), (93, 0, -2, 0), (106, 0, -1, -3), (112, 0, 1, 0), (120, 0, 0, 0), (124, 0, 9, 0), (129, 0, 0, 0),
+                  (166, 0, 0, 0), (172, -2, 5, 7), (180, 6, 24, 5), (190, 6, 25, 4), (194, 5, 30, 2), (199, 5, 23, 4), (207, 4, 22, 3), (214, 0, 0, 0), (221, 0, 10, 0), (227, 0, 0, 0), (250, 0, 0, 0)):
+        c.k(f, head=(y + v[0], p + v[1], r + v[2]))
     feet(c, n)
-    c.events += [(round(q * T), e, v) for q, e, v in ((42, 'scratch', .4), (60, 'scratch', .4), (80, 'scratch', .4), (122, 'breath', .7), (131, 'scratch', .6), (155, 'knock', .5))]
-    return write(c, [(q * T, *v) for q, *v in L])
+    c.events += [(30, 'scratch', .4), (46, 'scratch', .4), (74, 'breath', .7), (84, 'scratch', .6), (107, 'creak', .6), (156, 'creak', .5), (168, 'stall', .8), (194, 'knock', 1.0), (199, 'start', .9)]
+    return write(c, [(float(q), *v) for q, *v in L])
+
+
+def hurt():
+    """Under 35 %: the machine runs on two cylinders. He stands lower, trunk forward, and holds his door shut with the right hand; no writing any more. Three times in eight
+    seconds the compressor misses: he drops a hand's breadth in one piece, the head after him, a shiver, and he pushes himself up again."""
+    n = 252; b = STANCE; c = S.Clip('hurt_idle', n, loop=True, cells=12, note='idle with hurt_add on top')
+    for ch in c.ch:
+        c.ch[ch] = []
+    hold = dict(hR=cs(.36, .15, -.42), eR=(-.35, 1, -.3), tR=(52,), bR=b['bR'], gR=.75, uR=(6, -2), hL=add(b['hL'][:3], (-.05, .02, -.12)) + tuple(b['hL'][3:]), eL=b['eL'], tL=b['tL'], bL=b['bL'], uL=(3, -8))
+    c.k(0, **{**b, **hold})
+    miss = ((38, 1.), (121, .7), (196, 1.2))
+    for f in range(0, n, 3):
+        u = sum(a * math.exp(-max(0, f - g - 3) / 11) * min(1, max(0, f - g) / 3) for g, a in miss); sh = sum(a * math.sin((f - g) * 1.7) * math.exp(-(f - g - 3) / 9) for g, a in miss if f > g + 3); br = math.sin(TAU * f / 63); v = math.sin(TAU * f / n)
+        late = sum(a * math.exp(-max(0, f - g - 7) / 12) * min(1, max(0, f - g - 3) / 4) for g, a in miss)
+        c.k(f, hip=add(b['hip'], (.03 * v - .035 * u, .030 * v, -.075 - .065 * u - .004 * br)), pel=add(b['pel'], (0, 6 + 5 * u + .8 * br, -2 * v)), chest=add(b['chest'], (0, 13 + 9 * u + 1.2 * br + .9 * sh, 2 + 2.5 * v + 1.2 * sh)), head=add(b['head'], (0, 6 + 13 * late + sh, 3 + 3 * late)))
+    feet(c, n)
+    return c
 
 
 def intro():
@@ -353,52 +393,123 @@ def taunt():
     return c
 
 
+# ------------------------------------------------------------- being hit
+def tipped(c, f, deg, dx=0., dz=0., nod=(0, 0, 0), side=0., m='', bend=0.):
+    """The whole cabinet leaning back by deg about the edge of its heels (negative: forward about the toes); nothing in it gives. bend: at the hips only."""
+    a = math.radians(deg); b = STANCE; H = .90; back = max(0, a)
+    c.k(f, m, hip=(b['hip'][0] - H * math.sin(a) + dx, b['hip'][1], b['hip'][2] - H * (1 - math.cos(a)) + .09 * math.sin(back) + dz), pel=(b['pel'][0], b['pel'][1] - deg + bend, side), chest=(b['chest'][0], b['chest'][1] - deg + bend, side * 1.2),
+        head=(b['head'][0] + nod[0], b['head'][1] - deg + bend + nod[1], b['head'][2] + nod[2]))
+    for s in 'LR':                                                                # both soles come off the floor in front, together with the rest
+        A = FEET[s]; c.fk(s, f, A[0], A[1], SOLE + .19 * math.sin(back), A[2], -deg * .95 if deg > 0 else 0)
+
+
+def follow(c, a, b, every=2):
+    """Between the keys the boots grind over the floor with him."""
+    for s in 'LR':
+        ks = sorted(c.foot[s], key=lambda q: q[0]); T = [k[0] for k in ks]
+        rel = np.array([(k[1][0] - c.R(k[0]), *k[1][1:]) for k in ks]); have = set(T)
+        for f in range(a, b + 1, every):
+            if f not in have and T[0] < f < T[-1]:
+                v = [np.interp(f, T, rel[:, i]) for i in range(6)]; c.fk(s, f, *v)
+    c.info['skid'] = [('L', a, b), ('R', a, b)]
+
+
+ARM = lambda dx=0, dz=0, dy=0: dict(hL=add(STANCE['hL'][:3], (dx, dy, dz)) + ((1,) if len(STANCE['hL']) > 3 else ()), hR=add(STANCE['hR'][:3], (dx, dy, dz)) + ((1,) if len(STANCE['hR']) > 3 else ()))
+
+
+def hit_high():
+    """A fist against the visor. Only the head goes: it is knocked round in its socket. The cabinet rocks back on its heels in one piece, comes down
+    on its soles, and the head is turned back to the front with a click."""
+    c = K._react('hit_high', 'hit_by_jab', 11)
+    tipped(c, 0, 3, nod=(20, -12, 13)); c.k(0, **ARM(.02, .03))
+    c.k(2.5, head=(34, -26, 21)); tipped(c, 5, 8.5, nod=(31, -14, 18), side=2.); c.k(6, **ARM(.05, .10, .03), uL=(6, 6), uR=(6, 6))
+    tipped(c, 9, 7, nod=(30, -4, 17), side=2.); tipped(c, 13, 0, dz=-.055, nod=(27, 9, 13), bend=5, m='hit'); c.k(14.5, **ARM(-.01, -.07), uL=(-3, -3), uR=(-3, -3))
+    c.k(17, hip=add(STANCE['hip'], (.02, 0, -.020)), pel=add(STANCE['pel'], (0, 2, 0)), chest=add(STANCE['chest'], (0, 3, 0)), head=add(STANCE['head'], (26, 4, 11))); c.k(19, **ARM(.01, .02))
+    c.k(20, head=add(STANCE['head'], (25, 0, 10))); c.k(23, head=add(STANCE['head'], (-6, 2, -2)), m='hit'); c.k(25.5, head=add(STANCE['head'], (2, 0, 1)))          # put straight again
+    c.k(24, hip=STANCE['hip'], pel=STANCE['pel'], chest=STANCE['chest'], **ARM()); c.k(24, loose=1)
+    for s in 'LR':
+        c.place(s, 17, ref=c.n); c.hold(s, 30)
+    follow(c, 0, 13)
+    c.ring(1, 'head', (4, -4, 4), 9, .2).ring(13, 'chest', (0, 2.6, 0), 8, .22)
+    c.events += [(13, 'step_L', .7), (13, 'step_R', .7), (23, 'click', .5)]
+    return c
+
+
+def hit_mid():
+    """A blow on the door. He folds where a cupboard can fold: at the hips, in one piece, both forearms shut in front of the door, and is pushed back on flat
+    soles. Then he stands up again in one movement, as if nothing had been delivered."""
+    c = K._react('hit_mid', 'hit_by_low', 11)
+    b = STANCE; sh = dict(hL=cs(.36, .16, -.40), hR=cs(.40, .13, -.31), eL=(.1, .9, -1), eR=(.1, .9, -1))
+    q = lambda f, x, z, deg, nod=0, m='': c.k(f, m, hip=add(b['hip'], (x, 0, z)), pel=add(b['pel'], (0, deg * .85, 0)), chest=add(b['chest'], (0, deg, 0)), head=add(b['head'], (0, deg * .55 + nod, 0)))
+    q(0, -.05, -.030, 13, -6); c.k(0, **ARM(.05, .02)); q(4, -.17, -.085, 30, 6); c.k(4, **sh, uL=(10, -4), uR=(10, -4)); q(9, -.16, -.120, 33, 8); q(12, -.12, -.115, 31, -4); c.k(12, **sh)
+    q(19, .01, -.015, -3, -2); c.k(19, **ARM(.02, .03), eL=b['eL'], eR=b['eR'], uL=b['uL'], uR=b['uR']); q(22, 0, -.022, 4, 2); q(26, 0, 0, 0); c.k(24, loose=1)
+    for s in 'LR':
+        c.place(s, 16, ref=c.n); c.hold(s, 30)
+    follow(c, 0, 14)
+    c.ring(1, 'chest', (0, 3, 0), 9, .22).ring(19, 'chest', (0, 1.4, 0), 8, .24)
+    c.events += [(1, 'skid_L', .7), (1, 'skid_R', .7), (19, 'latch', .5)]
+    return c
+
+
+def hit_heavy():
+    """A boot in the door. 480 kg go over backwards onto the edge of the heels, in one piece, both arms fly up; there he stands for a moment, neither falling nor
+    not falling; then he tips forward again and comes down on both soles at once. The dewars arrive after him."""
+    c = K._react('hit_heavy', 'hit_by_boot', 19)
+    tipped(c, 0, 5, nod=(0, 16, 3)); c.k(0, **ARM(.10, .09), loose=.6)
+    tipped(c, 3.5, 12, nod=(3, 24, 5), side=-1.5); c.k(4, hL=cs(.52, .42, .02), hR=cs(.50, .44, .00), eL=(-.2, 1, -.5), eR=(-.2, 1, -.5), uL=(8, 10), uR=(8, 10), gL=.4, gR=.4)
+    tipped(c, 7.5, 17.5, nod=(5, 2, 7), side=-2.5); c.k(8, hL=cs(.30, .60, .14), hR=cs(.26, .62, .10), uL=(2, 14), uR=(2, 14))
+    tipped(c, 10.5, 18.6, nod=(4, 8, 4), side=-1.); c.k(11, hL=cs(.36, .58, .02), hR=cs(.20, .62, .18)); tipped(c, 13, 17.2, nod=(2, 12, 0), side=1.); c.k(13.5, hL=cs(.26, .60, .16), hR=cs(.36, .58, .02))          # the arms find the balance
+    tipped(c, 17.5, 0, dx=.03, dz=-.130, bend=19, nod=(0, -10, 0), m='hit'); c.k(18, hL=cs(.44, .34, -.40), hR=cs(.40, .36, -.42), eL=STANCE['eL'], eR=STANCE['eR'], uL=(2, -8), uR=(2, -8), gL=1, gR=1)
+    c.k(19.4, head=add(STANCE['head'], (0, 26, 0))); tipped(c, 20.5, 0, dx=.03, dz=-.105, bend=23, nod=(0, -3, 0))
+    c.k(24.5, hip=add(STANCE['hip'], (0, 0, .004)), pel=add(STANCE['pel'], (0, -2, 0)), chest=add(STANCE['chest'], (0, -3.5, 0)), head=add(STANCE['head'], (0, -2, 0)), **ARM(.01, .03), uL=STANCE['uL'], uR=STANCE['uR'])
+    c.k(27.5, hip=STANCE['hip'], pel=STANCE['pel'], chest=add(STANCE['chest'], (0, 1, 0)), head=STANCE['head'], **ARM()); c.k(27, loose=1)
+    for s in 'LR':
+        c.place(s, 24, ref=c.n); c.hold(s, 30)
+    follow(c, 0, 22)
+    c.ring(17.5, 'chest', (0, 4.0, 0), 8, .20)
+    c.events += [(1, 'skid_L', 1.0), (1, 'skid_R', 1.0), (17.5, 'step_L', 1.0), (17.5, 'step_R', 1.0), (19, 'plates', .8)]
+    return c
+
+
 def ko():
-    """The blow lands; he locks where he stands, frozen through. Nothing for a moment. Then the whole cupboard tips over
-    backwards in one piece, hits the floor with the dewars, rocks once on them and lies."""
-    n = 60; c = S.Clip('ko', n, start=False, end=False, cells=12, note='locks at 5, tips from 14, falls flat at 36, holds the last frame', cx=-.75, cz=.85)
+    """The blow lands; he locks where he stands, frozen through. For a moment nothing. Then the ice in the rear knee breaks, he drops a hand's breadth, and the
+    whole cupboard goes over backwards, still in the pose in which he stopped. It is the floor that breaks him: the dewars strike, the ice lets go of every joint at
+    once, the arms fall open, the head rolls over, a leg slides out. One restart runs through him and dies."""
+    n = 60; c = S.Clip('ko', n, start=False, end=False, cells=12, note='locks at 5, a knee gives at 13, falls as one piece, breaks loose on the floor, holds the last frame', cx=-.75, cz=.85, body=True)
     P = dict(pel=(-13, -2, 0), chest=(-13, -4, 0), head=(-3, -8, 0), hL=cs(.36, .40, -.25), hR=cs(.36, .40, -.25))
-    c.k(0, **STANCE); c.k(0, hip=(-.045, 0, -.080), **P, loose=0); c.k(3, chest=(-13, -9, 0), head=(-3, -20, 0), hip=(-.075, 0, -.070)); c.k(5, **P, hip=(-.075, 0, -.062)); c.k(60, **P, loose=0)
-    c.place('L', 0, heel=0); c.place('R', 0, heel=0); c.hold('L', 60); c.hold('R', 60)
+    c.k(0, **STANCE); c.k(0, hip=(-.045, 0, -.080), **P, loose=0); c.k(3, chest=(-13, -9, 0), head=(-3, -20, 0), hip=(-.075, 0, -.070)); c.k(5, **P, hip=(-.075, 0, -.062)); c.k(11, **P, hip=(-.075, 0, -.062))
+    c.k(14, hip=(-.115, -.025, -.150), pel=(-15, -5, -5), chest=(-15, -8, -6), head=(-3, -12, -4), hL=P['hL'], hR=P['hR'], m='hit'); c.k(17, hip=(-.150, -.03, -.155), pel=(-15, -8, -5), chest=(-15, -11, -6), head=(-3, -14, -4))
+    lie = dict(hip=(-.8, -.02, -.74), pel=(-14, -90, 0), chest=(-13, -84, 0), head=(-22, -62, 10), hL=cs(.10, .74, -.10), hR=cs(.22, .70, -.22), gL=.35, gR=.35)
+    c.k(30, **{**lie, 'hL': P['hL'], 'hR': P['hR'], 'gL': 1., 'gR': 1.}); c.k(36, **lie); c.k(46, **lie); c.k(48, **{**lie, 'hR': cs(.44, .44, .02), 'gR': 1.}); c.k(51, **lie); c.k(60, **{**lie, 'gL': .22, 'gR': .28}); c.k(60, loose=0)
+    c.place('L', 0, heel=0); c.place('R', 0, heel=0); c.hold('L', 60); c.hold('R', 11); c.hold('R', 14, heel=14); c.hold('R', 60, heel=14)
+    for s, q in (('L', (.40, .12, -.60, 10)), ('R', (.30, .17, -.64, 20))):          # what is left of him lies with nearly straight legs
+        c.k(27, **{'kf' + s: 0}); c.k(33, **{'kf' + s: 1}); c.legkey(s, 0, *q); c.legkey(s, 60, *q)
     c.ring(5, 'chest', (0, 1.2, 0), 9, .20)
-    s = S.solve(K.struck(c))
-    # from here on he is one rigid piece: everything turns about the edge of the rear heel, then about the dewars
-    r = S.RIG; s = dict(s); G, X = s['G'].copy(), s['X'].copy(); f0 = 13
-    G0, X0 = G[f0].copy(), X[f0].copy(); root = s['root']
-    hull = []
-    for b, q in S.HULL.items():
-        i = r.i[b]; hull.append(X0[i] + (q - r.h[i]) @ (G0[i] @ r.R[i].T).T)
-    H = np.concatenate(hull)
-    foot = np.concatenate([h for h, b in zip(hull, S.HULL) if b == 'foot_R']); heel = np.array([foot[:, 0].min() + .012, 0, 0.])
-    turn = lambda a: np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])              # negative: backwards
-    low = lambda a: ((H - heel) @ turn(a).T)[:, 2]
-    top = H[:, 2] > .85
-    flat = next(a for a in np.radians(np.arange(-20, -110, -.25)) if low(a)[top].min() <= .002)                       # the angle at which the dewars touch
-    # inverted pendulum with a slow start: 480 kg hardly notice at first
-    A = np.zeros(n + 1); t1 = 36
-    for f in range(f0, n + 1):
-        u = (f - f0) / (t1 - f0)
-        A[f] = flat * (math.sinh(3.1 * u) - 3.1 * u * .55) / (math.sinh(3.1) - 3.1 * .55) if u < 1 else flat
-    for f, d in ((t1 + 1, 2.0), (t1 + 2, 3.6), (t1 + 3, 4.5), (t1 + 4, 4.7), (t1 + 5, 4.2), (t1 + 6, 3.0), (t1 + 7, 1.2), (t1 + 9, .7), (t1 + 10, .5)):
-        A[f] = flat + math.radians(d)                                             # one rebound off the dewars
-    Q, hips, h, p = s['Q'].copy(), s['hips'].copy(), r.i['hips'], r.parent[r.i['hips']]
-    for f in range(f0, n + 1):
-        R = turn(A[f]); lift = max(0, -((H - heel) @ R.T)[:, 2].min())
-        Q[f] = Q[f0]; g = R @ G0[h]
-        Q[f, h] = S.m2q((r.rel[h].T @ s['G'][f, p].T @ g)[None])[0]
-        hips[f] = heel + R @ (X0[h] - heel) + [0, 0, lift] - root[f]
-    c.info['sim'] = (f0, n)
-    s = falls.finish(c, s, Q, hips)
-    c.events += [(5, 'freeze', 1.0), (t1, 'body', 1.0), (t1 + 8, 'arms', .4), (52, 'power_down', 1.0)]
+    s = S.solve(K.struck(c)); f0 = 16
+    stiff = {'': 2.6, 'thigh': 1.4, 'shin': 1.6, 'foot': .5}
+    sim = falls.simulate(s, f0, n, {f0: stiff, 26: stiff, 31: {'': 1.6, 'thigh': .5, 'shin': .4, 'foot': .2}, 34: {'': .10, 'upperarm': .02, 'forearm': .03, 'thigh': .30, 'shin': .22, 'foot': .10, 'neck': .05}, 40: {'': .02, 'thigh': .10, 'shin': .06}, 46.5: .012, 47.6: .12, 49: .02, 60: .006}, v0=(-.018, 0, -.004), spin=(0, -1.35, 0))
+    s = falls.on_floor(c, falls.replace(c, s, f0, n, sim, 2, 0), f0 + 4, n); z = s['X'][:, S.RIG.i['spine_03'], 2]
+    k = next((i for i in range(f0, n - 1) if z[i] < .50 and z[i + 1] - z[i] > -.02), 32); c.info['flat'] = k
+    c.events += [(5, 'freeze', 1.0), (13, 'crack', .8), (k, 'body', 1.0), (k + 4, 'arms', .6), (47, 'spark', .5), (54, 'power_down', 1.0)]
     return c, s
 
 
+_common = K._getup
+# off the floor: no roll over the hip. The trunk comes up square, in one piece, both fists push, then the boots stand under it and it is lifted straight up
+patch(K, '_getup', ("pel=(-14, -92, 8), chest=(-18, -74, 10), head=(-8, -44, 0)", "pel=(-13, -90, 3), chest=(-13, -84, 3), head=(-6, -52, 0)"),
+      ("pel=(-30, -56, 22), chest=(-46, -26, 18), head=(-12, -2, 4)", "pel=(-16, -50, 7), chest=(-17, -42, 6), head=(-6, -10, 0)"), ("hip=(.03, -.06, -.715), hL=(.48, .37, -.05)", "hip=(.01, -.03, -.705), hL=(.44, .37, -.16)"),
+      ("pel=(-42, -8, 24), chest=(-52, 18, 16), head=(-12, 10, 4)", "pel=(-20, -4, 9), chest=(-20, 6, 7), head=(-6, 8, 2)"), ("pel=(-42, 17, 8), chest=(-40, 45, 6), head=(-9, 10, 0)", "pel=(-16, 15, 3), chest=(-16, 26, 2), head=(-4, 8, 0)"),
+      ("pel=(-40, 10, 0), chest=(-35, 24, 1), head=(-7, 9, 0)", "pel=(-13, 8, 0), chest=(-13, 14, 0), head=(-3, 6, 0)"))
+_mine = K._getup; K._getup = lambda c, t0: (_common if c.name.startswith('thrown') else _mine)(c, t0)      # after a throw he still gets up as before
 patch(K, '_low', ('ref=5, lift=.02, heel=50, peel=48', 'ref=5, lift=.012, heel=42, peel=37'), ("c.hold('R', 1, heel=44)", "c.hold('R', 1, heel=36)"))                   # long square toes: lift them clear of the floor
 for f_ in (idle, intro, select, win_a, win_b, taunt):
     K.CLIPS[f_.__name__] = f_
 K.CLIPS['win_a_hold'] = lambda: hold('win_a_hold', WIN_A)
 K.CLIPS['win_b_hold'] = lambda: hold('win_b_hold', WIN_B)
 K.CLIPS['ko'] = ko
+K._hurt = hurt; K.PREVIEW.update(hurt_idle=hurt)      # as long as his idle: the layer runs on the same clock
+for f_ in (hit_high, hit_mid, hit_heavy):
+    K.CLIPS[f_.__name__] = f_
 
 
 def tread(fn, back):
@@ -410,9 +521,13 @@ def tread(fn, back):
         for f in range(0, n, 2):
             p = TAU * f / n; q = 2 * p
             c.k(f, hL=cs(.36 + .050 * d * math.cos(p - .8), .385, -.36 + .012 * math.cos(q - 1.8)), hR=cs(.36 - .050 * d * math.cos(p - .8), .385, -.36 + .012 * math.cos(q - 1.8)), head=(-3, 3 + .8 * math.cos(q - 1.7), 0))
-        c.ch['pel'] = [(f, (-13 + (v[0] + 30) * .45, 2 + (v[1] - 2) * .5, v[2] * .55), m) for f, v, m in c.ch['pel']]
-        c.ch['chest'] = [(f, (-13 + (v[0] + 33) * .16, 5 + (v[1] - 7) * .30, v[2] * .35), m) for f, v, m in c.ch['chest']]
-        c.ch['hip'] = [(f, (v[0], v[1] * .85, v[2] + .052), m) for f, v, m in c.ch['hip']]
+        # like a wardrobe that is walked over a floor: the whole cabinet tips onto the boot that stands, waits there, and is set down on the other one
+        down = {e[-1]: f for f, e, v in c.events if e.startswith('step_')}; mid = (down.get('L', 0) + n * .25) % n
+        side = lambda f: math.tanh(1.7 * math.cos(TAU * (f - mid) / n)) / math.tanh(1.7)                  # +1 on the left boot
+        roll = lambda f, a: -a * side(f); yaw = lambda f, a: a * math.sin(TAU * (f - mid) / n) * d
+        c.ch['pel'] = [(f, (-13 + (v[0] + 30) * .60, 2 + (v[1] - 2) * .5, v[2] * .55 + roll(f, 2.4)), m) for f, v, m in c.ch['pel']]
+        c.ch['chest'] = [(f, (-13 + (v[0] + 33) * .16 + yaw(f, 5.5), 5 + (v[1] - 7) * .30 + 2.0 * math.cos(2 * TAU * (f - mid) / n + .6), v[2] * .35 + roll(f, 4.4)), m) for f, v, m in c.ch['chest']]
+        c.ch['hip'] = [(f, (v[0], v[1] * .85 + .020 * side(f), v[2] + .052), m) for f, v, m in c.ch['hip']]
         for f, e, v in list(c.events):
             if e.startswith('step'):
                 c.ring(f + 1, 'chest', (0, .9, .3), 8, .24)

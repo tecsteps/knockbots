@@ -11,23 +11,33 @@ def thigh(r, S):
     U = lambda q: tz(L * q)
     r.add(body(t, 0, 1, .006), 'frame', b)
     for i in range(6):
-        r.add(plate(t, rect(U(.22 + .095 * i), U(.22 + .095 * i + .060), .19, .33, .004, .003), .006, -.001, .002), 'cast', b)
+        if Q.radial >= 1:
+            r.add(plate(t, rect(U(.22 + .095 * i), U(.22 + .095 * i + .060), .19, .33, .004, .003), .006, -.001, .002), 'cast', b)
     r.add(plate(t, rect(U(.20), U(.80), .40, .60, .008, .010), .007, .000, .002, recess=(.012, .003)), 'iron', b)
+    # the drive: a train of three brass wheels on the inner side of the beam, which the fight camera sees on the leading leg; outside a rod runs down to the knee
+    for i in range(6):
+        if Q.radial >= 1:
+            r.add(plate(t, rect(U(.22 + .095 * i), U(.22 + .095 * i + .060), -.335, -.185, .004, .003), .005, -.001, .002), 'cast', b)
+    for q, rr, n_, a_ in ((.375, .0255, 12, 0), (.505, .0330, 16, 11), (.640, .0275, 13, 4)):
+        r.add(gear(rr, n_), None, b, xf=t.frame(U(q), .255, .0030) @ M(rot=(0, 0, a_)))
+    p0, p1 = t.point(U(.640), -.215, .0190), t.point(U(.900), -.250, .0230)
+    r.add(pipe([p0, tuple((np.array(p0) + np.array(p1)) / 2), p1], .0050, 'chrome', 6), None, b)
+    r.add(pipe([tuple(np.array(p0) * .55 + np.array(p1) * .45), tuple(np.array(p0) * .25 + np.array(p1) * .75), tuple(np.array(p0) * .08 + np.array(p1) * .92)], .0085, 'dark', 6), None, b)
     # apron: three lames, the lower one flares over the knee; each stands under the next higher one
     Z = ((.36, .70, .080, .073, .003), (.63, .955, .082, .077, -.003))
     for i, (a, e, f, l, h) in enumerate(Z):
         k = .010 + .004 * i
         g, gz = column([(L * a, dict(front=f - .008, back=.066, left=.050, right=l - .006, nf=1.95, nb=2.2)), (L * (a + .09), dict(front=f - .001, back=.068, left=.054, right=l, nf=1.95, nb=2.2)), (L * (a * .35 + e * .65), dict(front=f - .002, back=.068, left=.054, right=l, nf=1.95, nb=2.2)), (L * e, dict(front=f + k, back=.070, left=.056, right=l + k, nf=1.95, nb=2.2))], F, pad=.006)
-        lo, hi_ = -.390 + .015 * i, .115
-        o = line([(0, lo + .03), (.0, -.20), (0, hi_ - .02)], [(0, hi_ - .02), (.5, hi_), (.97, hi_ + .010)], [(.97, hi_ + .010), (1, -.02), (1, -.22), (.97, lo)], [(.97, lo), (.5, lo), (0, lo + .03)], r=.010)
+        lo, hi_ = -.170 + .010 * i, .125                       # in front only, tied on: the outer side of the thigh is open and shows the drive
+        o = line([(0, lo + .02), (.0, -.03), (0, hi_ - .02)], [(0, hi_ - .02), (.5, hi_), (.97, hi_ + .010)], [(.97, hi_ + .010), (1, .02), (1, -.08), (.97, lo)], [(.97, lo), (.5, lo), (0, lo + .02)], r=.010)
         r.add(lame(g, o, lift=h, thickness=.0062), 'armor2', b)
         if i:
-            r.add(lacing(g, [(.18, v) for v in (-.300, -.165, -.030)], L=.040, h=.0212, drop=.0178), None, b)
+            r.add(lacing(g, [(.18, v) for v in (-.115, .0, .085)], L=.040, h=.0212, drop=.0178), None, b)
         r.lofts['h%d' % i] = g
     r.add(lame(t, line([(U(.15), -.150), (U(.13), 0), (U(.15), .150)], [(U(.15), .150), (U(.40), .130)], [(U(.40), .130), (U(.42), 0), (U(.40), -.150)], [(U(.40), -.150), (U(.15), -.150)], r=.010), lift=.003, thickness=.0060), 'armor2', b)          # root plate of the thigh, behind the skirt
     r.add(plate(t, rect(U(.16), U(.40), .66, .80, .008, .008), .007, .000, .002, recess=(.010, .0026)), 'iron', b)
     for q in (.52, .78):                                              # brackets between the beam and the apron
-        r.add(P.standoffs(t, [(U(q), -.25), (U(q), -.02)], .020, .012), None, b)
+        r.add(P.standoffs(t, [(U(q), -.11), (U(q), .03)], .020, .012), None, b)
     r.add(P.actuator(S, 'knee', .0125, .44), None)
     r.add(P.lug(S.acts['knee'][0], F @ Vector((-.025, 0, L * .36)), .014, .012), None, b)
     # knee: drum between two cheeks
@@ -35,6 +45,10 @@ def thigh(r, S):
     r.add(pivot(.046, .100, b, e), xf=G @ J)
     for q in (J, JM):
         r.add(bracket([(-.024, -.115, .008), (.024, -.115, .008), (.032, -.010, .012), (.022, .024, .012), (-.022, .024, .012), (-.032, -.010, .012)], .0095, .0026), 'steel', b, xf=G @ q @ M((0, 0, .044)))
+    # the wheel on the knee turns with the shin, the pinion stays on the thigh
+    for s in (1, -1):
+        r.add(gear(.0360, 16), None, e, xf=G @ look(Vector((0, s * .0580, 0)), (0, s, 0)))
+        r.add(gear(.0175, 8, .0066, 'steel', 0), None, b, xf=G @ look(Vector((-.012, s * .0582, -.0515)), (0, s, 0)) @ M(rot=(0, 0, 9)))
     # knee cap: one ridged plate, its lower edge stands off like a visor
     kc = 'kneecap_L'
     k, kz = column([(-.074, dict(front=.030, back=.02, left=.040, nf=1.7, x=.026)), (-.040, dict(front=.041, back=.02, left=.056, nf=1.7, x=.028)), (.005, dict(front=.046, back=.02, left=.061, nf=1.7, x=.029)), (.050, dict(front=.045, back=.02, left=.058, nf=1.7, x=.030)), (.088, dict(front=.040, back=.02, left=.046, nf=1.7, x=.036))], G)

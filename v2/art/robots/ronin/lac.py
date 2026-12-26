@@ -351,6 +351,31 @@ def pivot(r, w, a, b, bolts=6):
     return g
 
 
+def gear(r, teeth, w=.0070, mat='wheel', spokes=5):
+    """Clockwork wheel on the plane z = 0, axis +Z: teeth, raised rim, sunk web with holes, a steel shaft in the middle."""
+    hi = Q.radial >= 1
+    p = TAU / teeth
+    ts = [(-.27, .84), (-.17, 1.0), (.17, 1.0), (.27, .84)]
+    a = np.array([(i + t) * p for i in range(teeth) for t, _ in ts])
+    k = np.array([q for _ in range(teeth) for _, q in ts])
+    n = len(a)
+    rows = [(k * r, 0.), (k * r, w)] if not hi else [(k * r, 0.), (k * r, w - .0008), (k * r - .0007, w)]
+    rows += [(np.full(n, r * .70), w)] if hi else []
+    V = np.concatenate([np.c_[q * np.cos(a), q * np.sin(a), np.full(n, z)] for q, z in rows])
+    m = n * (len(rows) - 1)
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(rows) - 1) for j in range(n)] + ([] if hi else [tuple(range(m, m + n))])
+    g = Group([(Geo(V, F), mat, None)])
+    if hi:                                                                        # the sunk web apart, with fewer corners than the teeth
+        g.add(lathe([(0, w + .0006), (r * .31, w + .0006), (r * .34, w - .0022), (r * .705, w - .0022), (r * .705, w)][::-1], 24), mat)
+        for i in range(spokes):
+            t = TAU * (i + .5) / spokes
+            g.add(lathe([(0, .0002), (r * .125, .0002), (r * .135, -.001)], 12), 'black', xf=M((r * .505 * math.cos(t), r * .505 * math.sin(t), w - .0021)))
+    s = max(.0045, r * .20)
+    if hi:                                                                        # reaches the game as a normal
+        g.add(lathe([(0, w - .001), (s, w - .001), (s, w + .0030, .0006), (0, w + .0030)], 14 if hi else 8), 'steel')
+    return g
+
+
 def studs(S, uvs, d=.0085, h=.0088, mat='gold'):
     """Domed gilt rivets. Bake source only."""
     g = Group()
@@ -383,12 +408,14 @@ def band(rx, ry, z0, z1, t, frame=None, x=0.0, k=56, f=.0012):
 
 
 # -------------------------------------------------------------------- lacquer
-def urushi(color, rough=.17, wear=.30, rim=1.0, grime=.4, dust=.35, cuts=(), mud=0.0, hits=.5, gold=(.62, .40, .155), breaks=(), rub=1.0, foil=0.0):
+def urushi(color, rough=.17, wear=.30, rim=1.0, grime=.4, dust=.35, cuts=(), mud=0.0, hits=.5, gold=(.62, .40, .155), breaks=(), rub=1.0, foil=0.0, worn=(), grease=()):
     """Lacquer in layers: colour coat, black coat, iron. rim: 1 = gold rim along every edge.
     cuts: clean sword cuts [(point, point, half width)], seen from the front (x > 0) or the back.
     breaks: [(point, radius)] corners that splinter down to the iron late in a fight. rub: how dull edges and sliding faces are.
+    worn: [(point, radius, how much)] where something rubs or strikes again and again: there the coat is through to the black and the iron.
+    grease: [(point, radius)] what the joint above throws out: dark, wet, running down.
     foil: the red is laid over metal foil, so that it throws red light back, not white: it stays red with a magenta sign behind it."""
-    return dict(kind='ronin_lacquer', color=color, rough=rough, wear=wear, rim=rim, grime=grime, dust=dust, cuts=cuts, mud=mud, hits=hits, gold=gold, breaks=breaks, rub=rub, foil=foil)
+    return dict(kind='ronin_lacquer', color=color, rough=rough, wear=wear, rim=rim, grime=grime, dust=dust, cuts=cuts, mud=mud, hits=hits, gold=gold, breaks=breaks, rub=rub, foil=foil, worn=worn, grease=grease)
 
 
 def _urushi(n, s):
@@ -407,6 +434,11 @@ def _urushi(n, s):
     near = n.sat(n.math('MAXIMUM', n.math('POWER', n.sat(raw), 1.6), n.mul(edge, n.inv(lip))))
     order = n.add(n.mul(near, n.lerp(hit, .22, .86)), n.add(n.mul(n.math('SUBTRACT', mid, .5), .74), n.mul(n.math('SUBTRACT', small, .5), .30)))
     order = n.add(order, n.mul(_shards(n, warp, 70.0, n.mul(n.mul(hit, n.lerp(near, .15, 1.0)), .34 * s['hits'] * 2), 1, .14, .56), .52))
+    def spot(p, rad, src):
+        d = n.node('VectorMath', operation='DISTANCE'); n.put(d.inputs[0], src); n.put(d.inputs[1], p)
+        return n.step(n.math('DIVIDE', d.outputs['Value'], rad), 1.0, .25)
+    for p, rad, much in s['worn']:
+        order = n.add(order, n.mul(n.mul(spot(p, rad, warp), n.lerp(near, .92, 1.8)), n.mul(much, n.add(.55, n.mul(mid, .8)))))      # from the rim inwards, hardly in the middle of a plate
     wear = n.sat(order)
     t = .90 - .50 * s['wear']
     chip = n.step(order, t, t + .012)                                         # down to the iron
@@ -424,7 +456,7 @@ def _urushi(n, s):
     dirt = n.sat(n.mul(n.mul(cavity, n.step(mid, .32, .64)), s['grime']))
     dirt = n.math('MAXIMUM', dirt, n.mul(groove, .95))
     col = s['color']
-    c = n.mix(n.step(broad, .30, .72), tuple(x * .72 for x in col), col)       # coat pools: deeper and lighter fields, hand wide
+    c = n.mix(n.step(broad, .30, .72), tuple(x * .56 for x in col), col)       # coat pools: deeper and lighter fields, hand wide
     c = n.mix(n.mul(hair, .22), c, tuple(min(1, x * 1.5 + .03) for x in col))
     c = n.mix(n.mul(scr, .6), c, tuple(min(1, x * 1.3 + .05) for x in col))
     g = s['gold']
@@ -434,6 +466,12 @@ def _urushi(n, s):
     c = n.mix(black, c, (.014, .012, .012))
     c = n.mix(chip, c, n.mix(n.step(small, .35, .7), (.20, .19, .18), (.40, .385, .36)))
     c = n.mix(n.mul(dirt, .88), c, (.018, .014, .012))
+    oil = None
+    for p, rad in s['grease']:
+        q = n.mul(spot(p, rad, warp), n.step(n.add(n.noise(n.stretch(pos, (0, 0, 0), (95, 95, 13)), 1.0, 3, .6), n.mul(n.math('SUBTRACT', mid, .5), .25)), .44, .56))
+        oil = q if oil is None else n.math('MAXIMUM', oil, q)
+    if oil is not None:
+        c = n.mix(n.mul(oil, .86), c, (.013, .0095, .007))
     level = n.add(Z, n.mul(n.math('SUBTRACT', broad, .5), .10))
     drops = n.step(_cells(n, pos, 120.0, 3)[2], .20, .13)                          # dried splashes of wet ground, dense at the foot, none above the knee
     du = n.math('MAXIMUM', n.mul(n.step(level, .20, .03), .45), n.mul(n.mul(drops, n.step(n.noise(pos, 60.0, 1), .50, .56)), n.step(level, .46, .10)))
@@ -454,10 +492,14 @@ def _urushi(n, s):
     r = n.lerp(gold, r, n.add(.27, n.mul(small, .16)))
     r = n.lerp(black, r, .40)
     r = n.lerp(chip, r, n.add(.30, n.mul(small, .22)))
+    if oil is not None:
+        r = n.lerp(oil, r, .20)
     r = n.sat(n.lerp(n.math('MAXIMUM', dirt, n.mul(du, .45)), r, .70))
     m = n.math('MAXIMUM', n.mul(gold, n.mul(n.inv(black), .95)), chip)
     m = n.math('MAXIMUM', m, n.mul(n.mul(whole, n.inv(gold)), s['foil']))
     m = n.sat(n.mul(m, n.inv(n.math('MAXIMUM', dirt, du))))
+    if oil is not None:
+        m = n.mul(m, n.inv(n.mul(oil, .9)))
     h = n.add(n.mul(n.inv(chip), .15), n.mul(n.inv(n.math('MAXIMUM', chip, black)), .12))
     if s['cuts']:
         h = n.add(h, n.mul(n.inv(deep), .5))
@@ -533,15 +575,25 @@ RED, INK, GOLD, BONE = (.235, .0085, .0085), (.020, .019, .021), (.66, .43, .17)
 CUTS = [((1, .112, 1.548), (1, -.060, 1.318), .0017), ((1, .150, 1.500), (1, .020, 1.330), .0011), ((-1, -.13, 1.50), (-1, -.05, 1.36), .0013),
         ((1, .160, .470), (1, .085, .300), .0014), ((1, -.150, .395), (1, -.105, .250), .0011), ((1, -.090, .800), (1, .020, .930), .0012)]
 BREAKS = [((.112, .238, .845), .050), ((-.098, .470, 1.385), .044), ((.155, -.064, .848), .036)]      # skirt left in front, last shoulder lame behind, front panel
+# Wear with a cause, rest space of the left side (the right limbs carry the same picture)
+WORN = [((.082, .108, .488), .058, .66), ((.090, .118, .440), .050, .60), ((.170, .130, .040), .080, .60),      # he kneels: caps, ridge of the greave, toes
+        ((.045, .455, 1.245), .050, .52), ((.045, .565, 1.062), .042, .52),      # forearm: elbow edge, cuff at the pin of the blade, where he lays it on the knee
+        ((.110, .125, 1.420), .055, .52), ((.110, -.125, 1.420), .055, .52), ((.120, .100, 1.300), .045, .45),    # chest: the arms swing past it
+        ((.060, .215, .860), .055, .50), ((.140, .040, .890), .060, .45),                                            # skirt: the hand on the rail, the knees
+        ((.210, -.130, 1.870), .080, .62), ((.030, .265, 1.870), .060, .50)]                                         # brim: where two fingers pull it down
+GREASE = [((.055, .165, .470), .070), ((.045, .435, 1.255), .055), ((.030, .300, 1.400), .070)]                    # under knee, elbow and shoulder
 PALETTE.clear()
 PALETTE.update(
-    armor=urushi(RED, .19, foil=.60, wear=.46, cuts=CUTS),
-    armor_leg=urushi(RED, .22, foil=.75, wear=.50, dust=.8, grime=.5, cuts=CUTS),
-    armor_out=urushi(RED, .42, foil=.75, wear=.48, dust=.6, grime=.45, cuts=CUTS, breaks=BREAKS, rub=.8),      # outer faces that lie flat in the light from behind: hat, skirt, foot straps, shoulder lames
-    armor2=urushi(INK, .22, wear=.46, cuts=CUTS),
+    armor=urushi(RED, .19, foil=.60, wear=.68, hits=.9, cuts=CUTS, worn=WORN, grease=GREASE),
+    armor_leg=urushi(RED, .22, foil=.75, wear=.70, hits=.95, dust=.8, grime=.5, cuts=CUTS, worn=WORN, grease=GREASE),
+    armor_out=urushi(RED, .42, foil=.75, wear=.68, hits=.9, dust=.6, grime=.45, cuts=CUTS, worn=WORN, breaks=BREAKS, rub=.8),      # outer faces that lie flat in the light from behind: hat, skirt, foot straps, shoulder lames
+    armor2=urushi(INK, .22, wear=.68, hits=.9, cuts=CUTS, worn=WORN),
+    menpo=urushi(RED, .24, foil=.70, wear=.68, hits=.9, grime=.5),
     ink=urushi((.030, .028, .031), .26, wear=.34, rim=0.0),
     mask=metal2((.265, .250, .235), .40, edge=.6, grime=.5, cast=.35, var=.7),
     gold=metal2(GOLD, .24, edge=.2, grime=.45, var=.4),
+    brass=metal2((.56, .37, .145), .33, edge=.55, grime=.75, var=.8),
+    wheel=metal2((.250, .165, .075), .40, edge=.50, grime=1.0, var=.9),      # old brass in oil: it belongs under the strips, not on show
     frame=metal2((.215, .213, .218), .36, edge=.55, grime=.45, cast=.4, var=.7),
     iron=metal2((.115, .112, .115), .38, edge=.70, grime=.4, cast=.5, var=.8),
     cast=metal2((.34, .33, .32), .44, cast=.8, edge=.40, grime=.6, var=.7),

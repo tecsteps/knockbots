@@ -40,6 +40,12 @@ def brass():     # steam cylinder, belly plate, hinges of a stove
     r.takes('stop', 3, lambda i: mix(door(i, -7 + i, 0, .16), (low(i, 1, -5, .12), 0), (jet(i + 1, .14, -12), .03), dur=.26))
     r.takes('lid', 3, lambda i: mix(door(i + 1, -3 + i, 0), (door(i, 0, -9, .1), .07), dur=.26))
     r.takes('scuff', 2, lambda i: scuff('scrape/disk_on_concrete_0' + '12'[i], .4, .36, -8, 120, 2200))
+    # own: the glass of his gauge when he raps it or a blow makes the needle jump: a dull tap on thick glass, the brass ring round it, the needle that ticks back
+    tap = lambda i, p=0: mix(decay(hit('glass/clink_01', 0, .3, pitch=-9 + p, hpf=350, lpf=6000), .09), (decay(hit('impact/pot_dull_01', pitch=5 + p, lpf=3500), .12) * g(-6), 0), (low(i, 5, -8, .08), 0))
+    r.takes('own', 3, lambda i: mix(tap(i, (0, 1.5, -1)[i]), (click(i, 1, -13, .03), .055), (click(i + 2, 3, -16, .03), .10), (click(i + 3, 2, -20, .03), .16), dur=.24))
+    # laugh: a good blow warms him. Four puffs through the empty barrel, each one lower and later than the one before: ha, ha-ha, ha
+    ha = lambda i, p, db: bell(bell(mix(decay(hit(f'impact/barrel_drum_0{1 + i % 6}', pitch=p, lpf=2600), .13), (stroke(i, p - 3, -2, .13), .004), (decay(hit('impact/barrel_boom_01', pitch=p + 5, lpf=900), .15) * g(-5), .003)), 640 * st(p + 5), 7, 3), 1120 * st(p + 5), 5, 3) * g(db)
+    r.takes('laugh', 3, lambda i: mix(*[(ha(i + j, (0, -1.5, -2.5, -5)[j] - (0, 1.5, -1)[i], (-1, 0, -2.5, -5)[j]), ((0, .15, .28, .44), (0, .13, .30, .47), (0, .16, .29, .43))[i][j]) for j in range(4)], dur=.72))
 
 def viper():     # small valves and joint after joint
     r = Robot('viper', SKIN['viper'])
@@ -49,16 +55,20 @@ def viper():     # small valves and joint after joint
     sss = lambda i, d, db=0: env(rec('steam/hiss_02', .5 + 1.1 * i, .5 + 1.1 * i + d * st(-7), pitch=-7, hpf=1100, lpf=5200, fin=0, fout=0), (0, -14), (.05, 0), (d * .5, -5), (d, -36)) * g(db)      # the valves of a snake
     r.takes('go', 4, lambda i: mix(sss(i, .40, 4), *[(click(i + j, -9 + j, -6 - j, .035), .03 + .032 * j) for j in range(6)], dur=.46))
     r.takes('stop', 3, lambda i: mix(click(i, -4, 0, .05), (click(i + 2, -1, -6, .04), .03), dur=.1))
-    r.takes('lid', 3, lambda i: mix(run(lambda j: click(i + j, -7 + j, 0, .035), 5, (.014, .03), i, 5), (valve(i, .14, -8), .01), dur=.2))
-    r.takes('own', 3, lambda i: mix((claw(i, -4), 0), (claw(i + 2, -6, -3), .035), (claw(i + 3, -3, -5), .065), (sss(i, .42), .05), dur=.5))
+    rib = lambda j, p=0: decay(hit('impact/sheet_hit_0' + '246135'[j % 6], 0, .2, pitch=5 + p, hpf=450, lpf=7500), .03)
+    r.takes('lid', 3, lambda i: mix(run(lambda j: mix(rib(i + j, j), (click(i + j, -7 + j, -5, .035), .002)), 6, (.011, .024), i, 3), (decay(hit('impact/gate_close_0' + '121'[i], 0, .2, pitch=5, hpf=200, lpf=3500), .05) * g(-5), .10), (valve(i, .14, -12), .09), dur=.24))      # rib after rib, then the frame of the hood arrives
+    # The tail lies on the floor and draws its line: the steel tip on stone, soft in and soft out, and the links above it that close one after the other
+    line = lambda i, d, db=0: env(rec(['scrape/on_stone_06', 'scrape/on_stone_01', 'scrape/on_stone_06'][i], [.15, 0, .38][i], [.15, 0, .38][i] + d * st(-5), pitch=-5, hpf=700, lpf=6000, fin=0, fout=0), (0, -30), (d * .35, 0), (d * .6, -3), (d, -36)) * g(db)
+    r.takes('own', 3, lambda i: mix((line(i, .42, -3), 0), *[(click(i + j, -8 + j, -7 - 1.5 * j, .03), .02 + .046 * j) for j in range(5)], (claw(i, -6, -9), .30), dur=.46))
     r.takes('scuff', 2, lambda i: scuff('scrape/on_stone_0' + '35'[i], .0, .2, -3, 900, 6500))
 
-def halo():      # a steering nozzle, thin shells, glass
+def halo():      # a steering nozzle, thin shells, glass; six glazed feathers that lie down one after the other, front to back, the third a little late and too high
     r = Robot('halo', SKIN['halo']); burn = lambda a, d, p=3: rec('jet/liftoff_flyby_01', a, a + d * st(p), pitch=p, hpf=600, lpf=8000, fin=0, fout=0)
     glass = lambda i, p=-3, db=0, t=.09: decay(hit('glass/bottles_rattle_0' + '1345'[i % 4], 0, .3, pitch=p, hpf=500, lpf=9000), t) * g(db); shell = lambda i, p=-6, db=0: decay(hit('debris/pots_0' + '15324'[i % 5], pitch=p), .05) * g(db)
     r.takes('go', 4, lambda i: mix(env(burn(4.5 + i, .36), (0, -26), (.05, 0), (.14, -5), (.36, -36)), (glass(i, 1 - i, -9), .02), dur=.38))
-    r.takes('stop', 3, lambda i: mix(shell(i, -4 + i, 0), (glass(i, 3, -7, .12), .004), dur=.16))
-    r.takes('own', 3, lambda i: mix(run(lambda j: mix(shell(i + j, 2 - j, 0), glass(i + j, 5 - j, -5, .06)), 6, (.024, .042), 20 + i, 6), (env(burn(6 + i, .3, 5), (0, -30), (.1, -8), (.3, -36)), 0)))
+    r.takes('stop', 3, lambda i: mix(shell(i, -4 + i, 0), (glass(i, 3, -4, .12), .004), dur=.16))
+    tile = lambda i, p, db=0: decay(hit('glass/clink_01', 0, .3, pitch=p, hpf=900, lpf=11000), .07) * g(db)
+    r.takes('own', 3, lambda i: mix(*[(mix(shell(i + j, 3 - j, -2), tile(i + j, 6 - 1.6 * j + (5 if j == 2 else 0), -4), glass(i + j, 5 - j, -8, .05)) * g(-.8 * j), .034 * j + (.045 if j == 2 else 0) + .003 * ((i * 5 + j * 3) % 4)) for j in range(6)], (env(burn(6 + i, .3, 5), (0, -30), (.1, -8), (.3, -36)), 0)))
     r.takes('scuff', 2, lambda i: scuff('scrape/on_stone_0' + '24'[i], .0, .2, 1, 1500, 9000))
 
 def titan():     # rust that lets go, a winch, oil under pressure
@@ -75,11 +85,14 @@ def titan():     # rust that lets go, a winch, oil under pressure
 def echo():      # coil, damper, rubber
     r = Robot('echo', SKIN['echo']); snap = lambda i, p=-11, db=0, t=.25: decay(hit('spring/scissor_spring_0' + str(1 + i % 5), 0, .5, pitch=p, lpf=5500), t) * g(db)
     twang = lambda i, p=-8, db=0, t=.3: decay(hit('spring/release_01', .6, .95, pitch=p + i % 3), t) * g(db); rubber = lambda i, d, p, db=0: env(rec('stress/ship_hinge_01', .3 + .06 * i, .3 + .06 * i + d * st(p), pitch=p, hpf=300, lpf=4000), (0, -12), (d * .4, 0), (d, -34)) * g(db)
-    r.takes('go', 4, lambda i: mix(*[(snap(i + j, -14 + 3 * j, -6 + 2 * j, .07), .036 * j) for j in range(4)], (rubber(i % 3, .16, -3 + i, -10), .02), (twang(i, -5, 4, .34), .10), dur=.5))
-    r.takes('stop', 3, lambda i: mix(snap(i, -7, 0, .1), (twang(i, -2, -5, .16), .01), (snap(i + 1, -4, -10, .08), .1), dur=.24))
+    # going: rubber bushes give, one spring leans in; stopping: the spring swings out. No row of clicks: that was heard as loose sheet metal.
+    r.takes('go', 4, lambda i: mix((rubber(i % 3, .26, -5 + i, 0), 0), (decay(lp(twang(i, -9, 0, .3), 2600), .3), .05), (snap(i, -15, -10, .06), .02), dur=.5))
+    r.takes('stop', 3, lambda i: mix((decay(lp(twang(i, -6, 0, .22), 3000), .22), 0), (snap(i, -10, -7, .07), .0), (decay(lp(twang(i, -2, -9, .14), 3000), .14), .09), dur=.24))
     r.takes('lid', 3, lambda i: mix(click(i, -1, 0, .04), (snap(i, 2, -9, .05), .01), dur=.09))
-    r.takes('own', 3, lambda i: mix(twang(i, -2 + 2 * i, 0, .3), (snap(i, -6, -5, .14), .03), (snap(i + 2, -2, -9, .12), .13), dur=.4))
-    r.takes('scuff', 2, lambda i: scuff('stress/ship_hinge_01', .32 + .1 * i, .16, -1 + i, 400, 5000))
+    # her ears: two long blades on a spring each. They swish, stop against the damper and shiver.
+    ear = lambda i, d, p, db: env(rec('sweep/stick_0' + '312'[i % 3], .02, .02 + d * st(p), pitch=p, hpf=260, lpf=4200, fin=.01, fout=.03), (0, -14), (d * .45, 0), (d, -26)) * g(db)
+    r.takes('own', 3, lambda i: mix((ear(i, .2, 4 + i, 0), 0), (snap(i, -3, -1, .08), .12), *[(twang(i + j, 3 + 2 * j, -3 - 5 * j, .13), .125 + .062 * j) for j in range(4)], dur=.42))
+    r.takes('scuff', 2, lambda i: mix(scuff('stress/ship_hinge_01', .32 + .1 * i, .16, -1 + i, 400, 5000), (env(rec('stress/braking_metal_01', 1.5 + i, 1.72 + i, pitch=5 + 2 * i, hpf=600, lpf=4500), (0, -20), (.03, -3), (.1, -8), (.15, -34)) * g(-5), .02)))
 
 def ronin():     # strips on cord, leather, a sword held in its sheath
     r = Robot('ronin', SKIN['ronin']); strip = lambda i, p=3, db=0: decay(hit('mechanism/lock_0' + '597'[i % 3], 0, .2, pitch=p + 2 * (i % 2), hpf=250, lpf=3200), .035) * g(db)
@@ -115,7 +128,7 @@ def onyx():      # bellows, chain, claws
     r.takes('go', 4, lambda i: mix(whoomp(i, -4 + i % 3, 5), (run(lambda j: link(i + j, -6 + j % 4, 0), 7, (.025, .055), 80 + i, 5) * g(1), .02), (embers(i, .34, -16), .06), dur=.46))
     r.takes('stop', 3, lambda i: mix(link(i, -8, 0), (claw(i, -8, -3), .02), (claw(i + 1, -10, -8), .06), dur=.2))
     r.takes('lid', 3, lambda i: mix(decay(hit('mechanism/shutter_06', 0, .24, pitch=-7 - i, lpf=5000), .12), (embers(i, .22, -6), .02), dur=.26))
-    r.takes('own', 3, lambda i: mix(run(lambda j: link(i + j, -5 + 2 * (j % 3), 0), 5, (.04, .08), 90 + i, 8), (whoomp(i, -6, -3, .3), .02)))
+    r.takes('own', 3, lambda i: mix(run(lambda j: link(i + j, -7 + 2 * (j % 3), 3), 6, (.035, .075), 90 + i, 7), (claw(i, -12, -2), .03), (whoomp(i, -4, -9, .3), .02)))
     r.takes('scuff', 2, lambda i: mix(*[(scuff('scrape/on_stone_0' + '1243'[(i + j) % 4], .0, .24, -7 - j, 500, 5000), .02 * j) for j in range(3)]))
 
 ALL = dict(volt=volt, brass=brass, viper=viper, halo=halo, titan=titan, echo=echo, ronin=ronin, frost=frost, anubis=anubis, onyx=onyx)

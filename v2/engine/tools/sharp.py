@@ -25,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT, CACHE, ART = f'{ROOT}/assets/fighters', f'{ROOT}/build/sharp', f'{ROOT}/../art/robots'
 ROBOTS = ['volt', 'ronin', 'halo', 'titan', 'viper', 'echo', 'frost', 'anubis', 'brass', 'onyx']
 QUALITY = 60                                            # as Volt
+OWN = dict(halo=48)                                     # her feathers and inlays are all edges: the same picture in a smaller file
 CUT = 'cno'                                             # the kinds that come in two stages: colour, normal, occlusion/roughness/metal
 FULL = 2040
 
@@ -108,7 +109,7 @@ def full(robot):
             if f[len(robot) + 1] not in CUT or max(size(b)) == FULL:
                 open(f'{work}/{f}', 'wb').write(b)
     pictures(robot, work)
-    subprocess.run([f'{ROOT}/build/kbcook', 'model', f'{work}/{robot}.glb', f'{work}/{robot}.kbm', '--mode', 'xuastc6', '--quality', str(QUALITY)], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([f'{ROOT}/build/kbcook', 'model', f'{work}/{robot}.glb', f'{work}/{robot}.kbm', '--mode', 'xuastc6', '--quality', str(OWN.get(robot, QUALITY))], check=True, stdout=subprocess.DEVNULL)
     now = names(open(f'{work}/{robot}.kbm', 'rb').read(), robot)
     for f in os.listdir(work):                          # what no picture needs any more
         if f.endswith('.ktx2') and f not in now:

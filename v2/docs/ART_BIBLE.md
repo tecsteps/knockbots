@@ -73,7 +73,7 @@ Height is to the top of the head, without crests. Gameplay treats every robot th
 | VOLT | 1.96 | 0.54 | 0.90 | 0.24 | 1.55 | 420 kg | high boxing guard, chin down |
 | RONIN | 1.98 | 0.48 | 0.98 | 0.23 | 1.10 | 310 kg | deep side stance, one hand at the hip |
 | HALO | 2.06 | 0.42 | 1.06 | 0.22 | 1.00 | 180 kg | upright, on the balls of the feet |
-| TITAN | 1.94 | 0.68 | 0.80 | 0.22 | 1.70 | 900 kg | wide, forward, arms hang to the knee |
+| TITAN | 2.06 | 0.68 | 0.80 | 0.22 | 1.70 | 900 kg | wide, forward, arms hang to the knee |
 | VIPER | 1.90 | 0.42 | 0.96 | 0.23 | 1.10 | 210 kg | low, twisted, head forward |
 | ECHO | 1.92 | 0.42 | 1.04 | 0.22 | 1.05 | 190 kg | light bounce, hands low |
 | FROST | 1.98 | 0.54 | 0.92 | 0.23 | 1.25 | 480 kg | square, planted |

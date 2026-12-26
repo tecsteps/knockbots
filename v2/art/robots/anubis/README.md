@@ -65,7 +65,9 @@ Triangle budget: `FINE` in `temple.py` (rounder curves on what the camera sees c
 - **Walk:** a procession. Hips, chest and palm stay at one height, only the legs walk.
 - **Block:** both gold forearms close in front of the face like a gate, the eyes stay free above the hands, the shoulder plates lift.
 - **Gravity Well:** both palms. They open at chest height by frame 9 and close at 16.
-- **Cape and loin panel** are plates on a chain (`layer.py`), with a limit for every clip while he stands. When he falls or bows the limits go and they drape.
+- **Eye:** a ball with a lit iris (`x_eye_L/R`) and two gold lids (`x_shutter_01/02_L/R`). No clip moves them: `engine/src/app/own.h` (`watch`) turns the ball to where he looks and brings the lids down: half closed at rest, a slow blink every 3.4 to 6.6 seconds, narrow in a blow, wide for a moment after a hit, shut when beaten. `make.py` keeps the triangles of the lids that the brow hides in the rest pose.
+- **Being hit:** he takes it upright, the head goes first, and he comes back slowly; he never folds. When he is tripped he gets up straight.
+- **Cape and loin panel** are plates on a chain, the cape as nine rows of overlapping feathers (`layer.py`), with a limit for every clip while he stands. When he falls or bows the limits go and they drape.
 - **Entrance:** two steps out of the dark, the collar opens, he waits, waits a little more. **Win A:** the palm sinks all the way down. **Win B:** looks away, the collar opens leaf by leaf, looks back, palm up: silence. **Select:** weighs you, nods once. **Taunt:** the palm goes up. Too light.
 - **Knockout:** the head goes round and comes back, he sinks upright onto the right knee, the palm still held out, stays so, then the pillar falls.
 - **Under 35 % health** he stands straighter (`hurt_add`). Only the hip lets go twice for a moment.

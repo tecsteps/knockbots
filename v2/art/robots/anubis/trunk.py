@@ -279,28 +279,57 @@ def loin(r, S):
     r.add(prism([(-.030, -.058), (.012, -.066), (.012, .066), (-.030, .058)], .012, .003), 'warm', 'hips', xf=look(S.head('x_loin_01') + Vector((-.006, 0, .006)), (1, 0, .1), (0, 0, -1)))
 
 
+ROWS = (('armor', 3), ('armor', 4), ('golden', 3), ('lapis', 4), ('lapis', 3), ('lapis', 4), ('golden', 3), ('armor', 4), ('armor', 3))      # material, feathers across
+
+
 def cape(r, S):
-    """Split cape: each half is a curtain of three strips, five links long, on one chain of bones."""
-    for i in range(5):
-        b = f'x_cape_{i + 1:02d}_L'
-        F = S.frame(b)
-        L = S.length(b)
-        W0, W1 = .092 + .016 * i, .092 + .016 * (i + 1)                     # half width of the whole half
-        last = i == 4
-        edges = (-1.0, -.30, .40, 1.0)
-        for k in range(3):
-            c0, c1 = (edges[k] + edges[k + 1]) / 2, (edges[k] + edges[k + 1]) / 2
-            h = (edges[k + 1] - edges[k]) / 2
-            bow = lambda y: -.16 * y * y / .12
-            y0, y1 = c0 * W0, c1 * W1
-            ang = math.degrees(math.atan2(y1 - y0, L))
-            yaw = -c0 * 17
-            T = F @ M((bow(y0) * .8, y0, 0)) @ M(rot=(-ang, 0, 0)) @ M(rot=(0, 0, yaw))
-            mid_ = k == 1
-            tip = (.060, .085, .050)[k] if last else 0
-            ext = (.030, .070, .0)[k] if last else 0
-            r.add(link(T, h * W0 - .0012, h * W1 - .0012, -.010, L + .004 + ext, bow=.0050, lift=(.0040 if mid_ else 0) - .0006 * i, point=tip), 'lapis' if mid_ else 'armor', b)
-        r.add(lathe([(0, -W0 * .66), (.0046, -W0 * .66, .001), (.0046, W0 * .66, .001), (0, W0 * .66)], 14), 'warm', b if i else 'spine_03', mirror=True, xf=look(F @ Vector((-.008, 0, -.002)), F.to_3x3().col[1]))
+    """Split cape: each half is a falcon's wing of nine rows of bronze and enamel feathers on one chain of five bones. Every feather lies over the
+    root of the next row and is carried by the two links beside it, so the wing bends in a curve and rattles, where slats stood like boards."""
+    bones = [f'x_cape_{i + 1:02d}_L' for i in range(5)]
+    F, Ls = [S.frame(b) for b in bones], [S.length(b) for b in bones]
+    at = np.r_[0, np.cumsum(Ls)]
+    total, n = float(at[-1]), len(ROWS)
+    mid = [f @ Vector((0, 0, l / 2)) for f, l in zip(F, Ls)]
+    half = lambda s: .094 + .078 * max(s / total, 0) ** .85                      # half width of the whole wing
+    for q, (mat, k) in enumerate(ROWS):
+        s0 = -.012 + (total - .075) * q / n
+        last = q == n - 1
+        for j in range(k):
+            c = (2 * j + 1) / k - 1                                        # -1 .. 1 across; rows of three and four stand in the gaps of each other
+            end = 1 - .20 * c * c                                          # the row hangs lower in the middle
+            L = (.178 if not last else .200) * (.90 + .10 * end)
+            w = half(s0 + .09) / k * 1.16
+            i = int(np.clip(np.searchsorted(at, s0 + .02) - 1, 0, 4))
+            y = c * half(s0) * .93
+            T = F[i] @ M((-.012 * c * c - .0016 * (j % 2) - .0010, y, s0 - at[i])) @ M(rot=(-math.degrees(math.atan2(c * (half(s0 + L) - half(s0)) * .9, L)), 0, 0)) @ M(rot=(0, 2.9, 0)) @ M(rot=(0, 0, -c * 15))
+            with coarse(42, 1.5):
+                g = feather(T, w * .80, w, L, .046 if not last else .062)
+            m_ = np.array(g.v).mean(0)
+            z = float((Vector(m_) - F[i].translation).dot(F[i].to_3x3().col[2])) + at[i]
+            a = int(np.clip(np.searchsorted([(at[e] + at[e + 1]) / 2 for e in range(5)], z) - 1, 0, 3))
+            r.add(g, mat, Flex(bones[a], bones[a + 1], mid[a], mid[a + 1]))
+            if (last or mat == 'lapis') and Q.radial >= 1:                                     # shaft of the feather: a gold wire down the middle
+                r.add(sweep([T @ Vector((.0046 - .010 * (t - .5) ** 2, 0, .066 + t * (L - .066 - .030))) for t in np.linspace(0, 1, 10)], ngon(10, .0017)), 'gold', Flex(bones[a], bones[a + 1], mid[a], mid[a + 1]))
+    for i, b in enumerate(bones):                                          # the rods the feathers hang on
+        W0 = half(at[i])
+        r.add(lathe([(0, -W0 * .66), (.0046, -W0 * .66, .001), (.0046, W0 * .66, .001), (0, W0 * .66)], 10), 'warm', b if i else 'spine_03', mirror=True, xf=look(F[i] @ Vector((-.010, 0, -.002)), F[i].to_3x3().col[1]))
+
+
+def feather(F, w0, w1, L, tip):
+    """One plate of the wing: narrow root, round belly, blunt point. Bowed across, so it catches the light like a blade."""
+    A = np.array(F)
+
+    def sheet(uu, v):
+        z, w = L * uu, w0 + (w1 - w0) * np.minimum(uu * 1.9, 1)
+        y = (v * 2 - 1) * w * 1.02
+        return np.c_[-.0065 * (y / w1) ** 2 + .004 * uu ** 2, y, z] @ A[:3, :3].T + A[:3, 3]
+    f = Loft.from_fn(sheet, 1)
+    k = 1 - tip / L
+    e = .012
+    if Q.radial < 1:                                                        # the game mesh keeps the outline and lets the bake round it
+        return plate(f, [(0, .06), (0, .94), (k, 1 - e), (1 - tip / L * .30, .80), (1, .5), (1 - tip / L * .30, .20), (k, e)], .0042, .0, .0014, back='full')
+    o = [(0, .06, .006), (0, .94, .006), (k, 1 - e, .018), (1 - tip / L * .30, .80, .012), (1, .5, .008), (1 - tip / L * .30, .20, .012), (k, e, .018)]
+    return lame(f, o, lift=0, thickness=.0042, back='full', bevel=.0016, groove=(.0040, .0018, .0008))
 
 
 def trunk(r, S):

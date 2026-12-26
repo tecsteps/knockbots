@@ -70,7 +70,8 @@ def structure(name, n, r):
     if name == 'viper':    # light tubes: the spine whips, sheet snaps back
         return mix((low, -1), (cabinet(['x/car_hood'], -2, n, r, .25, 2600) if n % 2 else damp(size(src('x/can_bottom_1', 0, .5), -5), .2), -2, 1), (row(['impact/pan_01', 'debris/pots_03', 'impact/pan_02'], n, r, 6, (12, 24), -9, .05, 4500), -10, 40))
     if name == 'echo':     # the coil-overs take the blow, compress and swing back
-        sp = damp(size(src('spring/release_01'), -7 + n), .4, .2); return mix((low, 0), (damp(lp(size(take([f'impact/plastic_drum_0{i}' for i in range(1, 7)], n, r), -4), 1100), .3), 0, 1), (lp(sp, 3000), -7, late(25, 45)))
+        sp = damp(size(src('spring/release_01'), -7 + n), .4, .2); up = damp(size(src('spring/release_01'), -2 + n), .22, .1); at = late(20, 38)      # down, back up, and once more, smaller
+        return mix((low, 0), (damp(lp(size(take([f'impact/plastic_drum_0{i}' for i in range(1, 7)], n, r), -4), 1100), .24), -1, 1), (lp(sp, 3400), -2, at), (lp(up, 4200), -7, at + late(120, 150)), (lp(size(up, 4), 4500), -14, at + late(235, 275)))
     if name == 'frost':    # a full tank: dull boom, the liquid swashes, crust breaks off
         return mix((low, 1), (cabinet(['impact/barrel_boom_01', 'impact/barrel_boom_02', 'impact/metal_boom_01'], -3, n, r, .6, 800), -2, 2), (tame(hp(many(ICICLE, n, r, 4, 260, 2, .3, 2, 9000), 700), 12), -11, late(60, 120)), (fade(lp(size(src(f'x/slap_water_{n % 5 + 1}'), -8), 700), .02, .2), -9, late(90, 140)))
     if name == 'anubis':   # solid bronze on stone: a dark, short hum, no ring

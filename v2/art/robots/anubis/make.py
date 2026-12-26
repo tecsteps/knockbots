@@ -610,6 +610,9 @@ def main(out, size=2048, high=True, samples=4):
         H, far = match(full, H)
         log('high', sum(len(h.t[1]) for h in H), 'polygons in', len(H), 'parts; far from any game part:', far)
     exposure(arm, P)
+    for p in P:                                               # what the brow hides now comes down with the next blink
+        if not isinstance(p.bone, Flex) and p.bone.startswith(('x_shutter', 'x_eye')):
+            p.open = np.maximum(p.open, .35)
     twins(P)
     for p in P:
         if p.mat == 'glass' or p.mod.startswith('decal') or p.mod.endswith('_R'):
@@ -692,7 +695,7 @@ def main(out, size=2048, high=True, samples=4):
         if 'light' not in m.name and 'hot' not in m.name:
             MT.flatten(m)
     export.robot(os.path.join(out, 'anubis.glb'), arm, objs)
-    KIND = dict(ear='soft', collar='soft', cape='soft', loin='soft')                      # the clips lead all of them; free cloth flew level behind him in the walk
+    KIND = dict(ear='soft', collar='soft', cape='soft', loin='soft', eye='keyed', shutter='keyed')                      # the clips lead all of them; free cloth flew level behind him in the walk
     kinds = {n: KIND[n.split('_')[1]] for n, _ in S.secondary}
     atlas = {k: sorted({p.mod for p in final if p.mat not in LOOSE and p.key in s}) for k, s in SETS.items()}
     d = export.sidecar(os.path.join(out, 'anubis.json'), 'anubis', S, objs, dict(atlas=atlas, secondary=kinds, mirrored_uv=['arm_R except the coil in the palm', 'leg_R', 'shin_R', 'pauldron_R', 'wound_arm_R', 'wound_leg_R', 'right half of core and head except the shields of chest and back'],
