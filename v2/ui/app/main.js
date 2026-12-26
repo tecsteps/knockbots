@@ -107,7 +107,7 @@ const short = () => H < 480, tall = () => W < H * .8, M = () => tall() ? 16 : sh
 function title(bar) {
   const m = M()
   let lines, robot
-  if (tall()) { const w = W - 2 * m, c = w * .3; lines = [['KNOCK', m, m + 6, w, c], ['BOTS', m, m + 6 + c + 12, w, c * 1.16]]; robot = { ppm: Math.max((bar - m - c * 1.62) / 1.98, Math.min(W * .80, bar - m - c * .9) / 1.98), x: W * .5 } }
+  if (tall()) { const w = W - 2 * m, c = w * .27, y = m - 4, e = Math.min(w * .46, bar * .30); lines = [['KNOCK', m, y, w, c], ['BOTS', m, y + c + 10, w, e]]; robot = { ppm: Math.min((bar - y - c * .72) / 1.98, W * .74), x: W * .535 } }
   else { const g = short() ? 8 : 24, y0 = short() ? 14 : m, h = bar - y0 - (short() ? 11 : 40), [c, e] = stack(['KNOCK', 'BOTS'], W - 2 * m, h, g); lines = [['KNOCK', m, y0, W - 2 * m, c], ['BOTS', m, y0 + c + g, W - 2 * m, e]]; robot = { ppm: short() ? (bar - 5) / 1.97 : (bar - m) / 1.98, x: W * .488 } }
   return { lines, robot }
 }
@@ -141,7 +141,7 @@ function versus(r, top, turn, t, fresh, tone) {
 const views = {
   home: {
     title: () => 'Knockbots', // the heading of this page is the one of #about, which lies beside #ui
-    html: () => `<button class="switch" data-power>Switch Volt off</button>
+    html: () => `<button class="switch" data-power>Switch Volt off</button><p class="fingers" aria-hidden="true"></p>
       <nav class="third" aria-label="Main menu">${NAV.map((n, i) => `<a href="${n.url()}" data-nav data-i="${i}" class="cell"><b>${n.name}</b><span>${n.sub()}</span></a>`).join('')}</nav>
       <footer class="foot">${LEGALNAV.replace('">', '"><a href="/#about" data-nav>About<span> the game</span></a>').replace('</nav>', github(' data-nav') + '</nav>')}<button class="full" data-act="full" data-nav aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10"/></svg><span>Full screen</span></button></footer>`,
     enter() { const i = this.at ?? 0; mark($$('.cell')[i], this.been); this.been = true }, // coming back, the last used entry has the focus again
@@ -380,7 +380,7 @@ Object.defineProperty(base, 'on', { get: () => !!coming })
 async function begin() {
   await stage.load(p => told?.(p))
   const q = new URLSearchParams(location.search), num = k => q.has(k) ? +q.get(k) : undefined
-  home = stage.alive = new Home(stage, stage.moves, { calm, seed: num('seed'), step: num('step'), bus: tell }); home.type = type; home.typeEl = $('#type'); home.test = { move: q.get('move'), mood: q.get('mood'), temper: q.get('temper'), sleep: q.has('sleep') || !q.has('seed') }
+  home = stage.alive = new Home(stage, stage.moves, { calm, seed: num('seed'), step: num('step'), bus: tell }); home.type = type; home.fingers.buzz = ms => { if (prefs.buzz !== false && !document.hidden) try { navigator.vibrate?.(Math.round(ms)) } catch {} }; home.typeEl = $('#type'); home.test = { move: q.get('move'), mood: q.get('mood'), temper: q.get('temper'), sleep: q.has('sleep') || !q.has('seed') }
   import('./voice/page.js').then(m => m.connect({ home, prefs, opponent: () => last.p2 })).catch(e => console.warn('Volt has no voice today', e)) // v2/audio/voice/runtime
   import('/audio/home/home.js').then(m => m.connect({ home, kb })).catch(e => console.warn('no sound on the home page', e)) // v2/audio/home/runtime: clicks on Volt
   stage.own.ready = () => { for (const [slot, clip] of stage.own.swap()) if (actors[slot]?.clip === clip) actors[slot].f = STILL.frame[clip] } // the body goes on from the pose of its picture

@@ -1,6 +1,8 @@
 // A broken letter is never left like that. Whatever came in between, he goes back to it, picks it up, hangs it, and bangs it tight with his fist.
-import { clamp, mix } from './math.js'
+import { clamp, mix, smooth } from './math.js'
 import { FIST, OPEN, POINT } from './body.js'
+// on a phone held upright the upper word hangs higher than his chest: there he holds a letter by its lower part, with his arms stretched out
+const HIGH = 1.55, hold = (at, y, part = .34) => at.y <= HIGH ? y : clamp(at.y - at.h * part, HIGH, 1.98)
 export const damaged = L => L ? L.l.filter(l => l.mode === 'hang' || l.mode === 'fall' || l.split) : []
 // Once for every visitor, when he is awake and nobody has touched anything: he shows what this place is for. A finger against a letter, it gives way, and a look at the pointer: now you
 export function* lesson() {
@@ -28,13 +30,13 @@ export function* repair() {
     let s = B.root[0] < at.x ? -1 : 1; const lo = w.edge(-1, -.3) + .55, hi = w.edge(1, -.3) - .55; if (at.x + s * .5 < lo || at.x + s * .5 > hi) s = -s; const x = clamp(at.x + s * .5, lo, hi); B.release(.3)
     yield* this.goto(x, -.26); B.take('front', s < 0 ? 52 : 128); B.root[0] = x; B.root[1] = -.26; yield this.soon(.9); if (!damaged(w.letters).includes(l)) continue
     // down to it, both hands on it, and up with it
-    const pose = (y, k) => { const d = clamp((1.15 - y) / .75), c = now()[0], q = Math.min(.26, at.w * .32), a = clamp(c - q, B.root[0] - .60, B.root[0] + .60), b = clamp(c + q, B.root[0] - .60, B.root[0] + .60); return { hip: [.04, 0, -.03 - .30 * d], pel: [0, 4 + 20 * d, 0], chest: [0, 4 + 30 * d, k], hL: ['w', a, y, -.80], hR: ['w', b, y - .05, -.80], gL: OPEN, gR: OPEN, eL: [-.3, .8, -.5], eR: [-.3, .8, -.5], aL: ['w', 0, .8, -.6, 0, 0, -1], aR: ['w', 0, .8, -.6, 0, 0, -1] } }
-    const y0 = low(), y1 = clamp(at.y, .62, 1.55), up = l.split ? .95 : .8; g.lid = [.3, .2, 0]
+    const pose = (y, k) => { const d = clamp((1.15 - y) / .75), t = clamp((y - HIGH) / .3), c = now()[0], q = Math.min(.26, at.w * .32), a = clamp(c - q, B.root[0] - .60, B.root[0] + .60), b = clamp(c + q, B.root[0] - .60, B.root[0] + .60); return { hip: [.04 + .10 * t, 0, -.03 - .30 * d + .03 * t], pel: [0, 4 + 20 * d, 0], chest: [0, 4 + 30 * d - 6 * t, k], hL: ['w', a, y, -.80], hR: ['w', b, y - .05, -.80], gL: OPEN, gR: OPEN, eL: [-.3, .8, -.5], eR: [-.3, .8, -.5], aL: ['w', 0, .8, -.6, 0, 0, -1], aR: ['w', 0, .8, -.6, 0, 0, -1] } }
+    const y0 = low(), y1 = hold(at, clamp(at.y, .62, HIGH)), up = (l.split ? .95 : .8) + (at.y > HIGH ? .35 : 0); g.lid = [.3, .2, 0]
     yield* this.play([{ t: .42, ...pose(y0, 0) }, { t: .60, m: 'hit', ...pose(y0 - .03, 3), sn: 1.5 }], { hold: 1, until: .62 })
     if (l.split) { this.emit('clank', { strength: .5 }); L.join(l.i); yield* this.play([{ t: .14, m: 'hit', ...pose(y0, 0), hip: [.04, 0, -.10], sn: 2 }, { t: .45, ...pose(y0, -4) }], { hold: 1, until: .42 }) } // first the two halves: squeezed together
-    L.lift(l.i, up); this.emit('strain', { strength: .5 }); yield* this.play([{ t: up * .5, ...pose(mix(y0, y1, .55), -5), sn: 1.2 }, { t: up, ...pose(y1, 2) }], { hold: 1, until: up + .05 }); if (l.mode !== 'fix' && l.mode !== 'lift') continue
+    L.lift(l.i, up); this.emit('strain', { strength: .5 }); yield* this.play(at.y > HIGH ? [.2, .35, .5, .65, .8, 1].map(q => ({ t: up * q - .03, ...pose(mix(y0, y1, smooth(q)), q < .7 ? -5 : 2), sn: 2.4 })) /* a long way: the hands stay with the letter */ : [{ t: up * .5, ...pose(mix(y0, y1, .55), -5), sn: 1.2 }, { t: up, ...pose(y1, 2) }], { hold: 1, until: up + .05 }); if (l.mode !== 'fix' && l.mode !== 'lift') continue
     // it only stays if you hit it
-    const p = [clamp(at.x, B.root[0] - .55, B.root[0] + .55), clamp(at.y + .08, .8, 1.5), -.82], H = s < 0 ? 'R' : 'L', o = H === 'R' ? 'L' : 'R', bang = () => { l.vq += .8; l.vr += s * 34; this.emit('clank', { strength: .8 }); this.emit('shake', { strength: .3 }) }
+    const p = [clamp(at.x, B.root[0] - .55, B.root[0] + .55), hold(at, clamp(at.y + .08, .8, 1.5), .26), -.82], H = s < 0 ? 'R' : 'L', o = H === 'R' ? 'L' : 'R', bang = () => { l.vq += .8; l.vr += s * 34; this.emit('clank', { strength: .8 }); this.emit('shake', { strength: .3 }) }
     yield* this.play([{ t: .26, ['h' + H]: ['c', -.02, .56, .10], ['g' + H]: FIST, ['e' + H]: [-.6, 1, 0], ['a' + H]: 0, ['h' + o]: ['c', .22, .46, -.30], ['g' + o]: OPEN, ['a' + o]: 0, chest: [s * 16, 2, 0] }, { t: .38, m: 'hit', ['h' + H]: ['w', ...p], chest: [-s * 8, 10, 0], sn: 2.6 }, { t: .56, ['h' + H]: ['w', ...p] }, { t: .74, ['h' + H]: ['c', .22, .46, -.28], chest: [0, 2, 0] }], { hold: 1, until: .8, on: [[.36, bang]] })
     l.by = null; l.hurt = 0; this.fixes = (this.fixes || 0) + 1; yield .15
   }
@@ -45,7 +47,7 @@ export function* repair() {
 }
 // One hangs crooked. Nothing is broken, but it has been itching him for a while: head to one side, just as crooked, then he pushes it straight with one hand and gives it a tap
 export function* straighten(only) {
-  const B = this.b, w = this.w, g = B.eye.goal, l = only || w.letters?.leaning[0], at = l && w.letterAt(l.i), tidy = () => l.lean && l.mode === 'fix'; if (!l || !at) return; const deg = l.lean, y = clamp(at.y + at.h * .22, .62, 1.5)
+  const B = this.b, w = this.w, g = B.eye.goal, l = only || w.letters?.leaning[0], at = l && w.letterAt(l.i), tidy = () => l.lean && l.mode === 'fix'; if (!l || !at) return; const deg = l.lean, y = hold(at, clamp(at.y + at.h * .22, .62, 1.5), .26)
   this.focus = [at.x, at.y, -.9]; g.heat = 0; g.lid = [.18, .12, 0]; this.emit('letter', { what: 'notice', i: l.i, strength: .3 }); yield* this.play([{ t: .3, tilt: clamp(deg * 2.2, -17, 17), chest: [0, 2, clamp(deg * .8, -7, 7)] }, { t: .95, tilt: clamp(deg * 2.4, -18, 18) }], { hold: 1, until: only ? .55 : .95 }); if (!tidy()) return
   let s = B.root[0] < at.x ? -1 : 1; const lo = w.edge(-1, -.3) + .55, hi = w.edge(1, -.3) - .55; if (at.x + s * .5 < lo || at.x + s * .5 > hi) s = -s; const x = clamp(at.x + s * .5, lo, hi); B.release(.3)
   yield* this.goto(x, -.26); B.take('front', s < 0 ? 52 : 128); B.root[0] = x; B.root[1] = -.26; yield this.soon(.9); if (!tidy()) return

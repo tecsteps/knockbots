@@ -187,3 +187,10 @@ html:not(.js) #about { position: relative; z-index: 5 } html:not(.js), html:not(
 /* six links on one line of a phone: Full screen is a sign there, as GitHub is */
 .full svg { display: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5 }
 @media (max-width: 600px) and (min-height: 480px) { .foot .full svg { display: block } .foot .full span { display: none } .foot .full { min-width: 44px; justify-content: center; margin-right: -12px } }
+
+/* phones held upright: he gets the page. The menu is one broad entry and one row under it; a finger belongs to him, not to the scroll bar */
+@media (max-width: 600px) and (min-height: 480px) {
+  [data-view=home] .third { flex-flow: row wrap } [data-view=home] .third .cell { flex: 1 1 30%; height: 50px; border: 0; padding: 0 6px 2px; align-items: center } [data-view=home] .third .cell:first-child { flex: 0 0 100%; height: 58px; align-items: flex-start; padding: 0 14px 2px } [data-view=home] .third .cell b { font-size: 21px; font-variation-settings: "wdth" 76 } [data-view=home] .third .cell:first-child b { font-size: 30px } [data-view=home] .third .cell.on:first-child b { font-variation-settings: "wdth" 112 } [data-view=home] .third .cell:focus-visible::after { bottom: 5px }
+}
+@media (pointer: coarse) { [data-view=home] #ui, [data-view=home] #type, [data-view=home] #scene { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none } }
+.fingers { position: absolute; left: 50%; top: calc(12px + env(safe-area-inset-top)); z-index: 2; transform: translate(-50%, -80px); background: var(--ink); color: var(--paint); box-shadow: 0 0 0 3px var(--paint); padding: 8px 14px; font-size: 17px; font-weight: 700; white-space: nowrap; pointer-events: none; visibility: hidden; transition: transform .35s var(--go), visibility 0s .35s } .fingers.on { transform: translate(-50%, 0); visibility: visible; transition: transform .35s var(--go) }

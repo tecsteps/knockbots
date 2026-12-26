@@ -170,6 +170,7 @@ export class Body {
           if (!K) p = vmix(at(from), own, smooth(T.t / .5)); else if (tt < K[0][0]) p = vmix(from ? at(from) : own, at(K[0][1]), lead(K, tt))
           else { let i = 0; while (i < K.length - 1 && K[i + 1][0] <= tt) i++; if (i === K.length - 1) p = at(K[i][1]); else if (K.every(q => q[1][0] === K[0][1][0])) p = at([K[0][1][0], ...curve(K.map(q => [q[0], q[1].slice(1), q[2]]), tt)]); else { const u = (tt - K[i][0]) / (K[i + 1][0] - K[i][0]); p = vmix(at(K[i][1]), at(K[i + 1][1]), K[i + 1][2] === 'hit' ? u * u * (2 - u) : smooth(u)) } }
           goal = vmix(own, p, k); now['h' + s] = ['c', ...this.toChest(goal, s)] }
+        const U = this.tug; if (U?.s === s) { const a = rig.at('upperarm_' + s), v = sub(U.p, a), l = len(v), m = .66; goal = vmix(goal, l > m ? add(a, mul(v, m / l)) : U.p, U.k) } // somebody has him by the hand (fingers.js)
         const x = this.hand[s].step(this.soft(s, this.toChest(goal, s), dt), dt, HZ.hL[0] * (this.over_ ? Math.min(sn, 1.3) : sn)); if (A) this.aimGoal(s, [A, T.t + .05, k], dt, sn); else this.aim[s].step([...this.aim[s].x.slice(0, 6), 0], dt, 3)
         const a = this.aim[s].x; if (a[6] > .01) c.aim[s] = { dir: this.turn('c', a.slice(0, 3), s), palm: this.turn('c', a.slice(3, 6), s), k: a[6] }
         return this.under(rig.chestPoint(x, s), s) } }

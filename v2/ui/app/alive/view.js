@@ -11,6 +11,7 @@ import { Shade } from './shade.js'
 import { Steam } from './steam.js'
 import { Burst, photo } from './burst.js'
 import { Power } from './power.js'
+import { Fingers } from './fingers.js'
 import { clamp, mix, smooth, smoother, rng, add, sub, mul, dot, len, cross, unit, rot, slerp, Spring } from './math.js'
 
 const WALL = 1.0, FAR = 9, NEAR = 3.6, EYE = 1.25, STEP = 1 / 60
@@ -25,6 +26,7 @@ export class Home {
     this.mouse = { x: -1, y: -1, in: false, vx: 0, vy: 0, t: 0, type: 'mouse' }; this.near = 0; this.nearTo = 0; this.talk = 0; this.saying = 0; this.speaking = () => false; this.shake = new Spring([0, 0, 0], 9, .16); this.lift = new Spring([0], 1.7, .9); this.follow = new Spring([0, 0], 1.25, .85); this.time = 0; this.left = 0; this.shadowOf = null
     this.body.roof = p => this.cam ? this.point(0, 6, p[2])[1] + 1.5 * clamp(this.near * 3) : 9
     this.set(); this.glass = new Glass(this.rand); this.steam = new Steam(stage.scene, this.rand); this.burst = new Burst(this, this.rand); this.dark = { t: 9 }; this.power = new Power(this) // the switch in his chest
+    this.fingers = new Fingers(this) // touch screens: swipes, pulling, shaking the phone
     // the picture can come back at any moment: while it lies in pieces, whatever the user does brings the home screen back, and does nothing else
     // the press that wakes the screen up is used up by that: the rest of the same press must not land on the menu behind it
     const back = e => { const stop = () => { e.preventDefault(); e.stopImmediatePropagation() }, down = e.type === 'pointerdown' || e.type === 'keydown' && !e.repeat; if (this.broken) { stop(); const y = e.clientY ?? (e.touches?.[0] || e.changedTouches?.[0])?.clientY; if (y != null && !e.type.startsWith('key') && y < this.l.bar) return; this.eat = true; this.mend() } // who hammers at him would click the dark away: outside the menu it always plays to its end
@@ -133,7 +135,7 @@ export class Home {
   menu(r, name) { this.menuAt = { x: r.x + r.width * .35, y: r.y + r.height * .4, t: this.time }; if (!this.power.off) this.brain.menu?.(name) }
   esc() { return !this.power.off && this.brain.leaveMe() }
   gone() { this.mouse.in = false }
-  poke(e) { if (!this.active || !this.cam) return false; this.move(e); if (this.room && (e.button || e.target.closest?.('.sheet,a,button'))) return false; return this.pokeAt(e.clientX, e.clientY) }
+  poke(e) { if (!this.active || !this.cam) return false; this.move(e); if (this.room && (e.button || e.target.closest?.('.sheet,a,button'))) return false; return this.fingers.down(e) || this.pokeAt(e.clientX, e.clientY) }
   pokeAt(x, y, vx = this.mouse.vx, vy = this.mouse.vy) { this.mouse.x = x; this.mouse.y = y; this.mouse.in = true; this.mouse.moved = this.time; if (!this.room && this.power.press(x, y)) return true; const h = this.hit(x, y); this.event('touch', { part: h?.part, x, y }); if (this.infront || !h) this.letterPoke(x, y); this.brain.poke(h, [clamp(vx / 2, -1, 1), clamp(-vy / 2, -1, 1)], { x, y }); return !!h }
   letterPoke(x, y) { if (this.brain.close || !this.letters || !this.glyphs) return; const at = (g, k) => { const l = this.letters.l[k], X = x - l.x * g.cap, Y = y - l.y * g.cap; return X > g.x && X < g.x + g.w && Y > g.y && Y < g.y + g.cap }, down = this.glyphs.findIndex((g, k) => this.letters.l[k].mode === 'fall' && at(g, k)), i = down >= 0 ? down : this.glyphs.findIndex(at); if (i < 0) return; // one that has fallen lies in front
      const g = this.glyphs[i], l = this.letters.l[i]; const s = (x - g.x) / g.w - .5, did = this.letters.smash(i, s, this.letterAt(i).floor, this.time); if (!did) return; if (did === 'poke' && l.mode === 'fix' && !this.letters.leaning.length) { this.letters.crook(i, (s < 0 ? -1 : 1) * (/[OCS]/.test(g.ch) ? 9 : 5.5), 1.6) } /* the first click of a visit says it: these letters are loose */ this.event('letter', { what: did, i, strength: did === 'poke' ? .3 : .8 }); if (did !== 'poke') this.brain.vandal(i, did); const a = this.brain.att; a.what = 'around'; a.at = this.point(x, y, -WALL); a.until = this.time + this.rand.in(.8, 1.4) }
@@ -157,7 +159,7 @@ export class Home {
   tick(dt) { // one fixed step of life
     const D = this.dark; if (D.t < D.time) { D.t += dt; this.veil.style.opacity = mix(D.a, D.b, smooth(D.t / D.time)).toFixed(3) }
     if (this.broken) { const b = this.broken; b.t += dt; this.time += dt; this.brain.t += 0; if (b.calm) { if (!b.on) { b.on = true; this.veilTo(0, 1, .7) } if (b.t > 1.5) this.mend() } else if (this.burst.on ? this.burst.tick(dt) : b.t > 2.4) this.mend(); return }
-    this.time += dt; this.near += clamp(this.nearTo - this.near, -dt * (this.nearRate || .3), dt * (this.nearRate || .3)); this.chase(dt); this.camera(); this.body.calm = this.calm(); if (this.power.tick(dt)) this.brain.t += dt; else { this.brain.tick(dt); this.body.tick(dt) } this.shake.step([0, 0, 0], dt); if (this.shade) { const S = this.shade; S.tick(dt); S.k = clamp(S.k + (S.copy ? dt : -dt) * 4); if (S.leave && S.k >= 1) this.shade = null } this.prop?.tick(dt); this.drawLetters(dt); this.glass.tick(dt); this.steam.tick(dt)
+    this.time += dt; this.near += clamp(this.nearTo - this.near, -dt * (this.nearRate || .3), dt * (this.nearRate || .3)); this.chase(dt); this.camera(); this.fingers.tick(dt); this.body.calm = this.calm(); if (this.power.tick(dt)) this.brain.t += dt; else { this.brain.tick(dt); this.body.tick(dt) } this.shake.step([0, 0, 0], dt); if (this.shade) { const S = this.shade; S.tick(dt); S.k = clamp(S.k + (S.copy ? dt : -dt) * 4); if (S.leave && S.k >= 1) this.shade = null } this.prop?.tick(dt); this.drawLetters(dt); this.glass.tick(dt); this.steam.tick(dt)
     if (!this.power.off && !this.brain.script && !this.brain.cues.length && !this.body.track && !this.near && this.body.posture === this.brain.stance && this.brain.settled && (this.capT = (this.capT || 0) - dt) < 0 || !this.quietCaps && this.body.eyeAt) { this.capT = .5; this.quietCaps = this.caps.map((_, i) => this.capsule(i)) } }
   advance(dt) { this.steps(dt); this.mouth?.() } // his voice looks at him once per picture, after he has moved
   steps(dt) { if (this.broken && this.pads()) { this.mend(); return } if (this.fixed) { this.tick(this.fixed); return } const late = this.brain.late?.(dt) || 0; this.left = Math.min(.1 + late, this.left + dt + late); let n = 0; while (this.left >= STEP / 2 && n < 4 + late / STEP) { const h = Math.min(STEP, this.left); this.tick(h); this.left -= h; n++ } }
