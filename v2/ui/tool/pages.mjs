@@ -45,7 +45,7 @@ export const about = d => `<section id="about" aria-labelledby="aboutT"><a class
 <p>You fight against the computer, with keyboard, gamepad or touch buttons. ${Cap(num(d.LEVELS.length))} levels go from an opponent that stands still to one that blocks and counters. In the practice room you can try every strike on a practice robot.</p>
 <h2>The robots</h2><p>${list(d.FIGHTERS, f => `<a data-out data-nav href="/robots/${f.id}">${f.name}</a> (${kind(f)})`)}. Each has a story, a fighting style and a special move of its own.</p>
 <h2>The arenas</h2><p>${list(d.ARENAS, a => a.name)}.</p>
-<h2>What you need</h2><p>A current version of Chrome, Edge or Safari with WebGPU. Browsers without WebGPU can play <a data-out data-nav href="/v1/">the first Knockbots</a>, which also has online play.</p>
+<h2>What you need</h2><p>A current version of Chrome, Edge or Safari with WebGPU.</p>
 <p class="more"><a data-out data-nav href="/about">Questions and answers</a> <a data-out data-nav href="/how-to-play">How to play</a> <a data-out data-nav href="/robots">All robots</a></p></section>`
 
 /* ---------- the pages ---------- */
@@ -132,11 +132,11 @@ export function pages(d, share) { // address -> html. share: the sharing picture
   const q = [
     ['What is Knockbots?', `Knockbots is a 3D fighting game that runs in a web browser. You choose one of ${n} robots and fight against the computer in one of ${arenasN} arenas. Hard hits tear off armour, arms and legs. You can also set the robots to stay whole.`],
     ['What does it cost?', 'Nothing. You need no account and there is nothing to install. There are no ads.'],
-    ['Which browser do I need?', 'A current version of Chrome, Edge or Safari with hardware acceleration switched on. The fights are drawn with WebGPU. If your browser does not have it, you can play <a href="/v1/">the first Knockbots</a>, which runs without WebGPU.'],
+    ['Which browser do I need?', 'A current version of Chrome, Edge or Safari with hardware acceleration switched on. The fights are drawn with WebGPU.'],
     ['Does it run on a phone?', 'Yes, if the browser of the phone supports WebGPU. The game then shows touch buttons. On slow devices, a lower picture quality in the settings helps.'],
     ['Can I put it on my phone like an app?', 'Yes, and there is no store in between. On Android open the menu of Chrome and choose “Add to Home screen”. On an iPhone or iPad tap Share in Safari and choose “Add to Home Screen”. The game then opens from its own icon, without the bars of the browser. It still needs an internet connection.'],
     ['Can I use a gamepad?', 'Yes. Connect it and press a button. All controls are listed under <a href="/how-to-play">how to play</a>.'],
-    ['Can I play online against other people?', 'Not in the current game yet: here you fight against the computer. The <a href="/v1/">first Knockbots</a> is still there and has online play.'],
+    ['Can I play online against other people?', 'Yes. Choose a player name, no account is needed. Take an open ranked fight, wait for somebody to take yours, or send a friend a link. A phone can fight against a computer.'],
     ['How hard is it?', `There are ${num(d.LEVELS.length)} levels: ${d.LEVELS.map(l => `${l.name} (${low(l.does)})`).join(', ')}. The <a href="/practice/volt/jab">practice room</a> lets you try every strike on a practice robot.`],
     ['Are there flashing lights?', 'Yes. The game contains bright flashes and rapid camera movement. The arena Overdrive has strobe lights; the game asks before the first fight there and offers a calmer version. “Reduce motion” in the settings makes every arena calmer. This is no guarantee. Stop playing if you feel unwell.'],
     ['Who makes it?', `Tecsteps GmbH. The code is open source under the MIT licence and can be read <a href="${REPO}">on GitHub</a>. Recordings and libraries by others keep their own licences. Some sounds, music and voices were made with AI; the <a href="/legal/credits">credits</a> say which.`],
@@ -157,7 +157,7 @@ export const llms = d => `# Knockbots
 
 > ${summary(d)} Playable at ${HOME}/
 
-Knockbots is made by Tecsteps GmbH and is open source (MIT). It needs a browser with JavaScript and WebGPU: a current Chrome, Edge or Safari. The current game is played against the computer. The first version, at ${HOME}/v1/, runs without WebGPU and has online play.
+Knockbots is made by Tecsteps GmbH and is open source (MIT). It needs a browser with JavaScript and WebGPU: a current Chrome, Edge or Safari. It is played against the computer, or online against other people with a player name and without an account.
 
 ## Pages
 

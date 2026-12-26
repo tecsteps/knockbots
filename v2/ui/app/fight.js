@@ -18,7 +18,7 @@ export const shown = hp => hp > 0 ? Math.max(1, Math.round(hp)) : 0
 export const wrong = why => Object.assign(Error('parts of two versions: ' + why), { name: 'VersionError' })
 export class Fight {
   constructor(o) { Object.assign(this, o); this.live = false; this.keys = this.tap = this.touch = this.padKeys = 0 }
-  async load() { const r = await fetch('/gen/fight2.wasm'); if (!r.ok) throw Error('rules ' + r.status); this.w = (await WebAssembly.instantiate(await r.arrayBuffer())).instance.exports; if (!this.w.soft) this.old = wrong('these are the rules of version 1'); const s = this.w.state(); this.g = new Float32Array(this.w.memory.buffer, s, WORDS); this.i = new Int32Array(this.w.memory.buffer, s, WORDS); this.p = [this.g.subarray(8, 27), this.g.subarray(27, 46)] }
+  async load() { const r = await fetch('/gen/fight2.wasm'); if (!r.ok) throw Error('rules ' + r.status); const b = await r.arrayBuffer(); this.code = b; this.module = await WebAssembly.compile(b); this.w = (await WebAssembly.instantiate(this.module)).exports; if (!this.w.soft) this.old = wrong('these are the rules of version 1'); const s = this.w.state(); this.g = new Float32Array(this.w.memory.buffer, s, WORDS); this.i = new Int32Array(this.w.memory.buffer, s, WORDS); this.p = [this.g.subarray(8, 27), this.g.subarray(27, 46)] }
   html(r) {
     const side = (f, s, who) => `<div class="side ${s}" style="--c:${f.paint};--k:${f.ink}"><div class="plate"><b>${f.name}</b><small>${who}</small></div><div class="mods">${FIGURE}</div><div class="cols"><div class="hp"><i class="lost"></i><i class="now"></i></div><div class="sig"><i></i><span></span></div></div></div>`
     return `<h1 class="sr">${r.p1.name} against ${r.p2.name}</h1><div class="bug" role="group" aria-label="Score">${side(r.p1, 'a', 'You')}<div class="clock" role="timer">90</div>${side(r.p2, 'b', 'CPU')}</div>
@@ -39,7 +39,7 @@ export class Fight {
   pause(v) { if (!this.live) return; if (v && !this.paused) this.release(); this.paused = v; if (v) for (const e of document.querySelectorAll('[data-keys]')) e.innerHTML = caps(e.dataset.keys, this.p[0][2] < 0) }
   snap(i) { const b = this.p[i]; return { x: b[0], y: b[1], face: b[2], hp: b[3], act: b[4], frame: b[5], dur: b[6], vx: b[7], vy: b[8] } }
   /* input */
-  key(e, r) { if (r.sub === 'pause') return false; const k = bitOf(e.code); if (e.code === 'KeyP' && !e.repeat) { this.frozen = !this.frozen; return true } if (!k) return ['Tab', 'Enter'].includes(e.code) ? (e.preventDefault(), this.skip(), true) : false; e.preventDefault(); if (!e.repeat) { this.keys |= k; this.tap |= k; if (this.delay > 30 && k >= 16) this.skip() } return true }
+  key(e, r) { if (r.sub === 'pause') return false; const k = bitOf(e.code); if (e.code === 'KeyP' && !e.repeat && !this.net) { this.frozen = !this.frozen; return true } if (!k) return ['Tab', 'Enter'].includes(e.code) ? (e.preventDefault(), this.skip(), true) : false; e.preventDefault(); if (!e.repeat) { this.keys |= k; this.tap |= k; if (this.delay > 30 && k >= 16) this.skip() } return true }
   skip() { if (this.delay > 30) this.delay = 30 }
   up(e) { const k = bitOf(e.code); if (k) this.keys &= ~k }
   pad(k) { this.tap |= k & ~this.padKeys; if (k >= 16) this.skip(); this.padKeys = k }

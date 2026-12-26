@@ -15,6 +15,9 @@ import { choose, STEP } from './pick/view.js'
 import { init as initKeys, action, label } from './keymap.js'
 import { controls } from './controls.js'
 import { count } from './count.js'
+import { Online as Client } from './net/client.js'
+import { Online as Rules } from './net/ring.js'
+import * as net from './net/view.js'
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement
 const ui = $('#ui'), about = $('#about'), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), pad = n => String(n).padStart(2, '0')
 const store = { get: k => { try { return JSON.parse(localStorage.getItem('knockbots2.' + k)) } catch { return null } }, set: (k, v) => { try { localStorage.setItem('knockbots2.' + k, JSON.stringify(v)) } catch {} } }
@@ -46,7 +49,7 @@ function parse(path, query) {
     { const f = q.get('from') || ''; r.over = /^\/fight\/[a-z]+\/[a-z]+\/[a-z_]+\/pause(\?[\w=&.%+-]*)?$/.test(f); r.from = r.over || /^\/practice\/[a-z]+\/[a-z-]+$/.test(f) ? f : ''; r.ask = r.from ? '?from=' + (r.over ? encodeURIComponent(f) : f) : '' } // over: opened from a pause
      if (s[2]) { if (r.tab !== 'controls' || !action(s[2])) return { redirect: `/settings/${r.tab}${query}` }; r.edit = s[2] } }
   else if (s[0] === 'legal') { r.name = 'legal'; r.page = LEGAL[s[1]] || s[1] === 'credits' ? s[1] : null; if (!r.page) return { redirect: '/legal/imprint' } }
-  else if (s[0] === 'online') r.name = 'online'
+  else if (s[0] === 'online') { const x = net.parse(s, q, r, online, last); return x.net && !x.sub && flash.open(prefs, q, x.arena) ? { redirect: fightUrl(x, '/lights') } : x }
   else if (s[0]) r.name = 'missing'
   return r
 }
@@ -54,16 +57,29 @@ function soloUrl(o = {}) {
   const x = { p1: last.p1, p2: last.p2, arena: last.arena, level: last.level, parts: last.parts, pick: 0, sub: '', ...o }
   return `/solo/${x.p1}/${x.p2}/${x.arena}${x.sub}?level=${x.level}${x.parts === 'whole' ? '&parts=whole' : ''}${x.pick ? '&pick=' + STEP[Math.min(2, x.pick)] : ''}`
 }
-const same = (r, o = {}) => soloUrl({ p1: r.p1.id, p2: r.p2.id, arena: r.arena.id, level: r.level.id, parts: r.parts.id, pick: r.step, ...o })
+const same = (r, o = {}) => r.net || r.online ? '/online' : soloUrl({ p1: r.p1.id, p2: r.p2.id, arena: r.arena.id, level: r.level.id, parts: r.parts.id, pick: r.step, ...o })
 // keeps what else came in with the address (victory, seed, quality ...); the choice of lights is remembered, not carried
 const kept = r => { const q = new URLSearchParams(r.q); for (const k of ['level', 'parts', 'pick', 'won', 'left', 'hp', 'combo', 'off', 'lights']) q.delete(k); return q.size ? '&' + q : '' }
-const fightUrl = (r, sub = '', more = '') => `/fight/${r.p1.id}/${r.p2.id}/${r.arena.id}${sub}?level=${r.level.id}${r.parts.id === 'whole' ? '&parts=whole' : ''}${more}${kept(r)}`
+const fightUrl = (r, sub = '', more = '') => r.net ? net.fightUrl(r, sub, more) : `/fight/${r.p1.id}/${r.p2.id}/${r.arena.id}${sub}?level=${r.level.id}${r.parts.id === 'whole' ? '&parts=whole' : ''}${more}${kept(r)}`
 let depth = history.state?.depth || 0 // how many addresses of ours lie behind this one
 // home: into Settings from a pause or the practice room: how deep the page lies one came from, whatever tabs and keys were opened since
 function go(url, replace, again) { if (url !== location.pathname + location.search + location.hash) { const at = history.state, here = location.pathname + location.search, set = /^\/settings\//.test(url), home = !set ? undefined : /^\/settings\//.test(here) ? at?.home : replace ? undefined : { depth, url: here }; if (!replace) depth++; history[replace ? 'replaceState' : 'pushState']({ depth, from: replace ? at?.from : here, home }, '', url) } render(again) }
 // out of a pause the way one came in, so that Back never leads into an old pause
 function resume(url) { const h = history.state?.home; if (h && h.depth < depth && !url.startsWith('/settings/') && h.url.split('?')[0] === url.split('?')[0]) return history.go(h.depth - depth); if (history.state?.from?.split('?')[0] === url.split('?')[0]) history.back(); else go(url, true) }
-addEventListener('popstate', () => { depth = history.state?.depth || 0; render() })
+addEventListener('popstate', () => { depth = history.state?.depth || 0; const m = online.playing; if (m?.on && !location.pathname.startsWith('/online/fight/' + m.id)) { history.pushState({ depth: ++depth }, '', `/online/fight/${m.id}/leave`) } /* out of a running fight only after a question */ render() })
+// online play: one connection for the whole visit; what the server says changes the page (net/client.js)
+const online = Rules.o = new Client({ store, module: () => fight.module, version: async () => online.hash ??= [...new Uint8Array(await crypto.subtle.digest('SHA-256', fight.code))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join(''), changed: news })
+function news(what, m) {
+  if (what === 'start') { m.showing = true; go(`/online/fight/${m.id}`, true, true); if (document.hidden) document.title = 'Your fight begins | Knockbots'; return }
+  if (what === 'go' && fight.net === m) { if (fight.phase === 'card') fight.begin(); return }
+  if (what === 'hold' && fight.net === m) return Rules.wait(fight)
+  if (what === 'cut') return
+  if (what === 'restored' && fight.net === m) { if (fight.live) Rules.back(fight); if (fight.live || fight.phase === 'card' && m.loaded) online.ready(m); return }
+  if (what === 'over') { if (m && fight.net === m) fight.stop(true); if (m) return go('/online', true); return views.online.news('state', route) }
+  if (what === 'result' || what === 'late') { if ((m.result.forfeit || what === 'late') && fight.net === m) { const r = fight.r, won = m.result.winner === m.side + 1 ? 1 : 2, u = net.resultUrl({ ...r, net: m }, won, Math.ceil(m.g[0] / 60)); m.showing = false; fight.stop(true); go(u, true) } return }
+  if (what === 'again' && route?.name === 'result') return views.result.again(route)
+  if (view === views.online) views.online.news(what, route)
+}
 
 /* ---------- colour field ---------- */
 const field = { a: null, b: null }
@@ -95,7 +111,7 @@ function animate(dt) {
 /* ---------- views ---------- */
 const NAV = [
   { id: 'solo', url: () => soloUrl(), name: 'Play solo', sub: () => `${by(FIGHTERS, last.p1).name} against ${by(FIGHTERS, last.p2).name}, ${by(ARENAS, last.arena).name}`, clip: 'select' },
-  { id: 'online', url: () => '/online', name: 'Play online', sub: () => 'Not available yet', clip: 'win_a' },
+  { id: 'online', url: () => '/online', name: 'Play online', sub: () => { const n = online.waitingCount; return !online.hosted ? 'Not available right now' : n ? `${n} ${n > 1 ? 'players are' : 'player is'} waiting for a fight` : 'Ranked, or against a friend' }, clip: 'win_a' },
   { id: 'moves', url: () => `/practice/${last.p1}/jab`, name: 'Practice', sub: () => 'Try every strike on a practice robot', clip: 'upper' },
   { id: 'settings', url: () => '/settings/sound', name: 'Settings', sub: () => 'Sound, picture and controls', clip: 'intro' },
 ]
@@ -150,9 +166,10 @@ const views = {
       paint('a', me); dress(me); setSeam(W, T(.7))
       const { lines, robot } = title(bar)
       type.set(lines.map(([text, x, y, w, cap]) => ({ id: 'home', text, x, y, w, cap, ink: me.ink })), T(.9))
-      stage.mood('studio'); stage.cast([{ slot: 'a', bot: stage.get(0, 0, true), x: 0, z: 0, yaw: -.86, face: 1 }]); home.enter({ W, H, bar, ...robot, lost }); stage.go(home.camera(), T(.9))
+      stage.mood('studio'); stage.cast([{ slot: 'a', bot: stage.get(0, 0, true), x: 0, z: 0, yaw: -.86, face: 1 }]); home.enter({ W, H, bar, ...robot, lost }); stage.go(home.camera(), T(.9)) /* this.ask() shows who waits online. It asks the server from the start page, which the privacy text has to say first */
     },
-    leave() { home.leave() },
+    ask() { clearTimeout(this.poll); if (view !== views.home) return; if (!document.hidden) online.count().then(n => { const e = $('.cell[data-i="1"] span'); if (n !== null && e && view === views.home) e.textContent = NAV[1].sub() }); this.poll = setTimeout(() => this.ask(), 60000) }, // who waits online
+    leave() { clearTimeout(this.poll); home.leave() },
     focus(el) { if (!el.dataset.i) return; this.at = +el.dataset.i; home.menu(el.getBoundingClientRect(), ['play', 'online', 'moves', 'settings'][this.at]) },
     esc: () => open() ? resume('/') : void home.esc(),
   },
@@ -170,12 +187,7 @@ const views = {
     hover: true, esc: r => same(r, { arena: last.arena }),
   },
 
-  online: {
-    title: () => 'Play online',
-    html: () => `${back('/')}<section class="sheet"><h1>Play online</h1><p>Online play is not connected in this preview.</p><p>In the finished game you sign in with a player name here, then start a ranked fight, invite a friend with a private link or join an open fight. The top 100 players are listed next to it.</p><a class="btn" data-nav href="${soloUrl()}">Play solo</a></section>`,
-    show(r, fresh) { sheet('ONLINE', fresh) }, esc: () => '/',
-  },
-
+  // online: net/view.js (below)
   missing: {
     title: () => 'Page not found',
     html: () => `${back('/')}<section class="sheet"><h1>This page does not exist</h1><p>The address is wrong, or the page has moved. Everything in the game can be reached from the home screen.</p><a class="btn" data-nav href="/">Home</a></section>`,
@@ -205,17 +217,21 @@ const views = {
       if (fight.phase === 'card') versus(r, $('.card .bar').getBoundingClientRect().top, 0, T(fresh ? .7 : 0), fresh, own); else if (fight.phase === 'stop') { type.set([], 0); setSeam(W, 0); stage.ready && stage.cast([]) } else type.set([], T(.35))
       fight.pause(!!r.sub); const p = $('.pause'); p.hidden = r.sub !== 'pause' || /stop|card/.test(fight.phase) /* still loading: the panel comes with the fight (began) */; if (!p.hidden) mark($('.pause [data-nav]'), true); else if (fight.phase !== 'stop' && r.sub !== 'lights') document.activeElement.blur() },
     leave(r, next) { if (over(next)) return; if (next.name !== 'result' || fight.phase !== 'end') fight.stop(/select|arena/.test(next.name)) },
-    key: (e, r) => fight.key(e, r), esc: r => r.sub === 'lights' ? (fight.live ? (resume(fightUrl(r, '/pause')), null) : same(r)) : fight.phase === 'ko' ? null : fight.phase === 'stop' || fight.phase === 'card' && r.sub !== 'pause' ? same(r) : r.sub === 'pause' ? (resume(fightUrl(r)), null) : fightUrl(r, '/pause'),
+    click(a) { if (a.dataset.quit === undefined) return false; quit(); return true },
+    key: (e, r) => fight.key(e, r), esc: r => r.net ? fight.phase === 'ko' ? null : r.sub === 'pause' ? (resume(fightUrl(r)), null) : fightUrl(r, '/pause') : r.sub === 'lights' ? (fight.live ? (resume(fightUrl(r, '/pause')), null) : same(r)) : fight.phase === 'ko' ? null : fight.phase === 'stop' || fight.phase === 'card' && r.sub !== 'pause' ? same(r) : r.sub === 'pause' ? (resume(fightUrl(r)), null) : fightUrl(r, '/pause'),
   },
 
   // Two backgrounds: the winner in the arena as he stands there after his move, or, opened from an address, the poster
   result: {
     title: r => r.won === 'draw' ? 'Draw' : (r.won === '1' ? r.p1 : r.p2).name + ' wins',
-    html(r) { const live = fight.phase === 'end', w = r.won === '2' ? rival(r.p1, r.p2) : r.p1, how = r.won === 'draw' ? r.left ? 'Both went down' : 'Time is up' : r.left ? `${r.left} seconds left` : 'On points, time is up', c = r.won === 'draw' ? { paint: '#0d0e12', ink: '#f7f2e6' } : w, whose = r.p1 !== r.p2 || r.won === 'draw' ? '' : r.won === '1' ? 'Yours. ' : 'The computer’s. ' // two of a kind: which one
+    html(r) { const live = fight.phase === 'end', w = r.won === '2' ? rival(r.p1, r.p2) : r.p1, how = r.forfeit ? '' : r.won === 'draw' ? r.left ? 'Both went down' : 'Time is up' : r.left ? `${r.left} seconds left` : 'On points, time is up', c = r.won === 'draw' ? { paint: '#0d0e12', ink: '#f7f2e6' } : w, whose = r.online ? `${r.forfeit ? r.won === '1' ? `${r.level.name} has left. ` : 'You have left. ' : ''}${r.won === 'draw' ? '' : r.won === '1' ? 'You win. ' : `${r.level.name} wins. `}${r.rating ? `Your rating: ${r.rating}${r.change ? ` (${r.change > 0 ? '+' : '−'}${Math.abs(r.change)})` : ''}. ` : ''}` : r.p1 !== r.p2 || r.won === 'draw' ? '' : r.won === '1' ? 'Yours. ' : 'The computer’s. ' // two of a kind: which one
       const facts = [r.hp && [r.hp + ' %', 'health left'], r.combo > 1 && [r.combo, 'hits in a row'], r.off && [r.off, r.off > 1 ? 'parts knocked off' : 'part knocked off'], r.left && [r.left, 'seconds left']].filter(Boolean).slice(0, 3), words = r.won === 'draw' ? ['DRAW'] : [w.name.toUpperCase(), 'WINS'], note = whose + (r.left ? r.won === 'draw' ? how : '' : how), list = facts.length ? `<ul>${facts.map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join('')}</ul>` : ''
       const big = live ? `<div class="won" style="--c:${c.paint};--k:${c.ink}"><h1 aria-label="${this.title(r)}">${words.map(x => `<b data-t="${x}"><i>${x}</i></b>`).join('')}</h1>${note ? `<p>${note}</p>` : ''}${list}</div>` : ''
-      return `${big}<section class="end${live ? ' live' : ''}" style="--c:${live ? c.paint : ground(c)};--k:${c.ink}">${live ? '' : `<h1><b>${this.title(r)}</b><small>${whose}${how}</small></h1>${list}`}<nav aria-label="After the fight"><a data-nav class="cell" href="${fightUrl(r)}"><b>Rematch</b></a><a data-nav class="cell" href="${same(r)}"><b>Change robot</b></a><a data-nav class="cell" href="/"><b>Home</b></a></nav></section>` },
-    enter() { this.at = performance.now(); mark($('.cell'), true) },
+      return `${big}<section class="end${live ? ' live' : ''}${r.online ? ' net' : ''}" style="--c:${live ? c.paint : ground(c)};--k:${c.ink}">${live ? '' : `<h1><b>${this.title(r)}</b><small>${whose}${how}</small></h1>${list}`}<nav aria-label="After the fight">${r.online ? `<button data-nav class="cell" data-rematch hidden><b>Rematch</b></button><a data-nav class="cell" href="/online"><b>Lobby</b></a>` : `<a data-nav class="cell" href="${fightUrl(r)}"><b>Rematch</b></a><a data-nav class="cell" href="${same(r)}"><b>Change robot</b></a>`}<a data-nav class="cell" href="/"><b>Home</b></a></nav></section>` },
+    enter(r) { this.at = performance.now(); if (r.online) this.again(r); mark($('.cell:not([hidden])'), true) },
+    again(r) { // both have to want it (v2/net/league.mjs)
+      const b = $('[data-rematch]'), m = online.match; if (!b) return; const gone = !m?.result || m.id !== r.id || m.result.forfeit || m.again === 'gone'; b.hidden = !!gone && !b.dataset.was; b.dataset.was = 1; b.disabled = gone || !!m?.asked; b.setAttribute('aria-disabled', b.disabled); const t = gone ? `${r.level.name} has gone` : m.asked ? `Waiting for ${r.level.name}` : m.again === 'foe' ? `${r.level.name} wants a rematch` : 'Rematch'; b.firstChild.textContent = t },
+    click(a, e, r) { if (a.dataset.rematch === undefined) return false; const m = online.match; if (m && !m.asked) { m.asked = true; online.send({ type: 'rematch' }); this.again(r) } return true },
     big() { // the lettering over the picture: beside the winner, on a phone held upright above him; every line as wide as the plate
       const box = $('.won h1'); if (!box) return; const one = tall(), all = [...box.children], l = one ? [all[0]] : all; all.forEach((e, i) => { e.hidden = one && i > 0; e.firstChild.textContent = one ? all.map(x => x.dataset.t).join(' ') : e.dataset.t }); const p = one ? 12 : short() ? 12 : Math.round(W * .014), w = (one ? W - 2 * M() : W * (short() ? .32 : .31)) - 2 * p, cap = one ? W * .15 : H * (l.length > 1 ? .14 : .2), gap = p * .8
       box.parentNode.style.width = w + 2 * p + 'px'; box.style.padding = p + 'px'; box.style.gap = gap + 'px'
@@ -227,7 +243,7 @@ const views = {
       const all = bar - m - (short() ? 14 : 40), words = r.won === 'draw' ? ['DRAW'] : [w.name.toUpperCase(), 'WINS'], caps = tall() ? [W * .28, W * .28] : words[1] ? stack(words, W - 2 * m, all, g) : [all], c = caps[0]; type.set(words.map((text, i) => ({ id: 'res', text, x: m, y: g0 + i * (c + g), w: W - 2 * m, cap: caps[i], ink: w.ink })), T(.9))
       stage.cast([{ slot: 'a', bot: stage.robot(0, w, r.won === 'draw' ? 'select' : 'win_b'), x: 0, yaw: -.7, face: 1 }]); stage.bots[0].bot.setLost([]); const [l_, r_, up] = WINBOX[r.won === 'draw' ? 'draw' : w.id], foot = bar - (short() ? 8 : 26), ppm = Math.min((foot - (tall() ? g0 + c * .9 : H * .03)) / Math.max(up, 2.05), W * .94 / (r_ - l_)); stage.go(stage.shot({ ppm, x: tall() ? W / 2 - ppm * (l_ + r_) / 2 : W * .525, y: foot, eye: 1.2, dist: 9, look: 1.05 }), T(.9)); const win = w.own ? 'win_b' : 'win_a'; const strike = () => { act('a', r.won === 'draw' ? 'idle' : win, .3); actors.a.next = r.won === 'draw' ? null : win + '_hold'; actors.a.still = 90 }; strike(); fight.sound.poster(fight.cast(r), r.won === 'draw' ? 'draw' : r.won === '1' ? 'win' : 'lose', { who: w.id, bot: () => stage.bots[0]?.bot, again: () => { if (route === r) strike() } }) },
     key: e => ['Enter', 'Space'].includes(e.code) && performance.now() - views.result.at < 500, // the last blow of the fight is not an answer
-    leave(r, next) { if (next.name !== 'fight' && fight.phase) fight.stop(/select|arena/.test(next.name)); if (fight.sound.post) fight.sound.stop() },
+    leave(r, next) { if (r.online && next.name !== 'fight' && online.match?.result) { online.send({ type: 'done' }); online.match = null; if (next.name !== 'online') online.rest() } if (next.name !== 'fight' && fight.phase) fight.stop(/select|arena/.test(next.name)); if (fight.sound.post) fight.sound.stop() },
     esc: r => same(r),
   },
 }
@@ -235,6 +251,7 @@ views.select = choose({ go, same, fightUrl, versus, mark, back, T, calm, stage: 
   remember: r => { Object.assign(last, { p1: r.p1.id, p2: r.p2.id, arena: r.arena.id, level: r.level.id, parts: r.parts.id }); store.set('solo', last) } })
 views.moves = training({ prefs, stage: () => stage, fight: () => fight, type: () => type, route: () => route, size: () => [W, H], calm, T, M, tall, short, go, ink: () => views.moves.who.ink, dress(id, now) { const f = by(FIGHTERS, id); paint('a', f, 'up', now); dress(f); setSeam(W, T(.7)) }, bus: (n, d) => tell(n, d), // the training room
   has: id => id === 'volt' ? stage.ready : !!stage.own?.has(id), body: id => id === 'volt' ? stage.get() : stage.own.bot(stage.own.body.get(id), false), load: async id => { if (id !== 'volt') return stage.own.whole(by(FIGHTERS, id)); await base(); return stage.get() }, remember(id) { last.p1 = id; store.set('solo', last) } })
+views.online = net.pages({ o: online, supported: () => fight.host.supported, go, back, sheet, mark, keys: () => lastInput === 'keys', T, want: (p1, p2, arena) => { if (fight.host.supported) { flash.level(prefs, arena); fight.want({ p1, p2: p2 || by(FIGHTERS, last.p2), arena }).catch(() => {}) } } }) // the fight loads while one chooses
 const star = () => { const f = by(FIGHTERS, last.p1); return f.ready ? f : FIGHTERS[0] } // menu pages show your fighter, once it has its new model
 const over = r => !!r.over && fight.keeps(r.from) // Settings above a fight that waits: it stays in the picture
 function sheet(word, fresh, live) { // text pages: paper sheet on the field, the word runs up the free side
@@ -258,15 +275,19 @@ function this_body(tab, r) {
 const padText = () => { const p = [...(navigator.getGamepads?.() || [])].find(Boolean); return p ? 'Gamepad connected.' : 'No gamepad found. Press a button on it to connect.' }
 
 /* ---------- render ---------- */
+// Leaves an online fight for good: before the first blow it is only called off, later it is lost
+function quit(url = '/online') { const m = online.playing; if (m) { m.quit = true; online.send({ type: 'leave' }); if (!m.on || m.gone || m.away) { /* no answer to wait for */ m.lost = true; online.match = null } else return } if (fight.net) fight.stop(true); go(url, true) }
 function render(again) {
   const r = parse(location.pathname, location.search); if (r.redirect) return go(r.redirect, true)
+  { const m = online.playing; if (m && fight.net === m && !(r.name === 'fight' && r.net === m)) { if (m.on) return go(`/online/fight/${m.id}/leave`, true); m.quit = true; online.send({ type: 'leave' }); m.lost = true; online.match = null } } // still loading: leaving costs nothing
   const live = r.name === 'fight' || r.name === 'result' && fight.phase === 'end' || over(r)
   if (!live && !stage.ready) { if (r.name !== 'moves' || r.p1.id === 'volt' && !base.on && view !== views.moves) return void menus(); stage.prep(); if (W && !stage.bots) stage.cast([]); $('#boot').hidden = true } // the menus need their own robot; a fight does without it, and the practice room fetches its own (dojo/view.js)
   if (r.name === 'home' && view === views.home && about && about.classList.contains('open') !== (location.hash === '#about')) { route = r; return tell_(r) } // only the sheet opens or closes: he goes on with what he does
   if (view === views.result && r.name === 'fight') again = true
   if (/select|arena/.test(r.name) && fight.host.supported) fight.want({ ...r, arena: by(ARENAS, last.arena) }).catch(() => {}) // the fight loads while one chooses
-  const v = views[r.name], cast = x => [x.p1?.id, x.p2?.id, x.arena?.id, x.level?.id, x.parts?.id].join(), other = r.name === 'fight' && route?.name === 'fight' && cast(r) !== cast(route), fresh = view !== v || other || r.name === 'result' && [cast(r), r.won].join() !== [cast(route), route.won].join(); if (other) fight.stop(true) // another pair: another fight
-  if (fresh) { view?.leave?.(route, r); if (!/select|arena|fight|result/.test(r.name) && !over(r)) { fight.host.release(); fight.sound.release() } ui.innerHTML = v.html(r); document.body.dataset.view = r.name; $('#shroud').className = '' }
+  const v = views[r.name], cast = x => [x.p1?.id, x.p2?.id, x.arena?.id, x.level?.id, x.parts?.id, x.net?.id].join(), other = r.name === 'fight' && route?.name === 'fight' && cast(r) !== cast(route), fresh = view !== v || other || r.name === 'result' && [cast(r), r.won].join() !== [cast(route), route.won].join(); if (other) fight.stop(true) // another pair: another fight
+  if (fresh && r.net) $('#boot').hidden = true // back in a fight while the menus are still loading
+  if (fresh) { view?.leave?.(route, r); if (!/select|arena|fight|result|online/.test(r.name) && !over(r)) { fight.host.release(); fight.sound.release() } ui.innerHTML = v.html(r); document.body.dataset.view = r.name; $('#shroud').className = '' }
   if (fresh) lost = route?.name === 'result' && route.won === '2'; clearTimeout(ahead); if (r.name === 'home') ahead = setTimeout(() => fight.host.fetchAhead(last.arena), 4000)
   if (fresh && r.name === 'moves') tell('practice', { you: r.p1.id })
   route = r; view = v; document.title = r.name === 'home' ? HOMETITLE : v.title(r) + ' | Knockbots'; if (fresh) v.enter?.(r); v.show(r, fresh, again === true); edge(); tell_(r); wide.sync()
@@ -311,6 +332,7 @@ document.addEventListener('click', e => {
   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && view.click?.(a, e, route)) return e.preventDefault()
   if (a.matches('a[href^="/"]') && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); const u = a.getAttribute('href'); if (route.name === 'arena' && a.dataset.arena && by(ARENAS, a.dataset.arena).ready) return go(same(route, { arena: a.dataset.arena })); if (a.dataset.act === 'resume') return resume(u); go(u, route.name === 'result' && u.startsWith('/fight/')) }
 })
+document.addEventListener('submit', e => { e.preventDefault(); view.submit?.(e.target, route) })
 document.addEventListener('input', e => { const k = e.target.dataset.pref; if (!k) return; prefs[k] = +e.target.value; e.target.style.setProperty('--v', prefs[k] + '%'); e.target.nextElementSibling.textContent = prefs[k]; save() })
 let badgeT = 0
 function badge(text) { const e = $('#badge') || document.body.appendChild(Object.assign(document.createElement('p'), { id: 'badge' })); e.setAttribute('role', 'status'); e.textContent = text; e.hidden = false; clearTimeout(badgeT); badgeT = setTimeout(() => { e.hidden = true }, 1200) }
@@ -328,6 +350,7 @@ function move(dx, dy) { // nearest control in that direction
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
 addEventListener('keydown', e => {
   if (!view || e.metaKey || e.ctrlKey || e.altKey) return; lastInput = 'keys'
+  if (e.target.matches?.('input:not([type=range])') && !['Escape', 'ArrowUp', 'ArrowDown'].includes(e.code)) return // a name is being typed
   if (e.code === 'KeyM' && !e.repeat) { prefs.muted = !prefs.muted; save(); const b = $('[data-flip=muted]'); if (b) { b.setAttribute('aria-checked', prefs.muted); b.lastChild.textContent = prefs.muted ? 'On' : 'Off' } return void badge(prefs.muted ? 'Sound off' : 'Sound on') }
   if (view.key?.(e, route)) return
   if (e.code === 'KeyF' && !e.repeat) return void (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.().catch(() => {}))
@@ -339,7 +362,7 @@ addEventListener('keydown', e => {
   if (d && !(e.target.type === 'range' && d[0])) { e.preventDefault(); move(...d) }
 })
 addEventListener('keyup', e => { fight?.up(e); view?.up?.(e) }); addEventListener('blur', () => { fight?.release(); view?.blur?.(); rest() }); document.addEventListener('visibilitychange', () => document.hidden && rest())
-function rest() { if (view === views.fight && fight.phase === 'fight' && !route.sub) go(fightUrl(route, '/pause')) } // nobody looks: the fight waits
+function rest() { if (route?.net) return; /* online nothing waits */ if (view === views.fight && fight.phase === 'fight' && !route.sub) go(fightUrl(route, '/pause')) } // nobody looks: the fight waits
 let held = {}
 function gamepad() { const p = [...(navigator.getGamepads?.() || [])].find(Boolean), t = $('#pad'); if (t && t.textContent !== padText()) t.textContent = padText(); if (!p || !view) return
   const x = p.axes[0] || 0, y = p.axes[1] || 0, b = i => p.buttons[i]?.pressed, n = { l: b(14) || x < -.5, r: b(15) || x > .5, u: b(12) || y < -.5, d: b(13) || y > .5, ok: b(0), no: b(1), start: b(9) }, hit = k => n[k] && !held[k]
@@ -366,7 +389,7 @@ function lights(on, view) {
   dark = true; const small = () => { if (!dark) return; c.hidden = true; stage.r.setPixelRatio(1); stage.r.setSize(2, 2, false); stage.key.shadow.map?.dispose(); stage.key.shadow.map = null; stage.own?.clear() }
   if (!T(1) || !view.animate) return small(); const x = seam ? seam.x : W / 2; view.animate({ clipPath: [`inset(0 ${W - x}px 0 ${x}px)`, 'inset(0)'] }, { duration: 620, easing: 'cubic-bezier(.2,.8,.1,1)' }).onfinish = small }
 window.kb = { listeners: new Set(), get home() { return home }, get room() { return views.moves.room.live ? views.moves.room : null }, go, tick, ready: false, get route() { return route }, get dark() { return dark }, volume: k => prefs.muted ? 0 : prefs.master * (k ? prefs[k] : 100) / 1e4, // music, effects, voice
-  get fight() { return fight }, get stage() { return stage }, prefs }
+  get fight() { return fight }, get online() { return online }, get stage() { return stage }, prefs }
 count(kb)
 
 import('/audio/home/start.js').catch(e => console.warn('sound start', e)) // tries to sound at once; otherwise the first press starts everything (kb.awake, event kb-awake)
@@ -391,13 +414,14 @@ async function menus() {
   resize(); render(); b.hidden = true; kb.ready = true
 }
 const boot = p => { W = type.W = innerWidth; H = innerHeight; drawFont(); const t = title($('#boot .third').getBoundingClientRect().top); type.set(t.lines.map(([text, x, y, w, cap]) => ({ id: 'home', text, x, y, w: w * (.34 + .66 * p), cap, ink: star().ink })), 0); $('#bootText').textContent = `Loading ${Math.round(p * 100)} %` }
-function sorry(title, text) { type?.set([], 0); const b = $('#boot'); b.hidden = false; const h = document.createElement(about ? 'h2' : 'h1'), t = document.createElement('p'), r = document.createElement('button'); b.className = 'stop'; h.textContent = title; t.textContent = text; r.className = 'btn'; r.textContent = 'Try again'; r.onclick = () => location.reload(); b.replaceChildren(h, t, r); if (about && !/^\/legal/.test(location.pathname)) { if (!about.isConnected) ui.after(about); root.classList.remove('js'); root.classList.add('stopped') } /* no game: then at least the text about it */ if (/browser/.test(title)) b.append(Object.assign(document.createElement('a'), { className: 'btn', href: '/classic/', textContent: 'Play Knockbots 1' })); r.focus() }
+function sorry(title, text) { type?.set([], 0); const b = $('#boot'); b.hidden = false; const h = document.createElement(about ? 'h2' : 'h1'), t = document.createElement('p'), r = document.createElement('button'); b.className = 'stop'; h.textContent = title; t.textContent = text; r.className = 'btn'; r.textContent = 'Try again'; r.onclick = () => location.reload(); b.replaceChildren(h, t, r); if (about && !/^\/legal/.test(location.pathname)) { if (!about.isConnected) ui.after(about); root.classList.remove('js'); root.classList.add('stopped') } /* no game: then at least the text about it */ r.focus() }
 save()
 document.fonts.load('900 100px Archivo').then(async () => {
   if (location.pathname.startsWith('/check/')) return import('/check.js').then(m => m.open()) // what the graphics card can do: a page of its own, without the game
   type = new TypeLayer($('#type')); paint('a', star()); dress(star()); root.style.setProperty('--seam', '100vw'); if (/^\/fight\/[^/]+\/[^/]+\/[^/]+(\/pause|\/lights)?$/.test(location.pathname)) $('#boot').hidden = true; else boot(0)
-  try { stage = new Stage($('#scene')); stage.calm = () => prefs.calm; fight = new Ring({ go, resume, fightUrl, selectUrl: (r, sub) => same(r, sub && { sub }), resultUrl: (r, won, left, { hp, combo, off }) => fightUrl(r, '/result', `&won=${won}&left=${left}${hp ? '&hp=' + hp : ''}${combo > 1 ? '&combo=' + combo : ''}${off ? '&off=' + off : ''}`), calm, prefs, lights, began: () => { if (view === views.fight && route.sub === 'pause') view.show(route) }, route: () => route, size: () => [W, H], bus: (n, d) => tell(n, { source: 'fight', ...d }) }); wide = new Wide({ route: () => view && route, fight: () => fight, pause: rest }); fight.changed = () => wide.sync() } catch (e) { console.error(e); return sorry('This browser cannot show the game', 'Open Knockbots in a current version of Chrome, Edge or Safari and switch on hardware acceleration.') }
+  try { stage = new Stage($('#scene')); stage.calm = () => prefs.calm; fight = new Ring({ go, resume, fightUrl, selectUrl: (r, sub) => same(r, sub && { sub }), resultUrl: (r, won, left, { hp, combo, off }) => r.net ? net.resultUrl(r, won, left, { hp, combo, off }) : fightUrl(r, '/result', `&won=${won}&left=${left}${hp ? '&hp=' + hp : ''}${combo > 1 ? '&combo=' + combo : ''}${off ? '&off=' + off : ''}`), calm, prefs, lights, began: () => { if (view === views.fight && route.sub === 'pause') view.show(route) }, route: () => route, size: () => [W, H], bus: (n, d) => tell(n, { source: 'fight', ...d }) }); wide = new Wide({ route: () => view && route, fight: () => fight, pause: rest }); fight.changed = () => wide.sync() } catch (e) { console.error(e); return sorry('This browser cannot show the game', 'Open Knockbots in a current version of Chrome, Edge or Safari and switch on hardware acceleration.') }
   try { await fight.load() } catch (e) { console.error(e); return sorry('Loading stopped', 'The game files did not arrive. Check your connection.') }
+  if (/^\/online\/fight\/[a-f0-9]{32}$/.test(location.pathname) && online.code && fight.host.supported) online.connect() // reloaded in a fight: the other one waits only a few seconds, so first the connection, then the robot of the menus
   import('./voice/fight.js').then(m => m.createFightVoice({ kb, prefs })).then(v => { fight.voice = v }).catch(e => console.warn('Volt says nothing in fights today', e)) // v2/audio/voice/runtime
   resize(); render(); addEventListener('resize', resize); requestAnimationFrame(frame); if (stage.ready || view) { kb.ready = true; $('#boot').hidden = true }
 })
