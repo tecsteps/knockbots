@@ -47,7 +47,7 @@ export class Host {
   async start(tier) {
     const { Engine } = await import('/engine.js').catch(e => { throw Object.assign(e, { reload: true }) }), old = document.getElementById('view'), c = document.createElement('canvas'); c.id = 'view'; c.setAttribute('aria-label', 'Fight'); c.hidden = true; old ? old.replaceWith(c) : document.getElementById('scene').after(c)
     const gone = this.gone = {}, E = new Engine({ words: this.words, step: (input, heap, at) => this.step(input, heap, at), event: (...e) => this.on('event', e), life: (name, phase, at) => this.on('life', { name, phase, at }), gpuError: m => this.on('gpuError', m), lost: (why, m) => this.lost(E, m) }); this.now = {}; this.drawn = false
-    try { await E.start(tier) } catch (e) { const ran = !!E.m; E.stop(); if (this.gone !== gone) { c.remove(); return } if (e.name === 'VersionError') throw e; throw Object.assign(e, { gpu: ran || !await adapter() }) } // the program runs and gets no graphics device, or there is none; otherwise its files did not arrive
+    try { await E.start(tier | Math.max(0, ['', 'numbers', 'nothing'].indexOf(new URLSearchParams(location.search).get('pretend') || '')) << 17) } catch (e) { const ran = !!E.m; E.stop(); if (this.gone !== gone) { c.remove(); return } if (e.name === 'VersionError') throw e; throw Object.assign(e, { gpu: ran || !await adapter() }) } // the program runs and gets no graphics device, or there is none; otherwise its files did not arrive
     if (this.gone !== gone) { E.stop(); c.remove(); return } // left again while it was starting
     this.E = E; this.tierNow = tier; this.size()
   }

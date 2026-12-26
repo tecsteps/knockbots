@@ -128,7 +128,7 @@ function chooseTier() {
 }
 async function boot() {
   const off = (q.get('off') || '').split(',').reduce((m, n) => (OFF.includes(n) ? m | (1 << OFF.indexOf(n)) : m), 0)
-  await engine.start(chooseTier() | (off << 8) | (VIEWS.indexOf(q.get('view') || '') > 0 ? 1 << 16 : 0))
+  await engine.start(chooseTier() | (off << 8) | (VIEWS.indexOf(q.get('view') || '') > 0 ? 1 << 16 : 0) | (Math.max(0, ['', 'numbers', 'nothing'].indexOf(q.get('pretend') || '')) << 17))
   size()
   for (const i of [0, 1]) { const n = ROSTER[picks[i]]; engine.fighter(i, picks[i], n, '/assets/' + (manifest.fighters[n] ?? manifest.fighters.placeholder)) }
   // life=<second> starts the ambient life there, life=off shows the arena as baked, calm=1 as with reduced motion

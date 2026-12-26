@@ -204,10 +204,10 @@ struct App {
 }  // namespace kb
 using namespace kb;
 #define API extern "C" EMSCRIPTEN_KEEPALIVE
-API void kb_start(int tier) {   // bits 0-7 tier, 8-15 features to drop, 16 debug views
+API void kb_start(int tier) {   // bits 0-7 tier, 8-15 features to drop, 16 debug views, 17-18 tests only: pretend that this graphics card draws wrongly (gpu.h, initGpu)
   app = new App;
   static int t; t = tier;
-  initGpu("#view", [](bool ok, const char* m) { if (!ok) return js_status((std::string("error:") + m).c_str()); app->init(t); js_status("gpu"); });
+  initGpu("#view", tier >> 17 & 3, [](bool ok, const char* m) { if (!ok) return js_status((std::string("error:") + m).c_str()); app->init(t); js_status("gpu"); });
 }
 API void kb_frame(double now) { if (app) app->frame(now); }
 API void kb_resize(int w, int h, float dpr) { app->css = float(w) / float(std::max(1, h)); app->renderer.resize(uint32_t(w), uint32_t(h), dpr); }

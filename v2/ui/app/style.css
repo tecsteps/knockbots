@@ -174,3 +174,4 @@ table { width: 100%; border-collapse: collapse } th, td { text-align: left; padd
 @media (max-width: 600px) and (min-height: 480px) { .foot .github span { display: none } .foot .github { min-width: 44px; justify-content: center; margin: 0 -12px } .foot .github svg { width: 20px; height: 20px } .foot .legal { gap: 14px } .foot .legal a, .foot .full { font-size: 14px; white-space: nowrap } }
 @media (max-width: 389px) and (min-height: 480px) { .foot .legal { gap: 10px } .foot .legal a, .foot .full { font-size: 13px } }
 @media (max-width: 359px) and (min-height: 480px) { .foot .full { display: none } }
+@media (pointer: coarse) and (max-width: 600px) and (min-height: 480px) and (max-height: 700px) { [data-view=moves].stack .mvs { height: 110px } } /* between the bars of a phone browser the two robots need the lines more than the list */

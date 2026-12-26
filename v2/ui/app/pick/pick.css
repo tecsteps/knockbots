@@ -53,3 +53,8 @@
 @media (max-width: 1500px) and (min-height: 480px) { [data-view=select] .trial { top: 23px; font-size: 15px } } @media (max-width: 600px), (max-height: 479px) { [data-view=select] .trial { display: none } }
 .pause .trial { flex: none; align-self: flex-start; margin-top: -2px; font-size: 15px }
 /* a flat window: the robots stand up there, so the link goes next to Home */ @media (min-width: 601px) and (min-height: 480px) and (max-height: 660px) { [data-view=select] .trial.l { right: auto; left: calc(var(--m) + 7.5em) } }
+/* upright phones: one thing at a time. While a robot is being chosen only the ten robots and Start fight are there; arena, difficulty and damage come when both are chosen. So the two robots always get at least half of the window, also between the bars of a browser. The row stays in its place, invisible, because versus() measures its upper edge */
+@media (max-width: 600px) and (min-height: 480px) {
+  [data-view=select] .how { display: none } [data-view=select] .set { height: 56px; grid-template-rows: 1fr } [data-view=select] :is(.arena, .level) { display: none } [data-view=select] .roster { bottom: 56px; height: 136px } [data-view=select] :is(.chip, .chip.cur) { height: 68px } [data-view=select] .seat { bottom: calc(198px + var(--safeb)) }
+  [data-view=select] [data-turn=ready] .set { height: 240px; grid-template-rows: 60px 54px 54px 72px } [data-view=select] [data-turn=ready] :is(.arena, .level) { display: flex } [data-view=select] [data-turn=ready] .roster { bottom: 104px; visibility: hidden } [data-view=select] [data-turn=ready] .seat { bottom: calc(240px + var(--safeb)) }
+}

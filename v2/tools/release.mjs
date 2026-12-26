@@ -69,7 +69,7 @@ for (const f of files.keys()) if (f.endsWith('.js') && !seen.has(f)) { files.del
 // 3. new addresses. Media in folders named after their content, code in one folder named after all of it
 const MEDIA = [['assets', '/assets/'], ['mix', '/audio/fight/'], ['training', '/audio/training/'], ['home', '/audio/home/'], ['voice', '/voice/']], isCode = u => /\.(js|css|wasm|woff2)$/.test(u) || /^\/(licences\.txt|audio\/CREDITS\.md)$/.test(u), base = {}
 for (const [name, from] of MEDIA) { const l = [...files.keys()].filter(u => u.startsWith(from) && !isCode(u)).sort(), h = createHash('sha256'); assert(l.length, 'no files for ' + from); for (const u of l) h.update(u + sha(read(files.get(u)))); base[from] = `/m/${name}-${h.digest('hex').slice(0, 12)}/` }
-const ROUTES = ['solo', 'fight', 'practice', 'moves', 'settings', 'legal', 'online'], CODE = '/@CODE@/', TOP = [...new Set([...files.keys()].filter(u => u.lastIndexOf('/') > 0).map(u => u.split('/')[1]))].join('|') // every folder of the game
+const ROUTES = ['solo', 'fight', 'practice', 'moves', 'settings', 'legal', 'online', 'check'], CODE = '/@CODE@/', TOP = [...new Set([...files.keys()].filter(u => u.lastIndexOf('/') > 0).map(u => u.split('/')[1]))].join('|') // every folder of the game
 const moved = u => { if (ROUTES.includes(u.split('/')[1]) && !files.has(u)) return u; // an address of a page, not a file
   if (u === '/classic/') return '/v1/'; if (u === '/licences.txt') return u; const m = isCode(u) ? null : MEDIA.find(([, f]) => u.startsWith(f)); return m ? base[m[1]] + u.slice(m[1].length) : CODE.slice(0, -1) + u }
 const REF = new RegExp(String.raw`(?<=["'\x60(])(/(?:${TOP})/[\w./-]*|/[a-z-]+\.(?:js|css)|/classic/)`, 'g'), code = new Map(); let refs = 0

@@ -99,9 +99,9 @@ struct Renderer::Impl {
     bool shadow = pass == PShadow, pre = pass == PPre, mir = pass == PMirror, bl = pass == PBlend, masked = k & KMask;
     static const VertexAttribute a[] = {{.format = VertexFormat::Unorm16x4, .offset = 0, .shaderLocation = 0}, {.format = VertexFormat::Uint8x4, .offset = 8, .shaderLocation = 1}, {.format = VertexFormat::Unorm8x4, .offset = 12, .shaderLocation = 2}};
     static const VertexAttribute b[] = {{.format = VertexFormat::Snorm16x4, .offset = 0, .shaderLocation = 3}, {.format = VertexFormat::Unorm16x2, .offset = 8, .shaderLocation = 4}, {.format = VertexFormat::Uint32, .offset = 12, .shaderLocation = 5}};
-    static const VertexBufferLayout vb[] = {{.stepMode = VertexStepMode::Vertex, .arrayStride = 16, .attributeCount = 3, .attributes = a}, {.stepMode = VertexStepMode::Vertex, .arrayStride = 16, .attributeCount = 3, .attributes = b}};
+    const VertexBufferLayout vb[] = {{.stepMode = VertexStepMode::Vertex, .arrayStride = 16, .attributeCount = 3, .attributes = a}, {.stepMode = VertexStepMode::Vertex, .arrayStride = 16, .attributeCount = 3, .attributes = b}, gpu.numbers()}, short_[] = {vb[0], vb[2]};
     RenderPipelineDescriptor d; bool posOnly = shadow && !masked;
-    d.layout = shadow || pre ? plDepth : plMesh; d.vertex.module = shadow || pre ? mDepth : mMesh; d.vertex.bufferCount = posOnly ? 1 : 2; d.vertex.buffers = vb;
+    d.layout = shadow || pre ? plDepth : plMesh; d.vertex.module = shadow || pre ? mDepth : mMesh; d.vertex.bufferCount = (posOnly ? 1u : 2u) + gpu.numbered; d.vertex.buffers = posOnly ? short_ : vb;
     d.vertex.entryPoint = shadow ? (masked ? "vs_shadow_mask" : "vs_shadow") : pre ? "vs_pre" : "vs";
     d.primitive.topology = PrimitiveTopology::TriangleList; d.primitive.cullMode = (k & KDouble) ? CullMode::None : CullMode::Back;
     // A reflected palette and the mirror view each flip the winding.
@@ -144,7 +144,7 @@ struct Renderer::Impl {
     lPre = makeLayout("prepass inputs", {{0, Bind::Depth, kFS}, {1, Bind::Tex, kFS}, {2, Bind::Tex, kFS}, {3, Bind::Tex, kFS}, {4, Bind::SamplerPoint, kFS}, {5, Bind::DepthArray, kFS}});
     lPost = makeLayout("post", {{0, Bind::Uniform, kFS}, {1, Bind::Tex, kFS}, {2, Bind::Tex, kFS}, {3, Bind::Tex3D, kFS}, {4, Bind::Sampler, kFS}, {5, Bind::Tex, kFS}});
     plDepth = makePipelineLayout({lScene, lMat}); plMesh = makePipelineLayout({lScene, lMat, lLight}); plPre = makePipelineLayout({lScene, lPre, lLight}); plPost = makePipelineLayout({lScene, lPost});
-    mDepth = gpu.shader("depth", wgsl::depth); mMesh = gpu.shader("mesh", wgsl::mesh); mAo = gpu.shader("ao", wgsl::ao); mPost = gpu.shader("post", wgsl::post);
+    mDepth = gpu.shaderFrom("depth", wgsl::depth); mMesh = gpu.shaderFrom("mesh", wgsl::mesh); mAo = gpu.shader("ao", wgsl::ao); mPost = gpu.shader("post", wgsl::post);
     if (q.tier <= Tier::Low && gpu.rg11) msFmt = TextureFormat::RG11B10Ufloat;
 
     { SamplerDescriptor q; sPoint = gpu.device.CreateSampler(&q); }
@@ -360,7 +360,7 @@ struct Renderer::Impl {
       if (p != cur) { e.SetPipeline(*p); cur = p; bool po = pass == PShadow && !(k & KMask); if (po != posOnly) mod = nullptr; posOnly = po; }
       if (useMat && i.mat != mat) { e.SetBindGroup(1, i.mat->group); mat = i.mat; }
       if (i.model != mod) { e.SetVertexBuffer(0, i.model->vertexA); if (!posOnly) e.SetVertexBuffer(1, i.model->vertexB); e.SetIndexBuffer(i.model->indices, IndexFormat::Uint32); mod = i.model; }
-      e.DrawIndexed(i.count, i.n, i.first, 0, i.draw); st.draws++; st.triangles += int(i.count / 3 * i.n);
+      gpu.drawIndexed(e, posOnly ? 1 : 2, i.count, i.n, i.first, i.draw); st.draws++; st.triangles += int(i.count / 3 * i.n);
     }
   }
 

@@ -8,13 +8,9 @@ struct View {
   life: vec4f,           // ambient time now and in the last frame (seconds), window period, share of lit windows
   air: vec4f,            // wind, m/s; w: drift of the sky picture, turns per second
 }
-struct Draw {
-  qmin: vec3f, bones: u32,
-  qscale: vec3f, flags: u32,
-  uvMin: vec2f, uvScale: vec2f,
-  lightmap: i32, fighter: i32, mirror: f32, wear: f32,
-  chan: u32, tint: u32, spare: vec2u,
-}
+// One draw is five rows of four numbers (DrawU in renderer.cpp). They are read row by row and never as a struct: some phone drivers
+// (seen on an Adreno 750) hand over wrong values when a struct is loaded whole and goes on through functions.
+//   0: qmin, bones   1: qscale, flags   2: uvMin, uvScale   3: lightmap, fighter, mirror, wear   4: chan, tint, 0, 0
 struct Dent { at: vec4f, dir: vec4f }       // bind space: centre + radius, direction + depth
 struct Fighter { dents: array<Dent, 8>, count: vec4f, tint: vec4f, flash: vec4f, body: array<vec4f, 16>,
   hit: vec4f, hitTone: vec4f,                 // the last blow: place + radius in the world; colour of its glow, w: 0 glowing dent, 1 light along the edges of the guard
@@ -29,7 +25,9 @@ struct Fighter { dents: array<Dent, 8>, count: vec4f, tint: vec4f, flash: vec4f,
 @group(0) @binding(0) var<uniform> view: View;
 @group(0) @binding(1) var<storage, read> bones: array<vec4f>;       // 3 rows per bone
 @group(0) @binding(2) var<storage, read> prevBones: array<vec4f>;
-@group(0) @binding(3) var<storage, read> draws: array<Draw>;
+@group(0) @binding(3) var<storage, read> draws: array<vec4u>;
+fn row(id: u32, k: u32) -> vec4u { return draws[id * 5u + k]; }
+fn uvOf(id: u32, uv: vec2f) -> vec2f { let r = bitcast<vec4f>(row(id, 2u)); return r.xy + uv * r.zw; }
 @group(0) @binding(4) var<uniform> fighters: array<Fighter, 2>;
 
 const PI = 3.14159265;
@@ -106,19 +104,19 @@ fn sway(j: vec4u, p: vec3f, t: f32) -> vec3f {
 fn xf(m: Rows, p: vec4f) -> vec3f { return vec3f(dot(m.a, p), dot(m.b, p), dot(m.c, p)); }
 
 // Local impact dents, applied before skinning so they travel with the plate.
-fn dent(d: Draw, p0: vec3f) -> vec3f {
+fn dent(who: i32, p0: vec3f) -> vec3f {
   var p = p0;
-  if (d.fighter < 0) { return p; }
-  let n = u32(fighters[d.fighter].count.x);
+  if (who < 0) { return p; }
+  let n = u32(fighters[who].count.x);
   for (var i = 0u; i < n; i++) {
-    let q = fighters[d.fighter].dents[i];
-    let r = length(p0 - q.at.xyz) / q.at.w;
-    if (r < 1.) { let k = 1. - r * r; p += q.dir.xyz * q.dir.w * k * k; }
+    let at = fighters[who].dents[i].at; let dir = fighters[who].dents[i].dir;
+    let r = length(p0 - at.xyz) / at.w;
+    if (r < 1.) { let k = 1. - r * r; p += dir.xyz * dir.w * k * k; }
   }
   return p;
 }
-fn localPos(d: Draw, p: vec4f) -> vec4f { return vec4f(dent(d, d.qmin + p.xyz * d.qscale), 1.); }
-fn world(d: Draw, p: vec4f, j: vec4u, w: vec4f) -> vec3f { return xf(skin(d.bones, j, w), localPos(d, p)); }
+fn localPos(id: u32, p: vec4f) -> vec4f { return vec4f(dent(bitcast<i32>(row(id, 3u).y), bitcast<vec3f>(row(id, 0u).xyz) + p.xyz * bitcast<vec3f>(row(id, 1u).xyz)), 1.); }
+fn world(id: u32, p: vec4f, j: vec4u, w: vec4f) -> vec3f { return xf(skin(row(id, 0u).w, j, w), localPos(id, p)); }
 
 // Material: textures are optional, C++ binds 1x1 defaults.
 struct Material {

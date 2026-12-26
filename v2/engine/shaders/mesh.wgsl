@@ -38,20 +38,20 @@ struct VOut {
   @location(5) c: vec4f,                          // curvature, occlusion, emissive gain, wear
 }
 @vertex fn vs(v: VIn) -> VOut {
-  let d = draws[v.id];
-  let m = skin(d.bones, v.j, v.w);
+  let base = row(v.id, 0u).w; let flags = row(v.id, 1u).w; let who = row(v.id, 3u); let more = row(v.id, 4u).xy;      // who: lightmap, fighter, mirror, wear; more: channel, paint
+  let m = skin(base, v.j, v.w);
   var o: VOut;
-  let lp = localPos(d, v.p); o.l = lp.xyz; o.down = -m.b.xyz;
+  let lp = localPos(v.id, v.p); o.l = lp.xyz; o.down = -m.b.xyz;
   o.p = xf(m, lp);
-  let life = (d.flags & F_LIFE) != 0u;
+  let life = (flags & F_LIFE) != 0u;
   if (life && v.j.w != 0u) { o.p += sway(v.j, o.p, view.life.x); }
   o.pos = view.viewProj * vec4f(o.p, 1.);
   o.n = xf(m, vec4f(octDecode(v.nt.xy), 0.));
-  o.t = vec4f(xf(m, vec4f(octDecode(v.nt.zw), 0.)), (v.p.w * 2. - 1.) * d.mirror);
-  o.uv = vec4f(d.uvMin + v.uv * d.uvScale, unpack2x16unorm(v.uv1));
-  o.d = vec4i(d.lightmap, d.fighter, select(0, bitcast<i32>(d.tint), life && v.j.w == 4u), i32(v.j.z));
-  o.c = select(vec4f(.5, 1., 1., 0.), vec4f(unpack4x8unorm(v.uv1).xy, 1., d.wear), (d.flags & F_SKINNED) != 0u);
-  if (life) { o.c.z = gains[d.chan + v.j.y]; }
+  o.t = vec4f(xf(m, vec4f(octDecode(v.nt.zw), 0.)), (v.p.w * 2. - 1.) * bitcast<f32>(who.z));
+  o.uv = vec4f(uvOf(v.id, v.uv), unpack2x16unorm(v.uv1));
+  o.d = vec4i(bitcast<i32>(who.x), bitcast<i32>(who.y), select(0, bitcast<i32>(more.y), life && v.j.w == 4u), i32(v.j.z));
+  o.c = select(vec4f(.5, 1., 1., 0.), vec4f(unpack4x8unorm(v.uv1).xy, 1., bitcast<f32>(who.w)), (flags & F_SKINNED) != 0u);
+  if (life) { o.c.z = gains[more.x + v.j.y]; }
   if (life && v.j.w == 8u) { let s = forgeSpark(xf(m, lp), o.n, v.uv, unpack2x16unorm(v.uv1), f32(v.j.z), view.life.x); o.p = s.xyz; o.c.z *= s.w; o.pos = view.viewProj * vec4f(o.p, 1.); o.n = normalize(view.eye.xyz - o.p); }
   if (life && v.j.w == 10u) { let s = moonGrain(xf(m, lp), o.n, v.uv, unpack2x16unorm(v.uv1), f32(v.j.z), view.life.x); o.p = s.xyz; o.c.z *= s.w; o.pos = view.viewProj * vec4f(o.p, 1.); o.n = normalize(view.eye.xyz - o.p); }
   if (life && v.j.w == 9u) { o.uv.y += view.life.x * f32(v.j.z) / 255. * 4.; }      // flows along v, turns per second * 4
@@ -312,57 +312,57 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
   // Damage follows the baked wear order: edges and raised faces lose paint first.
   if (FIGHTER || LOOSE) {
     // A stand-in in another robot's colour: only yellow paint changes. Steel and brass are metal, rubber and dirt are not saturated.
-    let who = fighters[select(max(v.d.y, 0), -2 - v.d.y, LOOSE)];
-    if (who.key.w > 0.) {          // its own body: the paint has its own colour, told by hue under the paint mask
-      let paint = textureSampleLevel(tWear, sMat, uv, 1.).b; base = vec4f(base.rgb * mix(vec3f(1. - .45 * who.own.y), who.tone.rgb, paint), base.a);      // the machinery between the plates darker: it parts the limbs
-      if (who.key.w > 1.36 && who.key.w < 1.5) {      // Onyx: everything that is not red is blackened steel. His model has shins, forearms and feet of a lighter one, white in the sun
+    let who = &fighters[select(max(v.d.y, 0), -2 - v.d.y, LOOSE)];
+    if ((*who).key.w > 0.) {          // its own body: the paint has its own colour, told by hue under the paint mask
+      let paint = textureSampleLevel(tWear, sMat, uv, 1.).b; base = vec4f(base.rgb * mix(vec3f(1. - .45 * (*who).own.y), (*who).tone.rgb, paint), base.a);      // the machinery between the plates darker: it parts the limbs
+      if ((*who).key.w > 1.36 && (*who).key.w < 1.5) {      // Onyx: everything that is not red is blackened steel. His model has shins, forearms and feet of a lighter one, white in the sun
         let y = max(luma(base.rgb), 1e-4); let red = smoothstep(.30, .60, (base.r - max(base.g, base.b)) / max(base.r, 1e-3)); let ground = smoothstep(.24, .46, y) * smoothstep(.44, .30, orm.g) * smoothstep(.5, .8, orm.b);      // plates stay black, only what the hammer or the floor has ground bare is bright: the edges draw him
         let steel = mix(vec3f(.95, .99, 1.06), vec3f(1.10, 1., .88), smoothstep(.06, .26, y)) * min(1., (.012 + .125 * y + .32 * ground) / y);
         let q = vec3f(v.l.xy, abs(v.l.z)); let near = max(emberAt(q), .0); let blued = smoothstep(.10, .34, near) * smoothstep(.75, .42, near) * (1. - red); let straw = smoothstep(.42, .80, near) * (1. - red);      // tempered by its own fire: blue, then straw towards the joint
         base = vec4f(mix(base.rgb * steel, base.rgb, red), base.a); base = vec4f(base.rgb * mix(vec3f(1.), vec3f(.66, .86, 1.45), blued * .60) * mix(vec3f(1.), vec3f(2.1, 1.12, .52), straw * .70), base.a);
       }
-      if (who.tint.w > 0.) {
-        let c = base.rgb; let k = who.key.rgb * who.tone.rgb; let hue = c / max(max(c.r, max(c.g, c.b)), 1e-3) - k / max(k.r, max(k.g, k.b));
+      if ((*who).tint.w > 0.) {
+        let c = base.rgb; let k = (*who).key.rgb * (*who).tone.rgb; let hue = c / max(max(c.r, max(c.g, c.b)), 1e-3) - k / max(k.r, max(k.g, k.b));
         let same = (1. - smoothstep(.34, .60, length(hue))) * paint * smoothstep(.004, .02, luma(c));
-        base = vec4f(mix(c, vec3f(who.count.zw, who.tint.z) * min(luma(c) / luma(k), 1.5), same * who.tint.w), base.a);
-        if (who.key.w > 1.36 && who.key.w < 1.5) {      // the second Onyx: his steel hump sheet, which the fight camera sees from the side and behind, is painted too
+        base = vec4f(mix(c, vec3f((*who).count.zw, (*who).tint.z) * min(luma(c) / luma(k), 1.5), same * (*who).tint.w), base.a);
+        if ((*who).key.w > 1.36 && (*who).key.w < 1.5) {      // the second Onyx: his steel hump sheet, which the fight camera sees from the side and behind, is painted too
           let q = vec3f(v.l.xy, -v.l.z); let sheet = paint * smoothstep(.098, .104, q.z) * smoothstep(.474, .468, q.z) * smoothstep(1.340, 1.346, q.y) * step(q.x, -.03);
-          base = vec4f(mix(base.rgb, vec3f(who.count.zw, who.tint.z) * clamp(luma(c) / .036, .45, 1.1), sheet * who.tint.w), base.a); metalV *= 1. - sheet * who.tint.w; rough = mix(rough, max(rough, .5), sheet * who.tint.w);
+          base = vec4f(mix(base.rgb, vec3f((*who).count.zw, (*who).tint.z) * clamp(luma(c) / .036, .45, 1.1), sheet * (*who).tint.w), base.a); metalV *= 1. - sheet * (*who).tint.w; rough = mix(rough, max(rough, .5), sheet * (*who).tint.w);
         }
-        if (who.key.w > 1.5) {      // his other coats too: turquoise becomes mustard, red primer slate
+        if ((*who).key.w > 1.5) {      // his other coats too: turquoise becomes mustard, red primer slate
           let m = max(max(c.r, max(c.g, c.b)), 1e-3); let sea = smoothstep(.12, .30, (min(c.g, c.b) - c.r) / m) * smoothstep(.10, .50, paint); let red = smoothstep(.45, .62, (c.r - max(c.g, c.b)) / m) * smoothstep(.55, .9, paint);
-          base = vec4f(base.rgb * mix(vec3f(1.), vec3f(.72, .70, .64), same * who.tint.w), base.a);
+          base = vec4f(base.rgb * mix(vec3f(1.), vec3f(.72, .70, .64), same * (*who).tint.w), base.a);
           base = vec4f(mix(mix(base.rgb, vec3f(1.28, .74, .10) * luma(c), sea), vec3f(.62, 1.02, 1.30) * luma(c), red), base.a);
         }
       }
-    } else if (who.tint.w > 0.) {
+    } else if ((*who).tint.w > 0.) {
       let c = base.rgb; let hi = max(c.r, max(c.g, c.b));
       let yellow = smoothstep(.45, .8, (hi - c.b) / max(hi, 1e-3)) * smoothstep(.03, .12, hi) * smoothstep(.22, .42, c.g / max(c.r, 1e-3)) * (1. - smoothstep(.25, .6, metalV));
-      base = vec4f(mix(c, vec3f(who.count.zw, who.tint.z) * min(hi * 1.15, 1.25), yellow * who.tint.w), base.a);
+      base = vec4f(mix(c, vec3f((*who).count.zw, (*who).tint.z) * min(hi * 1.15, 1.25), yellow * (*who).tint.w), base.a);
     }
   }
   var ice = 0.; var thick = 0.; var face = 0.; var glaze = 0.;      // Frost's ice and how deep it is; the face under Ronin's hat; Halo's porcelain
   if (FIGHTER) {
-    let wm = textureSample(tWear, sMat, uv); let who = fighters[max(v.d.y, 0)]; let px = dpdx(v.p); let py = dpdy(v.p); let lx = dpdx(v.l); let ly = dpdy(v.l);      // px .. ly: for Echo's eye
-    let d = v.c.w; let china = who.gaze.w == 3.;
+    let wm = textureSample(tWear, sMat, uv); let who = &fighters[max(v.d.y, 0)]; let px = dpdx(v.p); let py = dpdy(v.p); let lx = dpdx(v.l); let ly = dpdy(v.l);      // px .. ly: for Echo's eye
+    let d = v.c.w; let china = (*who).gaze.w == 3.;
     // Every robot has its own spread of the wear order (tone.w), so the same share of the paint goes on all of them. Noise breaks the edge, a band of primer softens it.
     let used = select(smoothstep(0., .12, d), 0., china); var grain = .5; var blot = .5; var patchy = .5; var scar = 0.;
     if (d > .004) { grain = lump(v.l * 85.) * .7 + hash3(floor(v.l * 320.)) * .3; blot = lump(v.l * 31.); patchy = lump(v.l * 13.); scar = scratches(uv, grainUv, d) * wm.b * used; }      // nothing of it is worked out on a whole robot
-    let t = who.tone.w + max(.5 - d, 0.) * .50 - max(d - .5, 0.) * .60 * who.tone.w; let order = wm.r + (grain - .5) * .16 * (.35 + who.tone.w) + (patchy * .55 + blot * .30 + grain * .15 - .5) * 1.5 * max(.62 - who.tone.w, 0.) * smoothstep(.10, .45, d);
-    let bare = max(smoothstep(t, t + .11, order), scar * .6) * wm.b * used * (1. - .35 * who.own.y);
-    let under = max(smoothstep(t - .11, t - .02, order), scar) * wm.b * used * (1. - .35 * who.own.y);
+    let t = (*who).tone.w + max(.5 - d, 0.) * .50 - max(d - .5, 0.) * .60 * (*who).tone.w; let order = wm.r + (grain - .5) * .16 * (.35 + (*who).tone.w) + (patchy * .55 + blot * .30 + grain * .15 - .5) * 1.5 * max(.62 - (*who).tone.w, 0.) * smoothstep(.10, .45, d);
+    let bare = max(smoothstep(t, t + .11, order), scar * .6) * wm.b * used * (1. - .35 * (*who).own.y);
+    let under = max(smoothstep(t - .11, t - .02, order), scar) * wm.b * used * (1. - .35 * (*who).own.y);
     base = vec4f(mix(base.rgb, mix(vec3f(.150, .142, .130), vec3f(luma(base.rgb)), .35), under * .72), base.a); rough = mix(rough, max(rough, .55), under);
-    let old = who.key.w > 1.5; let rim = select(0., smoothstep(t - .10, t - .01, order) * wm.b * used, old); base = vec4f(mix(base.rgb, vec3f(.150, .043, .014), rim * .85), base.a);      // an old coat: rust creeps under it round every blow
-    if (who.key.w > 1.36 && who.key.w < 1.5) { base = vec4f(mix(base.rgb, vec3f(.135, .046, .026), smoothstep(t - .07, t - .015, order) * wm.b * used * .9), base.a); }      // black steel under red lead: the primer shows round every blow
+    let old = (*who).key.w > 1.5; let rim = select(0., smoothstep(t - .10, t - .01, order) * wm.b * used, old); base = vec4f(mix(base.rgb, vec3f(.150, .043, .014), rim * .85), base.a);      // an old coat: rust creeps under it round every blow
+    if ((*who).key.w > 1.36 && (*who).key.w < 1.5) { base = vec4f(mix(base.rgb, vec3f(.135, .046, .026), smoothstep(t - .07, t - .015, order) * wm.b * used * .9), base.a); }      // black steel under red lead: the primer shows round every blow
     // key.w between 1 and 1.5: the body is solid metal. A blow bares it bright, with a dark dent round the bite; under blue enamel lies copper
-    let solid = who.key.w > 1.05 && who.key.w < 1.2; let blue = smoothstep(.02, .10, base.b - base.r);
+    let solid = (*who).key.w > 1.05 && (*who).key.w < 1.2; let blue = smoothstep(.02, .10, base.b - base.r);
     if (solid) { let dent = smoothstep(t - .09, t - .01, order) * wm.b * used; base = vec4f(base.rgb * (1. - .60 * dent), base.a); rough = mix(rough, .62, dent); }
     base = vec4f(mix(base.rgb, select(select(vec3f(.55, .53, .50), vec3f(.235, .205, .180), old), mix(vec3f(.80, .56, .30), vec3f(.72, .30, .16), blue), solid), bare) * (1. - d * .35 * wm.g), base.a);
     rough = mix(rough, .38, bare);
     metalV = mix(metalV, 1., bare);
     if (china && d > .004) {      // porcelain does not wear, it breaks along straight cracks into whole shards, soonest round the blows. The edge shows the thickness of the raw body, behind it lies the ribbed titanium that carries her
       let c = shards(vec3f(v.l.x + .35 * v.l.y, .68 * v.l.y, v.l.z - .30 * v.l.x) / .058); let low = textureSampleLevel(tWear, sMat, uv, 5.).r; var q = vec2f(0.);
-      for (var k = 0; k < 2; k++) { let e = select(c.b, c.a, k == 0) * .058; let sy = e.y / .68; let sx = e.x - .35 * sy; let seed = vec3f(sx, sy, e.z + .30 * sx); var near = 0.; for (var i = 0; i < i32(who.count.x); i++) { let at = fighters[max(v.d.y, 0)].dents[i].at; let o = seed - at.xyz; let r = at.w * 1.9; near = max(near, exp(-dot(o, o) / (r * r))); }
+      for (var k = 0; k < 2; k++) { let e = select(c.b, c.a, k == 0) * .058; let sy = e.y / .68; let sx = e.x - .35 * sy; let seed = vec3f(sx, sy, e.z + .30 * sx); var near = 0.; for (var i = 0; i < i32((*who).count.x); i++) { let at = fighters[max(v.d.y, 0)].dents[i].at; let o = seed - at.xyz; let r = at.w * 1.9; near = max(near, exp(-dot(o, o) / (r * r))); }
         q[k] = d * (.60 + .7 * (low - .45)) + .95 * near * smoothstep(0., .22, d) - hash3(floor(seed * 9000.)); }
       let gap = c.wall * .064; let px = max(length(abs(restX) + abs(restY)), 1e-5); let gone = step(0., q.x) * wm.b; let next = step(0., q.y); let sheet = wm.b * (1. - gone); let thin = min(1., .0011 / px);
       let crack = sheet * smoothstep(-.26, -.06, max(q.x, q.y)) * (1. - smoothstep(.0004, .0004 + max(px, .0005), gap)) * (.30 + .70 * thin); let flake = sheet * smoothstep(-.09, -.05, q.x + (grain - .5) * .04 - .12 * smoothstep(.003, .010, gap));
@@ -375,16 +375,16 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
     if (china) { glaze = clamp(glaze + wm.b * smoothstep(.30, .50, base.g), 0., 1.); }
     var burnt = 0.;      // soot round the blows and where a part was torn off
     let me = max(v.d.y, 0);      // read in place: an index into the copy (who) would put all of it on the stack
-    if (d > .004) { for (var i = 0; i < i32(who.count.x); i++) { let at = fighters[me].dents[i].at; let q = v.l - at.xyz; let r = at.w * 1.5; burnt = max(burnt, .62 * exp(-dot(q, q) / (r * r))); }
+    if (d > .004) { for (var i = 0; i < i32((*who).count.x); i++) { let at = fighters[me].dents[i].at; let q = v.l - at.xyz; let r = at.w * 1.5; burnt = max(burnt, .62 * exp(-dot(q, q) / (r * r))); }
     for (var i = 0; i < 5; i++) { let at = fighters[me].soot[i]; let r = at.w; if (r > 0.) { let q = v.l - at.xyz; burnt = max(burnt, .85 * exp(-dot(q, q) / (r * r))); } }
     }
     burnt = clamp(burnt * (.55 + .9 * blot), 0., .88); base = vec4f(base.rgb * mix(vec3f(1.), vec3f(.13, .12, .115), burnt), base.a); rough = mix(rough, .82, burnt); metalV *= 1. - .6 * burnt;
-    if (who.own.w > 0.) { let g = max(base.r, 1e-3); base = vec4f(base.rgb * mix(vec3f(1.), vec3f(1.45, 1.05, .50), who.own.w * smoothstep(.22, .45, (base.r - base.b) / g) * smoothstep(.3, .7, metalV)), base.a); }      // gold fittings: read as gold from the camera
-    metalV *= 1. - select(.7, 0., solid) * who.own.y * wm.b; rough = mix(rough, max(rough, .42), who.own.y); if (solid) { rough *= 1. - select(.32, .12, LAMPS) * metalV * smoothstep(.10, .25, base.g); }
-    if (who.gaze.w == 4.) {      // his ice is marked in the wear map: order 1 without paint; green says how thick it stands
+    if ((*who).own.w > 0.) { let g = max(base.r, 1e-3); base = vec4f(base.rgb * mix(vec3f(1.), vec3f(1.45, 1.05, .50), (*who).own.w * smoothstep(.22, .45, (base.r - base.b) / g) * smoothstep(.3, .7, metalV)), base.a); }      // gold fittings: read as gold from the camera
+    metalV *= 1. - select(.7, 0., solid) * (*who).own.y * wm.b; rough = mix(rough, max(rough, .42), (*who).own.y); if (solid) { rough *= 1. - select(.32, .12, LAMPS) * metalV * smoothstep(.10, .25, base.g); }
+    if ((*who).gaze.w == 4.) {      // his ice is marked in the wear map: order 1 without paint; green says how thick it stands
       ice = smoothstep(.40, .70, wm.r) * smoothstep(.45, .20, wm.b); thick = wm.g; rough = mix(rough, clamp(orm.g, .06, .6), ice); metalV *= 1. - ice;
     }
-    if (who.gaze.w == 6.) {      // Brass: the black iron between the plates is drawn steel, so that hips, knees and elbows can be read, and he is worn where he is used
+    if ((*who).gaze.w == 6.) {      // Brass: the black iron between the plates is drawn steel, so that hips, knees and elbows can be read, and he is worn where he is used
       let top = max(base.r, max(base.g, base.b)); let iron = metalV * smoothstep(.45, .25, (top - min(base.r, min(base.g, base.b))) / max(top, 1e-3)) * smoothstep(.13, .06, top) * step(v.l.y, 1.62);
       base = vec4f(mix(base.rgb, base.rgb * vec3f(1.75, 1.92, 2.15) + .012, iron), base.a); rough = mix(rough, rough * .82, iron);
       let g = lump(v.l * 95.) * .5 + lump(v.l * 31.) * .5; let hub = v.l.yz - vec2f(1.14, 0.); let r = length(hub); let ahead = smoothstep(.24, .34, v.l.x);
@@ -394,48 +394,48 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
       let rub = smoothstep(.72, .38, length((v.l - vec3f(.40, 1.215, .235)) * vec3f(.7, 1., 1.)) / .15 + (g - .5) * .7);      // where the big fist drums the paint is gone
       let bare = rub * mix(1., smoothstep(.35, .55, g), .4); base = vec4f(mix(base.rgb * mix(1., .16, soot * .85), vec3f(.40, .262, .115) * (.55 + .8 * g), bare * .85), base.a); rough = mix(mix(rough, .82, soot * .8), .27, bare); metalV = mix(metalV * (1. - .6 * soot), 1., bare);
     }
-    if (who.gaze.w == 2.) { face = smoothstep(.152, .136, length(v.l.xz)) * smoothstep(1.655, 1.68, v.l.y) * smoothstep(1.835, 1.815, v.l.y); }
-    if (who.gaze.z > 0. && v.l.y < .42) {      // rime from Frost's ice: thick on the boots, thin on the shins, first in the grain of the metal
-      let g = lump(v.l * 140.) * .35 + lump(v.l * 47.) * .30 + lump(v.l * 14.) * .35; let r = who.gaze.z * smoothstep(.42, .06, v.l.y + (g - .5) * .16); let on = smoothstep(.98 - r * .66, 1.38 - r * .62, g * .75 + .30);
+    if ((*who).gaze.w == 2.) { face = smoothstep(.152, .136, length(v.l.xz)) * smoothstep(1.655, 1.68, v.l.y) * smoothstep(1.835, 1.815, v.l.y); }
+    if ((*who).gaze.z > 0. && v.l.y < .42) {      // rime from Frost's ice: thick on the boots, thin on the shins, first in the grain of the metal
+      let g = lump(v.l * 140.) * .35 + lump(v.l * 47.) * .30 + lump(v.l * 14.) * .35; let r = (*who).gaze.z * smoothstep(.42, .06, v.l.y + (g - .5) * .16); let on = smoothstep(.98 - r * .66, 1.38 - r * .62, g * .75 + .30);
       base = vec4f(mix(base.rgb, vec3f(.62, .70, .76), on * .78), base.a); rough = mix(rough, .55, on); metalV *= 1. - .9 * on;
     }
     if (!front && !BLEND) {          // plate backs show primer
       base = vec4f(.045, .043, .040, 1.); rough = .75; metalV = 0.;
     }
-    if (who.eye.w > 0. && mat.light.x > .5 && mat.light.x < 1.5) { emissive = mix(emissive, who.eye.rgb * max(emissive.r, max(emissive.g, emissive.b)), who.eye.w); }
-    if (who.gaze.w == 2. && mat.light.x > .5 && mat.light.x < 1.5) {      // Ronin: lids in front of the slits, the upper one does the work; behind them one bright point that looks where he looks
-      let z = abs(v.l.z); let y = (v.l.y - 1.7725 - .010 * clamp((z - .012) / .058, 0., 1.)) / .0055; let u = -1.35 + 3.0 * who.lens.z / .008; let x = (v.l.z - sign(v.l.z) * .042) / .026 - clamp(who.gaze.x * .22, -.55, .55);
+    if ((*who).eye.w > 0. && mat.light.x > .5 && mat.light.x < 1.5) { emissive = mix(emissive, (*who).eye.rgb * max(emissive.r, max(emissive.g, emissive.b)), (*who).eye.w); }
+    if ((*who).gaze.w == 2. && mat.light.x > .5 && mat.light.x < 1.5) {      // Ronin: lids in front of the slits, the upper one does the work; behind them one bright point that looks where he looks
+      let z = abs(v.l.z); let y = (v.l.y - 1.7725 - .010 * clamp((z - .012) / .058, 0., 1.)) / .0055; let u = -1.35 + 3.0 * (*who).lens.z / .008; let x = (v.l.z - sign(v.l.z) * .042) / .026 - clamp((*who).gaze.x * .22, -.55, .55);
       emissive *= (.34 + 1.9 * exp(-x * x / .07)) * (1. - smoothstep(u - .25, u + .25, y));
-    } else if (who.gaze.w >= 5. && who.gaze.w < 6. && mat.light.x > .5 && mat.light.x < 1.5 && abs(v.l.y - who.lens.x) < .03 && v.l.x > .13) {      // Viper's eye: a slit that opens and closes, and a steel lid from below. gaze.w: 5 + (sixteenths: how narrow the slit is, rest: how far the lid is shut)
-      let k = (who.gaze.w - 5.) * 16.; let tight = floor(k) / 15.; let shut = fract(k) / .9;
-      let q = vec2f((v.l.x - .1585) / .0165, (v.l.y - who.lens.x) / .021) - vec2f(clamp(-who.gaze.x * .10, -.22, .22), clamp(who.gaze.y * .10, -.18, .18));
+    } else if ((*who).gaze.w >= 5. && (*who).gaze.w < 6. && mat.light.x > .5 && mat.light.x < 1.5 && abs(v.l.y - (*who).lens.x) < .03 && v.l.x > .13) {      // Viper's eye: a slit that opens and closes, and a steel lid from below. gaze.w: 5 + (sixteenths: how narrow the slit is, rest: how far the lid is shut)
+      let k = ((*who).gaze.w - 5.) * 16.; let tight = floor(k) / 15.; let shut = fract(k) / .9;
+      let q = vec2f((v.l.x - .1585) / .0165, (v.l.y - (*who).lens.x) / .021) - vec2f(clamp(-(*who).gaze.x * .10, -.22, .22), clamp((*who).gaze.y * .10, -.18, .18));
       let r = length(q); let slit = mix(.40, .10, tight) * sqrt(max(0., 1. - q.y * q.y / .92)); let open_ = smoothstep(slit, slit + .13, abs(q.x));
       let ray = .74 + .26 * sin(atan2(q.y, q.x) * 23. + 3. * sin(q.y * 7.)); let iris = mix(vec3f(1.30, .80, .05), vec3f(.62, .80, .05), smoothstep(.30, .95, r)) * ray * (1. - .55 * smoothstep(.70, 1.05, r)) + vec3f(.85, .62, .08) * exp(-pow((abs(q.x) - slit - .10) / .09, 2.));
-      let edge = (v.l.y - who.lens.x) / .021 - (-1.15 + 2.3 * shut) + .25 * q.x * q.x; let lid = smoothstep(.06, -.06, edge) * step(.01, shut);
+      let edge = (v.l.y - (*who).lens.x) / .021 - (-1.15 + 2.3 * shut) + .25 * q.x * q.x; let lid = smoothstep(.06, -.06, edge) * step(.01, shut);
       emissive = mix(iris * open_ * 2.0 + vec3f(.010, .014, .004), vec3f(0.), lid); base = vec4f(mix(vec3f(.006, .008, .004), vec3f(.30, .29, .27) * (.6 + .9 * exp(-pow(edge / .10, 2.))), lid), 1.); rough = mix(.12, .38, lid); metalV = lid;
-    } else if (who.lens.w > 0. && mat.light.x > .5 && mat.light.x < 1.5) {      // the light moves in the lens to the side he looks to
-      let q = vec2f(v.l.z - select(-1., 1., v.l.z > 0.) * who.lens.y, v.l.y - who.lens.x) / who.lens.wz; let in_ = 1. - smoothstep(1.3, 1.6, max(abs(q.x), abs(q.y))); let eye = select(clamp(1. + dot(q, who.gaze.xy), .22, 1.8), slitEye(q, who.gaze.xy, view.life.x), china); emissive *= mix(1., eye, in_); if (china) { base = vec4f(base.rgb * mix(1., clamp(eye, .03, 1.), in_), base.a); }
+    } else if ((*who).lens.w > 0. && mat.light.x > .5 && mat.light.x < 1.5) {      // the light moves in the lens to the side he looks to
+      let q = vec2f(v.l.z - select(-1., 1., v.l.z > 0.) * (*who).lens.y, v.l.y - (*who).lens.x) / (*who).lens.wz; let in_ = 1. - smoothstep(1.3, 1.6, max(abs(q.x), abs(q.y))); let eye = select(clamp(1. + dot(q, (*who).gaze.xy), .22, 1.8), slitEye(q, (*who).gaze.xy, view.life.x), china); emissive *= mix(1., eye, in_); if (china) { base = vec4f(base.rgb * mix(1., clamp(eye, .03, 1.), in_), base.a); }
     }
-    if (mat.light.x > .5) { emissive *= select(select(who.tint.x, who.tint.y, mat.light.x > 1.5), who.own.x, mat.light.x > 2.5); }
-    if (who.gaze.w > 0. && who.gaze.w < 2.5 && v.l.y > 1.64 && mat.light.x < .5 && !MIRROR) { let c = sideLight(v.l, who.gaze.w) * select(1., smoothstep(.0010, .0062, who.lens.z), who.gaze.w == 2.); emissive += mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x; }
-    if (who.gaze.w == 4. && v.l.y > 1.84 && abs(v.l.x - .0065) < .026 && abs(v.l.z) > .100 && !MIRROR && mat.light.x < .5) {      // Frost's porthole: glass over a lamp
-      let c = porthole(v.l, who.gaze.xy); let glass = smoothstep(.0225, .0205, length(v.l.xy - vec2f(.0065, 1.8725))); base = vec4f(mix(base.rgb, vec3f(.010, .016, .024), glass), base.a); rough = mix(rough, .10, glass); metalV *= 1. - glass;
-      emissive += mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x;
+    if (mat.light.x > .5) { emissive *= select(select((*who).tint.x, (*who).tint.y, mat.light.x > 1.5), (*who).own.x, mat.light.x > 2.5); }
+    if ((*who).gaze.w > 0. && (*who).gaze.w < 2.5 && v.l.y > 1.64 && mat.light.x < .5 && !MIRROR) { let c = sideLight(v.l, (*who).gaze.w) * select(1., smoothstep(.0010, .0062, (*who).lens.z), (*who).gaze.w == 2.); emissive += mix(c, (*who).eye.rgb * luma(c), (*who).eye.w) * (*who).tint.x; }
+    if ((*who).gaze.w == 4. && v.l.y > 1.84 && abs(v.l.x - .0065) < .026 && abs(v.l.z) > .100 && !MIRROR && mat.light.x < .5) {      // Frost's porthole: glass over a lamp
+      let c = porthole(v.l, (*who).gaze.xy); let glass = smoothstep(.0225, .0205, length(v.l.xy - vec2f(.0065, 1.8725))); base = vec4f(mix(base.rgb, vec3f(.010, .016, .024), glass), base.a); rough = mix(rough, .10, glass); metalV *= 1. - glass;
+      emissive += mix(c, (*who).eye.rgb * luma(c), (*who).eye.w) * (*who).tint.x;
     }
-    if (who.gaze.w == 15. && v.l.y > 1.70 && !MIRROR) {      // Echo: her eyes, and what they throw on the glass round them
+    if ((*who).gaze.w == 15. && v.l.y > 1.70 && !MIRROR) {      // Echo: her eyes, and what they throw on the glass round them
       if (mat.light.x > .5 && mat.light.x < 1.5) {
         let k = vec3f(dot(px, px), dot(px, py), dot(py, py)); let to = vec2f(dot(V, px), dot(V, py)) / max(abs(dot(V, ng)), .35); let det = max(k.x * k.z - k.y * k.y, 1e-16);
-        let c = echoEye(v.l, clamp(((k.z * to.x - k.y * to.y) * lx + (k.x * to.y - k.y * to.x) * ly) / det, vec3f(-1.2), vec3f(1.2)), who.gaze.xy, max(length(lx), length(ly)));
-        emissive = mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x; rough = .07;
-      } else if (mat.light.x < .5 && v.l.x > .06) { let q = vec2f(abs(v.l.z) - .0365, v.l.y - 1.751); let c = vec3f(.05, .30, 1.) * .085 * exp(-dot(q, q) / .0011) * step(luma(base.rgb), .05); emissive += mix(c, who.eye.rgb * luma(c), who.eye.w) * who.tint.x; }
+        let c = echoEye(v.l, clamp(((k.z * to.x - k.y * to.y) * lx + (k.x * to.y - k.y * to.x) * ly) / det, vec3f(-1.2), vec3f(1.2)), (*who).gaze.xy, max(length(lx), length(ly)));
+        emissive = mix(c, (*who).eye.rgb * luma(c), (*who).eye.w) * (*who).tint.x; rough = .07;
+      } else if (mat.light.x < .5 && v.l.x > .06) { let q = vec2f(abs(v.l.z) - .0365, v.l.y - 1.751); let c = vec3f(.05, .30, 1.) * .085 * exp(-dot(q, q) / .0011) * step(luma(base.rgb), .05); emissive += mix(c, (*who).eye.rgb * luma(c), (*who).eye.w) * (*who).tint.x; }
     }
-    if (who.gaze.w == 6. && v.l.y > 1.64 && v.l.x > .02 && mat.light.x < .5 && !MIRROR) { let c = boilerFace(v.l, who.tint.x, who.own.x); emissive += mix(c, who.eye.rgb * luma(c), who.eye.w * step(c.r, c.g)); }
-    if (who.key.w > 1.36 && who.key.w < 1.5 && mat.light.x < .5) {      // Onyx: the furnace shows in the gaps of the joints and on the plates round the tear. own.x: how high it burns, lens.x: how badly hurt (red to yellow)
+    if ((*who).gaze.w == 6. && v.l.y > 1.64 && v.l.x > .02 && mat.light.x < .5 && !MIRROR) { let c = boilerFace(v.l, (*who).tint.x, (*who).own.x); emissive += mix(c, (*who).eye.rgb * luma(c), (*who).eye.w * step(c.r, c.g)); }
+    if ((*who).key.w > 1.36 && (*who).key.w < 1.5 && mat.light.x < .5) {      // Onyx: the furnace shows in the gaps of the joints and on the plates round the tear. own.x: how high it burns, lens.x: how badly hurt (red to yellow)
       let q = vec3f(v.l.xy, abs(v.l.z)); let gap = 1. - smoothstep(.10, .42, orm.r); let coal = .16 + 1.2 * smoothstep(.40, .85, lump(v.l * 110.) * .6 + lump(v.l * 290.) * .4);      // embers with dark slag between them
-      let hot = mix(vec3f(1., .125, .010), vec3f(1., .44, .075), who.lens.x); let w = v.l - vec3f(.13, 1.47, -.022);
-      emissive += hot * who.own.x * select(1., 2.4, LAMPS) * (emberAt(q) * gap * coal * select(1., .12, v.l.z < 0. && q.z > .20 && v.l.y > 1.42) * .95 + .10 * exp(-w.y * w.y * 46. - w.z * w.z * 210.) * smoothstep(.02, .08, v.l.x) * orm.r);
+      let hot = mix(vec3f(1., .125, .010), vec3f(1., .44, .075), (*who).lens.x); let w = v.l - vec3f(.13, 1.47, -.022);
+      emissive += hot * (*who).own.x * select(1., 2.4, LAMPS) * (emberAt(q) * gap * coal * select(1., .12, v.l.z < 0. && q.z > .20 && v.l.y > 1.42) * .95 + .10 * exp(-w.y * w.y * 46. - w.z * w.z * 210.) * smoothstep(.02, .08, v.l.x) * orm.r);
     }
-    if (LAMPS && who.key.w > 1.36 && who.key.w < 1.5) { emissive *= 2.6; }      // its fire is the lamp of the dark arena
+    if (LAMPS && (*who).key.w > 1.36 && (*who).key.w < 1.5) { emissive *= 2.6; }      // its fire is the lamp of the dark arena
   }
   let metal = metalV;
   let nt = textureSample(tNormal, sMat, uv);
@@ -618,7 +618,7 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
     // A thin line of the air behind it along the outline: it lifts a robot off the city and off the other one, and it is there for both.
     if (!MIRROR) { let edge = pow(1. - nv, 3.5) * smoothstep(-.35, .4, ng.y + .25) * rimOut; spec += shIrradiance(sh, -V) * edge * RIM_AIR * frame.flags.y * ao * fighters[max(v.d.y, 0)].own.z; }
     if (black) { c *= .38; }      // the lamp from behind lay as grey dust on black steel
-    let who_ = fighters[max(v.d.y, 0)]; let shine = select(RIM_SHINE * min(1., 1.25 * who_.own.z), RIM_SHINE, who_.key.w > 1.5);      // red lacquer keeps its red against the rim lamp: Ronin takes little of it, everybody else all
+    let who_ = &fighters[max(v.d.y, 0)]; let shine = select(RIM_SHINE * min(1., 1.25 * (*who_).own.z), RIM_SHINE, (*who_).key.w > 1.5);      // red lacquer keeps its red against the rim lamp: Ronin takes little of it, everybody else all
     if (mask.rim > .002) {
       if (!MIRROR) { diffuse += c * ltcRect(basis, frame.rim, v.p) * RIM_BODY; }
       // Its highlight belongs on the outline. On a whole face that lies or leans towards the lamp (a fallen robot) it would be pale frost over the paint: there it is weak and has a ceiling.
@@ -652,7 +652,7 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
       if (FIGHTER && v.d.y != i) { c += frame.lamps[i].color * (lampFall(i, r.w) * .085 * smoothstep(.55, .93, -dot(r.xyz, frame.lamps[i].dir))); }      // the outer ring of the reflector, too weak for the floor: legs and feet
       if (FIGHTER) { c = mix(c, vec3f(luma(c)), .5); }      // the full colour stays in the air: under a red lamp a yellow robot is still yellow
       if (FIGHTER && v.d.y == i) { c *= frame.lamps[i].own; }        // its own fists stand close to the lamp
-      if (FIGHTER) { let who = fighters[max(v.d.y, 0)]; if (who.key.w > 1.36 && who.key.w < 1.5) { c = mix(c, vec3f(luma(c)), .35) * .20; } }      // and before the headlamps of Blackout
+      if (FIGHTER) { let who = &fighters[max(v.d.y, 0)]; if ((*who).key.w > 1.36 && (*who).key.w < 1.5) { c = mix(c, vec3f(luma(c)), .35) * .20; } }      // and before the headlamps of Blackout
       // Light saturates: pale armour does not burn out, and a wall far behind the fight is never so bright that the shadow of an arm switches it on and off.
       let y = dot(c, vec3f(.2126, .7152, .0722)); if (FIGHTER) { c /= 1. + y * LAMP_BODY; } else { c /= 1. + y * LAMP_WALL * smoothstep(2.5, 6., r.w); }
       if (max(c.r, max(c.g, c.b)) < 1e-4) { continue; }
@@ -691,7 +691,7 @@ fn surface(v: VOut, front: bool, cover: f32) -> vec4f {
       diffuse = mix(diffuse, vec3f(luma(diffuse)), mix(.80, .22, warm)); spec = mix(spec, vec3f(luma(spec)), mix(.55, .10, sheen));
     }
     if (fighters[mine].key.w > 1.5) { diffuse = mix(diffuse, vec3f(luma(diffuse)), .75); }      // rust and olive stay what they are under coloured neon: most of the hue of the light is taken back, never its strength
-    let who = fighters[mine]; if (who.key.w > 1.36 && who.key.w < 1.5) { diffuse = mix(diffuse, vec3f(luma(diffuse)), .60); spec = mix(spec, vec3f(luma(spec)), .55) * .62; coatSpec = mix(coatSpec, vec3f(luma(coatSpec)), .35) * .70; }      // black steel stays black under coloured light
+    let who = &fighters[mine]; if ((*who).key.w > 1.36 && (*who).key.w < 1.5) { diffuse = mix(diffuse, vec3f(luma(diffuse)), .60); spec = mix(spec, vec3f(luma(spec)), .55) * .62; coatSpec = mix(coatSpec, vec3f(luma(coatSpec)), .35) * .70; }      // black steel stays black under coloured light
     if (glaze > 0.) { diffuse = mix(diffuse, vec3f(luma(diffuse)), .50 * glaze); }      // white stays white in a violet evening
     if (own.w > 0.) { diffuse *= mix(1., (.26 - .04 * glaze + (.74 + .04 * glaze) * smoothstep(-.35, .85, dot(n, normalize(frame.key.pos - v.p)))) * mix(ao, 1., .35), own.w); }      // a white body needs its shadow side
   }

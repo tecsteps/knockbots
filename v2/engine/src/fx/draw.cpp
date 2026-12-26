@@ -36,7 +36,7 @@ struct Painter::Impl {
   RenderPipelineDescriptor describe(int p, ColorTargetState& t, BlendState& b, FragmentState& f, DepthStencilState& z, const FrameContext& c) {
     static const char* const vs[] = {"vs_decal", "vs_warp", "vs_drop", "vs_mirror", "vs_chip", "vs_puff", "vs_sheet", "vs_spark"};
     static const char* const fs[] = {"fs_decal", "fs_warp", "fs_drop", "fs_mirror", "fs_chip", "fs_puff", "fs_sheet", "fs_spark"};
-    RenderPipelineDescriptor d; d.label = vs[p]; d.layout = pl; d.vertex.module = module; d.vertex.entryPoint = vs[p];
+    RenderPipelineDescriptor d; d.label = vs[p]; d.layout = pl; d.vertex.module = module; d.vertex.entryPoint = vs[p]; if (gpu.numbered) { d.vertex.bufferCount = 1; d.vertex.buffers = &gpu.numbers(); }
     d.primitive.topology = p == PChip ? PrimitiveTopology::TriangleList : PrimitiveTopology::TriangleStrip; d.primitive.cullMode = p == PChip ? CullMode::Back : CullMode::None;
     b.color = {BlendOperation::Add, BlendFactor::One, BlendFactor::OneMinusSrcAlpha}; b.alpha = {BlendOperation::Add, BlendFactor::Zero, BlendFactor::One};
     t.format = c.hdr; t.blend = &b; f.module = module; f.entryPoint = fs[p]; f.targetCount = 1; f.targets = &t; d.fragment = &f;
@@ -53,7 +53,7 @@ struct Painter::Impl {
     bursts = gpu.buffer("fx bursts", kMaxBursts * sizeof(Burst), U::Storage); trail = gpu.buffer("fx trails", sizeof points, U::Storage); uniform = gpu.buffer("fx frame", sizeof(FxU), U::Uniform);
     auto both = kVS | kFS;
     layout = makeLayout("fx", {{0, Bind::StorageRead, both}, {1, Bind::StorageRead, kVS}, {2, Bind::Uniform, both}, {3, Bind::Tex, kFS}, {4, Bind::Tex, kFS}, {5, Bind::Tex, kFS}});
-    pl = makePipelineLayout({c.sceneLayout, layout, c.lightLayout}); module = gpu.shader("fx", wgsl::fx);
+    pl = makePipelineLayout({c.sceneLayout, layout, c.lightLayout}); module = gpu.shaderFrom("fx", wgsl::fx);
     auto use = TextureUsage::TextureBinding | TextureUsage::StorageBinding; uint32_t px = kCells * kCellPx;
     puffA = gpu.texture("fx puff light", px, px, TextureFormat::RGBA8Unorm, use); puffB = gpu.texture("fx puff depth", px, px, TextureFormat::RGBA8Unorm, use); vA = kb::view(puffA); vB = kb::view(puffB); vBlack = {};
     SamplerDescriptor s; s.magFilter = s.minFilter = FilterMode::Linear; lin = gpu.device.CreateSampler(&s);
@@ -111,7 +111,7 @@ struct Painter::Impl {
   void draw(const RenderPassEncoder& p, const FrameContext& c) {
     if (runs.empty() || !group) return;
     p.SetBindGroup(0, c.scene, 1, &c.sceneOffset); p.SetBindGroup(1, group); p.SetBindGroup(2, c.light); int cur = -1;
-    for (auto& r : runs) { if (r.pipe != cur) { p.SetPipeline(pipe[r.pipe]); cur = r.pipe; } p.Draw(r.vertices, r.count, 0, r.first); calls++; }
+    for (auto& r : runs) { if (r.pipe != cur) { p.SetPipeline(pipe[r.pipe]); cur = r.pipe; } gpu.draw(p, 0, r.vertices, r.count, r.first); calls++; }
   }
 };
 Painter::Painter() : d(std::make_unique<Impl>()) {}

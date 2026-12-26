@@ -20,10 +20,19 @@ struct Gpu {
   bool timestamps = false, bc = false, astc = false, rg11 = false, transient = false, indirectFirst = false;
   uint32_t errors = 0;       // uncaptured validation errors since start
   bool lost = false;
+  // How a draw tells its shader its number. Normally as the first instance; on a graphics card that hands that over wrongly (measured once at
+  // start, gpu.cpp, measure) the number comes out of a vertex buffer with 0, 1, 2 ... instead.
+  bool numbered = false;
 
   wgpu::Buffer buffer(const char* label, uint64_t size, wgpu::BufferUsage usage) const;
   wgpu::Buffer buffer(const char* label, const void* data, uint64_t size, wgpu::BufferUsage usage) const;
   wgpu::ShaderModule shader(const char* label, const char* wgsl) const;
+  wgpu::ShaderModule shaderFrom(const char* label, const char* wgsl) const;      // for shaders whose draws start at another instance than 0
+  const wgpu::VertexBufferLayout& numbers() const;                               // numbered only: the last vertex buffer of their pipelines
+  void draw(const wgpu::RenderPassEncoder& p, uint32_t slot, uint32_t vertices, uint32_t count, uint32_t first);      // slot: where numbers() stands
+  void drawIndexed(const wgpu::RenderPassEncoder& p, uint32_t slot, uint32_t indices, uint32_t count, uint32_t from, uint32_t first);
+  void bindNumbers(const wgpu::RenderPassEncoder& p, uint32_t slot, uint32_t first, uint32_t count);
+  wgpu::Buffer ids; uint32_t idCount = 0;
   wgpu::Texture texture(const char* label, uint32_t w, uint32_t h, wgpu::TextureFormat f, wgpu::TextureUsage usage, uint32_t mips = 1, uint32_t samples = 1, uint32_t layers = 1,
                         wgpu::TextureDimension dim = wgpu::TextureDimension::e2D) const;
   void write(const wgpu::Buffer& b, uint64_t at, const void* d, uint64_t n) const { if (n) queue.WriteBuffer(b, at, d, (n + 3) & ~3ull); }
@@ -31,8 +40,9 @@ struct Gpu {
 };
 extern Gpu gpu;
 
-// Requests adapter and device; done(ok, message) runs later on the main thread.
-void initGpu(const char* canvasSelector, std::function<void(bool, const char*)> done);
+// Requests adapter and device and measures that they draw; done(ok, message) runs later on the main thread.
+// pretend, for the tests: 1 the first instance is wrong here, 2 nothing is right here
+void initGpu(const char* canvasSelector, int pretend, std::function<void(bool, const char*)> done);
 
 inline wgpu::TextureView view(const wgpu::Texture& t, wgpu::TextureViewDimension d = wgpu::TextureViewDimension::Undefined, uint32_t mip = 0, uint32_t mips = wgpu::kMipLevelCountUndefined, uint32_t layer = 0, uint32_t layers = wgpu::kArrayLayerCountUndefined) {
   wgpu::TextureViewDescriptor v{.dimension = d, .baseMipLevel = mip, .mipLevelCount = mips, .baseArrayLayer = layer, .arrayLayerCount = layers};

@@ -2,13 +2,11 @@
 //#include "_material.wgsl"
 // Shadow maps (vs_shadow, optional fs_mask) and the 1x prepass.
 @vertex fn vs_shadow(v: DIn) -> @builtin(position) vec4f {
-  let d = draws[v.id];
-  return view.viewProj * vec4f(world(d, v.p, v.j, v.w), 1.);
+  return view.viewProj * vec4f(world(v.id, v.p, v.j, v.w), 1.);
 }
 struct MaskV { @builtin(position) p: vec4f, @location(0) uv: vec2f }
 @vertex fn vs_shadow_mask(v: VIn) -> MaskV {
-  let d = draws[v.id];
-  return MaskV(view.viewProj * vec4f(world(d, v.p, v.j, v.w), 1.), d.uvMin + v.uv * d.uvScale);
+  return MaskV(view.viewProj * vec4f(world(v.id, v.p, v.j, v.w), 1.), uvOf(v.id, v.uv));
 }
 @fragment fn fs_shadow_mask(v: MaskV) { if (textureSample(tBase, sMat, v.uv).a * mat.base.a < mat.cutoff) { discard; } }
 
@@ -18,21 +16,21 @@ struct PreV {
   @location(4) @interpolate(flat) fighter: f32,
 }
 @vertex fn vs_pre(v: VIn) -> PreV {
-  let d = draws[v.id];
-  let l = localPos(d, v.p);
-  let m = skin(d.bones, v.j, v.w);
+  let base = row(v.id, 0u).w; let flags = row(v.id, 1u).w;
+  let l = localPos(v.id, v.p);
+  let m = skin(base, v.j, v.w);
   var w = xf(m, l);
   var o: PreV;
   var q = vec4f(w, 1.);
-  if ((d.flags & F_LIFE) != 0u && v.j.w != 0u) { w += sway(v.j, w, view.life.x); }
+  if ((flags & F_LIFE) != 0u && v.j.w != 0u) { w += sway(v.j, w, view.life.x); }
   o.p = view.viewProj * vec4f(w, 1.);
   o.n = xf(m, vec4f(octDecode(v.nt.xy), 0.));
   o.cur = o.p.xyw;
-  if ((d.flags & (F_SKINNED | F_LIFE)) != 0u) { q = vec4f(xf(skinPrev(d.bones, v.j, v.w), l), 1.); }
-  if ((d.flags & F_LIFE) != 0u && v.j.w != 0u) { q = vec4f(q.xyz + sway(v.j, q.xyz, view.life.y), 1.); }
+  if ((flags & (F_SKINNED | F_LIFE)) != 0u) { q = vec4f(xf(skinPrev(base, v.j, v.w), l), 1.); }
+  if ((flags & F_LIFE) != 0u && v.j.w != 0u) { q = vec4f(q.xyz + sway(v.j, q.xyz, view.life.y), 1.); }
   o.prev = (view.prevViewProj * q).xyw;
-  o.uv = d.uvMin + v.uv * d.uvScale;
-  o.fighter = f32(d.fighter + 1) / 3.;
+  o.uv = uvOf(v.id, v.uv);
+  o.fighter = f32(bitcast<i32>(row(v.id, 3u).y) + 1) / 3.;
   return o;
 }
 struct PreOut { @location(0) n: vec4f, @location(1) v: vec2f }
