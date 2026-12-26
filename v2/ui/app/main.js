@@ -14,6 +14,7 @@ import { training } from './dojo/view.js'
 import { choose, STEP } from './pick/view.js'
 import { init as initKeys, action, label } from './keymap.js'
 import { controls } from './controls.js'
+import { count } from './count.js'
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement
 const ui = $('#ui'), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), pad = n => String(n).padStart(2, '0')
 const store = { get: k => { try { return JSON.parse(localStorage.getItem('knockbots2.' + k)) } catch { return null } }, set: (k, v) => { try { localStorage.setItem('knockbots2.' + k, JSON.stringify(v)) } catch {} } }
@@ -266,6 +267,7 @@ function render(again) {
   const v = views[r.name], cast = x => [x.p1?.id, x.p2?.id, x.arena?.id, x.level?.id, x.parts?.id].join(), other = r.name === 'fight' && route?.name === 'fight' && cast(r) !== cast(route), fresh = view !== v || other || r.name === 'result' && [cast(r), r.won].join() !== [cast(route), route.won].join(); if (other) fight.stop(true) // another pair: another fight
   if (fresh) { view?.leave?.(route, r); if (!/select|arena|fight|result/.test(r.name) && !over(r)) { fight.host.release(); fight.sound.release() } ui.innerHTML = v.html(r); document.body.dataset.view = r.name; $('#shroud').className = '' }
   if (fresh) lost = route?.name === 'result' && route.won === '2'; clearTimeout(ahead); if (r.name === 'home') ahead = setTimeout(() => fight.host.fetchAhead(last.arena), 4000)
+  if (fresh && r.name === 'moves') tell('practice', { you: r.p1.id })
   route = r; view = v; document.title = r.name === 'home' ? 'Knockbots' : v.title(r) + ' | Knockbots'; if (fresh) v.enter?.(r); v.show(r, fresh, again === true); edge(); wide.sync()
   if (fresh && T(1)) for (const e of $$('.third,.foot,.roster,.set,.sheet,.moves,.tip,.back,.seat small')) e.animate({ transform: [`translate${e.matches('.sheet,.moves') ? 'X(-60px)' : e.matches('.back,small') ? 'Y(-24px)' : 'Y(70px)'}`, 'none'], opacity: [0, 1] }, { duration: 460, easing: 'cubic-bezier(.16,.84,.2,1)', delay: 90, fill: 'backwards' })
 }
@@ -356,6 +358,7 @@ function lights(on, view) {
   if (!T(1) || !view.animate) return small(); const x = seam ? seam.x : W / 2; view.animate({ clipPath: [`inset(0 ${W - x}px 0 ${x}px)`, 'inset(0)'] }, { duration: 620, easing: 'cubic-bezier(.2,.8,.1,1)' }).onfinish = small }
 window.kb = { listeners: new Set(), get home() { return home }, get room() { return views.moves.room.live ? views.moves.room : null }, go, tick, ready: false, get route() { return route }, get dark() { return dark }, volume: k => prefs.muted ? 0 : prefs.master * (k ? prefs[k] : 100) / 1e4, // music, effects, voice
   get fight() { return fight }, get stage() { return stage }, prefs }
+count(kb)
 
 import('/audio/home/start.js').catch(e => console.warn('sound start', e)) // tries to sound at once; otherwise the first press starts everything (kb.awake, event kb-awake)
 const tell = (n, d) => { for (const f of kb.listeners) guard(f, n, d) } // each on its own: one that fails stops neither the others nor the frame

@@ -86,7 +86,7 @@ export class Ring extends Fight {
   // It cannot start: say why, and offer what works
   halt(e) {
     const two = e.name === 'VersionError'
-    this.live = false; this.set('stop'); const b = $('.halt'), r = this.r; if (!b) return; b.hidden = false; console.warn('fight:', e.message || 'no WebGPU')
+    this.live = false; this.set('stop'); const b = $('.halt'), r = this.r; if (!b) return; b.hidden = false; console.warn('fight:', e.message || 'no WebGPU'); this.bus('halt', { why: e.gpu ? 'gpu' : two ? 'version' : 'files' })
     $('h2', b).textContent = e.gpu ? 'This browser cannot show the fights' : two ? 'Reload the page' : 'Loading stopped'; $('p', b).textContent = e.gpu ? `They need WebGPU${isSecureContext ? '' : ' and an address that starts with https'}. Open Knockbots in a current Chrome, Edge or Safari with hardware acceleration switched on. The first Knockbots runs without WebGPU.` : two ? 'Your browser kept parts of an older Knockbots, and they do not fit the new ones. Reload to get everything new.' : 'The files for this fight did not arrive. Check your connection.'
     $('nav', b).innerHTML = (e.gpu ? '<a class="btn" data-nav href="/classic/" data-out>Play Knockbots 1</a><a class="btn second" data-nav href="/practice/volt/jab">Practice with Volt</a>' : `<a class="btn" data-nav href="${this.fightUrl(r)}" data-act="retry">${two ? 'Reload' : 'Try again'}</a>`) + '<a class="btn second" data-nav href="/">Home</a>'
     $('[data-act=retry]', b)?.addEventListener('click', x => { x.preventDefault(); x.stopPropagation(); if (e.reload || two) return location.reload() /* a module that did not arrive is only asked for again by a new page */; b.hidden = true; this.start(this.r) }); this.lights(true); this.word(''); $('[data-nav]', b).focus({ focusVisible: false })
@@ -107,7 +107,7 @@ export class Ring extends Fight {
     this.prev = this.now; this.foe.step(k); guard(() => this.sound.tick(g)); this.now = [this.snap(0), this.snap(1)]; guard(() => this.cue()); guard(() => this.sign())
     this.reach.tick(this); if (this.prefs.hints) { steps.tick(this, k, !!this.foe.tell || !!this.told && this.told !== 'style'); if (steps.on !== on && /coil|ready/.test(steps.on)) $('#say').textContent = steps.spoken(this) }
     for (const n of [0, 1]) { this.best[1 - n] = Math.max(this.best[1 - n], p[n][9]) /* the robot that is hit counts */; if (p[n][3] < before[n]) this.lossHold[n] = 12; else if (this.lossHold[n]) this.lossHold[n]--; else this.loss[n] = Math.max(p[n][3], this.loss[n] - 1.6); if (this.callT[n] > 0 && !--this.callT[n]) $('.note.' + 'ab'[n])?.classList.remove('on') }
-    if (g[2] && this.phase === 'fight') { this.set('ko'); this.since = 0; this.told = ''; this.hide() }
+    if (g[2] && this.phase === 'fight') { this.bus('over', { won: g[2] === 3 ? 'draw' : g[2] === 1 ? 'you' : 'them', how: g[0] ? 'ko' : 'time' }); this.set('ko'); this.since = 0; this.told = ''; this.hide() }
   }
   // what the engine reports: calls on the strip, and names for sound and voice
   heard(n, d) {
