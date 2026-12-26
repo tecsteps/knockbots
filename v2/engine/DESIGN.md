@@ -134,6 +134,7 @@ fighters stay as they are (`LAMPS` is an override of the mesh and mask shaders).
   side of the opponent that we see, and his shadow falls back into the hall. From the side camera the shift is visible.
 - **The beam follows the body** of the opponent (hips and chest) as far as the lamp can look there, and opens up to 38 degrees when he is near.
   Fists before the glass (block) take 62 % of it. On fighters only, a weak outer ring reaches legs and feet, and a thin cold edge keeps the outline.
+- **Never into the camera** (`kFacing`): a beam turns towards us a little and no further, and follows slowly while one of the two flies overhead (`kTumble`). Before, a throw made the haze of the whole picture dark, white and dark again within a third of a second.
 - **Nobody becomes invisible**: when one lamp is out, the other robot is lit by nobody, so its own small light comes up.
 - **Shadows** use the maps of key and rim: layer 0 and 1 for the lamps (everything but the robot that carries it, scenery included),
   layer 2 for the light of a blow. The mask pass keeps them in r, a and g.

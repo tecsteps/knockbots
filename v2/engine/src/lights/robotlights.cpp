@@ -10,6 +10,8 @@ struct Part { int robot; char kind; char bone[24]; vec3 pos, dir, color; float p
 vec3 at(const Rows& m, vec3 p) { vec4 q(p, 1); return {glm::dot(m.r[0], q), glm::dot(m.r[1], q), glm::dot(m.r[2], q)}; }
 vec3 along(const Rows& m, vec3 d) { return {glm::dot(vec3(m.r[0]), d), glm::dot(vec3(m.r[1]), d), glm::dot(vec3(m.r[2]), d)}; }
 
+constexpr float kFacing = .22f, kTumble = 5.f;      // how far a beam may point at the camera (cosine), and how fast it follows while one of the two flies overhead
+
 struct Lights : RobotLights {
   std::vector<Part> table; bool asked = false, got = false, calm_ = false;
   // Seconds since the last blow a robot took hard, since its beam died, and of the light of a blow.
@@ -90,7 +92,10 @@ struct Lights : RobotLights {
           vec3 real = q; { vec3 s = glm::normalize(eye - q); float front = std::max(0.f, s.z), gap = std::fabs(o.x - b.x); q += s * (front * front * std::min(2.f, std::max(.9f, .60f * gap)) * (1 - won[i])); }
           vec3 d = glm::normalize(along(m, p.dir)), to = foe - q; to.z -= .22f; to = glm::normalize(to);
           float hold = down ? 0 : p.track * smooth((glm::dot(d, to) + .35f) / .6f); vec3 want = glm::normalize(glm::mix(d, to, hold));
-          dir[i] = fresh ? want : glm::normalize(glm::mix(dir[i], want, 1 - std::exp(-dt * 16))); d = dir[i];      // the lamp has mass
+          // Straight into the camera a lamp fills the air of the whole picture: over the shoulder in a throw that was dark, white, dark within a third of a second. It may turn towards us a little and no further.
+          { vec3 s = glm::normalize(eye - q); float over = glm::dot(want, s) - kFacing; if (over > 0) { want -= s * over; float n = glm::length(want); want = n > .2f ? want / n : glm::normalize(vec3(o.x >= b.x ? 1.f : -1.f, -.15f, -.1f)); } }
+          bool thrown = act == Thrown || f.bot(1 - i).action() == Thrown;
+          dir[i] = fresh ? want : glm::normalize(glm::mix(dir[i], want, 1 - std::exp(-dt * (thrown ? kTumble : 16.f)))); d = dir[i];      // the lamp has mass
           if (broken && !wasBroken[i]) dead[i] = 0; wasBroken[i] = broken; won[i] += ((act == Win ? 1.f : 0.f) - won[i]) * (1 - std::exp(-dt * 3)); float k = power * wob * (1 - .5f * won[i]);      // the winner looks down at the loser, softer
           float hide = 0; if (act == Block) for (const char* n : {"hand_L", "hand_R"}) if (int h = S.find(n); h >= 0) { vec3 v = at(now[i][size_t(h)], vec3(S.joints[size_t(h)].bind[3])) - real; hide = std::max(hide, 1 - smooth((glm::length(v) - .30f) / .25f)); }
           cover[i] += (hide - cover[i]) * (1 - std::exp(-dt * 14)); k *= 1 - .62f * cover[i];      // fists before the glass
