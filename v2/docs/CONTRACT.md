@@ -24,6 +24,8 @@ Words: **must** = the converter or the engine depends on it. **should** = the de
 
 Implemented by `render.gameplay_camera(x1, x2, height, ratio)` **(kit)** and tested against v1's projection (`tests/test_kit.py` allows 0.02 in normalised screen units).
 
+This stays the framing for judging assets in the studio. In the game the fight camera goes nearer and moves by its own rules: `engine/DESIGN.md`, section 4k.
+
 ```
 d      = |x1 - x2|                 r = width / height          h = highest airborne height
 scale  = min(3.95, 14 r / (d + 2.26), 3.92 - 1.04 h)

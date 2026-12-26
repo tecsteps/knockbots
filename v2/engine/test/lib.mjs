@@ -17,7 +17,7 @@ export async function open({ headless = true, base } = {}) {
 }
 // Opens a route, waits for data-state and collects every error the page raised.
 export async function visit(browser, url, { width = 1920, height = 1080, state = /ready|unsupported/, timeout = 120000, init } = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 })
+  const touch = process.env.KB_TOUCH === '1', context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: touch, isMobile: touch })      // KB_TOUCH=1: as a phone, the camera goes nearer there
   const page = await context.newPage()
   if (init) await page.addInitScript(init)
   const errors = []

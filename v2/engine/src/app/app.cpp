@@ -150,7 +150,7 @@ struct App {
     for (int f = 0; f < 2; f++) { int a = s.find(f ? "foot_R" : "foot_L"), b = s.find(f ? "toe_R" : "toe_L"); if (a < 0 || b < 0) { moves.foot[i][f][0] = 9; continue; } vec3 A(P.world[size_t(a)][3]), B(P.world[size_t(b)][3]); const auto& p = match.now.parts[i];
       moves.foot[i][f][0] = (f ? p.rear : p.lead) >= 32 ? 9 : std::min(A.y - s.joints[size_t(a)].bind[3].y, B.y - s.joints[size_t(b)].bind[3].y); moves.foot[i][f][1] = B.x; moves.foot[i][f][2] = B.z; }
   }
-  // Pixels a metre of the nearest robot or torn-off part fills (parts wear the maps of their robot). From about 350 on the finest level of his maps is seen (820 texels a metre, two levels are mixed), below nobody can tell when it arrives.
+  // Pixels a metre of the nearest robot or torn-off part fills (parts wear the maps of their robot). From about 410 on the finest level of his maps is seen (820 texels a metre), below nobody can tell when it arrives.
   float closeUp(const Camera& c) const { float d = 1e9f; for (auto& f : in.fighters) d = std::min(d, glm::length(glm::max(glm::max(f.boundsMin - c.eye, c.eye - f.boundsMax), vec3(0)))); for (auto& b : in.loose) d = std::min(d, glm::length(vec3(b) - c.eye) - b.w); return float(renderer.stats().height) / (2 * std::tan(c.fovy * .5f) * std::max(d, .1f)); }
   bool lateNow = false;
   void draw(float dt) {
@@ -175,7 +175,7 @@ struct App {
     for (auto& e : pending) if (e.type == FightEvent::Hit || e.type == FightEvent::Blocked || e.type == FightEvent::Ko) { vec3 at = e.pos; if (anim->touch(1 - e.side, at)) { float off = glm::length(at - e.pos); if (off > .10f && off < .8f) e.pos = at; } }
     if (fx) fx->update(f, pose, in); for (int i = 0; i < 2; i++) own::look(fighter[i], f.bot(i), f.time, in.fighters[i], pose[i].fire, pose[i].eyes, dials[i].lamp), in.fighters[i].tone.w = wornAt(fighter[i].name);
     in.calm = limiter && !paused ? std::max(dt, 1e-4f) : 0; in.show = nullptr; if (!lifeOff && show.active()) { auto in_ = [&](const char* n) { return fighter[0].name == n || fighter[1].name == n; }; show.guests(in_("viper") || in_("titan"), in_("titan") || in_("volt") || in_("brass") || in_("anubis")); show.update(in.life, f, paused ? 0 : dt, in); }
-    float aspect = std::max(.3f, aspectRatio()); Camera c = cam.update(match, aspect, pdt, acc); anim->camera(aspect, c); if (freeCam) { bool cut = c.cut; c = cam0; c.cut = cut; } in.camera = c; if (assets::offered() && (c.cut || lateNow || closeUp(c) < 350)) { assets::exchange(); lateNow = false; } life.look(perspectiveRev(c.fovy, aspect, c.near) * glm::lookAtRH(c.eye, c.target, vec3(0, 1, 0)), c.eye); robotLights(f, in, manual ? (repeat ? 0 : 1 / 30.f) : paused ? 0 : dt);
+    float aspect = std::max(.3f, aspectRatio()); Camera c = cam.update(match, aspect, pdt, acc); anim->camera(aspect, c); if (freeCam) { bool cut = c.cut; c = cam0; c.cut = cut; } in.camera = c; if (assets::offered() && (c.cut || lateNow || closeUp(c) < 400)) { assets::exchange(); lateNow = false; } life.look(perspectiveRev(c.fovy, aspect, c.near) * glm::lookAtRH(c.eye, c.target, vec3(0, 1, 0)), c.eye); robotLights(f, in, manual ? (repeat ? 0 : 1 / 30.f) : paused ? 0 : dt);
     renderer.render(in); pending.clear(); frames++;
     if (!firstBytes) firstBytes = assets::downloaded(); assets::refine();
   }
@@ -210,7 +210,8 @@ API void kb_start(int tier) {   // bits 0-7 tier, 8-15 features to drop, 16 debu
   initGpu("#view", tier >> 17 & 3, [](bool ok, const char* m) { if (!ok) return js_status((std::string("error:") + m).c_str()); app->init(t); js_status("gpu"); });
 }
 API void kb_frame(double now) { if (app) app->frame(now); }
-API void kb_resize(int w, int h, float dpr) { app->css = float(w) / float(std::max(1, h)); app->renderer.resize(uint32_t(w), uint32_t(h), dpr); }
+EM_JS(int, js_fingers, (), { return globalThis['matchMedia']('(pointer: coarse)')['matches'] ? 1 : 0 });
+API void kb_resize(int w, int h, float dpr) { app->css = float(w) / float(std::max(1, h)); app->cam.view(float(w), float(std::max(1, h)), js_fingers()); app->renderer.resize(uint32_t(w), uint32_t(h), dpr); }
 API void kb_fighter(int side, int id, const char* name, const char* url) { app->load(side, id, name, url); }
 // A robot without its own body yet wears Volt's in its own colour: linear rgb and amount, 0 = as it was painted.
 API void kb_paint(int side, float r, float g, float b, float amount) { app->paint[side & 1] = vec4(r, g, b, amount); }
@@ -244,7 +245,7 @@ API void kb_debug(int v) { app->renderer.setDebugView(v); }
 API void kb_empty(int on) { app->empty = on; }      // arena only, for comparisons with the path tracer
 API void kb_hook_example() { app->example = makeHookExample(); app->renderer.setHook(app->example.get()); }
 // Ambient life: seed and reduced motion before the arena loads, then its own clock. off: draw the arena as it was baked.
-API void kb_life(int seed, int calm, int off) { app->lifeSeed = uint32_t(seed); app->lifeCalm = calm; app->life.calm(calm); app->lamps->calm(calm); app->lifeOff = off & 1; app->life.without = off; }
+API void kb_life(int seed, int calm, int off) { app->lifeSeed = uint32_t(seed); app->lifeCalm = calm; app->cam.calm = calm; app->life.calm(calm); app->lamps->calm(calm); app->lifeOff = off & 1; app->life.without = off; }
 API void kb_life_at(double t) { app->lifeAt = t; app->life.seek(t); }
 API void kb_life_step(double dt) { app->life.advance(dt); app->lifeAt = app->life.time(); }
 API float kb_life_gain(int i, int target) { return app->life.gain(i, target); }      // -1 past the last channel; target: 1 only for signs that can fail
