@@ -1,6 +1,6 @@
 // Flash count: plays an arena picture by picture and counts flashes as WCAG 2.3.1 defines them (test/flashcount.mjs, checked by flashcount.test.mjs).
 //   node test/flash.mjs [route] [lights=soft|normal|full] [hits=none|fight|storm] [sections=in,groove,...] [sec=30] [json=OUT] [fps=60]   (30, 60 or 120)
-//     hits   none: both robots stand still, fight: buttons at random and a strong opponent, storm: four heavy blows a second on top
+//     hits   none: both robots stand still, fight: buttons at random and a strong opponent, storm: four heavy blows a second on top, until the K.O.: nobody hits the one on the floor, and arcs drawn on him every quarter second counted as flashes
 //     sec    arenas without a light show have no sections: the introduction, seconds of fight instead, and the win with its cameras (scenes=intro,fight,win)
 //     scenes also: storm (10 s), signature (15 s, side 0 uses its signature as often as it may), moves (every victory move of the two robots), show (Overdrive: the whole track). What really ran is printed.
 //     K.O.   every victory starts with the real last 1.5 seconds of its fight. The fight before it in this test does not lead there: that cut exists only here,
@@ -41,7 +41,7 @@ const run = (name, sec, from, to, first, hits, move) => page.evaluate(async ({ n
   for (let f = from; f < to; f++, S.n++) {
     if (ko ? 0 : kb.state()[2] || m._kb_clock(1)) kb.rematch(false)      // as in the game: a K.O. always calls its own scene, and only the first scene has the camera flight of the introduction
     if (sec >= 0) { let c = sec, b = f / FPS / BEAT; if (hits === 'win') { b -= LEAD / BEAT; if (b < 0) { c = 8; b += LONG[8] } else if (b >= LONG[9]) { c = 10; b -= LONG[9] } } m._kb_show(c, b % LONG[c]) } if (f % PER === 0) { const go = S.rnd() < 0.3 && hits !== 'win', b = (S.rnd() * 7) | 0; const g = kb.state(), was = [g[12], g[31]], d = g[27] - g[8]; m._kb_advance(1, hits === 'signature' && g[26] <= 0 ? (Math.abs(d) > 1.3 ? (d > 0 ? 2 : 1) : 256) : go && hits !== 'none' ? [16, 32, 18, 34, 64, 256, 2][b] : 0); const z = kb.state(); [z[12], z[31]].forEach((a, i) => { if (a === 16 && was[i] !== 16) RAN.push(`signature:${i}`) }) }
-    if (hits === 'storm' && f % (FPS / 4 | 0) === 3) m._kb_test_event(0, f / (FPS / 4 | 0) & 1, f % (4 * (FPS / 4 | 0)) === 3 ? 16 : 2, 1.4, (kb.state()[8] + kb.state()[27]) / 2)      // more than any fight has, between the two robots
+    if (hits === 'storm' && !(kb.state()[2]) && f % (FPS / 4 | 0) === 3) m._kb_test_event(0, f / (FPS / 4 | 0) & 1, f % (4 * (FPS / 4 | 0)) === 3 ? 16 : 2, 1.4, (kb.state()[8] + kb.state()[27]) / 2)      // more than any fight has, between the two robots
     if (o.life !== 'still') m._kb_life_step(1 / FPS)
     m._kb_between(f % PER / PER); m._kb_draw(1 / FPS); S.x.drawImage(view, 0, 0, W, H); const d = S.x.getImageData(0, 0, W, H).data
     if (o.look) { S.ex.drawImage(view, 0, 0, 384, 216); look.push(S.e.toDataURL('image/jpeg', 0.9).slice(23)) }

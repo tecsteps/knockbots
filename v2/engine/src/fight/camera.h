@@ -18,7 +18,7 @@ class FightCamera {
   float shakeScale = 1;                     // accessibility slider
   bool calm = false;                        // reduced motion: the camera follows, but does not circle, lean or dip
  private:
-  Glide focus, zoom, crane, tilt, orbit, lean, duck; float roof = .78f, most = 4.65f, stand[2] = {2, 2}, landed = 99, seat = 0, near_ = 0; bool seated = false, first = true, up[2] = {}; int shown = 0;
+  Glide focus, zoom, crane, tilt, orbit, lean, duck; float roof = .78f, most = 4.65f, stand[2] = {2, 2}, landed = 99, seat = 0, near_ = 0, thumbs = 0, loft = 5; bool seated = false, first = true, up[2] = {}; int shown = 0;
   float seen = -1, kickWay = 1, began[2] = {};      // direction of the last blow and of the signatures that run: a change of side in the middle of them does not turn the picture over
   float left = 0, right = 0;                // what has to fit into the picture: taken in quickly, given back slowly
 };
