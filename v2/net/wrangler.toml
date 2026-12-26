@@ -1,0 +1,30 @@
+# The server of online play (worker.mjs). Put online with: node v2/net/deploy.mjs
+name = "knockbots-arena"
+main = "worker.mjs"
+compatibility_date = "2026-04-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "LEAGUE"
+class_name = "League2"
+
+[[rules]]
+type = "CompiledWasm"
+globs = ["**/*.wasm"]
+fallthrough = false
+
+# version 1: names, code hashes and ratings of the old game
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Arena"]
+
+# version 2, with a table of its own
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["League2"]
+
+# the data of version 1 is deleted
+[[migrations]]
+tag = "v3"
+deleted_classes = ["Arena"]

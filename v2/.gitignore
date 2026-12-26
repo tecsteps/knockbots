@@ -26,6 +26,8 @@
 !*.inl
 !*.inc
 !*.wgsl
+# the settings of the server of online play (no keys in it)
+!net/wrangler.toml
 # timing tables of the victory moves, read by art/anim/victory
 !art/anim/victory/*.table
 # licence texts of third parties

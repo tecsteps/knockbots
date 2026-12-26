@@ -65,7 +65,7 @@ for f in files:
     if os.path.islink(p): bad.append(f'{f}: a link'); continue
     b = open(p, 'rb').read(); packed += len(zlib.compress(b, 1)) if f in fresh else 0; m = NEVER.search(f)
     if m and f.startswith('v2/') and not re.match(r'v2/ui/app/lib/build/three\.', f): bad.append(f'{f}: a kind of folder or file that must stay out')
-    if f.startswith('v2/') and ext not in KINDS and os.path.basename(f) not in NAMES: bad.append(f'{f}: unexpected kind of file')
+    if f.startswith('v2/') and ext not in KINDS and os.path.basename(f) not in NAMES and f != 'v2/net/wrangler.toml': bad.append(f'{f}: unexpected kind of file')
     if len(b) > LIMIT['file'] and f not in BIG and (f.startswith('v2/') or f in fresh): bad.append(f'{f}: {len(b) / MB:.1f} MB')
     for v, name in secret.items():
         if v in b: bad.append(f'{f}: holds the value of {name}')

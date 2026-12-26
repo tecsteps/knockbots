@@ -32,7 +32,3 @@ export class League2 extends DurableObject {
   webSocketClose(ws, code) { this.league.closed(this.wrap(ws)); try { ws.close(code === 1005 || code === 1006 ? 1000 : code) } catch {} }
   webSocketError(ws) { this.league.closed(this.wrap(ws)) }
 }
-
-// Version 1's object. Cloudflare refuses a worker that no longer has a class whose data still exists. It answers nothing and touches nothing;
-// it goes together with its data in the migration "v3" (wrangler.toml).
-export class Arena extends DurableObject { fetch() { return new Response('The first Knockbots is gone. Play at ' + SITE, { status: 410 }) } }
