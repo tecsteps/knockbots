@@ -103,20 +103,20 @@ Actuator pairs, one bone at each end of a cylinder. `_a` holds the barrel, `_b` 
 
 `hips` and `root` are the only bones with translation keys. Hips translation is scaled by the robot's hip height when a clip is shared.
 
-**Secondary bones** start with `x_`, parent is any shared bone, chain numbers have two digits. Mirrored ones end with `_L` / `_R`. They are simulated at runtime (spring chains with limits) unless the kind is `keyed`; the kind goes into the sidecar. **The sidecar decides**: what it says differently from the name table of `engine/src/physics/secondary.cpp` stands in `kSaid` there, `src/physics/test/kinds.py` compares them. `soft` = keyed with a small spring on top: the clip leads, each link follows a little late and at most 18 degrees off, no sag (key the drawn shape, not against gravity).
+**Secondary bones** start with `x_`, parent is any shared bone, chain numbers have two digits. Mirrored ones end with `_L` / `_R`. They are simulated at runtime (spring chains with limits) unless the kind is `keyed`; the kind goes into the sidecar. **The sidecar decides**: what it says differently from the name table of `engine/src/physics/secondary.cpp` stands in `kSaid` there, `src/physics/test/kinds.py` compares them. `soft` = keyed with a small spring on top: the clip leads, each link follows a little late and at most 18 degrees off, no sag (key the drawn shape, not against gravity). `chain` = a real chain or cord: held by its hook alone, links of fixed length, gravity 9.81 in the seconds of the spectator, contact with body and floor, no way back to the drawn shape (`engine/src/physics/chain.h`, in the menus `ui/app/loose.js`). Engine and menus run Onyx's `x_mane`, the `x_rope` of Ronin and Frost and Titan's `x_chain` this way; their sidecars call them `spring`. Parts that are drawn standing up (antennas, crests, exhausts) stay springs.
 
 | Robot | Bones | Kind |
 |---|---|---|
 | volt | `x_antenna_S`, `x_recoil_S` (forearm), `x_shutter_01..02` (lens lids) | spring, keyed, keyed |
-| ronin | `x_scarf_01..08`, `x_tasset_F`, `x_tasset_B`, `x_tasset_S`, `x_sode_01..03_S`, `x_rope_01..04` | cloth, hinge, hinge, hinge, hinge, spring |
+| ronin | `x_scarf_01..08`, `x_tasset_F`, `x_tasset_B`, `x_tasset_S`, `x_sode_01..03_S`, `x_rope_01..04` | soft, hinge, hinge, hinge, hinge, chain |
 | halo | `x_ring`, `x_wing_S`, `x_feather_01..06_S`, `x_flap_S` (calf) | keyed, keyed, keyed, keyed |
-| titan | `x_hatch_S`, `x_brace_S`, `x_exhaust_S` | keyed, keyed, spring |
+| titan | `x_hatch_S`, `x_brace_S`, `x_exhaust_S`, `x_chain_1..4` (tow chain on the crate) | keyed, keyed, spring, chain |
 | viper | `x_hood_01..03_S`, `x_tail_01..08`, `x_fang_S` | keyed, soft, keyed |
 | echo | `x_ear_01..03_S`, `x_damper_S` (ankle), `x_heel_S` | spring, keyed, keyed |
-| frost | `x_crest_01..03`, `x_valve_S` | keyed, keyed |
+| frost | `x_crest_01..03`, `x_valve_S`, `x_rope_01` (tags) | keyed, keyed, chain |
 | anubis | `x_ear_S`, `x_cape_01..05_S`, `x_loin_01..05`, `x_collar_S` | spring, cloth, cloth, hinge |
 | brass | `x_gauge_S`, `x_flywheel`, `x_crosshead_R`, `x_valve_01..02`, `x_lid_S`, `x_stack_S` | keyed, keyed, keyed, keyed, spring, keyed |
-| onyx | `x_mane_01..04`, `x_shoulder_01..03_R`, `x_vent_S` | spring, hinge, keyed |
+| onyx | `x_mane_01..04`, `x_shoulder_01..03_R`, `x_vent_S` | chain, hinge, keyed |
 
 Side always comes last (`x_feather_03_L`).
 

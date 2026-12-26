@@ -1,6 +1,6 @@
 // What hangs, dangles and rattles on the ten bodies in the menus: chains, cords, plates, scarf, cape, tail, ears, antennas. The same rules and numbers as in the fights
-// (engine/src/physics/secondary.cpp), in world space on top of whatever the clip does. One thing is stricter here: chains and cords (Chain) are real pendulums, held by their
-// hook alone. In the engine a weak spring still pulls them to their drawn direction. Called by stage.js, after every pose and offset of the picture; undo() right after it is drawn.
+// (engine/src/physics/secondary.cpp), in world space on top of whatever the clip does. Chains and cords (Chain) are real pendulums, held by their
+// hook alone; in the engine physics/chain.h. Called by stage.js, after every pose and offset of the picture; undo() right after it is drawn.
 const KEYED = 0, ARMOUR = 1, SPRING = 2, SOFT = 3, HINGE = 4, CLOTH = 5, CHAIN = 6, TAU = Math.PI * 2
 const KIND = { recoil: KEYED, shutter: KEYED, scarf: CLOTH, tasset: HINGE, sode: HINGE, rope: CHAIN, mane: CHAIN, wing: KEYED, feather: KEYED, flap: KEYED, hatch: KEYED, brace: KEYED, hood: KEYED, fang: KEYED, damper: KEYED, heel: KEYED, crest: KEYED, valve: KEYED, cape: CLOTH, loin: CLOTH, collar: HINGE, gauge: KEYED, flywheel: KEYED, crosshead: KEYED, shoulder: HINGE, vent: KEYED } // every other x_ bone is a spring
 const SAID = { anubis: { ear: SOFT, collar: SOFT, loin: SOFT, cape: SOFT, eye: KEYED }, viper: { tail: SOFT }, halo: { ring: KEYED }, brass: { stack: KEYED }, echo: { ear: SOFT }, ronin: { scarf: SOFT }, titan: { hook: KEYED, chain: CHAIN } }
