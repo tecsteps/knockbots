@@ -378,3 +378,9 @@ set_tabs_1 | proud | Sound. |0.5~| My favourite part of me. | A list of his part
 set_tabp_1 | proud | Pictures of me, I hope. | Hope with a clear expectation.
 set_tabc_2 | curious | So this is where the fingers live. | He discovers a small village.
 set_small_1 | curious | Did the room shrink? |0.5~| Or did I grow? | Two theories, both serious.
+pick_beg | proud | You mean me. |0.4~| Obviously. | Low, slow, completely sure.
+pick_mine | noble | Good taste. |0.3~| Yours, for once. | Pleased and generous.
+pick_foe | smug | You picked me to lose to. |0.3~| Smart. | Amused, over the shoulder.
+pick_bye | offended | I was about to say something great. | Offended dignity, already walking away.
+pick_pass | patient | Take your time. |0.3~| I look like this all day. | Patient on the surface, a little hurt.
+pick_meet | smug | We had a fight about something. |0.2~| Ask him. | Needling, points at somebody.

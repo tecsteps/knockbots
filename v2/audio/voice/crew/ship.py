@@ -1,13 +1,16 @@
 """ship.py <folder of finished lines>: one folder per robot (<id>.wav, <id>.json with lead, voice, beats, words, level) -> ../clips/<robot>_<id>.webm and ../clips/crew.json, which the fight reads.
-The texts, events and rivals are in lines.json. A line without a recording is left out."""
+The texts, events and rivals are in lines.json. A line that is not in the folder keeps the clip it has; without one it is left out."""
 import json, os, re, subprocess, sys, numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/..'); import volt as V
-D = HERE + '/../clips'; T = json.load(open(HERE + '/lines.json'))['robots']; OFF = dict(fightStart=.35, fightHurt=.35, fightPart=.55, fightLow=.4, fightWon=.3, fightLost=.4); lines, clips = [], []
+D = HERE + '/../clips'; T = json.load(open(HERE + '/lines.json'))['robots']; OFF = dict(fightStart=.35, fightHurt=.35, fightPart=.55, fightLow=.4, fightWon=.3, fightLost=.4); lines, clips = [], []; C = json.load(open(D + '/crew.json')); OLD = {c['id']: (l, c) for l, c in zip(C['lines'], C['clips']) if os.path.exists(D + '/' + c['file'])}
 def level(z): e = np.array([np.sqrt(np.mean(z[i:i + 960] ** 2)) for i in range(0, len(z), 960)]); return ''.join(str(int(round(9 * a))) for a in np.clip((20 * np.log10(e + 1e-9) + 46) / 34, 0, 1))
 for who, r in T.items():
     for l in r['lines']:
         p = f'{sys.argv[1]}/{who}/{l["id"]}'
-        if not os.path.exists(p + '.wav'): print('no recording:', who, l['id']); continue
+        if not os.path.exists(p + '.wav'):
+            if f'{who}_{l["id"]}' in OLD: a, b = OLD[f'{who}_{l["id"]}']; lines.append(a); clips.append({k: v for k, v in b.items() if k != 'fit'})
+            else: print('no recording:', who, l['id'])
+            continue
         z, sr = sf.read(p + '.wav'); assert sr == 48000; m = json.load(open(p + '.json')) if os.path.exists(p + '.json') else dict(lead=0., voice=round(len(z) / sr - .2, 3), beats=[0.], words=[]); id = f'{who}_{l["id"]}'; f = f'{D}/{id}.webm'; g = 0.
         for _ in range(5):
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p + '.wav', '-af', f'volume={g}dB', '-map_metadata', '-1', '-fflags', '+bitexact', '-ac', '1', '-c:a', 'libopus', '-b:a', '48k', '-vbr', 'on', '-application', 'audio', f], check=True); x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ar', '48000', '-'], capture_output=True, check=True).stdout, np.float32).astype(float); tp = V.tp(x)

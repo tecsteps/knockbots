@@ -1,5 +1,5 @@
 {
- "note": "What the other robots say in a fight (docs/CHARACTERS.md, \"Speaks\"). event: when. vs: only against this robot. move: only in this victory move. words: where the spoken part comes from (sound: OpenAI audio generation with a catalogue voice; model: Qwen3-TTS VoiceDesign; none: no speech). delivery: the note for the actor.",
+ "note": "What the other robots say in a fight (docs/CHARACTERS.md, \"Speaks\"), on the choice page (group pick) and in the practice room (group practice). event: when. vs: only against this robot. move: only in this victory move. words: where the spoken part comes from (sound: OpenAI audio generation with a catalogue voice; model: Qwen3-TTS VoiceDesign; none: no speech). delivery: the note for the actor. max: longest allowed length in seconds.",
  "robots": {
   "brass": {
    "machine": "An old steam boiler: a roaring burner and a brass horn, steam between the words",
@@ -95,6 +95,111 @@
      "event": "fightLost",
      "text": "Bah! Warm me up and do it again!",
      "delivery": "on the floor, not beaten at all"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "Over here! I am the warm one!",
+     "delivery": "loud, over his own whistle",
+     "max": 2.5
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "Ha! Stoke me up, friend!",
+     "delivery": "delighted roar",
+     "max": 2.5
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "Stand close! It is better for both of us!",
+     "delivery": "loud invitation, laughing",
+     "max": 2.5
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "Fine! I will be warm somewhere else!",
+     "delivery": "shouted from the edge, a little sad at the end",
+     "max": 2.5
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "Hey. Do not let me go cold.",
+     "delivery": "suddenly quiet, small",
+     "max": 2.5
+    },
+    {
+     "id": "pick_meet",
+     "event": "pickMeet",
+     "group": "pick",
+     "text": "Forty-one! Watch her face!",
+     "delivery": "to Halo, before a joke",
+     "vs": "halo",
+     "max": 2.5
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "Ha! They made one my size! ...For the shelf!",
+     "delivery": "Roaring laugh, warm.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_signature_1",
+     "event": "practiceSignature",
+     "text": "Tea is ready!",
+     "delivery": "Shouted over the whistle.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_punch_1",
+     "event": "practicePunch",
+     "text": "Go on! That is free steam!",
+     "delivery": "Inviting.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_mend_1",
+     "event": "practiceMend",
+     "text": "Repaired himself! I respect that!",
+     "delivery": "Fellow craftsman.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_arm_1",
+     "event": "practiceArm",
+     "text": "Keep it warm till you put it back!",
+     "delivery": "Fatherly.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_nap_1",
+     "event": "practiceNap",
+     "text": "Sleep by the boiler, lad. Best place.",
+     "delivery": "For once quiet.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_letters_1",
+     "event": "practiceLetters",
+     "text": "Fourth nail from the left, that!",
+     "delivery": "Inspecting.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "That is how the old ones do it!",
+     "delivery": "Bursting.",
+     "group": "practice"
     }
    ]
   },
@@ -193,6 +298,111 @@
      "event": "fightLost",
      "text": "Unfinished.",
      "delivery": "about herself, very quiet"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "Do not point.",
+     "delivery": "clear, cool, without looking",
+     "max": 2.5
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "Finally. An edit.",
+     "delivery": "level, almost content",
+     "max": 2.5
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "I will improve you.",
+     "delivery": "kind in the coldest way",
+     "max": 2.5
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "You will miss the silence.",
+     "delivery": "from above, floating off",
+     "max": 2.5
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "Again. Nobody asked.",
+     "delivery": "one tone, very short",
+     "max": 2.5
+    },
+    {
+     "id": "pick_meet",
+     "event": "pickMeet",
+     "group": "pick",
+     "text": "Down. Please.",
+     "delivery": "to Echo, who has just landed badly",
+     "vs": "echo",
+     "max": 2.5
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "Oh. It has buttons.",
+     "delivery": "Polite horror.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_hat_1",
+     "event": "practiceHat",
+     "text": "That pot does nothing for you.",
+     "delivery": "Like a stylist, very gently.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_leg_1",
+     "event": "practiceLeg",
+     "text": "Better. One was too many.",
+     "delivery": "Pleased with the simpler shape.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_mend_1",
+     "event": "practiceMend",
+     "text": "You put it on the wrong way. ...Keep it.",
+     "delivery": "Second half resigned.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_letters_1",
+     "event": "practiceLetters",
+     "text": "Now you are part of the headline.",
+     "delivery": "Dry.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_signature_1",
+     "event": "practiceSignature",
+     "text": "Enjoy the view.",
+     "delivery": "Light, already looking away.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_hide_1",
+     "event": "practiceHide",
+     "text": "I can see you. Everyone can see you.",
+     "delivery": "Patient.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "Acceptable. I am shaking.",
+     "delivery": "Without any shaking at all.",
+     "group": "practice"
     }
    ]
   },
@@ -291,6 +501,111 @@
      "event": "fightLost",
      "text": "I know your steps now.",
      "delivery": "on the floor, softly, patient"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "Come a little closer. It is only a choice.",
+     "delivery": "warm bedside whisper",
+     "max": 2.5
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "Good. We will look after them.",
+     "delivery": "practical, to an accomplice",
+     "max": 2.5
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "Which knee is the bad one?",
+     "delivery": "friendly question at an examination",
+     "max": 2.5
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "I will find you again. Rest.",
+     "delivery": "soothing, already leaving",
+     "max": 2.5
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "You came back. They all do.",
+     "delivery": "soft, pleased",
+     "max": 2.5
+    },
+    {
+     "id": "pick_meet",
+     "event": "pickMeet",
+     "group": "pick",
+     "text": "Put the hand away. We will need it later.",
+     "delivery": "to Titan, gentle",
+     "vs": "titan",
+     "max": 2.5
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "How nice. A patient.",
+     "delivery": "Soft, warm, wrong.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_head_1",
+     "event": "practiceHead",
+     "text": "Now we can talk properly.",
+     "delivery": "To the head on the floor.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_leg_1",
+     "event": "practiceLeg",
+     "text": "I count one. ...Shall we make it even?",
+     "delivery": "Playful, second half very low.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_hide_1",
+     "event": "practiceHide",
+     "text": "I like it when they hide.",
+     "delivery": "Smiling whisper.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_mend_1",
+     "event": "practiceMend",
+     "text": "That is not how that goes. I would know.",
+     "delivery": "A professional.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_signature_1",
+     "event": "practiceSignature",
+     "text": "Mind your feet.",
+     "delivery": "Too late, and pleased.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_miss_1",
+     "event": "practiceMiss",
+     "text": "That was only to look.",
+     "delivery": "Smooth lie.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "You may keep the rest.",
+     "delivery": "Generous.",
+     "group": "practice"
     }
    ]
   },
@@ -390,6 +705,111 @@
      "event": "fightLost",
      "text": "Down. That was gentle. Thanks.",
      "delivery": "lying on the floor, relieved"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "Only if you need something carried.",
+     "delivery": "shy, deep, slow",
+     "max": 2.5
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "Oh. Me? Careful with my hand.",
+     "delivery": "surprised, touched",
+     "max": 2.5
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "I will catch you. Probably.",
+     "delivery": "meant as comfort; a long gap before \"Probably\"",
+     "max": 2.5
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "No hurt feelings. Mind the step.",
+     "delivery": "warm, walking backwards",
+     "max": 2.5
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "Am I in the way?",
+     "delivery": "small voice of a very large machine",
+     "max": 2.5
+    },
+    {
+     "id": "pick_meet",
+     "event": "pickMeet",
+     "group": "pick",
+     "text": "Is that yours? You dropped it.",
+     "delivery": "to Halo, bending down",
+     "vs": "halo",
+     "max": 2.5
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "Oh. There was somebody down there.",
+     "delivery": "Deep, surprised, careful.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_heap_1",
+     "event": "practiceHeap",
+     "text": "Oh no. Which one goes where?",
+     "delivery": "Real worry, looking at the parts.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_arm_1",
+     "event": "practiceArm",
+     "text": "Sorry! I have a drawer for these.",
+     "delivery": "Kind.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_throw_1",
+     "event": "practiceThrow",
+     "text": "He is so light. Is he eating?",
+     "delivery": "Concerned, like an uncle.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_letters_1",
+     "event": "practiceLetters",
+     "text": "I will get a ladder.",
+     "delivery": "Matter of fact.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_punch_1",
+     "event": "practicePunch",
+     "text": "Did you hurt your hand?",
+     "delivery": "Truly kind. He felt nothing.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_nap_1",
+     "event": "practiceNap",
+     "text": "Shh. He is sleeping.",
+     "delivery": "A whisper as loud as a truck.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "Nothing broke. I am so proud.",
+     "delivery": "Moved.",
+     "group": "practice"
     }
    ]
   },
@@ -489,6 +909,111 @@
      "event": "fightLost",
      "text": "Again! Please?",
      "delivery": "on the floor, loud, then small"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "Me! Me! ...Okay, also me!",
+     "delivery": "bouncing, out of breath, laughing at the end",
+     "max": 2.5
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "Yes! I knew it! I did not know it!",
+     "delivery": "bursting",
+     "max": 2.5
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "Oh no, we are against each other! Great!",
+     "delivery": "sudden joy",
+     "max": 2.5
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "Bye! ...Bye! ...I am still here! Bye!",
+     "delivery": "from further and further away",
+     "max": 2.5
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "Hello? You went past me. Twice.",
+     "delivery": "ears down, trying to be funny",
+     "max": 2.5
+    },
+    {
+     "id": "pick_meet",
+     "event": "pickMeet",
+     "group": "pick",
+     "text": "Look. I am you.",
+     "delivery": "copying Volt, as deep as she can, then a giggle",
+     "vs": "volt",
+     "max": 2.5
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "You have boots! I have shoes! We are friends!",
+     "delivery": "All in one breath.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_signature_1",
+     "event": "practiceSignature",
+     "text": "Boing! ...I say it because he can not.",
+     "delivery": "Laughing at the second half.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_letters_1",
+     "event": "practiceLetters",
+     "text": "You hit the letter! Which note was that?",
+     "delivery": "Delighted.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_copy_1",
+     "event": "practiceCopy",
+     "text": "Ha! That is me! Do me again!",
+     "delivery": "Clapping.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_bored_1",
+     "event": "practiceBored",
+     "text": "Knock knock. ...You say who is there.",
+     "delivery": "Hopeful, then a small disappointed drop.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_miss_1",
+     "event": "practiceMiss",
+     "text": "That was the dance part!",
+     "delivery": "Quick excuse.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_heap_1",
+     "event": "practiceHeap",
+     "text": "He is a puzzle now!",
+     "delivery": "Pure joy.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "I did it! Did you count? I did not count!",
+     "delivery": "Breathless.",
+     "group": "practice"
     }
    ]
   },
@@ -580,6 +1105,111 @@
      "event": "fightLost",
      "text": "You waited.",
      "delivery": "respect"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "Well?",
+     "delivery": "one dry word, then nothing",
+     "max": 2.5
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "Late. But correct.",
+     "delivery": "plain, a gap after \"Late\"",
+     "max": 2.5
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "Breathe out first.",
+     "delivery": "quiet warning, no threat in it",
+     "max": 2.5
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "Too early.",
+     "delivery": "dry, turning away",
+     "max": 2.5
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "Patience. Yours, now.",
+     "delivery": "a teacher whose own patience is running out",
+     "max": 2.5
+    },
+    {
+     "id": "pick_meet",
+     "event": "pickMeet",
+     "group": "pick",
+     "text": "Finish posing.",
+     "delivery": "to Volt, tired of waiting",
+     "vs": "volt",
+     "max": 2.5
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "So this is the master they sent.",
+     "delivery": "Dead serious, a small bow in the voice. He means Dent.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_hat_1",
+     "event": "practiceHat",
+     "text": "A flower pot. ...Bold.",
+     "delivery": "Honest respect for the hat, after a long look.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_arm_1",
+     "event": "practiceArm",
+     "text": "You dropped something.",
+     "delivery": "Flat. No joke intended.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_signature_1",
+     "event": "practiceSignature",
+     "text": "You are cut. ...Wait for it.",
+     "delivery": "Quiet, the second half after a full second.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_bored_1",
+     "event": "practiceBored",
+     "text": "We are both waiting. I am better.",
+     "delivery": "Calm, a hint of pride.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_punch_1",
+     "event": "practicePunch",
+     "text": "That one I did not see. Tell no one.",
+     "delivery": "Low, close, embarrassed.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_salute_1",
+     "event": "practiceSalute",
+     "text": "He bows better than most.",
+     "delivery": "To himself, approving.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "Now without thinking.",
+     "delivery": "The teacher. Slow.",
+     "group": "practice"
     }
    ]
   },
@@ -672,6 +1302,111 @@
      "event": "fightLost",
      "text": "The result will be appealed.",
      "delivery": "from the floor, unchanged tone"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "Your application has been received.",
+     "delivery": "flat, official, hopeful underneath",
+     "max": 2.5
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "Approved. Please do not make a scene.",
+     "delivery": "stamps, very slightly moved",
+     "max": 2.5
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "This will be held against you.",
+     "delivery": "official, reading from the form",
+     "max": 2.5
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "This removal will be reported.",
+     "delivery": "unchanged tone while being carried off",
+     "max": 2.5
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "The queue starts here. It is one person.",
+     "delivery": "deadpan, tired",
+     "max": 2.5
+    },
+    {
+     "id": "pick_meet",
+     "event": "pickMeet",
+     "group": "pick",
+     "text": "That smoke needs a permit.",
+     "delivery": "to Brass, holding up the form",
+     "vs": "brass",
+     "max": 2.5
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "One robot, small. Noted.",
+     "delivery": "Reading a form aloud.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_hat_1",
+     "event": "practiceHat",
+     "text": "Is that pot registered?",
+     "delivery": "Dead serious.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_heap_1",
+     "event": "practiceHeap",
+     "text": "Please do not leave your parts here.",
+     "delivery": "A station announcement.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_signature_1",
+     "event": "practiceSignature",
+     "text": "Caution. Floor slippery. ...That was the warning.",
+     "delivery": "Too late, on purpose.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_bored_1",
+     "event": "practiceBored",
+     "text": "Your waiting number is nine hundred and four.",
+     "delivery": "Without mercy.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_letters_1",
+     "event": "practiceLetters",
+     "text": "Sticking to letters requires a permit.",
+     "delivery": "Reproach.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_salute_1",
+     "event": "practiceSalute",
+     "text": "At last. Somebody with manners.",
+     "delivery": "Almost warm. Almost.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "Passed. Do not smile.",
+     "delivery": "Stamp in the voice.",
+     "group": "practice"
     }
    ]
   },
@@ -750,6 +1485,111 @@
      "event": "fightLost",
      "text": "It has been weighed. Small.",
      "delivery": "about himself"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "You are being weighed.",
+     "delivery": "very slow, big room",
+     "max": 2.5
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "The scale agrees.",
+     "delivery": "set down like a stone",
+     "max": 2.5
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "Too light.",
+     "delivery": "two words, final",
+     "max": 2.5
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "The scale remembers.",
+     "delivery": "while gliding away",
+     "max": 2.5
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "Undecided. ...Noted.",
+     "delivery": "a long gap before \"Noted\"",
+     "max": 2.5
+    },
+    {
+     "id": "pick_meet",
+     "event": "pickMeet",
+     "group": "pick",
+     "text": "You bow well. Sit.",
+     "delivery": "to Ronin, respect",
+     "vs": "ronin",
+     "max": 2.5
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "A small soul. With boots.",
+     "delivery": "Huge, slow, a pause before the boots.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_hat_1",
+     "event": "practiceHat",
+     "text": "The pot weighs more than the head.",
+     "delivery": "A judgement.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_signature_1",
+     "event": "practiceSignature",
+     "text": "Everything falls. You fall towards me.",
+     "delivery": "Calm.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_heap_1",
+     "event": "practiceHeap",
+     "text": "I will need a bigger scale.",
+     "delivery": "Counting the parts.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_nap_1",
+     "event": "practiceNap",
+     "text": "He sleeps. I have eternity.",
+     "delivery": "Patient.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_salute_1",
+     "event": "practiceSalute",
+     "text": "He kneels. The scale is charmed.",
+     "delivery": "A crack of a smile.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_letters_1",
+     "event": "practiceLetters",
+     "text": "It is written.",
+     "delivery": "Dry, looking at him hanging in the letters.",
+     "group": "practice"
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "Weighed. Found... better.",
+     "delivery": "Grudging.",
+     "group": "practice"
     }
    ]
   },
@@ -815,6 +1655,104 @@
      "event": "fightLost",
      "text": "(The fire sinks to coal.)",
      "kind": "sound"
+    },
+    {
+     "id": "pick_beg",
+     "event": "pickBeg",
+     "group": "pick",
+     "text": "(Claws on the glass.)",
+     "delivery": "the bellows drag air in, stop, one claw taps on glass three times",
+     "kind": "sound",
+     "max": 2.5,
+     "offset": 0.05
+    },
+    {
+     "id": "pick_mine",
+     "event": "pickMine",
+     "group": "pick",
+     "text": "(The furnace door opens.)",
+     "delivery": "the furnace door opens: a short roar that ends in a low, satisfied rumble",
+     "kind": "sound",
+     "max": 2.5,
+     "offset": 0.05
+    },
+    {
+     "id": "pick_foe",
+     "event": "pickFoe",
+     "group": "pick",
+     "text": "(The fire stops.)",
+     "delivery": "the roar stops at once, one second of nothing, then the bellows",
+     "kind": "sound",
+     "max": 2.5,
+     "offset": 0.05
+    },
+    {
+     "id": "pick_bye",
+     "event": "pickBye",
+     "group": "pick",
+     "text": "(Claws on concrete.)",
+     "delivery": "claws dragged over concrete, further and further away, a last snap of fire",
+     "kind": "sound",
+     "max": 2.5,
+     "offset": 0.05
+    },
+    {
+     "id": "pick_pass",
+     "event": "pickPass",
+     "group": "pick",
+     "text": "(It breathes.)",
+     "delivery": "two slow, heavy breaths of the furnace, the second one cut off",
+     "kind": "sound",
+     "max": 2.5,
+     "offset": 0.05
+    },
+    {
+     "id": "dojo_in_1",
+     "event": "practiceIn",
+     "text": "(Two sniffs. A small gas flame.)",
+     "delivery": "Sound only. It smells him.",
+     "group": "practice",
+     "offset": 0.05
+    },
+    {
+     "id": "dojo_head_1",
+     "event": "practiceHead",
+     "text": "(A low purr of fire.)",
+     "delivery": "Sound only. It found a toy.",
+     "group": "practice",
+     "offset": 0.05
+    },
+    {
+     "id": "dojo_mend_1",
+     "event": "practiceMend",
+     "text": "(Claws, tapping. Waiting.)",
+     "delivery": "Sound only. Impatient.",
+     "group": "practice",
+     "offset": 0.05
+    },
+    {
+     "id": "dojo_hat_1",
+     "event": "practiceHat",
+     "text": "(The fire coughs.)",
+     "delivery": "Sound only. A laugh, perhaps.",
+     "group": "practice",
+     "offset": 0.05
+    },
+    {
+     "id": "dojo_bored_1",
+     "event": "practiceBored",
+     "text": "(Claw across a plate, very slow.)",
+     "delivery": "Sound only.",
+     "group": "practice",
+     "offset": 0.05
+    },
+    {
+     "id": "dojo_done_1",
+     "event": "practiceDone",
+     "text": "(The furnace door slams. Once.)",
+     "delivery": "Sound only. Satisfied.",
+     "group": "practice",
+     "offset": 0.05
     }
    ]
   }

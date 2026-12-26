@@ -29,7 +29,16 @@
   "tool": "Qwen3-TTS-12Hz-1.7B-VoiceDesign, run on this machine",
   "license": "Apache-2.0",
   "prompt": "A gigantic gentle male bass, extremely deep and slow, heavy chest, calm and soft-hearted, big gaps between words, careful and a little shy. Close microphone, dry studio, no background.",
-  "reference": "I am sorry. I did not see you down there. Please hold on to something, and I will be careful."
+  "reference": "I am sorry. I did not see you down there. Please hold on to something, and I will be careful.",
+  "later": [
+   {
+    "made": "2026-12-26",
+    "take": "takes/titan_2.flac",
+    "lines": "choice page (pick_*) and practice room (dojo_*)",
+    "how": "same tool, licence, prompt and reference voice as above; the note for the actor of each line is its \"delivery\" in lines.json",
+    "seeds": "200 to 213, 300 to 313"
+   }
+  ]
  },
  "anubis": {
   "made": "2026-12-24",
@@ -37,7 +46,16 @@
   "tool": "Qwen3-TTS-12Hz-1.7B-VoiceDesign, run on this machine",
   "license": "Apache-2.0",
   "prompt": "An ancient, vast male bass, extremely deep, slow and even, no emotion, every word set down like a heavy stone, long silences between the words. Close microphone, dry studio, no background.",
-  "reference": "Step forward. It has been weighed. The answer was no, before you moved."
+  "reference": "Step forward. It has been weighed. The answer was no, before you moved.",
+  "later": [
+   {
+    "made": "2026-12-26",
+    "take": "takes/anubis_2.flac",
+    "lines": "choice page (pick_*) and practice room (dojo_*)",
+    "how": "same tool, licence, prompt and reference voice as above; the note for the actor of each line is its \"delivery\" in lines.json",
+    "seeds": "200 to 213, 300 to 313"
+   }
+  ]
  },
  "echo": {
   "made": "2026-12-24",
@@ -65,6 +83,13 @@
  },
  "onyx": {
   "made": "2026-12-24",
-  "by": "recordings only, no speech"
+  "by": "recordings only, no speech",
+  "later": [
+   {
+    "made": "2026-12-26",
+    "lines": "choice page (pick_*) and practice room (dojo_*)",
+    "how": "recordings from v2/audio/library only (onyx.py), no speech"
+   }
+  ]
  }
 }
