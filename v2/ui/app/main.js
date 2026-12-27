@@ -166,7 +166,7 @@ const views = {
       paint('a', me); dress(me); setSeam(W, T(.7))
       const { lines, robot } = title(bar)
       type.set(lines.map(([text, x, y, w, cap]) => ({ id: 'home', text, x, y, w, cap, ink: me.ink })), T(.9))
-      stage.mood('studio'); stage.cast([{ slot: 'a', bot: stage.get(0, 0, true), x: 0, z: 0, yaw: -.86, face: 1 }]); home.enter({ W, H, bar, ...robot, lost }); stage.go(home.camera(), T(.9)) /* this.ask() shows who waits online. It asks the server from the start page, which the privacy text has to say first */
+      stage.mood('studio'); stage.cast([{ slot: 'a', bot: stage.get(0, 0, true), x: 0, z: 0, yaw: -.86, face: 1 }]); home.enter({ W, H, bar, ...robot, lost }); stage.go(home.camera(), T(.9)); this.ask()
     },
     ask() { clearTimeout(this.poll); if (view !== views.home) return; if (!document.hidden) online.count().then(n => { const e = $('.cell[data-i="1"] span'); if (n !== null && e && view === views.home) e.textContent = NAV[1].sub() }); this.poll = setTimeout(() => this.ask(), 60000) }, // who waits online
     leave() { clearTimeout(this.poll); home.leave() },
