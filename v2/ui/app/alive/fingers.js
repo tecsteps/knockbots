@@ -78,7 +78,7 @@ export class Fingers {
   }
   up(lost) {
     const f = this.f; this.f = null; if (!f) return; if (f.mode === 'pull') return this.let(f); if (!f.mode && !lost && this.h.active) this.h.pokeAt(f.x0, f.y0, 0, 0) }
-  known() { const S = this.brain.seen; if (S.of('swipe') < 3) S.add('swipe'); this.hint(false) }
+  known() { this.h.nudge.done() }
   // ---------- wiping: every part of him and every letter on the way gets its share once
   stroke(x0, y0, x1, y1) {
     const f = this.f, h = this.h, n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 12))
@@ -124,7 +124,5 @@ export class Fingers {
   // ---------- one step of life
   tick(dt) {
     const F = this.h.flip; if (F) { if (this.brain.now !== 'ceiling') this.h.flip = null; else if (F.t < F.air) { F.t = Math.min(F.air, F.t + dt); const u = F.t / F.air; F.a = mix(F.a0, F.a1, mix(u, smooth(u), .6)); F.y = mix(F.y0, F.y1, u * u) } } // he falls: slowly at first
-    this.hang(dt); const f = this.f; if (f && !f.mode && f.hit && !this.h.flip && this.h.time - f.born > HOLD) { f.mode = 'pull'; this.grab() } if (f?.mode === 'pull') this.drag(dt)
-    const h = this.h, H = this.hintT ??= 3.5; if (H > 0 && (this.hintT = H - dt) <= 0) { if (this.brain.seen.of('swipe') < 1 && matchMedia('(pointer: coarse)').matches && !h.power.off && !this.brain.close) this.hint(true); this.hintT = -1 } if (this.hinted && (this.hinted -= dt) <= 0) this.hint(false) }
-  hint(on) { const e = document.querySelector('.fingers'); this.hinted = on && e ? 9 : 0; if (!on) this.hintT = -1; if (e) { if (on) e.textContent = this.shakes ? 'Swipe him, shake your phone, turn it over' : 'Swipe him, tickle him, pull him'; e.classList.toggle('on', on) } }
+    this.hang(dt); const f = this.f; if (f && !f.mode && f.hit && !this.h.flip && this.h.time - f.born > HOLD) { f.mode = 'pull'; this.grab() } if (f?.mode === 'pull') this.drag(dt) }
 }

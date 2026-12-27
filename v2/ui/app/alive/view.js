@@ -11,6 +11,7 @@ import { Shade } from './shade.js'
 import { Steam } from './steam.js'
 import { Burst, photo } from './burst.js'
 import { Power } from './power.js'
+import { Nudge } from './nudge.js'
 import { Fingers } from './fingers.js'
 import { clamp, mix, smooth, smoother, rng, add, sub, mul, dot, len, cross, unit, rot, slerp, Spring } from './math.js'
 
@@ -26,6 +27,7 @@ export class Home {
     this.mouse = { x: -1, y: -1, in: false, vx: 0, vy: 0, t: 0, type: 'mouse' }; this.near = 0; this.nearTo = 0; this.talk = 0; this.saying = 0; this.speaking = () => false; this.shake = new Spring([0, 0, 0], 9, .16); this.lift = new Spring([0], 1.7, .9); this.follow = new Spring([0, 0], 1.25, .85); this.time = 0; this.left = 0; this.shadowOf = null
     this.body.roof = p => this.cam && !this.flip ? this.point(0, 6, p[2])[1] + 1.5 * clamp(this.near * 3) : 9
     this.set(); this.glass = new Glass(this.rand); this.steam = new Steam(stage.scene, this.rand); this.burst = new Burst(this, this.rand); this.dark = { t: 9 }; this.power = new Power(this) // the switch in his chest
+    this.nudge = new Nudge(this)
     this.fingers = new Fingers(this) // touch screens: swipes, pulling, shaking the phone
     // the picture can come back at any moment: while it lies in pieces, whatever the user does brings the home screen back, and does nothing else
     // the press that wakes the screen up is used up by that: the rest of the same press must not land on the menu behind it
@@ -64,7 +66,7 @@ export class Home {
     else this.power.size()
     if (this.type) this.bindLetters()
   }
-  leave() { if (!this.active) return; this.flip = null; this.bot.root.rotation.set(0, this.bot.root.rotation.y, 0); this.power.leave(); this.event('leave'); this.prop?.clear(); if (this.broken) this.whole(); if (this.dark.t < this.dark.time) { this.dark.t = 9; this.veil.style.opacity = 0 } this.tint(null); this.front(false); this.steam.clear(); this.point0(); this.glass.clear(); this.shade = null; this.active = false; this.brain.end(); this.leftAt = this.time; if (this.room) { this.lead.t += this.time - this.since; this.brain = this.lead; this.room = '' } this.fresh(); this.swap(false); this.unbind(); this.stage.canvas.style.transform = ''; this.bot.hold = { t: 0, b: this.bone, q: this.bone.map(b => b.quaternion.clone()) } }
+  leave() { if (!this.active) return; this.flip = null; this.bot.root.rotation.set(0, this.bot.root.rotation.y, 0); this.power.leave(); this.nudge.clear(); this.event('leave'); this.prop?.clear(); if (this.broken) this.whole(); if (this.dark.t < this.dark.time) { this.dark.t = 9; this.veil.style.opacity = 0 } this.tint(null); this.front(false); this.steam.clear(); this.point0(); this.glass.clear(); this.shade = null; this.active = false; this.brain.end(); this.leftAt = this.time; if (this.room) { this.lead.t += this.time - this.since; this.brain = this.lead; this.room = '' } this.fresh(); this.swap(false); this.unbind(); this.stage.canvas.style.transform = ''; this.bot.hold = { t: 0, b: this.bone, q: this.bone.map(b => b.quaternion.clone()) } }
   fresh() { this.near = this.nearTo = 0; this.nearRate = .3; this.follow.set([0, 0]); this.lift.set([0]); this.shake.set([0, 0, 0]); for (const m of ['spine_03', 'neck', 'clavicle_L', 'clavicle_R']) this.bot.bones[m]?.scale.setScalar(1); const L = this.stage; L.rimA.intensity = 3.4; L.rimB.intensity = 2.6; L.rimA.color.set('#ffffff'); L.rimB.color.set('#ffffff') }
   swap(on) { const s = this.stage; this.sheet.visible = on; s.ground.visible = s.wall.visible = !on; if (!on && s.now === 'neon') s.wall.visible = false; this.eye.on(on); for (const m of this.bot.dots) m.visible = false }
   // ---------- letters: the title's own glyphs, moved by numbers
@@ -139,8 +141,8 @@ export class Home {
   menu(r, name) { this.menuAt = { x: r.x + r.width * .35, y: r.y + r.height * .4, t: this.time }; if (!this.power.off) this.brain.menu?.(name) }
   esc() { return !this.power.off && this.brain.leaveMe() }
   gone() { this.mouse.in = false }
-  poke(e) { if (!this.active || !this.cam) return false; this.move(e); if (this.room && (e.button || e.target.closest?.('.sheet,a,button'))) return false; return this.fingers.down(e) || this.pokeAt(e.clientX, e.clientY) }
-  pokeAt(x, y, vx = this.mouse.vx, vy = this.mouse.vy) { this.mouse.x = x; this.mouse.y = y; this.mouse.in = true; this.mouse.moved = this.time; if (!this.room && this.power.press(x, y)) return true; const h = this.hit(x, y); this.event('touch', { part: h?.part, x, y }); if (this.infront || !h) this.letterPoke(x, y); this.brain.poke(h, this.along([clamp(vx / 2, -1, 1), clamp(-vy / 2, -1, 1)]), { x, y }); return !!h }
+  poke(e) { if (!this.active || !this.cam) return false; this.move(e); if (this.room && (e.button || e.target.closest?.('.sheet,a,button'))) return false; const n = this.nudge.at(e.clientX, e.clientY); if (n) return this.pokeAt(n[0], n[1], 0, 0); return this.fingers.down(e) || this.pokeAt(e.clientX, e.clientY) }
+  pokeAt(x, y, vx = this.mouse.vx, vy = this.mouse.vy) { this.mouse.x = x; this.mouse.y = y; this.mouse.in = true; this.mouse.moved = this.time; const up = !this.power.off; if (!this.room && this.power.press(x, y)) { if (up) this.nudge.done(); return true } const h = this.hit(x, y); if (h && up) this.nudge.done(); this.event('touch', { part: h?.part, x, y }); if (this.infront || !h) this.letterPoke(x, y); this.brain.poke(h, this.along([clamp(vx / 2, -1, 1), clamp(-vy / 2, -1, 1)]), { x, y }); return !!h }
   letterPoke(x, y) { if (this.brain.close || !this.letters || !this.glyphs) return; const at = (g, k) => { const l = this.letters.l[k], X = x - l.x * g.cap, Y = y - l.y * g.cap; return X > g.x && X < g.x + g.w && Y > g.y && Y < g.y + g.cap }, down = this.glyphs.findIndex((g, k) => this.letters.l[k].mode === 'fall' && at(g, k)), i = down >= 0 ? down : this.glyphs.findIndex(at); if (i < 0) return; // one that has fallen lies in front
      const g = this.glyphs[i], l = this.letters.l[i]; const s = (x - g.x) / g.w - .5, did = this.letters.smash(i, s, this.letterAt(i).floor, this.time); if (!did) return; if (did === 'poke' && l.mode === 'fix' && !this.letters.leaning.length) { this.letters.crook(i, (s < 0 ? -1 : 1) * (/[OCS]/.test(g.ch) ? 9 : 5.5), 1.6) } /* the first click of a visit says it: these letters are loose */ this.event('letter', { what: did, i, strength: did === 'poke' ? .3 : .8 }); if (did !== 'poke') this.brain.vandal(i, did); const a = this.brain.att; a.what = 'around'; a.at = this.point(x, y, -WALL); a.until = this.time + this.rand.in(.8, 1.4) }
   pokePart(part, vx = 0, vy = 0) { // for checks: the middle of a body part, or the lens
@@ -182,7 +184,7 @@ export class Home {
     this.steam.u.f.value = this.cam.F * st.pr
     // seen from the side or from behind he needs a warm edge against the yellow
     const away = clamp((Math.sin((b.rootNow[2] || 0) * Math.PI / 180) + .55) / 1.3); st.rimA.intensity = 3.4 + 2.4 * away; st.rimB.intensity = 2.6 + 3.2 * away; st.rimA.color.setRGB(1, 1 - .06 * away, 1 - .20 * away); st.rimB.color.setRGB(1, 1 - .06 * away, 1 - .20 * away)
-    this.power.draw(); this.hand((!this.room || m.x > (this.l.left || 0)) && !this.power.off && m.in && m.type !== 'touch' && (this.near > .9 ? !!this.brain.close : !!this.hit(m.x, m.y)))
+    this.power.draw(); this.nudge.draw(); this.hand(this.nudge.at(m.x, m.y) || (!this.room || m.x > (this.l.left || 0)) && !this.power.off && m.in && m.type !== 'touch' && (this.near > .9 ? !!this.brain.close : !!this.hit(m.x, m.y)))
     const sh = this.shake.x, T = this.typeEl; if (T) T.style.transform = Math.abs(sh[0]) + Math.abs(sh[1]) > .05 ? `translate(${sh[0].toFixed(2)}px,${sh[1].toFixed(2)}px)` : ''
   }
   capsules(r) { this.caps.forEach((c, i) => { const keep = this.rig; this.rig = r; const [a, b, w] = this.capsule(i); this.rig = keep; this.su.A.value[i].set(...a, w); this.su.B.value[i].set(...b) }) }
