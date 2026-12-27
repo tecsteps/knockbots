@@ -28,6 +28,7 @@ kbd { font: 700 max(14px, .82em)/1 Archivo; font-stretch: 90%; display: inline-b
 .cell::before { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleY(0); transform-origin: top; transition: transform .28s var(--go) }
 .cell > * { position: relative; white-space: nowrap }
 .cell b { font-weight: 800; font-size: 46px; line-height: 1.05; font-variation-settings: "wdth" 72; transition: font-variation-settings .36s var(--go) }
+.beta { display: inline-block; vertical-align: middle; margin-left: .25em; padding: .3em .6em; border-radius: 9em; background: var(--ink); color: var(--paint); font-style: normal; font-weight: 700; font-size: max(.36em, 11px); line-height: 1; font-variation-settings: "wdth" 100; letter-spacing: 0 } .cell.on .beta { background: var(--paint); color: var(--ink) } .sheet .beta { background: var(--night); color: var(--paper) }
 .cell span { font-size: 18px; opacity: 0; transition: opacity .2s; overflow: hidden; text-overflow: ellipsis }
 .cell.on { flex-grow: 1.75; color: var(--paint) } .cell.on::before { transform: none } .cell.on b { font-variation-settings: "wdth" 112 } .cell.on span { opacity: 1; transition-delay: .12s }
 .cell:focus-visible { outline: 0 } .cell:focus-visible::after { content: ""; position: absolute; left: 28px; right: 28px; bottom: 14px; height: 4px; background: var(--paint) }
@@ -189,3 +190,8 @@ html:not(.js) #about { position: relative; z-index: 5 } html:not(.js), html:not(
 }
 @media (pointer: coarse) { [data-view=home] #ui, [data-view=home] #type, [data-view=home] #scene { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none } }
 .fingers { position: absolute; left: 50%; top: calc(12px + env(safe-area-inset-top)); z-index: 2; transform: translate(-50%, -80px); background: var(--ink); color: var(--paint); box-shadow: 0 0 0 3px var(--paint); padding: 8px 14px; font-size: 17px; font-weight: 700; white-space: nowrap; pointer-events: none; visibility: hidden; transition: transform .35s var(--go), visibility 0s .35s } .fingers.on { transform: translate(-50%, 0); visibility: visible; transition: transform .35s var(--go) }
+/* the menu gives the entry with the mark Beta a wider field where it is narrow */
+@media (max-width: 1300px) { [data-view=home] .third .cell[data-i="1"]:not(.on) { flex-grow: 1.4 } [data-view=home] .third .cell[data-i="1"].on { flex-grow: 2.1 } }
+@media (max-width: 600px) and (min-height: 480px) { [data-view=home] .third .cell[data-i="1"], [data-view=home] .third .cell[data-i="1"].on { flex: 1 1 40%; padding: 0 2px 2px } [data-view=home] .third .cell:nth-child(n+3) { flex-basis: 25% } [data-view=home] .cell .beta { margin-left: .15em; padding: .25em .45em } }
+@media (min-width: 601px) and (max-width: 720px) and (min-height: 480px) { [data-view=home] .third .cell b { font-size: 23px } }
+@media (max-width: 345px) and (min-height: 480px) { [data-view=home] .third .cell:nth-child(n+2) b { font-size: 18px } }

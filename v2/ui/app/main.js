@@ -111,7 +111,7 @@ function animate(dt) {
 /* ---------- views ---------- */
 const NAV = [
   { id: 'solo', url: () => soloUrl(), name: 'Play solo', sub: () => `${by(FIGHTERS, last.p1).name} against ${by(FIGHTERS, last.p2).name}, ${by(ARENAS, last.arena).name}`, clip: 'select' },
-  { id: 'online', url: () => '/online', name: 'Play online', sub: () => { const n = online.waitingCount; return !online.hosted ? 'Not available right now' : n ? `${n} ${n > 1 ? 'players are' : 'player is'} waiting for a fight` : 'Ranked, or against a friend' }, clip: 'win_a' },
+  { id: 'online', url: () => '/online', name: 'Play online', beta: true, sub: () => { const n = online.waitingCount; return !online.hosted ? 'Not available right now' : n ? `${n} ${n > 1 ? 'players are' : 'player is'} waiting for a fight` : 'Ranked, or against a friend' }, clip: 'win_a' },
   { id: 'moves', url: () => `/practice/${last.p1}/jab`, name: 'Practice', sub: () => 'Try every strike on a practice robot', clip: 'upper' },
   { id: 'settings', url: () => '/settings/sound', name: 'Settings', sub: () => 'Sound, picture and controls', clip: 'intro' },
 ]
@@ -158,7 +158,7 @@ const views = {
   home: {
     title: () => 'Knockbots', // the heading of this page is the one of #about, which lies beside #ui
     html: () => `<button class="switch" data-power>Switch Volt off</button><p class="fingers" aria-hidden="true"></p>
-      <nav class="third" aria-label="Main menu">${NAV.map((n, i) => `<a href="${n.url()}" data-nav data-i="${i}" class="cell"><b>${n.name}</b><span>${n.sub()}</span></a>`).join('')}</nav>
+      <nav class="third" aria-label="Main menu">${NAV.map((n, i) => `<a href="${n.url()}" data-nav data-i="${i}" class="cell"><b>${n.name}${n.beta ? net.BETA : ''}</b><span>${n.sub()}</span></a>`).join('')}</nav>
       <footer class="foot">${LEGALNAV.replace('">', '"><a href="/#about" data-nav>About<span> the game</span></a>').replace('</nav>', github(' data-nav') + '</nav>')}<button class="full" data-act="full" data-nav aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10"/></svg><span>Full screen</span></button></footer>`,
     enter() { const i = this.at ?? 0; mark($$('.cell')[i], this.been); this.been = true }, // coming back, the last used entry has the focus again
     show() {
