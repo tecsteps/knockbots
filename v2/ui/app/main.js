@@ -50,6 +50,7 @@ function parse(path, query) {
      if (s[2]) { if (r.tab !== 'controls' || !action(s[2])) return { redirect: `/settings/${r.tab}${query}` }; r.edit = s[2] } }
   else if (s[0] === 'legal') { r.name = 'legal'; r.page = LEGAL[s[1]] || s[1] === 'credits' ? s[1] : null; if (!r.page) return { redirect: '/legal/imprint' } }
   else if (s[0] === 'online') { const x = net.parse(s, q, r, online, last); return x.net && !x.sub && flash.open(prefs, q, x.arena) ? { redirect: fightUrl(x, '/lights') } : x }
+  else if (s[0] === 'hall') r.name = 'hall'
   else if (s[0]) r.name = 'missing'
   return r
 }
@@ -115,6 +116,7 @@ const NAV = [
   { id: 'moves', url: () => `/practice/${last.p1}/jab`, name: 'Practice', sub: () => 'Try every strike on a practice robot', clip: 'upper' },
   { id: 'settings', url: () => '/settings/sound', name: 'Settings', sub: () => 'Sound, picture and controls', clip: 'intro' },
 ]
+// the living robots: a place of its own, with its own server. Here is only the door to it, /hall. Where /hall/enter leads is known to tools/release.mjs
 const LEGALNAV = `<nav class="legal" aria-label="Legal"><a href="/legal/imprint" data-nav>Imprint</a><a href="/legal/privacy" data-nav>Privacy</a><a href="/legal/terms" data-nav>Terms</a><a href="/legal/credits" data-nav>Credits</a></nav>`
 const back = (url, name = 'Home') => `<a class="back" href="${url}" data-nav><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3 5 10l7 7"/></svg>${name}</a>`
 const short = () => H < 480, tall = () => W < H * .8, M = () => tall() ? 16 : short() ? 20 : Math.round(W * .025)
@@ -159,6 +161,7 @@ const views = {
     title: () => 'Knockbots', // the heading of this page is the one of #about, which lies beside #ui
     html: () => `<button class="switch" data-power>Switch Volt off</button>
       <nav class="third" aria-label="Main menu">${NAV.map((n, i) => `<a href="${n.url()}" data-nav data-i="${i}" class="cell"><b>${n.name}${n.beta ? net.BETA : ''}</b><span>${n.sub()}</span></a>`).join('')}</nav>
+      <a class="door2" data-nav href="/hall"><b>Talk to the robots${net.BETA}</b><span><i>The hall: type anything, </i>they think and answer</span></a>
       <footer class="foot">${LEGALNAV.replace('">', '"><a href="/#about" data-nav>About<span> the game</span></a>').replace('</nav>', github(' data-nav') + '</nav>')}<button class="full" data-act="full" data-nav aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10"/></svg><span>Full screen</span></button></footer>`,
     enter() { const i = this.at ?? 0; mark($$('.cell')[i], this.been); this.been = true }, // coming back, the last used entry has the focus again
     show() {
@@ -188,6 +191,13 @@ const views = {
   },
 
   // online: net/view.js (below)
+  hall: {
+    title: () => 'The hall',
+    html: () => `${back('/')}<section class="sheet wide hallpage"><div class="pic" role="img" aria-label="The robots in their hall"></div><div class="body"><h1>The hall${net.BETA}</h1><p>Ten robots live here, and they think for themselves. Write to them in plain English: ask Volt to dance, send Echo for the ball, start a fight, or just push them around. They see, answer, quarrel, and repair each other.</p>
+      <p>${coarse.matches ? 'The hall is made for a computer with a mouse and keyboard. ' : ''}It loads about 200 MB. What you write goes to AI services, so leave out personal details. <a class="link" data-nav href="/legal/privacy">Privacy</a></p></div><div class="acts2"><a class="btn" data-nav data-out href="/hall/enter">Enter the hall</a></div></section>`,
+    show(r, fresh) { sheet('HALL', fresh); if (fresh) mark($('.sheet .btn'), true) }, esc: () => '/',
+  },
+
   missing: {
     title: () => 'Page not found',
     html: () => `${back('/')}<section class="sheet"><h1>This page does not exist</h1><p>The address is wrong, or the page has moved. Everything in the game can be reached from the home screen.</p><a class="btn" data-nav href="/">Home</a></section>`,

@@ -15,7 +15,8 @@ export function photo(home, layers) {
   const glass = layers.find(l => l?.id === 'glass'); for (const l of layers) if (l && l !== glass) x.drawImage(l, 0, 0, W, H)
   const bar = document.querySelector('.third'); if (bar) { const r = bar.getBoundingClientRect(); x.fillStyle = paint; x.fillRect(0, r.top, W, H - r.top); x.fillStyle = ink; x.fillRect(r.left, r.top, r.width, parseFloat(getComputedStyle(bar).borderTopWidth) || 0)
     for (const a of document.querySelectorAll('.third .cell')) { const q = a.getBoundingClientRect(); if (a.classList.contains('on')) { x.fillStyle = ink; x.fillRect(q.left, q.top, q.width, q.height) } }
-    for (const e of document.querySelectorAll('.third .cell b,.third .cell.on span,.foot a,.foot button')) { const s = getComputedStyle(e), size = parseFloat(s.fontSize); if (s.display === 'none') continue; const R = document.createRange(); R.selectNodeContents(e); const q = R.getBoundingClientRect(); if (q.width) text(e.textContent, q.left, q.top + q.height / 2 + size * .345, q.width, size, s.fontWeight, wdth(e), s.color) } }
+    const door = document.querySelector('.door2'); if (door) { const q = door.getBoundingClientRect(); x.fillStyle = ink; x.fillRect(q.left, q.top, q.width, q.height) }
+    for (const e of document.querySelectorAll('.third .cell b,.third .cell.on span,.door2 b,.door2 span,.foot a,.foot button')) { const s = getComputedStyle(e), size = parseFloat(s.fontSize); if (s.display === 'none') continue; const R = document.createRange(); R.selectNodeContents(e); const q = R.getBoundingClientRect(); if (q.width) text(e.textContent, q.left, q.top + q.height / 2 + size * .345, q.width, size, s.fontWeight, wdth(e), s.color) } }
   if (glass) x.drawImage(glass, 0, 0, W, H) // the cracks run over the menu, too
   return c
 }
