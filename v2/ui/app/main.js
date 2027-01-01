@@ -194,7 +194,7 @@ const views = {
   hall: {
     title: () => 'The hall',
     html: () => `${back('/')}<section class="sheet wide hallpage"><div class="pic" role="img" aria-label="The robots in their hall"></div><div class="body"><h1>The hall${net.BETA}</h1><p>Ten robots live here, and they think for themselves. Write to them in plain English: ask Volt to dance, send Echo for the ball, start a fight, or just push them around. They see, answer, quarrel, and repair each other.</p>
-      <p>${coarse.matches ? 'The hall is made for a computer with a mouse and keyboard. ' : ''}It loads about 200 MB. What you write goes to AI services, so leave out personal details. <a class="link" data-nav href="/legal/privacy">Privacy</a></p></div><div class="acts2"><a class="btn" data-nav data-out href="/hall/enter">Enter the hall</a></div></section>`,
+      <p>${coarse.matches ? 'The hall needs a computer with a mouse and keyboard. Open knockbots.com there to visit the robots.' : 'It loads about 200 MB. What you write goes to AI services, so leave out personal details. <a class="link" data-nav href="/legal/privacy">Privacy</a>'}</p></div><div class="acts2">${coarse.matches ? '<a class="btn" data-nav href="/">Back to the game</a>' : '<a class="btn" data-nav data-out href="/hall/enter">Enter the hall</a>'}</div></section>`,
     show(r, fresh) { sheet('HALL', fresh); if (fresh) mark($('.sheet .btn'), true) }, esc: () => '/',
   },
 
